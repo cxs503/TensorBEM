@@ -1,0 +1,597 @@
+{
+  "case": {
+    "c_bottom_m_s": 1600.0,
+    "c_water_m_s": 1500.0,
+    "density_ratio_rho_w_over_rho_b": 0.5555555555555556,
+    "rho_bottom_kg_m3": 1800.0,
+    "rho_water_kg_m3": 1000.0,
+    "water_depth_m": 100.0
+  },
+  "criteria": {
+    "C1_limit_relative_error_lt_1e-6": {
+      "measured": 1.0031457273244328e-09,
+      "requirement": "at the thinnest plate (h=1.0e-06 m) the max relative deviation of k_r from the pressure-release limit is < 1e-6",
+      "threshold": 1e-06,
+      "verdict": "PASS"
+    },
+    "C2_all_5_modes_reported": {
+      "measured": true,
+      "n_modes_each_step": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "requirement": "all 5 trapped modes are reported at every degradation step",
+      "verdict": "PASS"
+    },
+    "C3_degradation_path_monotonic": {
+      "max_ratio_consecutive": 1.855777329347851,
+      "measured": true,
+      "requirement": "the max relative deviation is non-increasing as h decreases (each step <= previous step)",
+      "verdict": "PASS"
+    }
+  },
+  "degradation_path": [
+    {
+      "flexural_rigidity_Nm": 2163461538.4615383,
+      "k_r": [
+        0.4179602692431664,
+        0.41515137095019,
+        0.4103327713844405,
+        0.4033909958819455,
+        0.3944048387429532
+      ],
+      "mass_per_area_kg_m2": 1365.0,
+      "max_rel_dev_kr": 0.0013418853639578928,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 1.5,
+      "tl_change_vs_pressure_release_db": 0.47816338452668816,
+      "tl_residue_db": 52.50856117342784,
+      "top_admittance_scale_1_over_m": 1.1977641263959584,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 338510432.8002115,
+      "k_r": [
+        0.41795226047371253,
+        0.4151181202254927,
+        0.4102544014601831,
+        0.4032456041382218,
+        0.39418539334358554
+      ],
+      "mass_per_area_kg_m2": 735.5410992321533,
+      "max_rel_dev_kr": 0.0007847424276856377,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.8082869222331356,
+      "tl_change_vs_pressure_release_db": 0.1714124794984997,
+      "tl_residue_db": 52.201810268399655,
+      "top_admittance_scale_1_over_m": 0.7093762018926452,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 52965726.95074219,
+      "k_r": [
+        0.4179470013239872,
+        0.41509637307790204,
+        0.4102034887871396,
+        0.40315201911195747,
+        0.39404678743040406
+      ],
+      "mass_per_area_kg_m2": 396.35216751622306,
+      "max_rel_dev_kr": 0.0004328402885787686,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.43555183243540996,
+      "tl_change_vs_pressure_release_db": 0.05584454855409149,
+      "tl_residue_db": 52.086242337455246,
+      "top_admittance_scale_1_over_m": 0.3922584294147321,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 8287390.755475779,
+      "k_r": [
+        0.4179440069902841,
+        0.4150839993665566,
+        0.41017455560541494,
+        0.4030989336006949,
+        0.3939687881835256
+      ],
+      "mass_per_area_kg_m2": 213.57751573474673,
+      "max_rel_dev_kr": 0.00023481048454498428,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.23470056674147993,
+      "tl_change_vs_pressure_release_db": 0.018163249303349005,
+      "tl_residue_db": 52.048561038204504,
+      "top_admittance_scale_1_over_m": 0.21293699898903862,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 1296703.5380788443,
+      "k_r": [
+        0.41794236521079814,
+        0.41507721571799333,
+        0.41015869781227116,
+        0.40306985243604065,
+        0.3939262349083803
+      ],
+      "mass_per_area_kg_m2": 115.08794190095834,
+      "max_rel_dev_kr": 0.00012677332937668088,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.12647026582522894,
+      "tl_change_vs_pressure_release_db": 0.006175296313372769,
+      "tl_residue_db": 52.03657308521453,
+      "top_admittance_scale_1_over_m": 0.11498772371354339,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 202891.37018852503,
+      "k_r": [
+        0.41794147523738906,
+        0.41507353847794687,
+        0.4101501021837304,
+        0.40305409138473863,
+        0.3939032233914768
+      ],
+      "mass_per_area_kg_m2": 62.01605223018106,
+      "max_rel_dev_kr": 6.835012190626127e-05,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.06814950794525391,
+      "tl_change_vs_pressure_release_db": 0.002261239593025266,
+      "tl_residue_db": 52.03265902849418,
+      "top_admittance_scale_1_over_m": 0.062000371520155445,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 31745.81304680141,
+      "k_r": [
+        0.41794099459393924,
+        0.41507155250843986,
+        0.4101454599597654,
+        0.4030455797163348,
+        0.39389081095518946
+      ],
+      "mass_per_area_kg_m2": 33.417842657454926,
+      "max_rel_dev_kr": 3.6836582687128377e-05,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.03672290401918124,
+      "tl_change_vs_pressure_release_db": 0.0009066123092509315,
+      "tl_residue_db": 52.031304401210406,
+      "top_admittance_scale_1_over_m": 0.03341538915438804,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 4967.1735425022425,
+      "k_r": [
+        0.4179407353560154,
+        0.4150704813532016,
+        0.4101429561126279,
+        0.4030409888962635,
+        0.393884120532348
+      ],
+      "mass_per_area_kg_m2": 18.00747012617696,
+      "max_rel_dev_kr": 1.985048118973828e-05,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.01978842871008457,
+      "tl_change_vs_pressure_release_db": 0.0003976709154045466,
+      "tl_residue_db": 52.03079545981656,
+      "top_admittance_scale_1_over_m": 0.0180070862347559,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 777.1989636857081,
+      "k_r": [
+        0.4179405956054729,
+        0.41506990390869375,
+        0.41014160631847446,
+        0.4030385140520549,
+        0.39388051507161914
+      ],
+      "mass_per_area_kg_m2": 9.703468403661809,
+      "max_rel_dev_kr": 1.0696691760200062e-05,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.010663152091936053,
+      "tl_change_vs_pressure_release_db": 0.00018785992391912032,
+      "tl_residue_db": 52.030585648825074,
+      "top_admittance_scale_1_over_m": 0.00970340833738609,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 121.60602483195112,
+      "k_r": [
+        0.4179405202846877,
+        0.41506959268454063,
+        0.41014087882038697,
+        0.40303718018862045,
+        0.39387857220393924
+      ],
+      "mass_per_area_kg_m2": 5.228791073988188,
+      "max_rel_dev_kr": 5.7640068778104035e-06,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.005745924257129877,
+      "tl_change_vs_pressure_release_db": 9.354932114291614e-05,
+      "tl_residue_db": 52.0304913382223,
+      "top_admittance_scale_1_over_m": 0.0052287816756023285,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 19.027335298158285,
+      "k_r": [
+        0.4179404796933803,
+        0.41506942496160404,
+        0.41014048676106846,
+        0.40303646135074184,
+        0.3938775252703481
+      ],
+      "mass_per_area_kg_m2": 2.8175756294626697,
+      "max_rel_dev_kr": 3.1059805225617098e-06,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.0030962369554534833,
+      "tl_change_vs_pressure_release_db": 4.817862144790297e-05,
+      "tl_residue_db": 52.0304459675226,
+      "top_admittance_scale_1_over_m": 0.0028175741589255825,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 2.9771509187052705,
+      "k_r": [
+        0.4179404578192838,
+        0.4150693345779129,
+        0.4101402754852332,
+        0.40303607397818764,
+        0.39387696112177767
+      ],
+      "mass_per_area_kg_m2": 1.5182730224649794,
+      "max_rel_dev_kr": 1.6736816823024774e-06,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.0016684318928186588,
+      "tl_change_vs_pressure_release_db": 2.5313419193651043e-05,
+      "tl_residue_db": 52.03042310232035,
+      "top_admittance_scale_1_over_m": 0.001518272792374436,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 0.46582600526336326,
+      "k_r": [
+        0.4179404460319266,
+        0.4150692858725611,
+        0.4101401616342782,
+        0.40303586523340806,
+        0.39387665712597636
+      ],
+      "mass_per_area_kg_m2": 0.8181334856252125,
+      "max_rel_dev_kr": 9.018764230256061e-07,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.0008990477864013324,
+      "tl_change_vs_pressure_release_db": 1.345215135017952e-05,
+      "tl_residue_db": 52.030411241052505,
+      "top_admittance_scale_1_over_m": 0.0008181334496236292,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 0.07288641829215406,
+      "k_r": [
+        0.4179404396801218,
+        0.41506925962689833,
+        0.41014010028384024,
+        0.4030357527478998,
+        0.39387649331548885
+      ],
+      "mass_per_area_kg_m2": 0.44085773138124695,
+      "max_rel_dev_kr": 4.859831927945666e-07,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.0004844590454738978,
+      "tl_change_vs_pressure_release_db": 7.194152793488229e-06,
+      "tl_residue_db": 52.03040498305395,
+      "top_admittance_scale_1_over_m": 0.00044085772574818606,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 0.011404322453950054,
+      "k_r": [
+        0.4179404362573742,
+        0.41506924548409985,
+        0.41014006722439605,
+        0.40303569213369167,
+        0.393876405044929
+      ],
+      "mass_per_area_kg_m2": 0.23755969256055348,
+      "max_rel_dev_kr": 2.618758793154728e-07,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.00026105460720939944,
+      "tl_change_vs_pressure_release_db": 3.860758148732657e-06,
+      "tl_residue_db": 52.030401649659304,
+      "top_admittance_scale_1_over_m": 0.00023755969167916512,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 0.0017844006288297773,
+      "k_r": [
+        0.4179404344129916,
+        0.41506923786310734,
+        0.41014004940997273,
+        0.40303565947109965,
+        0.3938763574796435
+      ],
+      "mass_per_area_kg_m2": 0.12801092849761317,
+      "max_rel_dev_kr": 1.4111389069399133e-07,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 0.00014067134999737712,
+      "tl_change_vs_pressure_release_db": 2.0757929775072625e-06,
+      "tl_residue_db": 52.03039986469413,
+      "top_admittance_scale_1_over_m": 0.00012801092835970494,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 0.00027919989258680145,
+      "k_r": [
+        0.4179404334191292,
+        0.4150692337564653,
+        0.4101400398105062,
+        0.4030356418705605,
+        0.39387633184871373
+      ],
+      "mass_per_area_kg_m2": 0.0689797062716945,
+      "max_rel_dev_kr": 7.604033931768455e-08,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 7.580187502384012e-05,
+      "tl_change_vs_pressure_release_db": 1.1172213731924785e-06,
+      "tl_residue_db": 52.03039890612253,
+      "top_admittance_scale_1_over_m": 6.897970625011642e-05,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 4.368558201618844e-05,
+      "k_r": [
+        0.41794043288357785,
+        0.41506923154356584,
+        0.41014003463775073,
+        0.40303563238635803,
+        0.3938763180372841
+      ],
+      "mass_per_area_kg_m2": 0.03717026298592912,
+      "max_rel_dev_kr": 4.0974940499484267e-08,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 4.0846442841680354e-05,
+      "tl_change_vs_pressure_release_db": 6.016334808123247e-07,
+      "tl_residue_db": 52.030398390534636,
+      "top_admittance_scale_1_over_m": 3.717026298255286e-05,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 6.835353905087227e-06,
+      "k_r": [
+        0.41794043259499153,
+        0.4150692303511266,
+        0.4101400318503684,
+        0.40303562727571657,
+        0.3938763105948857
+      ],
+      "mass_per_area_kg_m2": 0.020029491644995265,
+      "max_rel_dev_kr": 2.207967215280206e-08,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 2.2010430379115678e-05,
+      "tl_change_vs_pressure_release_db": 3.2408000549821736e-07,
+      "tl_residue_db": 52.03039811298116,
+      "top_admittance_scale_1_over_m": 2.0029491644466994e-05,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 1.0695076236017078e-06,
+      "k_r": [
+        0.4179404324394845,
+        0.41506922970857096,
+        0.4101400303483647,
+        0.4030356245218058,
+        0.3938763065844902
+      ],
+      "mass_per_area_kg_m2": 0.010793050770418354,
+      "max_rel_dev_kr": 1.189780668806854e-08,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 1.1860495352108082e-05,
+      "tl_change_vs_pressure_release_db": 1.74604082303631e-07,
+      "tl_residue_db": 52.03039796350524,
+      "top_admittance_scale_1_over_m": 1.0793050770335696e-05,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 1.6734269692910292e-07,
+      "k_r": [
+        0.41794043235568823,
+        0.4150692293623247,
+        0.4101400295389979,
+        0.4030356230378388,
+        0.3938763044234567
+      ],
+      "mass_per_area_kg_m2": 0.0058159211924849515,
+      "max_rel_dev_kr": 6.4112276456802255e-09,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 6.391122189543902e-06,
+      "tl_change_vs_pressure_release_db": 9.407597190147499e-08,
+      "tl_residue_db": 52.03039788297713,
+      "top_admittance_scale_1_over_m": 5.815921192472018e-06,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 2.618361720620531e-08,
+      "k_r": [
+        0.41794043231053396,
+        0.4150692291757471,
+        0.4101400291028641,
+        0.4030356222381913,
+        0.39387630325896666
+      ],
+      "mass_per_area_kg_m2": 0.00313395536041608,
+      "max_rel_dev_kr": 3.4547409153972932e-09,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 3.44390698946822e-06,
+      "tl_change_vs_pressure_release_db": 5.069304620519688e-08,
+      "tl_residue_db": 52.0303978395942,
+      "top_admittance_scale_1_over_m": 3.1339553604140562e-06,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 4.0968731984255696e-09,
+      "k_r": [
+        0.4179404322862022,
+        0.4150692290752083,
+        0.41014002886785,
+        0.40303562180729485,
+        0.39387630263147194
+      ],
+      "mass_per_area_kg_m2": 0.0016887567551245007,
+      "max_rel_dev_kr": 1.8616145459636652e-09,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 1.8557766539829678e-06,
+      "tl_change_vs_pressure_release_db": 2.7315522288517968e-08,
+      "tl_residue_db": 52.03039781621668,
+      "top_admittance_scale_1_over_m": 1.6887567551241841e-06,
+      "young_modulus_Pa": 7000000000.0
+    },
+    {
+      "flexural_rigidity_Nm": 6.410256410256409e-10,
+      "k_r": [
+        0.41794043227309086,
+        0.41506922902103216,
+        0.41014002874121075,
+        0.40303562157510286,
+        0.3938763022933414
+      ],
+      "mass_per_area_kg_m2": 0.00091,
+      "max_rel_dev_kr": 1.0031457273244328e-09,
+      "monotonic_step": true,
+      "n_modes": 5,
+      "poisson_ratio": 0.3,
+      "rho_ice_kg_m3": 910.0,
+      "thickness_m": 1e-06,
+      "tl_change_vs_pressure_release_db": 1.4721905472470098e-08,
+      "tl_residue_db": 52.03039780362306,
+      "top_admittance_scale_1_over_m": 9.099999999999507e-07,
+      "young_modulus_Pa": 7000000000.0
+    }
+  ],
+  "expected_mode_count": 5,
+  "frequency_hz": 100.0,
+  "id": "elastic_limit",
+  "limit": {
+    "abs_tl_deviation_db": 1.4721905472470098e-08,
+    "max_rel_dev_kr": 1.0031457273244328e-09,
+    "n_modes": 5,
+    "thickness_m": 1e-06
+  },
+  "meta": {
+    "driver_sha256": "f40856d55b039e41b37bad0a5b8a241cfecaf44fa17b6f86e1062a9bedf5dd19",
+    "git_commit": "8a0331416b7ea8742895d6cc7d0a71b4d112fe04",
+    "module_sha256": "80e074e1a645eb868e9a1728ae2eb8f2b21f30dd9d8192fb7fc38523b96dbcfa",
+    "numpy": "2.4.6",
+    "python": "3.11.6",
+    "run_time_s": 2.938,
+    "scipy": "1.16.0"
+  },
+  "observed_scaling_order": {
+    "loglog_slope_dev_vs_h": 0.9974972295369925,
+    "note": "dev ~ h^1 (slope ~ 1): the root shift is first order in 1/m ~ rho_i h / rho_w, the mass-loading weight of the plate"
+  },
+  "receiver_depth_m": 50.0,
+  "receiver_range_m": 1000.0,
+  "reference_pressure_release": {
+    "k_r": [
+      0.4179404322577699,
+      0.41506922895772574,
+      0.41014002859322907,
+      0.4030356213037798,
+      0.3938763018982261
+    ],
+    "tl_residue_db": 52.030397788901155
+  },
+  "requirement": "elastic ice cover: the plate top boundary degrades monotonically to the pressure-release limit as h -> 0, with limit relative error < 1e-6, all 5 modes reported, and a monotonic degradation path",
+  "source_depth_m": 50.0
+}
