@@ -1,0 +1,171 @@
+{
+  "mission_id": 28848,
+  "task_key": "seakeeping-truncation-kcs-split1",
+  "generated_utc": "2026-12-01T19:21:35+00:00",
+  "git_state": {
+    "branch": "agent/m28848",
+    "base_commit": "0acd3d242b6397f89757f11b0d91672c568ebf1c",
+    "describe": "0acd3d24"
+  },
+  "hull": {
+    "panel_count": 986,
+    "geometry_report": {
+      "mesh_length": 230.0,
+      "mesh_breadth": 32.2,
+      "mesh_draft": 10.8,
+      "mesh_volume": 52037.44944319688,
+      "mesh_volume_reference": 52077.634776798106,
+      "mesh_block_coefficient": 0.6505917304687499,
+      "mesh_block_coefficient_reference": 0.6510941425970697,
+      "mesh_waterplane_area": 4937.9505,
+      "mesh_waterplane_area_reference": 4938.047703750004,
+      "mesh_cb_relative_error": 0.0007716428323495534,
+      "mesh_length_relative_error": 0.0,
+      "mesh_breadth_relative_error": 0.0,
+      "mesh_draft_relative_error": 0.0,
+      "mesh_waterplane_area_relative_error": 1.9684651877772997e-05,
+      "panel_count": 986.0,
+      "kcs_length": 230.0,
+      "kcs_breadth": 32.2,
+      "kcs_draft": 10.8,
+      "kcs_block_coefficient": 0.651,
+      "kcs_midship_coefficient": 0.981,
+      "kcs_waterplane_coefficient": 0.8,
+      "generated_block_coefficient": 0.651,
+      "generated_midship_coefficient": 0.9765,
+      "generated_prismatic_coefficient": 0.6666666666666666,
+      "generated_waterplane_coefficient": 0.6666666666666666,
+      "block_coefficient_vs_kcs": 0.0006271421370970378,
+      "midship_coefficient_vs_kcs": 0.0045871559633027,
+      "waterplane_coefficient_vs_kcs": 0.16666666666666677
+    }
+  },
+  "hydrostatics": {
+    "mass_kg": 53338385.6792768,
+    "cg": [
+      0.0,
+      0.0,
+      -5.334974138897338
+    ],
+    "displaced_volume": 52037.44944319688
+  },
+  "omegas": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0
+  ],
+  "sea_state": "head_seas",
+  "wave_angle_deg": 180.0,
+  "truncation_order_note": "The current compute_rao_at_frequency API does not expose the rankine_order parameter. Truncation order convergence cannot be demonstrated with the current interface. This is a known limitation (m28848).",
+  "rows": [
+    {
+      "omega": 0.5,
+      "nu": 0.025492905324448208,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 0.6,
+      "nu": 0.03670978366720542,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 0.7,
+      "nu": 0.04996609443591848,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 0.8,
+      "nu": 0.06526183763058742,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 0.9,
+      "nu": 0.0825970132512122,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 1.0,
+      "nu": 0.10197162129779283,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 1.1,
+      "nu": 0.12338566177032935,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 1.2,
+      "nu": 0.14683913466882167,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 1.3,
+      "nu": 0.1723320399932699,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 1.4,
+      "nu": 0.1998643777436739,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 1.5,
+      "nu": 0.22943614792003386,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 1.6,
+      "nu": 0.2610473505223497,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 1.7,
+      "nu": 0.29469798555062127,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 1.8,
+      "nu": 0.3303880530048488,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 1.9,
+      "nu": 0.3681175528850321,
+      "heave_rao": null,
+      "roll_rao": null
+    },
+    {
+      "omega": 2.0,
+      "nu": 0.4078864851911713,
+      "heave_rao": null,
+      "roll_rao": null
+    }
+  ]
+}
