@@ -1,0 +1,132 @@
+{
+  "window_days": 7.0,
+  "repo": "TensorBEM",
+  "terminal_missions": 68,
+  "T1_report_coverage_pct": 20.5882,
+  "T2_stage_completeness_pct": 100.0,
+  "target": 100.0,
+  "pass": false,
+  "kpi_basis": "measured",
+  "worst_gaps": [
+    {
+      "mission_id": 23263,
+      "status": "stopped",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": "llm_error",
+      "fail_stage_source": "result.fail_stage",
+      "finished_at": "2026-11-10T20:55:31.154429+00:00",
+      "gap_kinds": [
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 23334,
+      "status": "stopped",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": "llm_error",
+      "fail_stage_source": "result.fail_stage",
+      "finished_at": "2026-11-10T20:55:31.154429+00:00",
+      "gap_kinds": [
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 23343,
+      "status": "stopped",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": "llm_error",
+      "fail_stage_source": "result.fail_stage",
+      "finished_at": "2026-11-10T20:55:31.154429+00:00",
+      "gap_kinds": [
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 23391,
+      "status": "stopped",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": "llm_error",
+      "fail_stage_source": "result.fail_stage",
+      "finished_at": "2026-11-10T20:55:31.154429+00:00",
+      "gap_kinds": [
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 23488,
+      "status": "stopped",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": "llm_error",
+      "fail_stage_source": "result.fail_stage",
+      "finished_at": "2026-11-10T20:55:31.154429+00:00",
+      "gap_kinds": [
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 23490,
+      "status": "stopped",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": "llm_error",
+      "fail_stage_source": "result.fail_stage",
+      "finished_at": "2026-11-10T20:55:31.154429+00:00",
+      "gap_kinds": [
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 23491,
+      "status": "stopped",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": "llm_error",
+      "fail_stage_source": "result.fail_stage",
+      "finished_at": "2026-11-10T20:55:31.154429+00:00",
+      "gap_kinds": [
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 23538,
+      "status": "stopped",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": "llm_error",
+      "fail_stage_source": "result.fail_stage",
+      "finished_at": "2026-11-10T20:55:31.154429+00:00",
+      "gap_kinds": [
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 23604,
+      "status": "stopped",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": "llm_error",
+      "fail_stage_source": "result.fail_stage",
+      "finished_at": "2026-11-10T20:55:31.154429+00:00",
+      "gap_kinds": [
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 23624,
+      "status": "stopped",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": "llm_error",
+      "fail_stage_source": "result.fail_stage",
+      "finished_at": "2026-11-10T20:55:31.154429+00:00",
+      "gap_kinds": [
+        "no_report_artifact"
+      ]
+    }
+  ]
+}

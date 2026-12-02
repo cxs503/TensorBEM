@@ -1,0 +1,144 @@
+{
+  "window_days": 7.0,
+  "repo": null,
+  "terminal_missions": 1110,
+  "T1_report_coverage_pct": 21.0811,
+  "T2_stage_completeness_pct": 94.0722,
+  "target": 100.0,
+  "pass": false,
+  "kpi_basis": "measured",
+  "worst_gaps": [
+    {
+      "mission_id": 27794,
+      "status": "failed",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": null,
+      "fail_stage_source": "headline_only",
+      "finished_at": "2026-11-12T09:37:59.740005+00:00",
+      "gap_kinds": [
+        "fail_stage_unrecorded",
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 27818,
+      "status": "failed",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": null,
+      "fail_stage_source": "headline_only",
+      "finished_at": "2026-11-12T09:37:59.740005+00:00",
+      "gap_kinds": [
+        "fail_stage_unrecorded",
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 27862,
+      "status": "failed",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": null,
+      "fail_stage_source": "headline_only",
+      "finished_at": "2026-11-12T09:37:59.740005+00:00",
+      "gap_kinds": [
+        "fail_stage_unrecorded",
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 27884,
+      "status": "failed",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": null,
+      "fail_stage_source": "headline_only",
+      "finished_at": "2026-11-12T09:37:59.740005+00:00",
+      "gap_kinds": [
+        "fail_stage_unrecorded",
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 27905,
+      "status": "failed",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": null,
+      "fail_stage_source": "headline_only",
+      "finished_at": "2026-11-12T09:37:59.740005+00:00",
+      "gap_kinds": [
+        "fail_stage_unrecorded",
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 28476,
+      "status": "failed",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": null,
+      "fail_stage_source": "headline_only",
+      "finished_at": "2026-11-12T09:37:59.740005+00:00",
+      "gap_kinds": [
+        "fail_stage_unrecorded",
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 28771,
+      "status": "failed",
+      "report_level": "PARTIAL",
+      "report_ids": [
+        26056
+      ],
+      "fail_stage": null,
+      "fail_stage_source": "headline_only",
+      "finished_at": "2026-11-12T09:37:59.740005+00:00",
+      "gap_kinds": [
+        "fail_stage_unrecorded",
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 28824,
+      "status": "failed",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": null,
+      "fail_stage_source": "headline_only",
+      "finished_at": "2026-11-12T09:37:59.740005+00:00",
+      "gap_kinds": [
+        "fail_stage_unrecorded",
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 28929,
+      "status": "failed",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": null,
+      "fail_stage_source": "headline_only",
+      "finished_at": "2026-11-12T09:37:59.740005+00:00",
+      "gap_kinds": [
+        "fail_stage_unrecorded",
+        "no_report_artifact"
+      ]
+    },
+    {
+      "mission_id": 28930,
+      "status": "failed",
+      "report_level": "MISSING",
+      "report_ids": [],
+      "fail_stage": null,
+      "fail_stage_source": "headline_only",
+      "finished_at": "2026-11-12T09:37:59.740005+00:00",
+      "gap_kinds": [
+        "fail_stage_unrecorded",
+        "no_report_artifact"
+      ]
+    }
+  ]
+}
