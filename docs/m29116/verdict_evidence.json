@@ -1,0 +1,47 @@
+{
+  "impl_files": [
+    "tools/trace_audit/__init__.py (agent/m18936 @ a3641f6f)",
+    "tools/trace_audit/cli.py (agent/m18936 @ a3641f6f)",
+    "tools/trace_audit/coverage.py (agent/m18936 @ a3641f6f)",
+    "tools/trace_audit/db.py (agent/m18936 @ a3641f6f)",
+    "tools/trace_audit/manifest.py (agent/m18936 @ a3641f6f)",
+    "tools/trace_audit/closure.py (agent/m18936 @ a3641f6f)",
+    "tools/trace_audit/oss_scan.py (agent/m18936 @ a3641f6f)",
+    "tools/trace_audit/figures.py (agent/m18936 @ a3641f6f)",
+    "tools/trace_audit/render_report.py (agent/m18936 @ a3641f6f)"
+  ],
+  "entry": "tools/trace_audit/cli.py:5 子命令 audit/stub/manifest/verify/gate（python -m tools.trace_audit.cli）",
+  "run_artifacts": [
+    "artifacts/kpi_trace_100/audit.json (agent/m18936 @ 4a1e9b49, sha256 6201124d79115721db0f55852899d8d5c02b3883e3b47816fe6825dcda956a82)",
+    "artifacts/kpi_trace_100/trace_stubs.jsonl (904 行, sha256 fe8f7854f3a85acbf5803014d3f68af2adc3fef7c3a4b7a2d9e57e07b8409406)",
+    "artifacts/kpi_trace_100/stub_summary.json (traceable 512 / gap 392)",
+    "artifacts/kpi_trace_100/MANIFEST.json (verify: ok=true checked=10 findings=[]，本单 2026-12-02 复跑)",
+    "artifacts/kpi_trace_100/gate_fleet_7d.json (pass=false)",
+    "artifacts/kpi_trace_100/gate_tensorbem_7d.json (pass=false)",
+    "artifacts/kpi_trace_100/oss_scan.json",
+    "artifacts/kpi_trace_100/figures/fig1_fleet_T1_coverage.png",
+    "artifacts/kpi_trace_100/figures/fig2_levels_stage_windows.png",
+    "artifacts/kpi_trace_100/figures/fig3_gap_ledger.png"
+  ],
+  "tests": [
+    "tests/test_trace_audit.py（16 个契约测试，本单 2026-12-02 独立复跑 16 passed, 0.22s）"
+  ],
+  "integration_callers": "无：工具为独立 CLI，未接入平台调度器/API/CI（报告 §6.3-6 自认『门禁是可被调用而非已被调度』）；main 全仓无 tools.trace_audit 调用方",
+  "benchmark": "tensor_benchmark_cases 中 anchor_slug='KPI-TRACE-100' 0 行（全表 169 行，2026-12-02 只读查询）→ 无 ref/tolerance 判据行，L4 不可判（与前单 m15177 verdict id=249 同口径）；KPI 目标 100% 出自 feature_ledger slug=KPI-TRACE-100 acceptance『终态任务 100% 有报告工件可溯』；实测 T1=57.52%（2026-11-13 快照）/ 54.36%（2026-12-02 独立 SQL 复算 811/1492）→ KPI 未达成，honest 部分分成立",
+  "repro_cmd": "export TP_DSN='host=127.0.0.1 port=5432 dbname=tensorplatform user=foundation'; python -m tools.trace_audit.cli audit --repo TensorBEM --fleet && python -m tools.trace_audit.cli verify artifacts/kpi_trace_100/MANIFEST.json && python -m tools.trace_audit.cli gate --repo TensorBEM --window-days 7 --target 100（本单复跑：audit 可重跑、verify ok=10/0、gate 退出码 1 破线 / 空窗 2 未定义，均与报告一致）",
+  "external_anchor": "结构谱系引用（非数值基准）：W3C PROV-DM、in-toto (USENIX Sec 2019)、SLSA provenance v1.0、RO-Crate 1.1、FAIR (Wilkinson 2016)、Sandve 2013 规则 8；无文献/实验数值 ref",
+  "material_defects": [
+    "DB 适配器列别名 bug：tools/trace_audit/db.py:22 选 'markdown IS NOT NULL AND length(markdown)>0 AS has_markdown'，而 coverage.py:112 读 row.get('markdown')（DB 模式无此键）→ 有 markdown 无 figures 的 published 报告在 DB 模式被误判 PARTIAL 而非 REAL。受控实验（同一冻结任务集 1492 条，2026-12-02）：DB 路径 T1=47.9223%（715/1492）vs 离线 JSON 路径（含 markdown 文本）T1=54.3566%（811/1492）= 审计方独立 SQL 811/1492，差 96 条 / 6.43pp。交付物全部 DB 模式数字（快照 T1=57.52%、stub traceable=512、gap=392）系统性低估",
+    "测试未覆盖适配器契约：tests/test_trace_audit.py:46 直接构造含 'markdown' 键的 dict，绕过 db.py → 16 passed 但抓不到上述 bug",
+    "headline 数字偏离报告自述定义（§2.2: REAL = published ∧ (markdown≠∅ ∨ figures≠∅)）",
+    "分支 agent/m18936（3 commits a3641f6f/1913d30b/4a1e9b49）未并入 main；原工作树 /root/tp-agent/work/m18936 已删（git worktree prune 后仍可检出）",
+    "锚点未登记 benchmark case（0 行）→ 无基准裁判行可核"
+  ],
+  "mitigating": [
+    "bug 方向保守（低估 T1），KPI 未达成结论与 gate 红判（exit 1）不受影响，无虚报放大",
+    "机制面（manifest 内容寻址/stub 诚实账/gate 退出码 0/1/2/空窗 undefined）全部复跑通过",
+    "报告六段齐全、数字与提交快照 audit.json 逐项一致（57.5221/63.8274/61.5942/392/43+10+85 全对上）",
+    "知识入库在位：oss_solutions id=447 (feature_slug=KPI-TRACE-100)、negative_knowledge_ledger id=861"
+  ],
+  "level_rationale": "L2=独立功能实现（真代码 输入→计算→输出：DB/JSON→T1/T2+缺口账+门禁退出码，16 测试，工件可复现）；非 L3（无平台集成调用方）；非 L4（锚点无 benchmark case、KPI 未达成、主模式测量有实质缺陷）；缺陷不降 L1（实现真实可运行，缺陷在测量精度而非功能存在性）"
+}
