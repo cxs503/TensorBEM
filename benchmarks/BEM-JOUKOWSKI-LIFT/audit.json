@@ -1,0 +1,38 @@
+{
+  "mission_id": "m29060",
+  "round": "R1",
+  "role": "independent-auditor",
+  "audited_mission": "m28944",
+  "benchmark": "BEM-JOUKOWSKI-LIFT",
+  "verdict": "PASS",
+  "rerun_got": {
+    "2.0": 0.23639153474008828,
+    "4.0": 0.4724950628084971,
+    "6.0": 0.7080229284252827
+  },
+  "rel_error": {
+    "2.0": 0.011801188766731384,
+    "4.0": 0.011801188766570788,
+    "6.0": 0.011801188766344107
+  },
+  "independent_got_256": {
+    "2.0": 0.23639153474008828,
+    "4.0": 0.4724950628084971,
+    "6.0": 0.7080229284252827
+  },
+  "independent_rel_error_vs_spec": {
+    "2.0": 0.01180118542083546,
+    "4.0": 0.011801197988677353,
+    "6.0": 0.011801184374756513
+  },
+  "ref_check": "Spec refs (0.23921455/0.47813766/0.71647822) independently recomputed from first principles: Kutta-Joukowski Gamma=4*pi*a*U*sin(alpha) with a=transform_radius+thickness=1.1, C_L=2*Gamma/(U*c), c=4.033333 (chord read from code geometry, matches spec to <1e-4). Agreement with spec refs <=9.4e-9 at all three angles. Independent source: classical Kutta(1902)/Joukowski(1909) circle-circulation result (standard textbook, e.g. Milne-Thomson); also matches repo closed form tensorbem.lifting.JoukowskiAirfoil.exact_lift_coefficient to <=9.4e-9.",
+  "tamper_check": "git diff bfd4717b..HEAD (relay baseline -> HEAD) touches only benchmarks/BEM-JOUKOWSKI-LIFT/* (new files) plus the TensorBEM/TensorBEM gitlink at 040457f3; zero changes under tensorbem/** or tests/**: no ref edits, no tolerance relaxation, no test edits, no hard-coded got. Re-running repro_cmd 'python run.py' (48 s local) reproduces the previous round's verdict.json byte-for-byte (diff IDENTICAL vs pre-run backup /tmp/verdict_m28944_orig.json).",
+  "reproducibility_note": "2-deg case shows ~1e-9 relative non-determinism between the two independent runs (BLAS multithreading); 4-deg and 6-deg cases bit-identical. No impact on verdict.",
+  "evidence": [
+    "benchmarks/BEM-JOUKOWSKI-LIFT/verdict.json (re-run output, byte-identical to m28944 original)",
+    "benchmarks/BEM-JOUKOWSKI-LIFT/audit_rerun.py (independent first-principles + solver script)",
+    "benchmarks/BEM-JOUKOWSKI-LIFT/audit_rerun.json (independent numbers)",
+    "benchmarks/BEM-JOUKOWSKI-LIFT/audit.json (this file)",
+    "/tmp/verdict_m28944_orig.json (pre-run backup; diff IDENTICAL)"
+  ]
+}

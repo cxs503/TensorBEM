@@ -1,0 +1,26 @@
+{
+  "mission_id": "m28944",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "2.0": 0.23921455,
+    "4.0": 0.47813766,
+    "6.0": 0.71647822
+  },
+  "got": {
+    "2.0": 0.23639153474008828,
+    "4.0": 0.4724950628084971,
+    "6.0": 0.7080229284252827
+  },
+  "rel_error": {
+    "2.0": 0.011801188766731384,
+    "4.0": 0.011801188766570788,
+    "6.0": 0.011801188766344107
+  },
+  "tolerance": 0.02,
+  "repro_cmd": "python run.py",
+  "artifacts": [
+    "benchmarks/BEM-JOUKOWSKI-LIFT/verdict.json"
+  ],
+  "notes": "All 256-panel cases within tolerance."
+}
