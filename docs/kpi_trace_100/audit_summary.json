@@ -1,0 +1,165 @@
+{
+  "definitions_T1": {
+    "either": 47.5182,
+    "finished_at": 47.5182,
+    "terminal_status": 47.0345
+  },
+  "fleet_all": {
+    "T1_report_coverage_pct": 43.7869,
+    "T2_stage_completeness_pct": 47.7092,
+    "report_id_pointer": {
+      "non_null": 109,
+      "note": "tensor_dev_missions.report_id is the denormalised report pointer; a gate reading it must know it is not maintained",
+      "null": 24613
+    },
+    "report_levels": {
+      "MISSING": 11597,
+      "PARTIAL": 2300,
+      "REAL": 10825
+    },
+    "terminal_missions": 24722
+  },
+  "fleet_top5_by_n": [
+    [
+      "TensorPlatform",
+      {
+        "T1_report_coverage_pct": 28.7743,
+        "T2_stage_completeness_pct": 14.0675,
+        "report_levels": {
+          "MISSING": 2433,
+          "PARTIAL": 978,
+          "REAL": 1378
+        },
+        "terminal_missions": 4789
+      }
+    ],
+    [
+      "ship-performance-platform",
+      {
+        "T1_report_coverage_pct": 53.563,
+        "T2_stage_completeness_pct": 35.1607,
+        "report_levels": {
+          "MISSING": 1489,
+          "PARTIAL": 88,
+          "REAL": 1819
+        },
+        "terminal_missions": 3396
+      }
+    ],
+    [
+      "TensorLBM",
+      {
+        "T1_report_coverage_pct": 42.9041,
+        "T2_stage_completeness_pct": 53.4984,
+        "report_levels": {
+          "MISSING": 1520,
+          "PARTIAL": 391,
+          "REAL": 1436
+        },
+        "terminal_missions": 3347
+      }
+    ],
+    [
+      "TensorDEM",
+      {
+        "T1_report_coverage_pct": 47.3142,
+        "T2_stage_completeness_pct": 58.209,
+        "report_levels": {
+          "MISSING": 872,
+          "PARTIAL": 99,
+          "REAL": 872
+        },
+        "terminal_missions": 1843
+      }
+    ],
+    [
+      "TensorFEM",
+      {
+        "T1_report_coverage_pct": 45.136,
+        "T2_stage_completeness_pct": 61.242,
+        "report_levels": {
+          "MISSING": 822,
+          "PARTIAL": 86,
+          "REAL": 747
+        },
+        "terminal_missions": 1655
+      }
+    ]
+  ],
+  "gate_fleet_7d": {
+    "T1_report_coverage_pct": 21.0811,
+    "T2_stage_completeness_pct": 94.0722,
+    "pass": false,
+    "terminal_missions": 1110
+  },
+  "gate_tensorbem_7d": {
+    "T1_report_coverage_pct": 20.5882,
+    "T2_stage_completeness_pct": 100.0,
+    "pass": false,
+    "terminal_missions": 68
+  },
+  "generated_at": "2026-12-02T20:24:02.845404+00:00",
+  "source": "postgres(read-only)",
+  "spread_pp": 0.4837,
+  "stub_summary": {
+    "gap": 801,
+    "gap_reasons": {
+      "fail_stage_unrecorded": 146,
+      "no_report_artifact": 793
+    },
+    "ledger": "artifacts/kpi_trace_100/trace_stubs.jsonl",
+    "ledger_sha256": "0dc3f6b010fda9e3fac235103523b8e94652f94007b05120f554f178fa9a5465",
+    "note": "stubs are ledger records; the KPI counts only REAL report artifacts",
+    "stubs": 1511,
+    "traceable": 710,
+    "traceable_pct": 46.9887
+  },
+  "tensorbem": {
+    "T1_report_coverage_pct": 47.5182,
+    "T2_stage_completeness_pct": 62.2739,
+    "gap_count": 801,
+    "terminal_missions": 1511
+  },
+  "windows": {
+    "all": {
+      "T1_report_coverage_pct": 47.5182,
+      "T2_stage_completeness_pct": 62.2739,
+      "report_levels": {
+        "MISSING": 696,
+        "PARTIAL": 97,
+        "REAL": 718
+      },
+      "terminal_missions": 1511
+    },
+    "last_24h": {
+      "T1_report_coverage_pct": 25.0,
+      "T2_stage_completeness_pct": 100.0,
+      "report_levels": {
+        "MISSING": 17,
+        "PARTIAL": 1,
+        "REAL": 6
+      },
+      "terminal_missions": 24
+    },
+    "last_30d": {
+      "T1_report_coverage_pct": 47.6286,
+      "T2_stage_completeness_pct": 62.6632,
+      "report_levels": {
+        "MISSING": 691,
+        "PARTIAL": 93,
+        "REAL": 713
+      },
+      "terminal_missions": 1497
+    },
+    "last_7d": {
+      "T1_report_coverage_pct": 20.5882,
+      "T2_stage_completeness_pct": 100.0,
+      "report_levels": {
+        "MISSING": 53,
+        "PARTIAL": 1,
+        "REAL": 14
+      },
+      "terminal_missions": 68
+    }
+  }
+}

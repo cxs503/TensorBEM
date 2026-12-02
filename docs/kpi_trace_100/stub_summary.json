@@ -1,0 +1,13 @@
+{
+  "gap": 801,
+  "gap_reasons": {
+    "fail_stage_unrecorded": 146,
+    "no_report_artifact": 793
+  },
+  "ledger": "artifacts/kpi_trace_100/trace_stubs.jsonl",
+  "ledger_sha256": "0dc3f6b010fda9e3fac235103523b8e94652f94007b05120f554f178fa9a5465",
+  "note": "stubs are ledger records; the KPI counts only REAL report artifacts",
+  "stubs": 1511,
+  "traceable": 710,
+  "traceable_pct": 46.9887
+}

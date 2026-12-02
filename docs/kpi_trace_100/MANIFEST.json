@@ -1,0 +1,66 @@
+{
+  "count": 8,
+  "entries": [
+    {
+      "kind": "report_artifact",
+      "mission_ids": [],
+      "path": "artifacts/kpi_trace_100/audit.json",
+      "sha256": "1e315f305d084620c61fe6bdc0a3d45a2a93f747ec511ada9fb68c34287c8b3d",
+      "size": 907245
+    },
+    {
+      "kind": "report_artifact",
+      "mission_ids": [],
+      "path": "artifacts/kpi_trace_100/figures/fig1_fleet_T1_coverage.png",
+      "sha256": "ad612fcfdec6f074a4538c03cbc22f902a0893a92e2e58fcce23db0bfa18b75e",
+      "size": 136676
+    },
+    {
+      "kind": "report_artifact",
+      "mission_ids": [],
+      "path": "artifacts/kpi_trace_100/figures/fig2_levels_stage_windows.png",
+      "sha256": "23571bb1168713fa5da493366df678c8f49e256cac4e9a47e396278a6cd38fcf",
+      "size": 107856
+    },
+    {
+      "kind": "report_artifact",
+      "mission_ids": [],
+      "path": "artifacts/kpi_trace_100/figures/fig3_gap_ledger.png",
+      "sha256": "60f5f404d7f307863db0b9a572ecfda1cb4bebd4ee7af0cb95537d8f81324df5",
+      "size": 48765
+    },
+    {
+      "kind": "report_artifact",
+      "mission_ids": [],
+      "path": "artifacts/kpi_trace_100/gate_fleet_7d.json",
+      "sha256": "436443c3febc63f9cd237394ebfe52154136b1dd7a4bea69805c758ef6c67c10",
+      "size": 3663
+    },
+    {
+      "kind": "report_artifact",
+      "mission_ids": [],
+      "path": "artifacts/kpi_trace_100/gate_tensorbem_7d.json",
+      "sha256": "7438edfedb59286854b55b6da9e7b0a75db75655df518a6a906d4bf7fb808682",
+      "size": 3435
+    },
+    {
+      "kind": "report_artifact",
+      "mission_ids": [],
+      "path": "artifacts/kpi_trace_100/stub_summary.json",
+      "sha256": "15d661e60b1a3b1add64ceca7fbddb0d7f212d7f2d7dc93596a616dccbf55ba3",
+      "size": 395
+    },
+    {
+      "kind": "report_artifact",
+      "mission_ids": [],
+      "path": "artifacts/kpi_trace_100/trace_stubs.jsonl",
+      "sha256": "0dc3f6b010fda9e3fac235103523b8e94652f94007b05120f554f178fa9a5465",
+      "size": 675660
+    }
+  ],
+  "generated_by": "tools.trace_audit.cli manifest",
+  "head": "2c706e6d4b2e6987cd6d1e5198fcc1c4816db3f3cb356d906c6d8fda2dfb6336",
+  "notes": "KPI-TRACE-100 report artifacts: digest identity + chain head",
+  "schema": "trace-manifest/v1",
+  "scope": "repo=TensorBEM/kpi_trace_100"
+}
