@@ -1,0 +1,56 @@
+{
+ "auditor": "board-audit m29535",
+ "audited_mission": "m22123 (H6-MATURITY-GATE, TensorBEM, succeeded 2026-11-15T16:38:15Z, PR #1048 merged as 4ec6b004, re-merged as #1205/692f4d2d)",
+ "audited_at_utc": "2026-12-02T20:34:41Z",
+ "audit_worktree_head": "bddc6d09 (agent/m29535, based on origin/main)",
+ "three_piece_check": {
+  "run_artifacts": {
+   "delivered_by_m22123": "NONE (mission changed_files = src/tensorbem/maturity_gate.py + tests/test_maturity_gate.py + docs/maturity_gate_report.md only; no artifacts/ committed)",
+   "audit_generated": [
+    "runs/m29535_audit/maturity_gate_out.json (entry --json, sha256 e004e2d2...)",
+    "runs/m29535_audit/maturity_gate_out_rerun.json (bit-identical rerun)",
+    "runs/m29535_audit/pytest.log (24 passed)",
+    "runs/m29535_audit/benchmark_check.json (ref vs got)"
+   ],
+   "verdict": "PASS-by-audit-regeneration: entry re-executed independently, deterministic (sha256 equal across 2 runs)"
+  },
+  "benchmark_ref_vs_got": {
+   "registered_case": "tensor_benchmark_cases id=12: 门禁覆盖率=可失败门/产出线, tolerance =100%, status=pending",
+   "got_pct": 100.0,
+   "ref_pct": 100.0,
+   "within_tolerance": true,
+   "note": "both formula readings (failable/lines, passing/failable) = 100.0%; self-referential metric (gate grades its own registry)"
+  },
+  "repro_cmd": {
+   "cmd": "PYTHONPATH=src python3 -m tensorbem.maturity_gate --json <out.json>",
+   "executed_by_audit": true,
+   "rc": 0,
+   "deterministic": true
+  }
+ },
+ "report_six_sections": {
+  "platform_report": "MISSING: tensor_reports has 0 rows for mission_id=22123 (report_id NULL, report_owed=true); mission goal required 平台报告发布",
+  "repo_doc": "docs/maturity_gate_report.md exists (139 lines, 5 generated sections: coverage summary / failing gates / cross-consistency / full table / methodology) but is a tool-generated artifact, not a six-element paper-grade report",
+  "verdict": "GAP (report debt already flagged by platform: report_owed=true); does not change functional level"
+ },
+ "level_assessment": {
+  "L2_independent_function": "MET: real code 649 lines (input=capability_evidence registry 82 lines -> compute=maturity derivation+gate+cross-consistency -> output=table/JSON/report); entry works; 24/24 tests pass (invariant tests, 49 asserts); run artifacts regenerated",
+  "L3_system_integration": "NOT MET: grep of src/ finds 0 importers of tensorbem.maturity_gate (only the module itself); no CI workflow, no benchmark driver, no platform caller. Same class as precedent m15050 (TensorPlatform) judged L2 by board-audit m15219 (verdict id=248)",
+  "L4_benchmark_verification": "NOT MET: L3 prerequisite absent; registered benchmark met (100.0%=100%) but self-referential (gate measures its own registry health); no independent reference for the maturity grades themselves",
+  "L5_research_engineering": "NOT MET: no external anchor (no literature/experimental reference for the gate metric)",
+  "verdict_level": 2
+ },
+ "findings": [
+  "F1 (medium): L3/L4/L5 maturity detection is keyword/regex-based over test files (src/tensorbem/maturity_gate.py:103-238 _detect_*); a test file merely mentioning 'exact'/'capytaine' upgrades the grade. Same over-broad-claim class as precedent F1 (m15219). The 100% coverage number is real and reproducible, but the per-capability maturity labels (47xL3, 26xL4) are heuristic, not semantically verified.",
+  "F2 (medium): gate_pass for REAL rows is set unconditionally True at base L2 (grade_maturity, src/tensorbem/maturity_gate.py:316-318); the gate only fails WITHHELD/STALE rows. It does not re-run the capability tests, so '100% coverage' = 'no stale/withheld evidence rows', not 'all 82 capabilities re-verified now'.",
+  "F3 (low): platform report missing (report_owed=true); repo doc is a generated artifact with 5 sections, not the six-element report.",
+  "F4 (info): formula nuance - registered metric '可失败门/产出线' vs tool formula 'passing/failable'; both = 100.0% on the current 82-line ledger (all lines failable, all pass), so the benchmark judge passes under either reading.",
+  "F5 (info): m22123 worktree /root/tp-agent/work/m22123 no longer exists (recycled); all evidence re-verified from merged main (4ec6b004) in audit worktree.",
+  "F6 (medium): committed docs/maturity_gate_report.md is STALE vs current main: declared distribution L1:0/L5:1 vs audit re-run L1:1/L5:0 (registry evolved post-delivery: capability 'conditioning' now MOCK/L1; former L5 line no longer L5). Coverage still 100.0% (82/82), benchmark verdict unchanged; committed table no longer matches the tree."
+ ],
+ "checks_not_run": [
+  "cluster loong64 re-run (millisecond-scale task; local re-run sufficient, precedent m15219 same)",
+  "per-capability semantic verification of the 73 L3/L4 labels (out of scope for a 交差核验; flagged as F1)",
+  "CI x86 reproduction"
+ ]
+}

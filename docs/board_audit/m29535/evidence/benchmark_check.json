@@ -1,0 +1,43 @@
+{
+ "judged_at_utc": "2026-12-02T20:33:36Z",
+ "auditor": "board-audit m29535",
+ "registered_case": {
+  "source": "tensor_benchmark_cases id=12 (anchor_slug='H6-MATURITY-GATE')",
+  "case_name": "gate 覆盖率计量",
+  "metric": "门禁覆盖率=可失败门/产出线",
+  "tolerance": "=100%",
+  "ref_source": "KPI-GATE-100 计量口径（产出线×门禁矩阵可失败性）",
+  "registered_status": "pending (passed_at NULL)"
+ },
+ "got": {
+  "total_capabilities": 82,
+  "failable_gates": 82,
+  "passing_gates": 82,
+  "failing_gates": 0,
+  "coverage_pct": 100.0,
+  "by_level": {
+   "L3_VERIFIED": 47,
+   "L4_CROSS_VALIDATED": 26,
+   "L2_IMPLEMENTED": 8,
+   "L1_STUB_MOCK": 1
+  },
+  "cross_consistency_pairs": 20,
+  "cross_consistency_inconsistent": 0
+ },
+ "formula_readings_pct": {
+  "failable_gates_over_output_lines": 100.0,
+  "passing_gates_over_failable_gates": 100.0,
+  "note": "registered metric '可失败门/产出线' and tool formula 'passing/failable' both evaluate to 100.0% on the 82-line ledger (all lines failable, all gates pass)"
+ },
+ "ref_pct": 100.0,
+ "tolerance": "=100%",
+ "within_tolerance": true,
+ "error_pp": 0.0,
+ "determinism": {
+  "run1_sha256": "e004e2d270e1474aa0d27c0321a19c39278e1d2736c7dd2827435ed221dabbcf",
+  "run2_sha256": "e004e2d270e1474aa0d27c0321a19c39278e1d2736c7dd2827435ed221dabbcf",
+  "bit_identical": true
+ },
+ "repro_cmd": "cd <TensorBEM checkout> && PYTHONPATH=src python3 -m tensorbem.maturity_gate --json runs/m29535_audit/maturity_gate_out.json",
+ "caveat": "self-referential metric: the gate measures the health of its own capability_evidence registry (82 lines); no external reference. Meets the registered case, but does not by itself prove the underlying capability grades are correct (keyword-based L3/L4/L5 detection)."
+}
