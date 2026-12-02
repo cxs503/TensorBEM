@@ -1,0 +1,82 @@
+{
+  "audited_mission": "m22590 (selfstart-tp-ds31-4-1115-2344, succeeded, PR #1093 merged; deliverables in origin/main via 3af980b9 'm22590: matured mission deliverables')",
+  "audited_commit": "1db8f86bcdfe6e2dfb3abe9fbb83799489808710 (branch agent/m22590); in origin/main as 3af980b9 (squash of matured deliverables)",
+  "impl_files": [
+    "src/tensorbem/benchmarks/case_ice_gate_power_section.py (789 lines; real 2-D BEM: doubled_rectangle_mesh -> assemble_matrices/solve_laplace_exterior_neumann/evaluate_exterior_field from tensorbem.solver; half_domain_heave_added_mass, mirror_diagnostics, richardson_limit, convergence_ladder, analytic_ladder, minimum_detectable_defect, negative_controls, adjudicate, beam_over_draft_sweep)",
+    "tools/run_ice_gate_power_section_m22590.py (repro driver, reduced ladder 8/16/32/64)",
+    "tools/post_report_m22590.py (report publisher)"
+  ],
+  "entry": "python -m tensorbem.benchmarks.case_ice_gate_power_section --write (full ladder to 128 panels/side) ; python tools/run_ice_gate_power_section_m22590.py (reduced local config, writes benchmarks/verified/ice_gate_power_section/results.json + docs/ice_gate_power_section.md)",
+  "run_artifacts": [
+    "benchmarks/verified/ice_gate_power_section/results.json (367 lines; ladder, mirror diagnostics, analytic baselines, 5 negative controls, informativeness, adjudication, B/T sweep)",
+    "docs/ice_gate_power_section.md (generated from results.json, no hand-typed numbers)",
+    "docs/dev_report_m22590_ice_gate_power_section.md",
+    "docs/fig_ice_gate_power_section.png (1950x546 PNG, 137760 bytes, 3 panels)"
+  ],
+  "tests": [
+    "tests/test_ice_gate_power_section.py (6 tests: full-circle exact rho*pi*a^2, half-immersed-circle A_inf=0.5*rho*pi*a^2, mirror-line residuals identify the two spectral branches, ladder monotonicity + observed order, negative controls rejected, factor-2 halving identity)",
+    "auditor rerun: PYTHONPATH=src python3 -m pytest tests/test_ice_gate_power_section.py -q -> 6 passed in 26.70s (mission claimed 31.01s)"
+  ],
+  "integration_callers": "none in production: grep for ice_gate_power outside the module/tests/tools hits only scratch/parity_check.py. Module is a standalone benchmark built on tensorbem.solver (assemble_matrices, solve_laplace_exterior_neumann, evaluate_exterior_field); no main-solver/platform route invokes it. L3 integration axis not claimed.",
+  "benchmark": {
+    "registered_case_rows": 0,
+    "registered_case_query": "SELECT case_name,metric,tolerance FROM tensor_benchmark_cases WHERE anchor_slug='GAP-ICE-GATE-POWER' -> 0 rows (ledger gap, non-blocking: see findings F1)",
+    "ref_source": "closed-form exact 2-D heave added masses (external to the code): full circle rho*pi*a^2, full ellipse rho*pi*a^2 (conformal mapping), half-immersed circle 0.5*rho*pi*a^2 (odd-symmetry of the full-circle heave potential); plus independent ecosystem anchor tensor_reports#19234 (mission 21257) 228.6 t/m",
+    "got_vs_ref": [
+      {"quantity": "full circle A [kg/m]", "got": 3220.1164680758516, "ref": 3220.132469929538, "rel_err": 4.969e-06, "tol": 0.03, "pass": true},
+      {"quantity": "full ellipse A [kg/m]", "got": 12885.363974961474, "ref": 12880.529879718151, "rel_err": 3.753e-04, "tol": 0.03, "pass": true},
+      {"quantity": "half-immersed circle A_inf [kg/m]", "got": 1610.0582340379256, "ref": 1610.066234964769, "rel_err": 4.969e-06, "tol": 0.03, "pass": true},
+      {"quantity": "section A_inf Richardson [t/m]", "got": 225.34872880335757, "ref": "audit #19234: 228.6", "rel_err": 0.01442773258099683, "tol": 0.03, "pass": true},
+      {"quantity": "section A_inf vs chain declared [t/m]", "got": 225.34872880335757, "ref": "chain declared 86.1", "rel_err": -0.6179255127942965, "tol": 0.03, "pass": false, "note": "honest FAIL, correctly reported as 'no' in the report table; this is the adjudication target, not a solver defect"}
+    ],
+    "observed_order": "p=1.254 (A_inf branch, finest three of 8/16/32/64); finest-pair relative change 0.266 %; rigid-wall branch p=1.259, net flux 40 m != 0 -> correctly flagged not admissible in 2-D",
+    "informativeness": "minimum detectable section defect 0.02 (2 %) at the 3 % gate, 0.08 (8 %) at the 15 % gate, criterion mesh 32 panels/side; MC detection probability 0.17 (6 draws, weak statistic, honestly labelled)",
+    "negative_controls": "5 mutants: doubled_body_not_halved +100 % (rejected), coarse_mesh_lock +2.58 % (NOT rejected at 3 % - honestly recorded as criterion defect, mesh pinned explicitly), wrong_spectral_limit -163.89 % (rejected), mode_normal_mixing -100 % (rejected), waterplane_lid_no_image +83.10 % (rejected)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 -m pytest tests/test_ice_gate_power_section.py -q (6 passed, 26.70 s) ; python3 tools/run_ice_gate_power_section_m22590.py (auditor rerun: regenerated results.json + docs/ice_gate_power_section.md; 231 numeric leaves, 107 differ only at ulp level, max rel diff 1.366e-12, zero structural/key differences -> machine-precision reproduction)",
+  "external_anchor": "tensor_reports#19234 (mission 21257): independent potential-flow 2-D heave added mass 228.6 t/m; computed A_inf 225.35 t/m agrees to +1.44 % (< 3 %). Literature table value (e.g. Vugts 1968) not obtained -> external anchor is ecosystem-internal; literature anchor remains an open gap (same as verdict 901 for the FEM route).",
+  "checks_run": [
+    "git: 1db8f86b (agent/m22590) not in origin/main by SHA, but all 7 deliverable files present in origin/main via 3af980b9 'm22590: matured mission deliverables' (git log origin/main --follow on each file)",
+    "psql tensor_dev_missions id=22590 -> succeeded, accepted, pr_gate PR #1093 merged, server_quality_audit gate_valid=false/key_present=false (auto-approve path, noted)",
+    "psql tensor_benchmark_cases WHERE anchor_slug='GAP-ICE-GATE-POWER' -> 0 rows (also searched ILIKE '%GATE%'/'%ice%'/'%power%'/'A_inf' -> no row for this anchor)",
+    "psql feature_ledger slug='GAP-ICE-GATE-POWER' -> in_progress; acceptance = each REAL criterion must give (a) baseline source (b) threshold bound to observed order or detection rate (c) >=1 rejected negative control",
+    "psql tensor_reports id=20328 -> 3320 chars, six elements present (case intro/geometry, method, numbers table with <3 % column, figure embedded with caption, limitations, error adjudication)",
+    "psql cluster_jobs id=4244 -> DB state='succeeded' rc=0 BUT log /root/tp-agent/cluster/jobs/cj4244.log records rc=1 'cd: /root/tp-agent/work/m22590: Permission denied' -> full 128-panels/side ladder NOT computed; artifact's not_run note is accurate (DB state column stale)",
+    "auditor rerun pytest (local tree, PYTHONPATH=src) -> 6 passed, 26.70 s",
+    "auditor rerun tools/run_ice_gate_power_section_m22590.py -> artifacts regenerated to max rel diff 1.366e-12 (committed files restored afterwards, worktree clean)",
+    "independent closed-form recomputation: rho*pi*a^2 (a=1) = 3220.132469929538, (a=2) = 12880.529879718151, 0.5*rho*pi*a^2 = 1610.066234964769 -> all match results.json 'exact' fields bit-for-bit",
+    "independent adjudication recomputation: (228.6-225.3487)/225.3487 = +1.4428 %; (86.1-225.3487)/225.3487 = -61.7926 % -> match results.json adjudication rows",
+    "code inspection: half_domain_heave_added_mass solves (0.5*I - D) phi = S q via np.linalg.solve on assembled BEM matrices; no hardcoded results; mirror_diagnostics uses evaluate_exterior_field at 7 probe points"
+  ],
+  "checks_not_run": [
+    "full ladder point 128 panels/side (cluster job cj4244 failed with permission denied; not_run in artifact, honestly labelled)",
+    "larger Monte-Carlo detection sample (6 draws only)",
+    "frequency-domain sweep (surface-piercing section outside tensorbem.free_surface_solver domain, honestly labelled)",
+    "literature table value (no external network)"
+  ],
+  "findings": [
+    {"id": "F1", "severity": "minor (ledger)", "claim": "tensor_benchmark_cases has 0 rows for anchor_slug='GAP-ICE-GATE-POWER'", "evidence": "psql query returns 0 rows; no row found under any ILIKE variant", "impact": "case pool not updated; the referee for this anchor is the closed-form exact baselines + independent anchor #19234, both verified by the auditor, so the L4 grade stands on verified external references rather than a registered case row", "remediation": "register the case (section A_inf, tol 3 %, ref = closed-form-pinned Richardson limit 225.35 t/m + anchor #19234 228.6 t/m) in tensor_benchmark_cases"},
+    {"id": "F2", "severity": "minor (stale DB state)", "claim": "cluster_jobs id=4244 state='succeeded' rc=0 contradicts its own log (rc=1, permission denied)", "evidence": "/root/tp-agent/cluster/jobs/cj4244.log single entry rc=1", "impact": "none on the audited numbers (reduced ladder is the artifact); the not_run disclosure in the artifact is accurate", "remediation": "fix cluster state bookkeeping; resubmit the 128-panels/side ladder point if the anchor wants the full ladder"},
+    {"id": "F3", "severity": "info", "claim": "MC detection probability 0.17 rests on 6 draws", "evidence": "results.json informativeness.tol_3pct.samples=6", "impact": "deterministic defect/deviation curve is the primary informativeness measure; MC number is a weak statistic, honestly labelled in the doc", "remediation": "none required; larger sample via cluster if desired"},
+    {"id": "F4", "severity": "info", "claim": "server_quality_audit gate_valid=false / key_present=false on the mission row", "evidence": "tensor_dev_missions id=22590 result.server_quality_audit", "impact": "auto-approve path (owner 2026-11-03 dev_acceptance); this audit is the independent referee", "remediation": "none"}
+  ],
+  "inflated_claims": [],
+  "level_rationale": {
+    "L4_confirmed": "complete worked example (B=20 m, T=6 m, rho=1025 kg/m^3 section, both spectral limits) + error analysis (3 closed-form exact baselines at 5.0e-6/3.8e-4/5.0e-6, observed order p=1.254 with finest-pair change 0.266 %, Richardson limit, informativeness: min detectable defect 2 % at 3 % gate, 5 negative controls with 4 rejected and 1 honestly not rejected) + reproducibility (6/6 tests pass on auditor rerun; repro driver regenerates the artifact to max rel diff 1.366e-12)",
+    "L5_not_met": "no engineering closed loop (no ice-gate power chain re-adjudication artifact, no experimental reference); the anchor's disputed-value adjudication is a verification deliverable, not a new engineering capability",
+    "reference_quality_note": "unlike the FEM route (verdict 901, L2, self-computed ref only), the BEM route's referee is external: exact closed-form baselines pin the operator and the independent anchor #19234 (228.6 t/m) is agreed to +1.44 %; the 0-row case-pool gap (F1) is a ledger omission, not a missing referee"
+  },
+  "verified_strengths": [
+    "real BEM implementation (no hardcoded results): one exterior Neumann solve on the mirror-doubled body, load integral over physical panels only, factor-2 halving identity tested",
+    "mirror_diagnostics physically separates the two spectral branches: A_inf branch max|phi|=3.8e-15 on z=0 with net flux 0; rigid-wall branch max|dphi/dz|=4.8e-16 but net flux 2VB=40 m -> correctly declared not admissible in 2-D instead of being silently quoted",
+    "negative controls are structural mutants (no-halving, wrong spectral limit, waterplane-lid closure, mode-normal mixing, coarse-mesh lock), not ref*constant; the one control that passes (coarse mesh +2.58 %) is honestly recorded as a criterion defect and the mesh is pinned explicitly",
+    "all numbers programmatic (docs generated from results.json); auditor reproduction at machine precision",
+    "honest not_run disclosure (128-panels/side ladder, larger MC sample, frequency sweep) with the cause (cj4244 queued/failed) stated"
+  ],
+  "auditor_independence_limits": [
+    "auditor reran tests and the repro driver in the m29240 worktree (origin/main + this audit branch); the audited tree m22590 no longer exists on disk, so verification is against the merged main state (3af980b9)",
+    "the independent anchor #19234 is ecosystem-internal (another mission's report), not a literature/experimental value; no external network available",
+    "closed-form baselines were recomputed by the auditor from first principles (rho*pi*a^2 etc.) and match the artifact bit-for-bit"
+  ],
+  "disposition": "approve (L4) with notes F1-F4; register the case in tensor_benchmark_cases to close the ledger gap"
+}
