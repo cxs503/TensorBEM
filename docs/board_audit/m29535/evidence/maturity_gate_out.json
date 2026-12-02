@@ -1,0 +1,2239 @@
+{
+  "coverage": {
+    "total_capabilities": 82,
+    "failable_gates": 82,
+    "passing_gates": 82,
+    "failing_gates": 0,
+    "coverage": 1.0,
+    "by_level": {
+      "L3_VERIFIED": 47,
+      "L4_CROSS_VALIDATED": 26,
+      "L2_IMPLEMENTED": 8,
+      "L1_STUB_MOCK": 1
+    },
+    "failing_keys": []
+  },
+  "maturity": [
+    {
+      "key": "elastic-contact-boussinesq",
+      "title": "Axisymmetric elastic normal contact on a half-space (Boussinesq boundary integral)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "acoustic-3d-pulse",
+      "title": "Transient (pulse) acoustics through the frequency-domain Helmholtz BEM",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "hydrostatic-restoring-pressure-route",
+      "title": "Hydrostatic restoring matrix by direct pressure integration (independent second route)",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": true
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "wageningen-b-series",
+      "title": "Wageningen B-series open-water polynomials with a hashed external anchor",
+      "evidence_level": "REAL",
+      "maturity_level": "L2_IMPLEMENTED",
+      "gate_pass": true,
+      "reasons": [],
+      "l3": {
+        "analytical_reference": false,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "laplace-2d",
+      "title": "2-D Laplace BEM (interior / exterior)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "laplace-3d",
+      "title": "3-D Laplace BEM (interior / exterior)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "free-surface-2d",
+      "title": "2-D deep-water free-surface Green function",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "free-surface-3d",
+      "title": "3-D Delhommeau / Kelvin free-surface Green function",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "acoustic-3d-helmholtz",
+      "title": "3-D unbaffled exterior Helmholtz acoustic BEM (radiation + scattering + ICES 209)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "wave-flume-wavemaker",
+      "title": "Linear wavemaker transfer functions (piston and flap, constant depth)",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "ursell-radiation",
+      "title": "Ursell submerged-cylinder radiation benchmark",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "hulme-hemisphere",
+      "title": "Hulme floating hemisphere (3-D radiation)",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "near-field-quadrature",
+      "title": "Near-boundary near-singular panel quadrature + hemisphere heave Hulme anchor",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "maccamy-fuchs",
+      "title": "MacCamy-Fuchs vertical pile (Helmholtz + CHIEF)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "dean-diffraction",
+      "title": "Dean diffraction (zero-reflection theorem)",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "added-mass-neumann",
+      "title": "Rigid-body added mass (2-D / 3-D Neumann)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "surface-velocity-recovery",
+      "title": "Surface velocity recovery",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "hydrostatics",
+      "title": "Hydrostatics (volume, Cb, waterplane, restoration)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "rao",
+      "title": "6-DOF heave RAO coupling",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "finite-depth-2d",
+      "title": "Finite-depth kernels + solver (2-D)",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "finite-depth-3d",
+      "title": "Finite-depth kernels + solver (3-D)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "forward-speed-wave-resistance",
+      "title": "Forward-speed wave resistance (Wigley, Michell/Kochin)",
+      "evidence_level": "REAL",
+      "maturity_level": "L2_IMPLEMENTED",
+      "gate_pass": true,
+      "reasons": [],
+      "l3": {
+        "analytical_reference": false,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "michell-general-and-tandem",
+      "title": "Michell thin-ship wave resistance for general hulls + tandem interference",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "michell-canonical-spectrum-panel-route",
+      "title": "Michell wave resistance on the canonical spectrum for general hulls",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "kutta-lifting",
+      "title": "Kutta condition / lifting foil",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "mixed-boundary",
+      "title": "Mixed Dirichlet / Neumann boundaries",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "near-singular",
+      "title": "Near-singular panel integration",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "symmetry3d",
+      "title": "Symmetry reduction (3-D)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "pressure-forces",
+      "title": "Pressure integration and force recovery",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "conditioning",
+      "title": "Conditioning diagnostics",
+      "evidence_level": "MOCK",
+      "maturity_level": "L1_STUB_MOCK",
+      "gate_pass": true,
+      "reasons": [
+        "evidence level is MOCK"
+      ],
+      "l3": {
+        "analytical_reference": false,
+        "convergence_study": false,
+        "quantified_error": false
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": false
+      }
+    },
+    {
+      "key": "mesh-quality",
+      "title": "Mesh quality gates",
+      "evidence_level": "REAL",
+      "maturity_level": "L2_IMPLEMENTED",
+      "gate_pass": true,
+      "reasons": [
+        "has cross-validation evidence but lacks L3 verification"
+      ],
+      "l3": {
+        "analytical_reference": false,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": true
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "declared-numbers",
+      "title": "Declared-number registry",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "doc-claim-gate",
+      "title": "Document-versus-artifact claim gate",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "kkr-causality",
+      "title": "Kramers-Kronig causality check",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "clearance",
+      "title": "Body / free-surface clearance diagnostics",
+      "evidence_level": "REAL",
+      "maturity_level": "L2_IMPLEMENTED",
+      "gate_pass": true,
+      "reasons": [],
+      "l3": {
+        "analytical_reference": false,
+        "convergence_study": false,
+        "quantified_error": false
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "benchmark-cli-contract",
+      "title": "Benchmark drivers expose a runnable entry point",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "capability-evidence",
+      "title": "Machine-derived capability evidence registry",
+      "evidence_level": "REAL",
+      "maturity_level": "L2_IMPLEMENTED",
+      "gate_pass": true,
+      "reasons": [],
+      "l3": {
+        "analytical_reference": false,
+        "convergence_study": false,
+        "quantified_error": false
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "numeric-evidence",
+      "title": "Numeric evidence layer (criterion + artifact + independent regrade)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "second-order-drift",
+      "title": "Second-order mean wave drift force (near field / far field)",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": true
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "maruo-far-field-drift",
+      "title": "Maruo far-field mean drift force at arbitrary heading",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "time-domain-memory-kernel",
+      "title": "Time-domain radiation memory kernel (Cummins equation)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "damping-rational-fit",
+      "title": "Radiation-damping rational fit (Sanathanan-Koerner iteration)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "coupled-memory-kernel-matrix",
+      "title": "Coupled multi-DOF radiation memory kernel matrix",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "cummins-memory-kernel-closure",
+      "title": "Two-way Cummins memory-kernel closure with causality and decay gates",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "uncertainty-quantification",
+      "title": "Discretisation and recovery uncertainty quantification",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "hydroelastic-dry-modes",
+      "title": "Hydroelastic panel modes and the wet/dry frequency ratio",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": true
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "ice-region-hydrodynamics",
+      "title": "Ice-cover mass loading, ice-region RAO and ice-class hull geometry",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "ice-mass-loading-bem-dispersion",
+      "title": "Ice-cover mass-loading dispersion from a periodic-strip BEM",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "linear-panel-operators",
+      "title": "Piecewise-linear panel operators and tangential recovery smoothing",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "multiply-connected-domains",
+      "title": "Multiply connected 2-D domains (nested loops, multi-component meshes)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "thin-ship-general-hullforms",
+      "title": "Thin-ship Michell resistance for general hullforms and tandem pairs",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "quadrature-diagnostics",
+      "title": "Near-singular quadrature and conditioning diagnostics",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "hull-mesh-geometry",
+      "title": "Panel and triangle mesh geometry with closure checks",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "kcs-class-hull-anchors",
+      "title": "Parametric KCS-class hull with published-particular anchors",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "multibody-frequency-asymptotes",
+      "title": "Multihull added mass and damping with exact zero/infinite-frequency asymptotes",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "diffraction-drift-maturity",
+      "title": "Wigley III diffraction/RAO and cylinder drift maturity surface",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "qtf-slow-drift",
+      "title": "Second-order difference-frequency QTF and slow-drift spectra",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "fmm-acceleration",
+      "title": "Fast multipole acceleration of the 3-D single-layer operator",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "flexural-gravity-numeric",
+      "title": "Independent finite-difference check of the flexural-gravity dispersion",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "cathodic-protection-bem",
+      "title": "3-D Laplace BEM cathodic protection (linear polarisation + Butler-Volmer)",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": true
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "cylinder-and-farfield-drift",
+      "title": "Exact MacCamy-Fuchs cylinder drift + 3-D far-field drift",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "figure-integrity",
+      "title": "Verification-figure integrity gate (reproducible from committed data)",
+      "evidence_level": "REAL",
+      "maturity_level": "L2_IMPLEMENTED",
+      "gate_pass": true,
+      "reasons": [],
+      "l3": {
+        "analytical_reference": false,
+        "convergence_study": false,
+        "quantified_error": false
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "finite-depth-green-kernel",
+      "title": "Finite-depth Green function + dispersion solver",
+      "evidence_level": "REAL",
+      "maturity_level": "L2_IMPLEMENTED",
+      "gate_pass": true,
+      "reasons": [],
+      "l3": {
+        "analytical_reference": false,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "finite-depth-3d-quadrature-solver",
+      "title": "3-D finite-depth wave-radiation solver (eigenseries + quadrature kernels)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "flexural-gravity-dispersion",
+      "title": "Flexural-gravity (ice-cover) dispersion and mass loading",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "haskind-2d-excitation",
+      "title": "2-D Haskind excitation + net-source regularisation (strip theory)",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": true
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "interior-panel-lid",
+      "title": "Interior waterplane-lid panels (irregular-frequency suppression)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "irregular-frequency-sanitisation",
+      "title": "Irregular-frequency prediction and sanitisation",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "irregular-frequency-predictor-verified",
+      "title": "Irregular-frequency predictor graded against an exact reference and the solver itself",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "neumann-kelvin-steady",
+      "title": "Neumann-Kelvin steady forward-speed wave resistance",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "nk-panel-3d",
+      "title": "3-D steady Neumann-Kelvin panel method (Rankine + Havelock kernel)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "quadratic-panel-operator",
+      "title": "Quadratic (6-node) curved-triangle panel operator",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "propeller-open-water",
+      "title": "Propeller open-water performance by vortex-lattice lifting surface",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": true,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "rankine-fs-panel",
+      "title": "Rankine-source free-surface panel method (truncated domain)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "rankine-wave-series60",
+      "title": "Rankine wave resistance + Series 60 empirical reference",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "reference-provenance",
+      "title": "Machine-checked provenance of reference constants",
+      "evidence_level": "REAL",
+      "maturity_level": "L2_IMPLEMENTED",
+      "gate_pass": true,
+      "reasons": [
+        "has cross-validation evidence but lacks L3 verification"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": false
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": true
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "state-space-realization",
+      "title": "State-space realisation of the Cummins radiation memory",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": true
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "stf-fullspeed-strip",
+      "title": "STF (1970) strip theory with forward speed",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": true
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "tank-free-surface",
+      "title": "Slack-tank free-surface correction to hydrostatics",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": false,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "wigley3-hullform",
+      "title": "Wigley III hullform geometry (frequency-domain verification hull)",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "pekeris-waveguide",
+      "title": "Pekeris two-layer shallow-water normal modes with an elastic ice cover",
+      "evidence_level": "REAL",
+      "maturity_level": "L4_CROSS_VALIDATED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present",
+        "cross-validated via independent route or external solver"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": true,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": true,
+        "full_doc_chain": true
+      }
+    },
+    {
+      "key": "crack-sif-mode-i",
+      "title": "Centre-crack Mode-I stress intensity factor by displacement-discontinuity BEM",
+      "evidence_level": "REAL",
+      "maturity_level": "L3_VERIFIED",
+      "gate_pass": true,
+      "reasons": [
+        "verified against analytical/reference solution",
+        "convergence study present"
+      ],
+      "l3": {
+        "analytical_reference": true,
+        "convergence_study": true,
+        "quantified_error": true
+      },
+      "l4": {
+        "independent_route": false,
+        "external_crosscheck": false
+      },
+      "l5": {
+        "uncertainty_quantification": false,
+        "experimental_validation": false,
+        "full_doc_chain": true
+      }
+    }
+  ],
+  "cross_consistency": [
+    {
+      "cap_a": "free-surface-3d",
+      "cap_b": "laplace-3d",
+      "relationship": "3-D free-surface builds on 3-D Laplace",
+      "maturity_a": "L3_VERIFIED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "free-surface-2d",
+      "cap_b": "laplace-2d",
+      "relationship": "2-D free-surface builds on 2-D Laplace",
+      "maturity_a": "L3_VERIFIED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "second-order-drift",
+      "cap_b": "cylinder-and-farfield-drift",
+      "relationship": "drift force builds on cylinder/farfield",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L4_CROSS_VALIDATED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "ursell-radiation",
+      "cap_b": "free-surface-2d",
+      "relationship": "Ursell radiation requires 2-D free-surface",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "hulme-hemisphere",
+      "cap_b": "free-surface-3d",
+      "relationship": "Hulme hemisphere requires 3-D free-surface",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "maccamy-fuchs",
+      "cap_b": "acoustic-3d-helmholtz",
+      "relationship": "MacCamy-Fuchs uses Helmholtz formulation",
+      "maturity_a": "L3_VERIFIED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "cummins-memory-kernel-closure",
+      "cap_b": "coupled-memory-kernel-matrix",
+      "relationship": "Cummins closure requires memory kernel matrix",
+      "maturity_a": "L3_VERIFIED",
+      "maturity_b": "L4_CROSS_VALIDATED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "hydrostatics",
+      "cap_b": "rao",
+      "relationship": "RAO builds on hydrostatics",
+      "maturity_a": "L3_VERIFIED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "michell-canonical-spectrum-panel-route",
+      "cap_b": "michell-general-and-tandem",
+      "relationship": "both use Michell thin-ship formulation",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "finite-depth-2d",
+      "cap_b": "finite-depth-3d",
+      "relationship": "finite-depth kernels in 2-D and 3-D",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "ice-region-hydrodynamics",
+      "cap_b": "finite-depth-2d",
+      "relationship": "ice dispersion builds on finite-depth",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L4_CROSS_VALIDATED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "acoustic-3d-helmholtz",
+      "cap_b": "acoustic-3d-pulse",
+      "relationship": "pulse synthesis builds on Helmholtz harmonics",
+      "maturity_a": "L3_VERIFIED",
+      "maturity_b": "L4_CROSS_VALIDATED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "diffraction-drift-maturity",
+      "cap_b": "second-order-drift",
+      "relationship": "diffraction-drift maturity covers second-order drift",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L4_CROSS_VALIDATED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "hydrostatic-restoring-pressure-route",
+      "cap_b": "hydrostatics",
+      "relationship": "restoring pressure route builds on hydrostatics",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "flexural-gravity-numeric",
+      "cap_b": "flexural-gravity-dispersion",
+      "relationship": "numeric flexural-gravity builds on dispersion",
+      "maturity_a": "L3_VERIFIED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "near-field-quadrature",
+      "cap_b": "near-singular",
+      "relationship": "near-field quadrature handles near-singular integrals",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "quadratic-panel-operator",
+      "cap_b": "linear-panel-operators",
+      "relationship": "quadratic panels extend linear operators",
+      "maturity_a": "L3_VERIFIED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "irregular-frequency-predictor-verified",
+      "cap_b": "irregular-frequency-sanitisation",
+      "relationship": "irregular frequency prediction and sanitisation",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "state-space-realization",
+      "cap_b": "time-domain-memory-kernel",
+      "relationship": "state-space realization of memory kernel",
+      "maturity_a": "L4_CROSS_VALIDATED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    },
+    {
+      "cap_a": "kkr-causality",
+      "cap_b": "cummins-memory-kernel-closure",
+      "relationship": "Kramers-Kronig causality for memory kernel",
+      "maturity_a": "L3_VERIFIED",
+      "maturity_b": "L3_VERIFIED",
+      "consistent": true,
+      "reason": ""
+    }
+  ]
+}
