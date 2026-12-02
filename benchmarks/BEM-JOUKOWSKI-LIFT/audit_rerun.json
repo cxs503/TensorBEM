@@ -1,0 +1,43 @@
+{
+  "chord_code": 4.033333333333333,
+  "chord_spec": 4.033333,
+  "chord_match": true,
+  "cases": {
+    "2.0": {
+      "a": 1.1,
+      "gamma_fp": 0.48241601080005636,
+      "cl_first_principles": 0.2392145508099453,
+      "cl_code_closed_form": 0.2392145508099453,
+      "cl_bem_256": 0.23639153474008828,
+      "spec_ref": 0.23921455,
+      "rel_err_bem_vs_spec": 0.01180118542083546,
+      "rel_err_fp_vs_spec": 3.3858530146640784e-09,
+      "rel_err_code_vs_spec": 3.3858530146640784e-09,
+      "pass_bem_vs_spec": true
+    },
+    "4.0": {
+      "a": 1.1,
+      "gamma_fp": 0.9642442720014428,
+      "cl_first_principles": 0.47813765553790555,
+      "cl_code_closed_form": 0.47813765553790555,
+      "cl_bem_256": 0.4724950628084971,
+      "spec_ref": 0.47813766,
+      "rel_err_bem_vs_spec": 0.011801197988677353,
+      "rel_err_fp_vs_spec": 9.332238066524821e-09,
+      "rel_err_code_vs_spec": 9.332238066524821e-09,
+      "pass_bem_vs_spec": true
+    },
+    "6.0": {
+      "a": 1.1,
+      "gamma_fp": 1.4448977500878393,
+      "cl_first_principles": 0.7164782231840525,
+      "cl_code_closed_form": 0.7164782231840525,
+      "cl_bem_256": 0.7080229284252827,
+      "spec_ref": 0.71647822,
+      "rel_err_bem_vs_spec": 0.011801184374756513,
+      "rel_err_fp_vs_spec": 4.4440324593983595e-09,
+      "rel_err_code_vs_spec": 4.4440324593983595e-09,
+      "pass_bem_vs_spec": true
+    }
+  }
+}
