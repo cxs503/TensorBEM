@@ -1,0 +1,23 @@
+{
+  "test_sector_generation_with_bulk_and_sheet_heating[15]": {
+    "layer_0_source_integral_W_m": 1.1102230246251565e-16,
+    "layer_0_outflow_W_m": 1.3322676295501878e-15,
+    "layer_1_source_integral_W_m": 5.551115123125783e-17,
+    "layer_1_outflow_W_m": 1.176836406102666e-14,
+    "external_perimeter_balance_W_m": 1.5765166949677223e-14
+  },
+  "test_sector_generation_with_bulk_and_sheet_heating[32]": {
+    "layer_0_source_integral_W_m": 1.1102230246251565e-16,
+    "layer_0_outflow_W_m": 2.1760371282653068e-14,
+    "layer_1_source_integral_W_m": 5.551115123125783e-17,
+    "layer_1_outflow_W_m": 6.550315845288424e-14,
+    "external_perimeter_balance_W_m": 8.548717289613705e-14
+  },
+  "test_sector_generation_with_bulk_and_sheet_heating[64]": {
+    "layer_0_source_integral_W_m": 1.1102230246251565e-16,
+    "layer_0_outflow_W_m": 2.353672812205332e-14,
+    "layer_1_source_integral_W_m": 5.551115123125783e-17,
+    "layer_1_outflow_W_m": 1.2856382625159313e-13,
+    "external_perimeter_balance_W_m": 1.325606291402437e-13
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "test_sourced_sector_heat_balance[15]": {
+    "inner_cut_W_m": 1.6653345369377348e-16,
+    "inner_sector_balance_W_m": 4.718447854656915e-16,
+    "outer_cut_W_m": 3.3306690738754696e-16,
+    "outer_sector_balance_W_m": 2.942091015256665e-15
+  },
+  "test_sourced_sector_heat_balance[32]": {
+    "inner_cut_W_m": 2.7755575615628914e-16,
+    "inner_sector_balance_W_m": 1.3600232051658168e-15,
+    "outer_cut_W_m": 1.6653345369377348e-16,
+    "outer_sector_balance_W_m": 6.050715484207103e-15
+  },
+  "test_sourced_sector_heat_balance[64]": {
+    "inner_cut_W_m": 5.551115123125783e-16,
+    "inner_sector_balance_W_m": 3.6914915568786455e-15,
+    "outer_cut_W_m": 4.440892098500626e-16,
+    "outer_sector_balance_W_m": 2.7144952952085077e-14
+  }
+}

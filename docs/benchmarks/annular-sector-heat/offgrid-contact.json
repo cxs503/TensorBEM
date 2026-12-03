@@ -1,0 +1,50 @@
+{
+  "test_circular_boundary_field_at_off_grid_contact_angles[15]": {
+    "inner_temperature_K": 2.886579864025407e-15,
+    "inner_vector_flux_W_m2": 2.4741787777998282e-14,
+    "inner_arc_W_m": 4.6629367034256575e-15,
+    "inner_arc_mean_temperature_K": 9.992007221626409e-16,
+    "outer_temperature_K": 4.440892098500626e-15,
+    "outer_vector_flux_W_m2": 5.0886992400480155e-14,
+    "outer_arc_W_m": 8.337165598042364e-15,
+    "outer_arc_mean_temperature_K": 1.4988010832439613e-15,
+    "direct_arc_jump_error_K": 7.216449660063518e-16,
+    "arc_mean_contact_jump_K": 6.938893903907228e-16,
+    "arc_generation_balance_W_m": 4.912736883966318e-15,
+    "inner_bulk_W_m": 3.552713678800501e-15,
+    "outer_bulk_W_m": 1.8437594567048396e-14,
+    "composite_sector_W_m": 2.2541228143306095e-14
+  },
+  "test_circular_boundary_field_at_off_grid_contact_angles[32]": {
+    "inner_temperature_K": 2.55351295663786e-15,
+    "inner_vector_flux_W_m2": 2.360366527284141e-14,
+    "inner_arc_W_m": 3.9968028886505635e-15,
+    "inner_arc_mean_temperature_K": 6.106226635438361e-16,
+    "outer_temperature_K": 3.9968028886505635e-15,
+    "outer_vector_flux_W_m2": 3.6189864850441e-14,
+    "outer_arc_W_m": 2.1094237467877974e-15,
+    "outer_arc_mean_temperature_K": 1.0547118733938987e-15,
+    "direct_arc_jump_error_K": 2.220446049250313e-16,
+    "arc_mean_contact_jump_K": 4.163336342344337e-16,
+    "arc_generation_balance_W_m": 3.885780586188048e-15,
+    "inner_bulk_W_m": 2.9976021664879227e-15,
+    "outer_bulk_W_m": 1.7319479184152442e-14,
+    "composite_sector_W_m": 1.7541523789077473e-14
+  },
+  "test_circular_boundary_field_at_off_grid_contact_angles[64]": {
+    "inner_temperature_K": 2.9004576518332215e-15,
+    "inner_vector_flux_W_m2": 4.853808215611939e-14,
+    "inner_arc_W_m": 4.884981308350689e-15,
+    "inner_arc_mean_temperature_K": 1.4988010832439613e-15,
+    "outer_temperature_K": 4.5102810375396984e-15,
+    "outer_vector_flux_W_m2": 5.5846314941971295e-14,
+    "outer_arc_W_m": 3.774758283725532e-15,
+    "outer_arc_mean_temperature_K": 1.9984014443252818e-15,
+    "direct_arc_jump_error_K": 6.106226635438361e-16,
+    "arc_mean_contact_jump_K": 5.551115123125783e-16,
+    "arc_generation_balance_W_m": 7.216449660063518e-15,
+    "inner_bulk_W_m": 3.9968028886505635e-15,
+    "outer_bulk_W_m": 1.5987211554602254e-14,
+    "composite_sector_W_m": 1.532107773982716e-14
+  }
+}
