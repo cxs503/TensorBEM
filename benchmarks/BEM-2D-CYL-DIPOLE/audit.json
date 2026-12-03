@@ -1,0 +1,48 @@
+{
+  "mission_id": 29815,
+  "case": "BEM-2D-CYL-DIPOLE",
+  "audited_mission": 29810,
+  "verdict": "PASS",
+  "rerun_got": {
+    "A1_V_m": 0.9998494530312095,
+    "p_prime_C_per_m": 5.5624127467734914e-11,
+    "mesh": "inscribed regular 256-gon, a = 1.0 m, phi_a = 0 V, E0 = 1.0 V/m",
+    "extraction": "least-squares harmonic fit (order 4, 128 samples) of the BEM exterior perturbation potential on ring r = 3a, tensorbem.multipole2d.fit_ring.cos_strength(1)",
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-2D-CYL-DIPOLE/run.py --json benchmarks/BEM-2D-CYL-DIPOLE/results.json",
+    "wall_seconds": 7.905365340411663
+  },
+  "rel_error": {
+    "A1": 1.5054696879046592e-04,
+    "p_prime": 1.505469687904082e-04,
+    "rel_tol": 0.01,
+    "pass": true
+  },
+  "independent_crosscheck": {
+    "method": "direct Fourier projection A_1 = r * (1/pi) * integral(u cos theta) dtheta with PERIODIC trapezoid (2*pi*mean), 256 samples, rings r = 2a and r = 4a; plus pointwise annulus comparison 1.1a <= r <= 5a (7200 points)",
+    "A1_ring_2a": 0.9998494530312103,
+    "A1_ring_4a": 0.9998494530312103,
+    "rel_error_A1": 1.5054696878968876e-04,
+    "max_abs_dev_annulus_V": 1.3686088072750735e-04,
+    "rms_dev_annulus_V": 4.5928503663232944e-05,
+    "p_prime_C_per_m": 5.562412746773495e-11,
+    "rel_error_p_prime": 1.5054696878971123e-04,
+    "agrees_with_rerun_digits": 13
+  },
+  "ref_check": "PASS - reference A_1 = E0 a^2 = 1.0 V*m and p' = 2 pi eps0 E0 a^2 = 5.563250277239352e-11 C/m confirmed by TWO independent routes: (1) in-repo verified benchmark benchmarks/verified/case_bem_laplace_cylinder (docs/CASE-BEM-LAPLACE-CYLINDER.md, results.json) documents the SAME harmonic function W(z) = U(z + a^2/z) with exact_moment 'A_1 = U a**2' and independently-verified target_moment_over_scale = 1.000026303 (N=32) / 1.000000358 (N=128), bibliography Lamb Hydrodynamics 6th ed. 1932; (2) closed-form re-derivation: u = phi_a - E0 x + E0 a^2 x/(x^2+y^2) is harmonic for r>a, equals phi_a on r=a, matches -E0 x at infinity, so the far-field perturbation is a pure dipole A_1 = E0 a^2; p' = 2*pi*eps0*A_1 = 5.563250277239352e-11 C/m with eps0 = 8.8541878128e-12, spec locator 5.5632502e-11 agrees to 8 digits (rel diff 1.4e-8). No correction needed.",
+  "tamper_check": "PASS - branch agent/m29810 (commit facc733f) relative to its parent origin/main (995d5d58) added ONLY 8 new files under benchmarks/BEM-2D-CYL-DIPOLE/ (run.py, case.json, results.json, verdict.json, make_figures.py, build_report.py, 2 png figures); ZERO modifications to any pre-existing file (no ref/tolerance/test edits, no hardcoded got). case.json ref/tolerance match the task spec verbatim (A_1 = 1.0 V*m, rel_tol = 0.01, n=256). results.json is a genuine computation artifact: independent rerun of the exact repro_cmd reproduces A1 = 0.9998494530312095 to all 13+ printed digits, and a DIFFERENT extraction method (direct Fourier projection, different rings/sample counts) reproduces A1 = 0.9998494530312103 (13-digit agreement), so the got value is not hardcoded or tuned to pass.",
+  "convergence_check": "PASS - O(h^2) convergence confirmed: rel_error_A1 3.78e-2 (N=16) -> 9.58e-3 (N=32) -> 2.40e-3 (N=64) -> 6.02e-4 (N=128) -> 1.51e-4 (N=256), ~4x reduction per mesh doubling; convergence orders 1.994/1.998/1.999 over the last three levels. Ring sensitivity: A_1 identical to 13 digits on rings r/a = 2, 3, 4 (rel 1.505e-4 each) -> field is harmonic, no mesh contamination. Spurious multipoles at machine level (B_1 ~ 1e-17, A_2..A_4 ~ 1e-15). Condition number at N=256 is 152.17 (well below the 1e13 singular threshold); residual_l2 = 2.4e-15 (machine precision).",
+  "evidence": [
+    "benchmarks/BEM-2D-CYL-DIPOLE/run.py (repro_cmd executed, wall 7.91 s)",
+    "benchmarks/BEM-2D-CYL-DIPOLE/results.json (rerun output, identical to m29810 artifact)",
+    "benchmarks/BEM-2D-CYL-DIPOLE/audit_independent_check.py (independent cross-check, different extraction route)",
+    "benchmarks/verified/case_bem_laplace_cylinder/results.json (in-repo independent reference, same harmonic function, A_1 = U a^2)",
+    "docs/CASE-BEM-LAPLACE-CYLINDER.md (same-domain capability documentation, uniform_flow family A_1 = U a^2)",
+    "git diff 995d5d58..facc733f --name-only (tamper check: only 8 new benchmark files, no pre-existing file modified)"
+  ],
+  "audit_notes": [
+    "Independent-check lesson: np.trapezoid on a non-closed sampling [0, 2pi*(N-1)/N] under-integrates a periodic function by ~0.4% (it does not close the loop to theta=0); the correct periodic quadrature is 2*pi*mean(y). This was an audit-script bug, NOT a defect in run.py (which uses lstsq via fit_ring).",
+    "Spec suggested_command points at benchmarks/proposals/... while the case lives at benchmarks/BEM-2D-CYL-DIPOLE/; run.py takes --json so both paths work. Minor path friction, not a defect.",
+    "fit_ring API trap (documented in m29810 verdict): cos_coefficients stores sampled amplitudes A_n/r^n; the radius-independent A_n requires cos_strength/sin_strength. Confirmed correct usage in run.py."
+  ],
+  "disposition": "APPROVE - m29810 PASS verdict is substantiated by independent reproduction, independent cross-check, reference verification, and tamper check. No material defects found."
+}
