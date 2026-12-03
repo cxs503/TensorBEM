@@ -61,13 +61,15 @@ def test_study_rejects_invalid_levels_and_degrees():
         run([1, 2], (1,), radius=0.0)
     with pytest.raises(ValueError):
         run([1, 2], (4,))
+    with pytest.raises(ValueError, match="at least one harmonic degree"):
+        run([1, 2], ())
 
 
 def test_classical_study_passes_all_checks():
     study = run_study(
         panel_counts=(16, 32),
         subdivisions=(0, 1),
-        harmonic_levels=(1,),
+        harmonic_levels=(1, 2),
         semi_major=1.5,
         semi_minor=0.75,
         semi_axes=(1.5, 1.0, 0.75),
@@ -119,5 +121,11 @@ def test_classical_study_is_a_strict_json_document(tmp_path):
     )
     assert completed.returncode == 0, completed.stderr
     report = json.loads(output.read_text(encoding="utf-8"))
-    assert all(report["checks"].values())
+    assert report["interior_harmonics"]["refinement_comparisons"] == 0
+    assert report["checks"]["harmonic_flux_converges"] is False
+    assert report["checks"]["harmonic_field_converges"] is False
+    for case in report["interior_harmonics"]["cases"].values():
+        assert len(case["results"]) == 1
+        assert case["results"][0]["field_rmse_order"] is None
+        assert not any(case["checks"].values())
     assert report["environment"]["numpy"] == np.__version__

@@ -116,6 +116,9 @@ def run(
     selected = [
         name for degree in degrees for name in solid_harmonic_names(int(degree))
     ]
+    if not selected:
+        raise ValueError("at least one harmonic degree is required")
+    comparisons = len(levels) - 1
     probes = interior_probe_points(radius)
     cases: dict[str, Any] = {}
     for name in selected:
@@ -133,12 +136,12 @@ def run(
         cases[name] = {
             "results": rows,
             "checks": {
-                "normal_derivative_relative_l2_error_decreases": all(
+                "normal_derivative_relative_l2_error_decreases": comparisons > 0 and all(
                     later["normal_derivative_relative_l2_error"]
                     < earlier["normal_derivative_relative_l2_error"]
                     for earlier, later in zip(rows, rows[1:])
                 ),
-                "field_rmse_decreases": all(
+                "field_rmse_decreases": comparisons > 0 and all(
                     later["field_rmse"] < earlier["field_rmse"]
                     for earlier, later in zip(rows, rows[1:])
                 ),
@@ -149,6 +152,7 @@ def run(
         "schema_version": 1,
         "study": "tensorbem_interior_solid_harmonics",
         "levels": levels,
+        "refinement_comparisons": comparisons,
         "degrees": [int(value) for value in degrees],
         "radius": radius,
         "probe_count": int(len(probes)),
