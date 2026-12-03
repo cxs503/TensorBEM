@@ -85,6 +85,7 @@ def run(
 
     # Compute mesh quality diagnostics
     mesh_quality = diagnose_mesh_quality(mesh)
+    quadrature_diag = diagnose_near_singular_quadrature(mesh)
 
     rows: list[dict[str, object]] = []
     for axis, axis_name in enumerate(_AXIS_NAMES):
@@ -96,9 +97,6 @@ def run(
         conditioning = estimate_operator_conditions(
             mesh, boundary, domain="exterior"
         )
-
-        # Compute near-singular quadrature diagnostics
-        quadrature_diag = diagnose_near_singular_quadrature(mesh)
 
         exact_flux = -speed * mesh.normals[:, axis]
         flux_error = result.normal_derivative - exact_flux
