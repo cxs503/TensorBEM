@@ -1,0 +1,32 @@
+{
+  "code": "BEM-2D-CYL-DIPOLE",
+  "title": "2-D conducting cylinder in a uniform electric field (exterior Dirichlet BEM)",
+  "physics": "Induced dipole moment per unit length of a circular conducting cylinder held at fixed potential in a uniform electric field, solved by the 2-D exterior Laplace Dirichlet BEM",
+  "params": {
+    "a_m": 1.0,
+    "panels": [16, 32, 64, 128, 256],
+    "E0_V_per_m": 1.0,
+    "ring_factor": 3.0,
+    "eps0_F_per_m": 8.8541878128e-12
+  },
+  "ref": [
+    {
+      "unit": "V*m",
+      "value": 1.0,
+      "source": "conducting cylinder in a uniform field (Morse & Feshbach, Methods of Theoretical Physics, ch. 7; Jackson, Classical Electrodynamics)",
+      "locator": "phi = phi_a - E0 x + E0 a^2 x/(x^2+y^2) -> A_1 = E0 a^2 = 1.0 V*m; induced p' = 2 pi eps0 E0 a^2 = 5.5632502e-11 C/m",
+      "quantity": "dipole coefficient A_1"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "A_1 at finest mesh level (n=256)"
+  },
+  "suggested_command": "python3 benchmarks/proposals/BEM-2D-CYL-DIPOLE/run.py --json benchmarks/proposals/BEM-2D-CYL-DIPOLE/results.json",
+  "compute_estimate": "~1 min CPU",
+  "reference_check": {
+    "checked": true,
+    "method": "closed-form re-derivation: u = phi_a - E0 x + E0 a^2 x/(x^2+y^2) is harmonic for r>a, equals phi_a on r=a, and matches the applied field -E0 x at infinity; dipole term E0 a^2 cos(theta)/r gives A_1 = E0 a^2 = 1.0 V*m and p' = 2 pi eps0 A_1 = 5.5632501e-11 C/m (spec value 5.5632502e-11 agrees to 8 digits)",
+    "correction": "none"
+  }
+}

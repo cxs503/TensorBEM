@@ -1,0 +1,134 @@
+{
+  "case": "BEM-2D-CYL-DIPOLE",
+  "verdict": "PASS",
+  "python": "3.11.6",
+  "numpy": "2.4.6",
+  "wall_seconds": 7.955918131396174,
+  "reference": {
+    "A1_V_m": 1.0,
+    "p_prime_C_per_m": 5.563250277239352e-11,
+    "source": "conducting cylinder in a uniform field (Morse & Feshbach, Methods of Theoretical Physics, ch. 7; Jackson, Classical Electrodynamics)",
+    "locator": "phi = phi_a - E0 x + E0 a^2 x/(x^2+y^2) -> A_1 = E0 a^2 = 1.0 V*m; induced p' = 2 pi eps0 E0 a^2 = 5.5632502e-11 C/m"
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "A_1 at finest mesh level (n=256)"
+  },
+  "ladder": [
+    {
+      "panels": 16,
+      "h_max_over_a": 0.39018064403225716,
+      "condition_number": 9.8089486756928,
+      "residual_l2": 2.5776846797341143e-16,
+      "A1_V_m": 0.9621817542886032,
+      "B1_V_m": 3.143687250743529e-17,
+      "A2_V_m": 1.9984014443252818e-15,
+      "A3_V_m": 4.678200844196725e-15,
+      "A4_V_m": 8.823330736002006e-15,
+      "fit_rms_residual_V": 1.610176215571624e-09,
+      "fit_condition_number": 1.4142135623730958,
+      "fit_ring_radius_over_a": 3.0,
+      "rel_error_A1": 0.0378182457113968,
+      "p_prime_C_per_m": 5.352857911300718e-11,
+      "rel_error_p_prime": 0.03781824571139678
+    },
+    {
+      "panels": 32,
+      "h_max_over_a": 0.19603428065912168,
+      "condition_number": 19.16922421394064,
+      "residual_l2": 3.610892649124533e-16,
+      "A1_V_m": 0.9904186902338531,
+      "B1_V_m": 5.5215525458634725e-18,
+      "A2_V_m": 1.9984014443252818e-15,
+      "A3_V_m": 3.799363377358075e-15,
+      "A4_V_m": 9.804821101574842e-15,
+      "fit_rms_residual_V": 2.3301267899007263e-16,
+      "fit_condition_number": 1.4142135623730958,
+      "fit_ring_radius_over_a": 3.0,
+      "rel_error_A1": 0.009581309766146906,
+      "p_prime_C_per_m": 5.509947053026519e-11,
+      "rel_error_p_prime": 0.009581309766146939
+    },
+    {
+      "panels": 64,
+      "h_max_over_a": 0.09813534865483661,
+      "condition_number": 38.11334353855524,
+      "residual_l2": 7.279723197501762e-16,
+      "A1_V_m": 0.9975953552379054,
+      "B1_V_m": 8.26263266216003e-17,
+      "A2_V_m": 1.9984014443252818e-15,
+      "A3_V_m": 3.443622294607011e-15,
+      "A4_V_m": 9.035953494934918e-15,
+      "fit_rms_residual_V": 2.8771604424203566e-16,
+      "fit_condition_number": 1.4142135623730958,
+      "fit_ring_radius_over_a": 3.0,
+      "rel_error_A1": 0.0024046447620945655,
+      "p_prime_C_per_m": 5.5498726365999675e-11,
+      "rel_error_p_prime": 0.0024046447620945577
+    },
+    {
+      "panels": 128,
+      "h_max_over_a": 0.04908245704582535,
+      "condition_number": 76.11357941479719,
+      "residual_l2": 1.3513473609246935e-15,
+      "A1_V_m": 0.9993980857036088,
+      "B1_V_m": -3.4702034179434534e-17,
+      "A2_V_m": 1.4988010832439613e-15,
+      "A3_V_m": 2.257093473262376e-15,
+      "A4_V_m": 4.2435409537989034e-15,
+      "fit_rms_residual_V": 1.8850425502305727e-16,
+      "fit_condition_number": 1.4142135623730958,
+      "fit_ring_radius_over_a": 3.0,
+      "rel_error_A1": 0.0006019142963912261,
+      "p_prime_C_per_m": 5.5599016773630796e-11,
+      "rel_error_p_prime": 0.0006019142963911982
+    },
+    {
+      "panels": 256,
+      "h_max_over_a": 0.02454307657144068,
+      "condition_number": 152.1704205572268,
+      "residual_l2": 2.3950584232477035e-15,
+      "A1_V_m": 0.9998494530312095,
+      "B1_V_m": -1.6281131647225858e-17,
+      "A2_V_m": 1.4988010832439613e-15,
+      "A3_V_m": 1.9566734730388224e-15,
+      "A4_V_m": 5.8475725198864175e-15,
+      "fit_rms_residual_V": 2.556246618006266e-16,
+      "fit_condition_number": 1.4142135623730958,
+      "fit_ring_radius_over_a": 3.0,
+      "rel_error_A1": 0.00015054696879046592,
+      "p_prime_C_per_m": 5.5624127467734914e-11,
+      "rel_error_p_prime": 0.0001505469687904082
+    }
+  ],
+  "convergence_order_last3": [
+    1.9943991054631485,
+    1.9981937920701347,
+    1.9993444231697153
+  ],
+  "ring_sensitivity_finest": [
+    {
+      "ring_radius_over_a": 2.0,
+      "A1_V_m": 0.9998494530312094,
+      "fit_rms_residual_V": 4.1211612757357734e-16,
+      "rel_error_A1": 0.00015054696879057694
+    },
+    {
+      "ring_radius_over_a": 3.0,
+      "A1_V_m": 0.9998494530312095,
+      "fit_rms_residual_V": 2.556246618006266e-16,
+      "rel_error_A1": 0.00015054696879046592
+    },
+    {
+      "ring_radius_over_a": 4.0,
+      "A1_V_m": 0.9998494530312094,
+      "fit_rms_residual_V": 2.333338722470104e-16,
+      "rel_error_A1": 0.00015054696879057694
+    }
+  ],
+  "derived": {
+    "phi_a_V": 0.0,
+    "fit_order": 4,
+    "fit_ring_samples": 128
+  }
+}
