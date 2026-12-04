@@ -156,6 +156,17 @@ def assemble_matrices(
 
     for i, target in enumerate(centers):
         for j in range(n):
+            if i == j:
+                # Midpoint collocation on its own straight panel: the double
+                # layer has zero principal value. Computing a signed distance
+                # from global coordinates can instead select a one-sided jump.
+                length = float(lengths[j])
+                single[i, j] = length * (1.0 + math.log(2.0) + math.log(reference) - math.log(length)) / math.tau
+                double[i, j] = 0.0
+                if linear_density:
+                    # Both centered first moments vanish by symmetry.
+                    single_moment[i, j] = double_moment[i, j] = 0.0
+                continue
             single[i, j] = integrate_single_layer_panel(
                 target, starts[j], tangents[j], float(lengths[j]), reference
             )

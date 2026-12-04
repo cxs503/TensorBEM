@@ -435,3 +435,15 @@ def test_estimated_corner_mode_predicts_held_out_flux(use_lift, record_property)
         with pytest.raises(ValueError, match="one finite real potential"):
             estimate_dirichlet_wedge_amplitude(mesh,direct,vertex_index=0,radius=.5,
                                                harmonic_lift=lambda points: np.nan)
+
+
+def test_translated_panel_midpoints_use_principal_value_self_interaction():
+    from tensorbem.geometry import PanelMesh
+
+    angles = np.arange(16) * (2 * np.pi / 16)
+    vertices = 1024.0 + np.column_stack((np.cos(angles), np.sin(angles)))
+    mesh = PanelMesh(vertices)
+    single, double = assemble_matrices(mesh, reference_length=3.0)
+    np.testing.assert_array_equal(double.diagonal(), np.zeros(16))
+    expected = mesh.lengths * (1 + np.log(6.0 / mesh.lengths)) / (2 * np.pi)
+    np.testing.assert_allclose(single.diagonal(), expected, rtol=1e-14, atol=0)
