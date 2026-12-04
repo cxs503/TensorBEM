@@ -366,6 +366,7 @@ def kochin_amplitude(
     depth: float,
     *,
     gravity: float = GRAVITY,
+    panel_nodes: int = 8,
     modes: int | None = None,
 ) -> complex:
     """Far-field elevation amplitude of a source distribution (propagating mode).
@@ -382,12 +383,18 @@ def kochin_amplitude(
 
         eta_a = (i omega/g) phi0(0) * [-i/(2 k0 N0)] *
                 integral exp(-i k0 x) phi0(z) sigma ds .
+
+    The integral is evaluated with the *same* ``panel_nodes``-point Gauss
+    quadrature as :func:`free_surface_potential` (the source density is
+    piecewise constant per panel), so the two far-field routes agree to
+    round-off instead of at the ``O(1/N^2)`` of a midpoint rule.
     """
     k0 = finite_depth_wavenumber(nu, depth)
     norm = propagating_mode_norm(k0, depth)
-    phi0 = np.cosh(k0 * (surface.centers[:, 1] + depth))
+    source_x, source_z, jacobian = _gauss_nodes(surface, panel_nodes, depth)
+    phi0 = np.cosh(k0 * (source_z + depth))
     integral = np.sum(
-        phi0 * np.exp(-1j * k0 * surface.centers[:, 0]) * sources * surface.lengths
+        phi0 * np.exp(-1j * k0 * source_x) * sources.repeat(panel_nodes) * jacobian
     )
     coefficient = -1j / (2.0 * k0 * norm) * integral
     omega = math.sqrt(float(nu) * gravity)

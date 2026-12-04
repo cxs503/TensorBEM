@@ -181,6 +181,17 @@ def test_two_far_field_routes_agree_in_amplitude_and_phase(kind: str) -> None:
     assert phase < 1.0e-3
 
 
+def test_kochin_integral_uses_the_same_quadrature_as_the_probe() -> None:
+    """Regression (BENCH-BEM-WAVE-FLUME): the Kochin far-field integral must be
+    evaluated with the same Gauss quadrature as the free-surface probe, so the
+    two BEM routes agree to round-off.  The old midpoint rule disagreed at
+    ``O(1/N^2)`` -- 1.6e-4 (0.016%) at 8 panels -- which is exactly the
+    ``route_disagreement`` the benchmark used to report."""
+    result = solve_wavemaker("piston", kh=0.5, depth=1.0, panels=8)
+    assert result.route_disagreement < 1.0e-10
+    assert result.relative_error < 1.0e-9
+
+
 @pytest.mark.parametrize("kind", ["piston", "flap"])
 def test_near_field_matches_the_exact_eigenfunction_series(kind: str) -> None:
     """Includes the evanescent modes, so this is a field-level check."""
@@ -203,10 +214,16 @@ def test_exact_series_reproduces_the_far_field_transfer_function() -> None:
 
 
 def test_panel_convergence_is_second_order_and_close_at_64_panels() -> None:
-    coarse = solve_wavemaker("piston", kh=2.0, depth=1.0, panels=16).relative_error
-    fine = solve_wavemaker("piston", kh=2.0, depth=1.0, panels=32).relative_error
+    # The piston (uniform velocity) case is exact at every panel count -- the
+    # vertical-wall operator is diagonal and the Kochin integral now uses the
+    # same Gauss quadrature as the probe, so its error is round-off.  The flap
+    # (non-uniform velocity) case carries the real BEM discretization error:
+    # the piecewise-constant source density converges at second order (4x per
+    # panel doubling) and is below 1e-4 at 64 panels.
+    coarse = solve_wavemaker("flap", kh=2.0, depth=1.0, panels=16).relative_error
+    fine = solve_wavemaker("flap", kh=2.0, depth=1.0, panels=32).relative_error
     assert fine < coarse / 3.0
-    assert solve_wavemaker("piston", kh=2.0, depth=1.0, panels=64).relative_error < 1.0e-4
+    assert solve_wavemaker("flap", kh=2.0, depth=1.0, panels=64).relative_error < 1.0e-4
 
 
 def test_evanescent_modes_decay_to_a_flat_far_field() -> None:

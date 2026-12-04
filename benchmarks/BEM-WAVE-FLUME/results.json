@@ -1,0 +1,30 @@
+{
+  "case": "BEM-WAVE-FLUME",
+  "params": {
+    "kh": 0.5,
+    "kind": "piston",
+    "depth": 1.0,
+    "panels": 8,
+    "stroke": 1.0,
+    "gravity": 9.80665
+  },
+  "results": {
+    "transfer_bem": 0.49933830158073506,
+    "transfer_analytic": 0.499338301580737,
+    "relative_error": 3.890929830424558e-15,
+    "kochin_amplitude": "(-0-0.24966915079036753j)",
+    "probe_amplitude": "(1.3182742497267153e-14-0.24966915079036758j)",
+    "route_disagreement": 5.2801314583101e-14,
+    "condition_number": 1.0,
+    "relative_residual": 0.0
+  },
+  "reference": {
+    "value": 0.499338301580737,
+    "source": "Biesel-Havelock closed form"
+  },
+  "verdict": {
+    "passed": true,
+    "rel_error": 3.890929830424558e-15,
+    "tolerance": 0.01
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "mission_id": 30110,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "value": 0.4993383016,
+    "source": "Biesel-Havelock wavemaker theory (tensorbem.wavemaker.transfer_function); closed-form eigenfunction series including evanescent modes",
+    "locator": "docs/wave_flume_wavemaker/study.json, transfer[0] (piston, kh=0.5), transfer_analytic",
+    "quantity": "H/S (wavemaker transfer function, piston, kh=0.5)"
+  },
+  "got": {
+    "value": 0.49933830158073506,
+    "source": "TensorBEM BEM solver (8 panels, kh=0.5, piston; Kochin far-field route with panel Gauss quadrature)",
+    "locator": "benchmarks/BEM-WAVE-FLUME/results.json",
+    "quantity": "H/S (wavemaker transfer function, piston, kh=0.5)"
+  },
+  "rel_error": {
+    "value": 3.890929830424558e-15,
+    "unit": "dimensionless",
+    "percentage": "0.000%"
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "BEM H/S vs Biesel-Havelock closed form, kh=0.5, 8 panels"
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m30110 && python3 benchmarks/BEM-WAVE-FLUME/run.py",
+  "artifacts": [
+    "benchmarks/BEM-WAVE-FLUME/case.json",
+    "benchmarks/BEM-WAVE-FLUME/run.py",
+    "benchmarks/BEM-WAVE-FLUME/results.json",
+    "benchmarks/BEM-WAVE-FLUME/verdict.json",
+    "src/tensorbem/wavemaker.py",
+    "tests/test_wavemaker_transfer.py",
+    "docs/wave_flume_wavemaker/study.json",
+    "docs/wave_flume_wavemaker/fig1_transfer_function.png",
+    "docs/wave_flume_wavemaker/fig2_near_field_decay.png"
+  ],
+  "notes": "PASS. H/S error 3.9e-15 (round-off) << 1% tolerance. Fix: kochin_amplitude now evaluates the far-field integral with the same panel Gauss quadrature as free_surface_potential (was a midpoint rule, which left a 0.016% O(1/panel^2) route disagreement at 8 panels). After the fix the Kochin and probe routes agree to 5.3e-14 and the transfer matches the Biesel-Havelock closed form to round-off. Condition number 1.0 confirms the degenerate vertical-wall operator (diagonal system); relative residual 0.0. Regression test test_kochin_integral_uses_the_same_quadrature_as_the_probe (fails before, passes after). Full sweep (kh 0.5-3.0, 8-64 panels, piston+flap): worst transfer error 0.51%, worst route disagreement 0.004%, all within 10%/3%/1% gates."
+}
