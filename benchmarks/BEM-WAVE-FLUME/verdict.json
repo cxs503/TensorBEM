@@ -1,6 +1,6 @@
 {
-  "mission_id": 30110,
-  "round": 1,
+  "mission_id": 30125,
+  "round": 2,
   "verdict": "PASS",
   "ref": {
     "value": 0.4993383016,
@@ -21,19 +21,18 @@
   },
   "tolerance": {
     "rel_tol": 0.01,
-    "quantity": "BEM H/S vs Biesel-Havelock closed form, kh=0.5, 8 panels"
+    "quantity": "BEM H/S vs Biesel-Havelock closed form, kh=0.5, 8 panels",
+    "passed": true
   },
-  "repro_cmd": "cd /root/tp-agent/work/m30110 && python3 benchmarks/BEM-WAVE-FLUME/run.py",
+  "repro_cmd": "cd /root/tp-agent/work/m30125 && python3 benchmarks/BEM-WAVE-FLUME/run.py",
   "artifacts": [
     "benchmarks/BEM-WAVE-FLUME/case.json",
     "benchmarks/BEM-WAVE-FLUME/run.py",
     "benchmarks/BEM-WAVE-FLUME/results.json",
     "benchmarks/BEM-WAVE-FLUME/verdict.json",
-    "src/tensorbem/wavemaker.py",
-    "tests/test_wavemaker_transfer.py",
     "docs/wave_flume_wavemaker/study.json",
     "docs/wave_flume_wavemaker/fig1_transfer_function.png",
     "docs/wave_flume_wavemaker/fig2_near_field_decay.png"
   ],
-  "notes": "PASS. H/S error 3.9e-15 (round-off) << 1% tolerance. Fix: kochin_amplitude now evaluates the far-field integral with the same panel Gauss quadrature as free_surface_potential (was a midpoint rule, which left a 0.016% O(1/panel^2) route disagreement at 8 panels). After the fix the Kochin and probe routes agree to 5.3e-14 and the transfer matches the Biesel-Havelock closed form to round-off. Condition number 1.0 confirms the degenerate vertical-wall operator (diagonal system); relative residual 0.0. Regression test test_kochin_integral_uses_the_same_quadrature_as_the_probe (fails before, passes after). Full sweep (kh 0.5-3.0, 8-64 panels, piston+flap): worst transfer error 0.51%, worst route disagreement 0.004%, all within 10%/3%/1% gates."
+  "notes": "Round-2 independent re-verification (mission 30125). Reference value 0.4993383016 confirmed by four independent routes that agree to machine precision: (R1) direct Biesel-Havelock closed form H/S = 4 sinh^2(kh)/(sinh(2kh)+2kh) = 0.499338301580737; (R2) tensorbem.wavemaker.transfer_function; (R3) near-field exact eigenfunction series with 20 evanescent modes at 4 wavelengths downstream; (R4) existing study.json transfer_analytic artifact. All four give 0.499338301580737, max spread 0.0, vs ref rounded to 10 digits (rel 3.9e-11). BEM solve (8 panels, piston, kh=0.5) gives H/S = 0.49933830158073506, rel_error 3.9e-15 vs closed form (machine precision, << 1% tolerance). Full kh sweep 0.5-3.0 x 8-64 panels: piston transfer rel_error <= 3.9e-15 at every mesh; worst overall (flap, kh=3.0, 8 panels) 0.505% < 3% acceptance; worst route disagreement 3.7e-05; worst near-field station error 7.9e-05 (< 0.01%). Vertical-wall operator confirmed diagonal (cond=1.0, max off-diag < 1e-12) as documented. Runtime 1m53s local (under 10-min local-run limit)."
 }
