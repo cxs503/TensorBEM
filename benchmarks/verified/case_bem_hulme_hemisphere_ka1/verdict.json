@@ -1,0 +1,45 @@
+{
+  "case": "CASE-BEM-HULME-HEMISPHERE-KA1",
+  "mission_id": 30297,
+  "verdict": "PASS",
+  "c1_per_quantity": {
+    "pass": true,
+    "gate": 0.02,
+    "worst_quantity": "B11_dimless",
+    "worst_rel_error": 0.009022700673972235,
+    "per_quantity": {
+      "A11_dimless": -0.003287481725561815,
+      "B11_dimless": -0.009022700673972235,
+      "A33_dimless": -0.0018268498582862073,
+      "B33_dimless": 0.0030056604663175096,
+      "Fx_dimless": -0.005076127869630211,
+      "Fz_dimless": 0.001334735437403211
+    }
+  },
+  "reference_routes": {
+    "pass": true,
+    "checks": {
+      "R1_vs_R2": {
+        "max_rel": 1.515934491139882e-14,
+        "gate": 1e-09
+      },
+      "R1_vs_R3": {
+        "max_rel": 8.149767478008425e-14,
+        "gate": 1e-09
+      },
+      "R1_vs_R4": {
+        "max_rel": 7.90359008201135e-15,
+        "gate": 1e-09
+      }
+    }
+  },
+  "truncation_check": {
+    "pass": true,
+    "max_rel_vs_R1": 2.7842046701204575e-05
+  },
+  "independent_axis": {
+    "pass": true,
+    "max_rel_vs_R1": 0.021158558308007818,
+    "n_faces": 1600
+  }
+}
