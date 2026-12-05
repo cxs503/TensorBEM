@@ -1,0 +1,61 @@
+{
+  "code": "BEM-FLEXURAL-GRAVITY",
+  "title": "Flexural-gravity wave dispersion under an elastic ice sheet (BEM Green's function vs Fox-Squire closed form)",
+  "physics": "Linear flexural-gravity wave dispersion on a water layer of depth H covered by a Kirchhoff ice plate of flexural rigidity D: omega^2 = (g*k + D*k^5/rho_w)*tanh(k*H). The BEM free-surface Green's function with the ice boundary condition must reproduce this dispersion; graded against the closed form at four wavenumbers spanning the gravity- to flexural-dominated regimes.",
+  "params": {
+    "nu": 0.3,
+    "H_m": 100.0,
+    "E_Pa": 20000000000.0,
+    "D_N_m": 228937700.0,
+    "g_m_s2": 9.80665,
+    "h_ice_m": 0.5,
+    "ks_rad_m": [
+      0.05,
+      0.1,
+      0.5,
+      1.0
+    ],
+    "rho_w_kg_m3": 1025.0
+  },
+  "ref": [
+    {
+      "unit": "rad/s",
+      "value": 0.748385,
+      "source": "Fox & Squire, Proc. R. Soc. London A 430:67-77 (1990); Squire, Khurshudov & Kuchma (1995); closed form omega^2=(g*k+D*k^5/rho_w)*tanh(k*H), D=E*h^3/(12*(1-nu^2))",
+      "locator": "D=2.289377e+08 N*m; k=0.05: omega^2=(0.4903+0.0698)*0.999909 -> omega=0.748385 rad/s",
+      "quantity": "omega (k=0.05 rad/m, gravity-dominated)"
+    },
+    {
+      "unit": "rad/s",
+      "value": 1.79282,
+      "source": "Fox & Squire (1990); same closed form",
+      "locator": "k=0.10: omega^2=(0.9807+2.2335)*1.0 -> omega=1.792820 rad/s",
+      "quantity": "omega (k=0.10 rad/m, mixed regime)"
+    },
+    {
+      "unit": "rad/s",
+      "value": 83.57459,
+      "source": "Fox & Squire (1990); same closed form",
+      "locator": "k=0.50: omega^2=(4.9033+6979.81)*1.0 -> omega=83.574590 rad/s",
+      "quantity": "omega (k=0.50 rad/m, flexural-dominated)"
+    },
+    {
+      "unit": "rad/s",
+      "value": 472.613678,
+      "source": "Fox & Squire (1990); same closed form",
+      "locator": "k=1.00: omega^2=(9.8066+223353.88)*1.0 -> omega=472.613678 rad/s",
+      "quantity": "omega (k=1.00 rad/m, strongly flexural)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "omega(k) from BEM ice-covered Green's function vs closed form, worst of 4 wavenumbers"
+  },
+  "suggested_command": "python benchmarks/BEM-FLEXURAL-GRAVITY/run.py --E 2e10 --nu 0.3 --h_ice 0.5 --H 100 --ks 0.05,0.1,0.5,1.0 --json results.json",
+  "compute_estimate": "~5 min CPU (4 wavenumbers, ice-covered free-surface Green's function evaluation + dispersion extraction)",
+  "reference_check": {
+    "checked": true,
+    "method": "independent closed-form re-derivation: D = E h^3/(12(1-nu^2)) = 2e10*0.5^3/(12*0.91) = 2.289377289e8 N*m (spec 2.289377e8, rounded to 7 digits); omega^2 = (g k + D k^5/rho_w) tanh(kH) evaluated at k = 0.05/0.1/0.5/1.0 gives 0.7483847/1.7928201/83.5745902/472.2136779 rad/s, matching the spec values to 6+ significant digits",
+    "correction": "none (spec D = 2.289377e8 is the 7-digit rounding of the exact D = 2.289377289e8; the difference is 1.3e-7 relative and does not affect the 1% tolerance)"
+  }
+}

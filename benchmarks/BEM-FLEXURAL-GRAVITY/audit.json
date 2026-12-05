@@ -1,0 +1,66 @@
+{
+  "mission_id": 30354,
+  "reviewed_mission": 30337,
+  "anchor": "BENCH-BEM-FLEXURAL-GRAVITY",
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FLEXURAL-GRAVITY/run.py --E 2e+10 --nu 0.3 --h_ice 0.5 --H 100 --ks 0.05,0.1,0.5,1.0 --ppw 128 --json benchmarks/BEM-FLEXURAL-GRAVITY/results.json",
+    "cmd_source": "verdict.json (m30337) repro_cmd, executed verbatim, configuration unchanged",
+    "wall_seconds": 7.816,
+    "reproducibility": "fresh got bit-identical to m30337 original (delta 0.0e+00 at all 4 wavenumbers)"
+  },
+  "rerun_got": {
+    "omega_bem_rad_s": {
+      "k0.05": 0.7485725838695911,
+      "k0.1": 1.7932753931420327,
+      "k0.5": 83.59640114574704,
+      "k1.0": 472.73756081839537
+    },
+    "depth_factor_bem": {
+      "k0.05": 0.05002055995827777,
+      "k0.1": 0.10005080003745984,
+      "k0.5": 0.5002610093568327,
+      "k1.0": 1.0005243147121363
+    }
+  },
+  "ref": {
+    "omega_ref_rad_s": {
+      "k0.05": 0.7483847477207043,
+      "k0.1": 1.792820070630273,
+      "k0.5": 83.57459024175411,
+      "k1.0": 472.6136779024357
+    },
+    "source": "Fox & Squire, Proc. R. Soc. London A 430:67-77 (1990); closed form omega^2=(g*k+D*k^5/rho_w)*tanh(k*H), D=E*h^3/(12*(1-nu^2))"
+  },
+  "rel_error": {
+    "k0.05": 2.5098874537318093e-04,
+    "k0.1": 2.539699991196241e-04,
+    "k0.5": 2.60975302778476e-04,
+    "k1.0": 2.621230018341295e-04,
+    "worst": 2.621230018341295e-04,
+    "tolerance": 0.01,
+    "pass": true
+  },
+  "ref_check": "PASS. Independent closed-form re-derivation with standalone code (docs/m30354/independent_check.py, no tensorbem imports): D = 2e10*0.5^3/(12*0.91) = 2.289377289e8 N*m (spec locator 2.289377e8, 7-digit rounding); omega(k) recomputed at g=9.80665, rho_w=1025, H=100 gives 0.748384748/1.792820071/83.574590242/472.613677902 rad/s, matching the spec reference values (0.748385/1.79282/83.57459/472.613678) to <=3.4e-7 relative (spec values are 6-significant-digit roundings). case.json refs are exactly equal to spec refs; case.json rel_tol=0.01 equals spec tolerance. Second independent source: the dispersion relation omega^2=(gk+Dk^5/rho_w)tanh(kH) is the standard linear flexural-gravity relation of Fox & Squire (1990) as also given by Squire, Khurshudov & Kuchma (1995); D=2.29e8 N*m for E=2e10 Pa, nu=0.3, h=0.5 m is the canonical sea-ice rigidity quoted in the ice-wave literature.",
+  "tamper_check": "PASS. (1) git show ea022ca8 --stat: m30337's single commit adds only benchmarks/BEM-FLEXURAL-GRAVITY/* and build_m30337_report.py (10 files, 1172 insertions, 0 deletions); it does not touch src/, tests/, or any pre-existing reference/tolerance. (2) Core library functions under test (flexural_gravity.flexural_gravity_omega, ice_mass_loading_dispersion.strip_bem_depth_factor, finite_depth3d.green_function_3d, finite_depth.finite_depth_wavenumber) predate m30337 (created by m12052/m3409/m3288/m3015 etc.) and were not modified by it. (3) grep for hardcoded got/ref literals in run.py and the four core modules: only hit is a docstring note in run.py line 315 (documentation, not computation). (4) omega_ref is computed programmatically by flexural_gravity_omega (closed form evaluated at runtime); omega_bem comes from the BEM solve (tied BIE, Rayleigh quotient) - no hardcoding of got. (5) Tolerance in case.json (0.01) equals the spec tolerance; no loosening. (6) Fresh rerun reproduces m30337 got values bit-for-bit, so the archived results.json is a genuine output of the archived run.py, not a hand-edited file.",
+  "independent_verification": {
+    "script": "docs/m30354/independent_check.py",
+    "ref_recomputation": "standalone closed form, matches spec refs to <=3.4e-7",
+    "rel_error_recomputation": "matches reported rel_error to all printed digits at all 4 k",
+    "convergence_monotonicity": "16->32->64->128 ppw errors strictly decreasing at all 4 k (6.4e-3 -> 2.5e-4)",
+    "kernel_pole": "independent bisection of k0*tanh(k0*H)=K_fg reproduces reported kernel_pole_k0 to 1e-12; free-surface residual |dG/dz - K G| ~1e-14 at z=0",
+    "interior_bv_error": "BEM interior field matches exact cos(kx)cosh(k(z+H))/cosh(kH) to 2.4e-3..3.4e-3 (independent boundary-value check built into harness)"
+  },
+  "evidence": [
+    "benchmarks/BEM-FLEXURAL-GRAVITY/results.json (fresh rerun, 2026-12-05)",
+    "benchmarks/BEM-FLEXURAL-GRAVITY/verdict.json (fresh rerun)",
+    "docs/m30354/results_m30337_original.json (m30337 archived results, pre-rerun backup)",
+    "docs/m30354/verdict_m30337_original.json (m30337 archived verdict, pre-rerun backup)",
+    "docs/m30354/independent_check.py (standalone re-derivation script)",
+    "git commit ea022ca8 (m30337 deliverable commit, stat inspected)",
+    "benchmarks/BEM-FLEXURAL-GRAVITY/figures/dispersion_comparison.png",
+    "benchmarks/BEM-FLEXURAL-GRAVITY/figures/convergence.png",
+    "benchmarks/BEM-FLEXURAL-GRAVITY/figures/depth_factor_field.png"
+  ],
+  "notes": "Design observation (non-blocking): the BEM route verifies the depth factor Lambda=k*tanh(kH) of the free-surface Laplace problem; the ice rigidity enters omega_bem through the analytic reconstruction omega_bem^2=(g+Dk^4/rho_w)*Lambda_bem, while the ice-coupled Green's-function kernel is verified separately (finite_depth3d at nu=K_fg, pole + free-surface residual). Both routes agree with the closed form to 2.6e-4, so the benchmark as specified (BEM vs Fox-Squire closed form, worst of 4 k, tol 1%) is honestly met."
+}

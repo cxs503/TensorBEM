@@ -1,0 +1,264 @@
+{
+  "case": "BEM-FLEXURAL-GRAVITY",
+  "verdict": "PASS",
+  "python": "3.11.6",
+  "numpy": "2.4.6",
+  "wall_seconds": 7.055,
+  "params": {
+    "E_Pa": 20000000000.0,
+    "nu": 0.3,
+    "h_ice_m": 0.5,
+    "H_m": 100.0,
+    "g_m_s2": 9.80665,
+    "rho_w_kg_m3": 1025.0,
+    "D_N_m": 228937728.93772894,
+    "D_spec_N_m": 228937700.0,
+    "ks_rad_m": [
+      0.05,
+      0.1,
+      0.5,
+      1.0
+    ],
+    "panels_per_wavelength": 128
+  },
+  "reference": {
+    "formula": "omega^2 = (g k + D k^5/rho_w) tanh(k H), D = E h^3/(12(1-nu^2))",
+    "source": "Fox & Squire, Proc. R. Soc. London A 430:67-77 (1990); Squire, Khurshudov & Kuchma (1995); closed form omega^2=(g*k+D*k^5/rho_w)*tanh(k*H), D=E*h^3/(12*(1-nu^2))",
+    "values": [
+      0.7483847477207043,
+      1.792820070630273,
+      83.57459024175411,
+      472.6136779024357
+    ]
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "omega(k) from BEM ice-covered Green's function vs closed form, worst of 4 wavenumbers"
+  },
+  "rows": [
+    {
+      "k_rad_m": 0.05,
+      "kH": 5.0,
+      "omega_ref_rad_s": 0.7483847477207043,
+      "omega_bem_rad_s": 0.7485725838695911,
+      "rel_error": 0.00025098874537318093,
+      "depth_factor_bem": 0.05002055995827777,
+      "depth_factor_exact": 0.049995460213129755,
+      "depth_factor_rel_error": 0.0005020404860964099,
+      "n_panels": 292,
+      "panel_scatter": 0.040826864183246075,
+      "linear_system_residual": 4.97921453500391e-15,
+      "interior_bv_error": 0.00162060296304678
+    },
+    {
+      "k_rad_m": 0.1,
+      "kH": 10.0,
+      "omega_ref_rad_s": 1.792820070630273,
+      "omega_bem_rad_s": 1.7932753931420327,
+      "rel_error": 0.0002539699991196241,
+      "depth_factor_bem": 0.10005080003745984,
+      "depth_factor_exact": 0.09999999958776928,
+      "depth_factor_rel_error": 0.0005080044989996737,
+      "n_panels": 300,
+      "panel_scatter": 0.04086314134117998,
+      "linear_system_residual": 4.8879464241082684e-15,
+      "interior_bv_error": 0.0016200377393869037
+    },
+    {
+      "k_rad_m": 0.5,
+      "kH": 50.0,
+      "omega_ref_rad_s": 83.57459024175411,
+      "omega_bem_rad_s": 83.59640114574704,
+      "rel_error": 0.000260975302778476,
+      "depth_factor_bem": 0.5002610093568327,
+      "depth_factor_exact": 0.5,
+      "depth_factor_rel_error": 0.0005220187136654175,
+      "n_panels": 320,
+      "panel_scatter": 0.04096772863089858,
+      "linear_system_residual": 3.0380427806184853e-15,
+      "interior_bv_error": 0.002407044046732879
+    },
+    {
+      "k_rad_m": 1.0,
+      "kH": 100.0,
+      "omega_ref_rad_s": 472.6136779024357,
+      "omega_bem_rad_s": 472.73756081839537,
+      "rel_error": 0.0002621230018341295,
+      "depth_factor_bem": 1.0005243147121363,
+      "depth_factor_exact": 1.0,
+      "depth_factor_rel_error": 0.0005243147121363201,
+      "n_panels": 328,
+      "panel_scatter": 0.040988168881099456,
+      "linear_system_residual": 4.191245995040981e-15,
+      "interior_bv_error": 0.003380142598731559
+    }
+  ],
+  "worst_rel_error": 0.0002621230018341295,
+  "convergence": {
+    "k0.05": [
+      {
+        "panels_per_wavelength": 16,
+        "n_panels": 48,
+        "omega_rel_error": 0.006365211903581773,
+        "depth_factor_rel_error": 0.012770939729740775
+      },
+      {
+        "panels_per_wavelength": 32,
+        "n_panels": 86,
+        "omega_rel_error": 0.0021150928179664145,
+        "depth_factor_rel_error": 0.0042346592535611564
+      },
+      {
+        "panels_per_wavelength": 64,
+        "n_panels": 158,
+        "omega_rel_error": 0.0007077623232593443,
+        "depth_factor_rel_error": 0.0014160255740245879
+      },
+      {
+        "panels_per_wavelength": 128,
+        "n_panels": 292,
+        "omega_rel_error": 0.00025098874537318093,
+        "depth_factor_rel_error": 0.0005020404860964099
+      }
+    ],
+    "k0.1": [
+      {
+        "panels_per_wavelength": 16,
+        "n_panels": 54,
+        "omega_rel_error": 0.006413534433161605,
+        "depth_factor_rel_error": 0.012868202290248435
+      },
+      {
+        "panels_per_wavelength": 32,
+        "n_panels": 94,
+        "omega_rel_error": 0.002132824618500763,
+        "depth_factor_rel_error": 0.004270198177854855
+      },
+      {
+        "panels_per_wavelength": 64,
+        "n_panels": 164,
+        "omega_rel_error": 0.0007153964582049815,
+        "depth_factor_rel_error": 0.0014313047085022486
+      },
+      {
+        "panels_per_wavelength": 128,
+        "n_panels": 300,
+        "omega_rel_error": 0.0002539699991196241,
+        "depth_factor_rel_error": 0.0005080044989996737
+      }
+    ],
+    "k0.5": [
+      {
+        "panels_per_wavelength": 16,
+        "n_panels": 72,
+        "omega_rel_error": 0.006470840211182137,
+        "depth_factor_rel_error": 0.012983552195402703
+      },
+      {
+        "panels_per_wavelength": 32,
+        "n_panels": 112,
+        "omega_rel_error": 0.0021570730465511486,
+        "depth_factor_rel_error": 0.004318799057230205
+      },
+      {
+        "panels_per_wavelength": 64,
+        "n_panels": 184,
+        "omega_rel_error": 0.0007271137172486197,
+        "depth_factor_rel_error": 0.0014547561288549282
+      },
+      {
+        "panels_per_wavelength": 128,
+        "n_panels": 320,
+        "omega_rel_error": 0.000260975302778476,
+        "depth_factor_rel_error": 0.0005220187136654175
+      }
+    ],
+    "k1.0": [
+      {
+        "panels_per_wavelength": 16,
+        "n_panels": 80,
+        "omega_rel_error": 0.006480633391791868,
+        "depth_factor_rel_error": 0.013003265392742547
+      },
+      {
+        "panels_per_wavelength": 32,
+        "n_panels": 120,
+        "omega_rel_error": 0.0021611497083096824,
+        "depth_factor_rel_error": 0.004326969984681073
+      },
+      {
+        "panels_per_wavelength": 64,
+        "n_panels": 192,
+        "omega_rel_error": 0.0007290591103041937,
+        "depth_factor_rel_error": 0.001458649747794638
+      },
+      {
+        "panels_per_wavelength": 128,
+        "n_panels": 328,
+        "omega_rel_error": 0.0002621230018341295,
+        "depth_factor_rel_error": 0.0005243147121363201
+      }
+    ]
+  },
+  "green_kernel": [
+    {
+      "k_rad_m": 0.05,
+      "robin_coefficient_K": 0.04999546021312975,
+      "k_tanh_kH": 0.049995460213129755,
+      "kernel_pole_k0": 0.04999999999999925,
+      "pole_rel_error": 1.4988010832439613e-14,
+      "free_surface_residual_rel": 2.2104997734458613e-14,
+      "G_re_at_z0": 0.1289361277084936,
+      "G_im_at_z0": 0.023746584626810306,
+      "dGdz_re_at_z0": 0.006446221042884867,
+      "dGdz_im_at_z0": 0.0011872214269073955
+    },
+    {
+      "k_rad_m": 0.1,
+      "robin_coefficient_K": 0.09999999958776927,
+      "k_tanh_kH": 0.09999999958776928,
+      "kernel_pole_k0": 0.10000000000000056,
+      "pole_rel_error": 5.551115123125783e-15,
+      "free_surface_residual_rel": 6.085791618182679e-15,
+      "G_re_at_z0": 0.13250753144078953,
+      "G_im_at_z0": 0.04512883338126476,
+      "dGdz_re_at_z0": 0.013250753089455353,
+      "dGdz_im_at_z0": 0.00451288331952301
+    },
+    {
+      "k_rad_m": 0.5,
+      "robin_coefficient_K": 0.49999999999999994,
+      "k_tanh_kH": 0.5,
+      "kernel_pole_k0": 0.4999999999999964,
+      "pole_rel_error": 7.216449660063518e-15,
+      "free_surface_residual_rel": 1.5983546723781118e-14,
+      "G_re_at_z0": 0.06841052794336583,
+      "G_im_at_z0": 0.14230267782653921,
+      "dGdz_re_at_z0": 0.034205263971682685,
+      "dGdz_im_at_z0": 0.0711513389132691
+    },
+    {
+      "k_rad_m": 1.0,
+      "robin_coefficient_K": 1.0,
+      "k_tanh_kH": 1.0,
+      "kernel_pole_k0": 0.9999999999999964,
+      "pole_rel_error": 3.552713678800501e-15,
+      "free_surface_residual_rel": 1.477960163637534e-14,
+      "G_re_at_z0": -0.033884782119729694,
+      "G_im_at_z0": 0.1407502486583129,
+      "dGdz_re_at_z0": -0.03388478211972966,
+      "dGdz_im_at_z0": 0.1407502486583124
+    }
+  ],
+  "acceptance": {
+    "A1_worst_rel_error_le_1pct": true,
+    "A2_monotonic_convergence": {
+      "k0.05": true,
+      "k0.1": true,
+      "k0.5": true,
+      "k1.0": true
+    },
+    "A3_kernel_fs_residual_lt_1e9": true,
+    "A4_kernel_pole_lt_1pct": true
+  }
+}
