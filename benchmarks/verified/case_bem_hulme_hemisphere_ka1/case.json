@@ -1,0 +1,63 @@
+{
+  "case": "CASE-BEM-HULME-HEMISPHERE-KA1",
+  "anchor": "CASE-BEM-HULME-HEMISPHERE",
+  "mission_id": 30297,
+  "description": "Floating hemisphere (radius a = 1 m, flat face on the mean free surface) in infinite-depth water. Surge/heave added mass and damping plus head-sea diffraction exciting force at ka = 1.0: panel BEM vs Hulme (1982) JFM 121:443-463 wave-free multipole reference (144-term truncation).",
+  "geometry": {
+    "body": "hemisphere",
+    "radius_m": 1.0,
+    "flat_face": "on mean free surface (z = 0)",
+    "water": "infinite depth",
+    "displaced_volume_exact_m3": "2*pi*a^3/3 = 2.0943951023931953"
+  },
+  "physics": {
+    "density_kg_m3": 1025.0,
+    "gravity_m_s2": 9.80665,
+    "incident_wave_amplitude_m": 1.0,
+    "wave_angle_deg": 0.0,
+    "time_convention": "exp(-i*omega*t)"
+  },
+  "frequency": { "ka": 1.0 },
+  "mesh": { "panels": 1024, "subdivisions": 4, "panel_type": "constant" },
+  "solver": "tensorbem.free_surface_solver3d (Kelvin Green-function BEM, CHIEF on, modes (0,2) surge+heave)",
+  "reference": {
+    "citation": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion",
+    "implementation": "tensorbem.analytic.hulme_hemisphere_radiation",
+    "n_terms": 144,
+    "quad_order": 288,
+    "note": "no digit of Hulme's printed table is transcribed; the reference is re-derived at run time by the wave-free multipole series and self-converged (see reference_routes and truncation_check)."
+  },
+  "normalisation": {
+    "added_mass": "A / (rho * nabla), nabla = 2*pi*a^3/3 (exact displaced volume)",
+    "damping": "B / (rho * omega * nabla)",
+    "force": "F / (rho * g * A * a^2)"
+  },
+  "quantities": ["A11", "B11", "A33", "B33", "Fx", "Fz"],
+  "gate": {
+    "C1_per_quantity_rel_error": 0.02,
+    "note": "predeclared: |rel_error| <= 2% for every one of the six quantities at ka = 1.0 on the 1024-panel mesh. No threshold is relaxed after inspecting results."
+  },
+  "reference_routes": {
+    "note": "four independent recomputations of the Hulme multipole 144-term truncation; R1 is the canonical reference value injected into results.json. R1-R4 differ only in the projection quadrature order, so their mutual agreement certifies that the quadrature error is negligible at the canonical setting.",
+    "R1_canonical": "in-repo multipole, 144 terms, quad_order = 288 (minimum admissible quadrature)",
+    "R2_finer_quadrature": "in-repo multipole, 144 terms, quad_order = 576 (2x quadrature)",
+    "R3_finer_quadrature_2": "in-repo multipole, 144 terms, quad_order = 1152 (4x quadrature)",
+    "R4_finer_quadrature_3": "in-repo multipole, 144 terms, quad_order = 2304 (8x quadrature)"
+  },
+  "route_gates": {
+    "R1_vs_R2_max_rel": 1e-09,
+    "R1_vs_R3_max_rel": 1e-09,
+    "R1_vs_R4_max_rel": 1e-09
+  },
+  "truncation_check": {
+    "note": "bonus (not one of the four routes): the 96-term value must sit within the gate of the 144-term canonical value, certifying the truncation is self-converged.",
+    "n_terms": 96,
+    "quad_order": 192,
+    "max_rel_vs_R1": 1e-03
+  },
+  "independent_axis": {
+    "name": "capytaine third-party BEM (bonus cross-check, not one of the four reference routes)",
+    "source": "benchmarks/verified/casepool_bem_hulme_hemisphere/capytaine_excitation.json (frozen, 1600-panel reference level)",
+    "max_rel_vs_R1": 0.03
+  }
+}

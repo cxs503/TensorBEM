@@ -1,0 +1,176 @@
+{
+  "case": "CASE-BEM-HULME-HEMISPHERE-KA1",
+  "mission_id": 30297,
+  "anchor": "CASE-BEM-HULME-HEMISPHERE",
+  "ka": 1.0,
+  "mesh": {
+    "panels": 1024,
+    "subdivisions": 4
+  },
+  "solver": "tensorbem.free_surface_solver3d (Kelvin Green-function BEM, CHIEF on, modes (0,2) surge+heave)",
+  "reference": {
+    "citation": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion",
+    "implementation": "tensorbem.analytic.hulme_hemisphere_radiation",
+    "n_terms": 144,
+    "quad_order": 288,
+    "note": "no digit of Hulme's printed table is transcribed; the reference is re-derived at run time by the wave-free multipole series and self-converged (see reference_routes and truncation_check)."
+  },
+  "normalisation": {
+    "added_mass": "A / (rho * nabla), nabla = 2*pi*a^3/3 (exact displaced volume)",
+    "damping": "B / (rho * omega * nabla)",
+    "force": "F / (rho * g * A * a^2)"
+  },
+  "environment": {
+    "python": "3.11.6",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38"
+  },
+  "reference_routes": {
+    "note": "four independent recomputations of the Hulme multipole 144-term truncation; R1 is the canonical reference value injected into results.json. R1-R4 differ only in the projection quadrature order, so their mutual agreement certifies that the quadrature error is negligible at the canonical setting.",
+    "routes": {
+      "R1_canonical": {
+        "A11_dimless": 0.5739517487330752,
+        "B11_dimless": 0.35348859091776197,
+        "A33_dimless": 0.4284357095914814,
+        "B33_dimless": 0.248403071759455,
+        "Fx_dimless": 1.7208658139525712,
+        "Fz_dimless": 1.0200656062729707,
+        "phase_Fx_deg": -81.75655304309082,
+        "phase_Fz_deg": -34.288898451775054
+      },
+      "R2_finer_quadrature": {
+        "A11_dimless": 0.5739517487330762,
+        "B11_dimless": 0.35348859091776114,
+        "A33_dimless": 0.4284357095914749,
+        "B33_dimless": 0.24840307175945703,
+        "Fx_dimless": 1.7208658139525712,
+        "Fz_dimless": 1.02006560627297,
+        "phase_Fx_deg": -81.75655304309082,
+        "phase_Fz_deg": -34.288898451775054
+      },
+      "R3_finer_quadrature_2": {
+        "A11_dimless": 0.5739517487330804,
+        "B11_dimless": 0.3534885909177573,
+        "A33_dimless": 0.4284357095914465,
+        "B33_dimless": 0.24840307175946783,
+        "Fx_dimless": 1.7208658139525699,
+        "Fz_dimless": 1.0200656062729707,
+        "phase_Fx_deg": -81.75655304309083,
+        "phase_Fz_deg": -34.288898451775054
+      },
+      "R4_finer_quadrature_3": {
+        "A11_dimless": 0.5739517487330758,
+        "B11_dimless": 0.3534885909177613,
+        "A33_dimless": 0.42843570959147803,
+        "B33_dimless": 0.24840307175945653,
+        "Fx_dimless": 1.7208658139525712,
+        "Fz_dimless": 1.0200656062729718,
+        "phase_Fx_deg": -81.75655304309082,
+        "phase_Fz_deg": -34.28889845177506
+      }
+    },
+    "agreement": {
+      "R1_vs_R2": {
+        "max_rel": 1.515934491139882e-14,
+        "gate": 1e-09
+      },
+      "R1_vs_R3": {
+        "max_rel": 8.149767478008425e-14,
+        "gate": 1e-09
+      },
+      "R1_vs_R4": {
+        "max_rel": 7.90359008201135e-15,
+        "gate": 1e-09
+      }
+    },
+    "pass": true,
+    "wall_seconds": 21.761780977249146
+  },
+  "truncation_check": {
+    "n_terms": 96,
+    "quad_order": 192,
+    "values": {
+      "A11_dimless": 0.573951762764594,
+      "B11_dimless": 0.3534885843204026,
+      "A33_dimless": 0.428439911227349,
+      "B33_dimless": 0.2484093804271909,
+      "Fx_dimless": 1.7208658354026367,
+      "Fz_dimless": 1.0200940069872189,
+      "phase_Fx_deg": -81.75655431950679,
+      "phase_Fz_deg": -34.289489417486465
+    },
+    "max_rel_vs_R1": 2.7842046701204575e-05,
+    "gate": 0.001,
+    "pass": true
+  },
+  "bem": {
+    "wall_seconds": 55.098649978637695,
+    "condition_number": 2.6872283641842682,
+    "mesh_volume": 2.0821017981243184,
+    "mesh_waterplane_area": 3.1365484905459393,
+    "radiation_relative_residual": 3.0624663439211984e-05,
+    "diffraction_relative_residual": 2.9033059929192107e-05,
+    "values": {
+      "A11_dimless": 0.572064892847761,
+      "B11_dimless": 0.3502991691702468,
+      "A33_dimless": 0.42765302187612947,
+      "B33_dimless": 0.24914968705195423,
+      "Fx_dimless": 1.7121304790344727,
+      "Fz_dimless": 1.0214271239861394,
+      "phase_Fx_deg": -81.80626329678663,
+      "phase_Fz_deg": -34.25833294647057
+    }
+  },
+  "per_quantity": {
+    "A11_dimless": {
+      "bem": 0.572064892847761,
+      "ref": 0.5739517487330752,
+      "rel_error": -0.003287481725561815
+    },
+    "B11_dimless": {
+      "bem": 0.3502991691702468,
+      "ref": 0.35348859091776197,
+      "rel_error": -0.009022700673972235
+    },
+    "A33_dimless": {
+      "bem": 0.42765302187612947,
+      "ref": 0.4284357095914814,
+      "rel_error": -0.0018268498582862073
+    },
+    "B33_dimless": {
+      "bem": 0.24914968705195423,
+      "ref": 0.248403071759455,
+      "rel_error": 0.0030056604663175096
+    },
+    "Fx_dimless": {
+      "bem": 1.7121304790344727,
+      "ref": 1.7208658139525712,
+      "rel_error": -0.005076127869630211
+    },
+    "Fz_dimless": {
+      "bem": 1.0214271239861394,
+      "ref": 1.0200656062729707,
+      "rel_error": 0.001334735437403211
+    }
+  },
+  "independent_axis": {
+    "n_faces": 1600,
+    "values": {
+      "A11_dimless": 0.5835597928730536,
+      "B11_dimless": 0.36096789987991096,
+      "A33_dimless": 0.43482725058732535,
+      "B33_dimless": 0.24814900675475057,
+      "Fx_dimless": 1.7249257431944673,
+      "Fz_dimless": 1.0130777476578574
+    },
+    "max_rel_vs_R1": 0.021158558308007818,
+    "gate": 0.03
+  },
+  "gate": {
+    "C1_per_quantity_rel_error": 0.02,
+    "note": "predeclared: |rel_error| <= 2% for every one of the six quantities at ka = 1.0 on the 1024-panel mesh. No threshold is relaxed after inspecting results."
+  },
+  "worst_quantity": "B11_dimless",
+  "worst_rel_error": 0.009022700673972235,
+  "c1_pass": true,
+  "verdict": "PASS"
+}
