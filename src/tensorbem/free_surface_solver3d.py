@@ -580,6 +580,21 @@ def _solve_square(
     denom = max(float(np.linalg.norm(rhs)), 1.0e-300)
     if float(np.linalg.norm(matrix @ sol - rhs) / denom) <= _SQUARE_RESIDUAL_TOL:
         return np.asarray(sol, dtype=np.complex128), "solve"
+    # scipy.linalg.solve uses a different LAPACK driver; on some loong64
+    # builds numpy's zgesv returns NaN while scipy's driver is sound.
+    try:
+        import scipy.linalg  # noqa: PLC0415 - lazy import keeps numpy-only installs working
+        alt = scipy.linalg.solve(matrix, rhs)
+        if float(np.linalg.norm(matrix @ alt - rhs) / denom) <= _SQUARE_RESIDUAL_TOL:
+            warnings.warn(
+                "numpy.linalg.solve failed its residual audit (backend defect); "
+                "recovered the solution through the scipy LAPACK driver",
+                RuntimeWarning,
+                stacklevel=3,
+            )
+            return np.asarray(alt, dtype=np.complex128), "scipy"
+    except Exception:  # pragma: no cover - scipy absent or also broken
+        pass
     q_mat, r_mat = np.linalg.qr(matrix)
     alt = np.linalg.solve(r_mat, q_mat.conj().T @ rhs)
     if float(np.linalg.norm(matrix @ alt - rhs) / denom) <= _SQUARE_RESIDUAL_TOL:

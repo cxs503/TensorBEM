@@ -170,7 +170,7 @@ def panel_surface_gradient(
         sw = np.sqrt(w)
         try:
             coeffs, *_ = np.linalg.lstsq(design * sw[:, None], du * sw, rcond=None)
-        except np.linalg.LinAlgError:  # pragma: no cover - defensive
+        except (np.linalg.LinAlgError, SystemError):  # pragma: no cover - defensive
             continue
         full = coeffs[1:4]
         grad[i] = full - (full @ normals[i]) * normals[i]

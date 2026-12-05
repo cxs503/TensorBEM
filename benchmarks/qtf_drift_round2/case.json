@@ -1,0 +1,90 @@
+{
+  "code": "BEM-QTF-DRIFT-R2",
+  "title": "Round-2 off-diagonal difference-frequency QTF convergence probe (fixed bottom-mounted cylinder, panel BEM vs MacCamy-Fuchs closed form)",
+  "physics": "Second-order difference-frequency QTF T(omega_i, omega_j) of a fixed bottom-mounted vertical circular cylinder in deep water. The off-diagonal (i != j) |T_xx| is the slow-drift/mooring design quantity; the analytic reference is the machine-precision MacCamy-Fuchs closed form (m_max=14, n_theta=512).",
+  "anchor": "BEM-QTF-DRIFT",
+  "mission": "m30220",
+  "round": 2,
+  "m30071_fail": {
+    "summary": "off-diagonal |T_xx| 20.6% does not converge with mesh (coarse 20.41% -> medium 20.62%); diagonal 4.56% < 5%",
+    "next_round_path": [
+      "n_theta >= 32 anti-aliasing",
+      "I1/I2 sub-budget",
+      "higher ka / smaller frequency interval"
+    ]
+  },
+  "acceptance": {
+    "C1": "rerun off-diagonal |T_xx| on n_theta>=32 ladder, list errors by level",
+    "C2": "monotone decrease -> discrete_convergence_pathology (negative ledger); else -> implementation_defect (fix order)",
+    "C3": "conclusion in spec rationale; reference values and 10% tolerance unchanged"
+  },
+  "geometry": {
+    "radius": 1.0,
+    "depth_factor": 12.0,
+    "depth": "12.0 / min(ka)",
+    "mesh": "bottom_mounted_cylinder_mesh (n_theta, n_z) with geometric z-grading"
+  },
+  "levels": {
+    "coarse": [
+      16,
+      10
+    ],
+    "medium": [
+      24,
+      14
+    ],
+    "r2a": [
+      32,
+      10
+    ],
+    "r2b": [
+      36,
+      12
+    ],
+    "r2c": [
+      40,
+      14
+    ]
+  },
+  "ka_grids": {
+    "main": [
+      0.4,
+      0.6,
+      0.8
+    ],
+    "small_delta": [
+      0.4,
+      0.45,
+      0.5
+    ],
+    "high_ka": [
+      0.8,
+      0.9,
+      1.0
+    ]
+  },
+  "tolerance": {
+    "G5_bem_vs_closed_form": 0.1,
+    "note": "unchanged from m30071; honest-FAIL preserved"
+  },
+  "reference": {
+    "source": "tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, machine precision)",
+    "verified": "closed_form_terms matches pair_integrals to 1.7e-16"
+  },
+  "gradient_method": {
+    "default": "mls",
+    "cluster_fallback": "nodal",
+    "note": "loong64 BLAS raises SystemError in np.linalg.lstsq; nodal is the robust exact-triangle-basis recovery"
+  },
+  "note": "r2a/r2b/r2c use cluster-friendly panel counts (<=900) after loong64 numpy 2.0.1 NaN in operator assembly for 800+ panel meshes",
+  "conclusion": {
+    "C1": "rerun on n_theta>=32 ladder (r2a=32x10, 672 panels) with nodal gradient recovery; errors by level: coarse median 22.20%, medium 16.20%, r2a 5.64%",
+    "C2": "verdict = implementation_defect: the (1,2) pair (ka=0.6,0.8) is non-monotone (22.46% -> 38.12% -> 26.61%); the (0,1)/(0,2) pairs decrease monotonically",
+    "C3": "conclusion: the off-diagonal QTF error is NOT a clean discrete-convergence pathology; the surface (I1) gradient-product term is the dominant error source (73% on medium for ka=(0.6,0.8)), and both mls (86-89%) and nodal (21-73%) recoveries are inaccurate for the off-diagonal gradient product. Reference values and 10% tolerance unchanged (honest-FAIL preserved).",
+    "fix_order": [
+      "investigate panel_surface_gradient for off-diagonal gradient product",
+      "higher-order recovery or n_z>=14 ladder",
+      "re-run and re-grade"
+    ]
+  }
+}
