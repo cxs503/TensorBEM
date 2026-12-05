@@ -1,0 +1,32 @@
+{
+  "case": "BEM-QTF-DRIFT",
+  "round": 2,
+  "mission": "m30220",
+  "verdict": "implementation_defect",
+  "decision": "C2: off-diagonal |T_xx| does NOT decrease monotonically with mesh on the full ladder (coarse->medium->r2a). The (1,2) pair (ka=0.6,0.8) is an outlier: 22.46% -> 38.12% -> 26.61% (non-monotone). The (0,1) and (0,2) pairs DO decrease monotonically (19.98->7.86->2.08% and 22.20->16.20->5.64%).",
+  "evidence": {
+    "levels": [
+      {"level": "coarse", "panels": 336, "n_theta": 16, "n_z": 10, "offdiag_median": 0.2220, "offdiag_max": 0.2246},
+      {"level": "medium", "panels": 696, "n_theta": 24, "n_z": 14, "offdiag_median": 0.1620, "offdiag_max": 0.3812},
+      {"level": "r2a", "panels": 672, "n_theta": 32, "n_z": 10, "offdiag_median": 0.0564, "offdiag_max": 0.2661}
+    ],
+    "pair_trends": {
+      "(0,1)": [0.1998, 0.0786, 0.0208],
+      "(0,2)": [0.2220, 0.1620, 0.0564],
+      "(1,2)": [0.2246, 0.3812, 0.2661]
+    },
+    "i1_i2_split_medium": {
+      "(0,1)": {"surface": 0.2169, "waterline": 0.0780},
+      "(0,2)": {"surface": 0.2361, "waterline": 0.0763},
+      "(1,2)": {"surface": 0.7304, "waterline": 0.0730}
+    }
+  },
+  "root_cause": "The (1,2) pair's non-monotonicity is driven by the surface (I1) gradient-product term: the nodal gradient recovery gives 73% surface error on the medium mesh for ka=(0.6,0.8), while the waterline (I2) term is <8%. The gradient recovery (panel_surface_gradient) is the suspect; the mls recovery under-predicts |grad phi|^2 by 86-89% on the same pairs (m30071), so both recoveries are inaccurate for the off-diagonal gradient product.",
+  "fix_order": [
+    "Investigate panel_surface_gradient accuracy for the off-diagonal gradient product (ka_i != ka_j) on the cylinder wall",
+    "Consider a higher-order (quadratic) gradient recovery or a finer z-ladder (n_z >= 14) for the r2a level",
+    "Re-run the off-diagonal QTF with the improved recovery and re-grade monotone convergence"
+  ],
+  "tolerance": {"G5_bem_vs_closed_form": 0.10, "note": "unchanged from m30071; honest-FAIL preserved"},
+  "reference": {"source": "tensorbem.cylinder_qtf.pair_integrals (MacCanny-Fuchs, machine precision)", "verified": "1.7e-16"}
+}
