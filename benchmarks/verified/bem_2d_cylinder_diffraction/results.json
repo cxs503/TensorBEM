@@ -1,0 +1,67 @@
+{
+  "mission_id": 30299,
+  "task_key": "bem-dean-diffraction-2d-cylinder",
+  "geometry": {
+    "radius_m": 1.0,
+    "submergence_m": 2.0,
+    "panel_count": 128
+  },
+  "wave": {
+    "ka": 0.6,
+    "amplitude_m": 1.0
+  },
+  "fluid": {
+    "density_kg_m3": 1025.0,
+    "gravity_m_s2": 9.80665
+  },
+  "numerics": {
+    "panel_nodes": 12,
+    "chief_points": "auto"
+  },
+  "reference": {
+    "source": "Dean (1948) multipole closed-form",
+    "terms": 40,
+    "force_x": "(2422.747483987926-10226.918082293312j)",
+    "force_z": "(-10226.918082293312-2422.747483987926j)",
+    "force_magnitude": 10509.97425463582,
+    "transmission_modulus": 1.0,
+    "transmission_phase_radians": 0.46522177913194473
+  },
+  "bem": {
+    "force_x": "(-2694.935063785739+11131.08510495427j)",
+    "force_z": "(5322.844764947538-1079.1165165211196j)",
+    "force_magnitude": 11452.673513715332,
+    "transmission_modulus": 1.1676411106835443,
+    "transmission_phase_radians": -0.34987121310345964,
+    "boundary_residual": 3.33593873219914e-07,
+    "chief_residual": 1.5296426741828107e-05,
+    "condition_number": 2.3571848379037545
+  },
+  "comparison": {
+    "errors": {
+      "force_x_relative_error": 2.0896893474495934,
+      "force_x_pass": false,
+      "force_z_relative_error": 1.4850374560028905,
+      "force_z_pass": false,
+      "force_magnitude_relative_error": 0.08969567729090293,
+      "force_magnitude_pass": false,
+      "transmission_modulus_relative_error": 0.16764111068354426,
+      "transmission_modulus_pass": false,
+      "transmission_phase_error_deg": 46.70138836577826,
+      "transmission_phase_pass": false
+    },
+    "verdict": "FAIL",
+    "details": {
+      "force_x_ref": "(2422.747483987926-10226.918082293312j)",
+      "force_x_bem": "(-2694.935063785739+11131.08510495427j)",
+      "force_z_ref": "(-10226.918082293312-2422.747483987926j)",
+      "force_z_bem": "(5322.844764947538-1079.1165165211196j)",
+      "force_magnitude_ref": 10509.97425463582,
+      "force_magnitude_bem": 11452.673513715332,
+      "transmission_modulus_ref": 1.0,
+      "transmission_modulus_bem": 1.1676411106835443,
+      "transmission_phase_ref_deg": 26.655244481827786,
+      "transmission_phase_bem_deg": -20.046143883950464
+    }
+  }
+}

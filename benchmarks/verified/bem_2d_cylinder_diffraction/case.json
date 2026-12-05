@@ -1,0 +1,52 @@
+{
+  "mission_id": 30299,
+  "task_key": "bem-dean-diffraction-2d-cylinder",
+  "description": "2-D deep-water wave diffraction by a submerged circular cylinder. Validates TensorBEM 2-D Helmholtz solver against Dean (1948) multipole closed-form solution.",
+  "physics": {
+    "type": "wave_diffraction_2d",
+    "regime": "deep_water",
+    "body": "submerged_circular_cylinder"
+  },
+  "geometry": {
+    "type": "circle",
+    "radius_m": 1.0,
+    "submergence_m": 2.0,
+    "axis_depth": 2.0,
+    "fully_submerged": true,
+    "panel_count": 128
+  },
+  "wave": {
+    "ka": 0.6,
+    "wavelength_m": null,
+    "omega_rads": null,
+    "amplitude_m": 1.0,
+    "incident_direction": "positive_x",
+    "incident_angle_deg": 0.0
+  },
+  "fluid": {
+    "density_kg_m3": 1025.0,
+    "gravity_m_s2": 9.80665,
+    "depth_m": "infinity"
+  },
+  "numerics": {
+    "solver": "helmholtz_2d",
+    "panel_nodes_per_panel": 12,
+    "chief_points": "auto",
+    "chief_point_count": 5
+  },
+  "reference": {
+    "source": "Dean (1948); Ursell (1950); Ogilvie (1963)",
+    "method": "multipole_closed_form",
+    "terms": 40,
+    "zero_reflection": true,
+    "unit_transmission": true,
+    "circular_polarization": true
+  },
+  "acceptance_criteria": {
+    "force_x_relative_error_max": 0.01,
+    "force_z_relative_error_max": 0.01,
+    "force_magnitude_relative_error_max": 0.01,
+    "transmission_modulus_relative_error_max": 0.01,
+    "transmission_phase_error_max_deg": 0.5
+  }
+}
