@@ -1,0 +1,29 @@
+{
+  "mission_id": 30299,
+  "task_key": "bem-dean-diffraction-2d-cylinder",
+  "verdict": "FAIL",
+  "errors": {
+    "force_x_relative_error": 2.0896893474495934,
+    "force_x_pass": false,
+    "force_z_relative_error": 1.4850374560028905,
+    "force_z_pass": false,
+    "force_magnitude_relative_error": 0.08969567729090293,
+    "force_magnitude_pass": false,
+    "transmission_modulus_relative_error": 0.16764111068354426,
+    "transmission_modulus_pass": false,
+    "transmission_phase_error_deg": 46.70138836577826,
+    "transmission_phase_pass": false
+  },
+  "details": {
+    "force_x_ref": "(2422.747483987926-10226.918082293312j)",
+    "force_x_bem": "(-2694.935063785739+11131.08510495427j)",
+    "force_z_ref": "(-10226.918082293312-2422.747483987926j)",
+    "force_z_bem": "(5322.844764947538-1079.1165165211196j)",
+    "force_magnitude_ref": 10509.97425463582,
+    "force_magnitude_bem": 11452.673513715332,
+    "transmission_modulus_ref": 1.0,
+    "transmission_modulus_bem": 1.1676411106835443,
+    "transmission_phase_ref_deg": 26.655244481827786,
+    "transmission_phase_bem_deg": -20.046143883950464
+  }
+}
