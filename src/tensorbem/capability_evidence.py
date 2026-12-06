@@ -1795,6 +1795,38 @@ CAPABILITIES: tuple[Capability, ...] = (
         docs=(('docs/case_bem_crack_sif.md', 'CASE-BEM-CRACK-SIF'),),
     ),
 
+    Capability(
+        key='shape-gradient-adjoint',
+        title='Discrete-adjoint shape gradient of the constant-panel Laplace BEM added mass',
+        claim=(
+            'Added mass of a closed deeply submerged body in the three translational modes and '
+            'its derivative with respect to every mesh vertex, by a hand-derived discrete adjoint: '
+            'analytic operator derivatives and one transposed solve. The gradient is checked '
+            'against central differences of the same discretised functional (test gate 1e-8 '
+            'relative, measured 3e-10) and against the exact scaling identity dA = 3 A.'
+        ),
+        level=REAL,
+        modules=('tensorbem.shape_gradient',),
+        symbols=(
+            'added_mass_gradient',
+            'potential_sensitivity_directional',
+            'vertex_operator_derivative',
+            'finite_difference_gradient',
+        ),
+        tests=(
+            'tests/test_shape_gradient.py::test_added_mass_gradient_matches_finite_differences',
+            'tests/test_shape_gradient.py::test_added_mass_gradient_is_homogeneous_of_degree_three',
+            'tests/test_shape_gradient.py::test_potential_sensitivity_matches_finite_differences',
+            'tests/test_shape_gradient.py::test_operator_derivatives_match_finite_differences',
+        ),
+        docs=(('docs/shape_gradient_anchor/report.md', 'Adjoint shape gradient of the constant-panel Laplace BEM operator'),),
+        note=(
+            'Rankine kernel only: no free surface, no forward speed. Rotational modes are not '
+            'written. The gradient costs 8 to 14 forward solves, so the < 3x cost condition '
+            'registered with the gap is not met.'
+        ),
+    ),
+
 )
 
 #: Modules not referenced by any test file, with the reason this is acceptable.

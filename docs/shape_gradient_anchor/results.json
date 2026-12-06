@@ -19,10 +19,488 @@
   },
   "potential_sensitivity": {
     "panels": 80,
-    "cosine": 0.9999999999999997,
+    "step": 1e-06,
+    "max_abs_error": 2.880942706617873e-10,
     "relative_error": 3.701026183190197e-10,
-    "step": 1e-06
+    "direction_cosine": 0.9999999999999996,
+    "norms": [
+      2.561877319397365,
+      2.561877319520974
+    ]
   },
+  "functional_gradient_sweep": {
+    "shape": "icosphere(1)",
+    "mode": "surge",
+    "value": 1.9300765626798233,
+    "sweep": [
+      {
+        "step": 0.001,
+        "h": 0.001,
+        "max_abs_error": 4.087570643074301e-07,
+        "relative_error": 8.369754286453494e-07,
+        "direction_cosine": 0.9999999999998244,
+        "norms": [
+          1.4027821344232154,
+          1.4027813054174656
+        ]
+      },
+      {
+        "step": 0.0001,
+        "h": 0.0001,
+        "max_abs_error": 4.0863229466836515e-09,
+        "relative_error": 8.37051088055615e-09,
+        "direction_cosine": 1.0,
+        "norms": [
+          1.4027821344232154,
+          1.402782126130032
+        ]
+      },
+      {
+        "step": 1e-05,
+        "h": 1e-05,
+        "max_abs_error": 5.5103199780859313e-11,
+        "relative_error": 1.740591134413651e-10,
+        "direction_cosine": 1.0,
+        "norms": [
+          1.4027821344232154,
+          1.4027821343483964
+        ]
+      },
+      {
+        "step": 1e-06,
+        "h": 1e-06,
+        "max_abs_error": 4.846142376280227e-10,
+        "relative_error": 1.4190342177757316e-09,
+        "direction_cosine": 1.0000000000000002,
+        "norms": [
+          1.4027821344232154,
+          1.4027821342447309
+        ]
+      },
+      {
+        "step": 1e-07,
+        "h": 1e-07,
+        "max_abs_error": 4.9255063638842245e-09,
+        "relative_error": 1.4556439365450017e-08,
+        "direction_cosine": 0.9999999999999999,
+        "norms": [
+          1.4027821344232154,
+          1.4027821333749397
+        ]
+      },
+      {
+        "step": 1e-08,
+        "h": 1e-08,
+        "max_abs_error": 4.628061972544728e-08,
+        "relative_error": 1.3791847257334384e-07,
+        "direction_cosine": 0.9999999999999912,
+        "norms": [
+          1.4027821344232154,
+          1.4027820884393176
+        ]
+      }
+    ],
+    "best": {
+      "step": 1e-05,
+      "h": 1e-05,
+      "max_abs_error": 5.5103199780859313e-11,
+      "relative_error": 1.740591134413651e-10,
+      "direction_cosine": 1.0,
+      "norms": [
+        1.4027821344232154,
+        1.4027821343483964
+      ]
+    }
+  },
+  "functional_gradient_modes": [
+    {
+      "shape": "icosphere(0)",
+      "mode": "surge",
+      "value": 1.544253677199039,
+      "sweep": [
+        {
+          "step": 1e-05,
+          "h": 1e-05,
+          "max_abs_error": 4.125810804112007e-11,
+          "relative_error": 5.381838022366011e-11,
+          "direction_cosine": 1.0000000000000002,
+          "norms": [
+            1.8825668925895556,
+            1.8825668925506522
+          ]
+        },
+        {
+          "step": 1e-06,
+          "h": 1e-06,
+          "max_abs_error": 2.9280114022128257e-10,
+          "relative_error": 3.641218761280312e-10,
+          "direction_cosine": 1.0,
+          "norms": [
+            1.8825668925895556,
+            1.8825668923713674
+          ]
+        }
+      ],
+      "best": {
+        "step": 1e-05,
+        "h": 1e-05,
+        "max_abs_error": 4.125810804112007e-11,
+        "relative_error": 5.381838022366011e-11,
+        "direction_cosine": 1.0000000000000002,
+        "norms": [
+          1.8825668925895556,
+          1.8825668925506522
+        ]
+      },
+      "homogeneity_measured": 4.632761031597117,
+      "homogeneity_exact": 4.632761031597116,
+      "translation_invariance": 5.689893001203927e-16
+    },
+    {
+      "shape": "icosphere(0)",
+      "mode": "sway",
+      "value": 1.544253635595794,
+      "sweep": [
+        {
+          "step": 1e-05,
+          "h": 1e-05,
+          "max_abs_error": 3.4857450259551115e-11,
+          "relative_error": 4.182437918291622e-11,
+          "direction_cosine": 1.0,
+          "norms": [
+            1.8825590016194838,
+            1.8825590015868434
+          ]
+        },
+        {
+          "step": 1e-06,
+          "h": 1e-06,
+          "max_abs_error": 2.9436587889453136e-10,
+          "relative_error": 4.1689421870349637e-10,
+          "direction_cosine": 1.0000000000000002,
+          "norms": [
+            1.8825590016194838,
+            1.8825590016714717
+          ]
+        }
+      ],
+      "best": {
+        "step": 1e-05,
+        "h": 1e-05,
+        "max_abs_error": 3.4857450259551115e-11,
+        "relative_error": 4.182437918291622e-11,
+        "direction_cosine": 1.0,
+        "norms": [
+          1.8825590016194838,
+          1.8825590015868434
+        ]
+      },
+      "homogeneity_measured": 4.632760906787381,
+      "homogeneity_exact": 4.632760906787382,
+      "translation_invariance": 2.220446049250313e-16
+    },
+    {
+      "shape": "icosphere(0)",
+      "mode": "heave",
+      "value": 1.5442537029112586,
+      "sweep": [
+        {
+          "step": 1e-05,
+          "h": 1e-05,
+          "max_abs_error": 3.1142366463399185e-11,
+          "relative_error": 4.1412257047857206e-11,
+          "direction_cosine": 0.9999999999999999,
+          "norms": [
+            1.8825630779260434,
+            1.8825630778994893
+          ]
+        },
+        {
+          "step": 1e-06,
+          "h": 1e-06,
+          "max_abs_error": 2.918706110133229e-10,
+          "relative_error": 3.930378304937094e-10,
+          "direction_cosine": 1.0000000000000002,
+          "norms": [
+            1.8825630779260434,
+            1.8825630778785007
+          ]
+        }
+      ],
+      "best": {
+        "step": 1e-05,
+        "h": 1e-05,
+        "max_abs_error": 3.1142366463399185e-11,
+        "relative_error": 4.1412257047857206e-11,
+        "direction_cosine": 0.9999999999999999,
+        "norms": [
+          1.8825630779260434,
+          1.8825630778994893
+        ]
+      },
+      "homogeneity_measured": 4.632761108733775,
+      "homogeneity_exact": 4.632761108733776,
+      "translation_invariance": 2.498001805406602e-16
+    },
+    {
+      "shape": "icosphere(1)",
+      "mode": "surge",
+      "value": 1.9300765626798233,
+      "sweep": [
+        {
+          "step": 1e-05,
+          "h": 1e-05,
+          "max_abs_error": 5.5103199780859313e-11,
+          "relative_error": 1.740591134413651e-10,
+          "direction_cosine": 1.0,
+          "norms": [
+            1.4027821344232154,
+            1.4027821343483964
+          ]
+        },
+        {
+          "step": 1e-06,
+          "h": 1e-06,
+          "max_abs_error": 4.846142376280227e-10,
+          "relative_error": 1.4190342177757316e-09,
+          "direction_cosine": 1.0000000000000002,
+          "norms": [
+            1.4027821344232154,
+            1.4027821342447309
+          ]
+        }
+      ],
+      "best": {
+        "step": 1e-05,
+        "h": 1e-05,
+        "max_abs_error": 5.5103199780859313e-11,
+        "relative_error": 1.740591134413651e-10,
+        "direction_cosine": 1.0,
+        "norms": [
+          1.4027821344232154,
+          1.4027821343483964
+        ]
+      },
+      "homogeneity_measured": 5.790229688039471,
+      "homogeneity_exact": 5.79022968803947,
+      "translation_invariance": 4.1800483023936644e-16
+    },
+    {
+      "shape": "icosphere(1)",
+      "mode": "sway",
+      "value": 1.9300765334208045,
+      "sweep": [
+        {
+          "step": 1e-05,
+          "h": 1e-05,
+          "max_abs_error": 6.999434365440038e-11,
+          "relative_error": 1.7720162768564761e-10,
+          "direction_cosine": 1.0000000000000002,
+          "norms": [
+            1.4027796671292743,
+            1.402779667028932
+          ]
+        },
+        {
+          "step": 1e-06,
+          "h": 1e-06,
+          "max_abs_error": 4.633809447263104e-10,
+          "relative_error": 1.6790931491678456e-09,
+          "direction_cosine": 1.0000000000000002,
+          "norms": [
+            1.4027796671292743,
+            1.402779666893931
+          ]
+        }
+      ],
+      "best": {
+        "step": 1e-05,
+        "h": 1e-05,
+        "max_abs_error": 6.999434365440038e-11,
+        "relative_error": 1.7720162768564761e-10,
+        "direction_cosine": 1.0000000000000002,
+        "norms": [
+          1.4027796671292743,
+          1.402779667028932
+        ]
+      },
+      "homogeneity_measured": 5.790229600262413,
+      "homogeneity_exact": 5.790229600262414,
+      "translation_invariance": 2.1969250030962452e-16
+    },
+    {
+      "shape": "icosphere(1)",
+      "mode": "heave",
+      "value": 1.9300765807628926,
+      "sweep": [
+        {
+          "step": 1e-05,
+          "h": 1e-05,
+          "max_abs_error": 5.6648546964410684e-11,
+          "relative_error": 1.6103394069283393e-10,
+          "direction_cosine": 0.9999999999999997,
+          "norms": [
+            1.4027830524542402,
+            1.402783052360086
+          ]
+        },
+        {
+          "step": 1e-06,
+          "h": 1e-06,
+          "max_abs_error": 4.4805115173573995e-10,
+          "relative_error": 1.412538745243503e-09,
+          "direction_cosine": 1.0,
+          "norms": [
+            1.4027830524542402,
+            1.4027830521867661
+          ]
+        }
+      ],
+      "best": {
+        "step": 1e-05,
+        "h": 1e-05,
+        "max_abs_error": 5.6648546964410684e-11,
+        "relative_error": 1.6103394069283393e-10,
+        "direction_cosine": 0.9999999999999997,
+        "norms": [
+          1.4027830524542402,
+          1.402783052360086
+        ]
+      },
+      "homogeneity_measured": 5.7902297422886795,
+      "homogeneity_exact": 5.790229742288678,
+      "translation_invariance": 9.700082087119397e-17
+    },
+    {
+      "shape": "ellipsoid(1.6,1.0,0.7)",
+      "mode": "surge",
+      "value": 0.947071806319552,
+      "sweep": [
+        {
+          "step": 1e-05,
+          "h": 1.6000000000000003e-05,
+          "max_abs_error": 4.865238767415292e-11,
+          "relative_error": 2.1345353812264347e-10,
+          "direction_cosine": 1.0000000000000002,
+          "norms": [
+            0.8210995513558282,
+            0.821099551220604
+          ]
+        },
+        {
+          "step": 1e-06,
+          "h": 1.6e-06,
+          "max_abs_error": 1.732128884768258e-10,
+          "relative_error": 7.118145457574947e-10,
+          "direction_cosine": 1.0000000000000002,
+          "norms": [
+            0.8210995513558282,
+            0.8210995513352501
+          ]
+        }
+      ],
+      "best": {
+        "step": 1e-05,
+        "h": 1.6000000000000003e-05,
+        "max_abs_error": 4.865238767415292e-11,
+        "relative_error": 2.1345353812264347e-10,
+        "direction_cosine": 1.0000000000000002,
+        "norms": [
+          0.8210995513558282,
+          0.821099551220604
+        ]
+      },
+      "homogeneity_measured": 2.8412154189586567,
+      "homogeneity_exact": 2.8412154189586563,
+      "translation_invariance": 2.1298219942235755e-16
+    },
+    {
+      "shape": "ellipsoid(1.6,1.0,0.7)",
+      "mode": "sway",
+      "value": 2.1212413220770863,
+      "sweep": [
+        {
+          "step": 1e-05,
+          "h": 1.6000000000000003e-05,
+          "max_abs_error": 9.969813169474762e-11,
+          "relative_error": 2.2711580169198568e-10,
+          "direction_cosine": 0.9999999999999999,
+          "norms": [
+            1.763865001940567,
+            1.7638650017441373
+          ]
+        },
+        {
+          "step": 1e-06,
+          "h": 1.6e-06,
+          "max_abs_error": 4.18887258213374e-10,
+          "relative_error": 9.60941748045447e-10,
+          "direction_cosine": 1.0000000000000002,
+          "norms": [
+            1.763865001940567,
+            1.7638650019881315
+          ]
+        }
+      ],
+      "best": {
+        "step": 1e-05,
+        "h": 1.6000000000000003e-05,
+        "max_abs_error": 9.969813169474762e-11,
+        "relative_error": 2.2711580169198568e-10,
+        "direction_cosine": 0.9999999999999999,
+        "norms": [
+          1.763865001940567,
+          1.7638650017441373
+        ]
+      },
+      "homogeneity_measured": 6.363723966231258,
+      "homogeneity_exact": 6.363723966231259,
+      "translation_invariance": 2.2369727208424285e-16
+    },
+    {
+      "shape": "ellipsoid(1.6,1.0,0.7)",
+      "mode": "heave",
+      "value": 4.197628328064082,
+      "sweep": [
+        {
+          "step": 1e-05,
+          "h": 1.6000000000000003e-05,
+          "max_abs_error": 3.258157077468127e-10,
+          "relative_error": 3.2742516341023263e-10,
+          "direction_cosine": 0.9999999999999997,
+          "norms": [
+            2.7231354518982904,
+            2.723135451488506
+          ]
+        },
+        {
+          "step": 1e-06,
+          "h": 1.6e-06,
+          "max_abs_error": 6.711852706920655e-10,
+          "relative_error": 1.059197723234651e-09,
+          "direction_cosine": 1.0000000000000002,
+          "norms": [
+            2.7231354518982904,
+            2.7231354523819147
+          ]
+        }
+      ],
+      "best": {
+        "step": 1e-05,
+        "h": 1.6000000000000003e-05,
+        "max_abs_error": 3.258157077468127e-10,
+        "relative_error": 3.2742516341023263e-10,
+        "direction_cosine": 0.9999999999999997,
+        "norms": [
+          2.7231354518982904,
+          2.723135451488506
+        ]
+      },
+      "homogeneity_measured": 12.592884984192246,
+      "homogeneity_exact": 12.592884984192246,
+      "translation_invariance": 1.7757157942778566e-15
+    }
+  ],
   "added_mass_levels": [
     {
       "subdivisions": 0,
@@ -32,12 +510,9 @@
       "analytic_half_volume": 2.0943951023931953,
       "relative_error": 0.26267318165781045,
       "condition_number": 2.3425664228887007,
-      "forward_seconds": 0.06068523973226547,
-      "gradient_seconds": 0.31293671019375324,
-      "cost_ratio": 5.1567186942720316,
-      "homogeneity_measured": 4.632761031597116,
-      "homogeneity_exact": 4.632761031597116,
-      "translation_invariance": 1.942890293094024e-16
+      "forward_seconds": 0.01015663892030716,
+      "gradient_seconds": 0.07831181026995182,
+      "cost_ratio": 7.710406058974429
     },
     {
       "subdivisions": 1,
@@ -47,12 +522,9 @@
       "analytic_half_volume": 2.0943951023931953,
       "relative_error": 0.07845632351107518,
       "condition_number": 2.165362501290426,
-      "forward_seconds": 0.29995353147387505,
-      "gradient_seconds": 1.455750109627843,
-      "cost_ratio": 4.8532521103344095,
-      "homogeneity_measured": 5.790229688039471,
-      "homogeneity_exact": 5.79022968803947,
-      "translation_invariance": 3.808209308878499e-16
+      "forward_seconds": 0.05957022123038769,
+      "gradient_seconds": 0.6521021500229836,
+      "cost_ratio": 10.946780732960182
     },
     {
       "subdivisions": 2,
@@ -61,25 +533,367 @@
       "added_mass": 2.051795277679628,
       "analytic_half_volume": 2.0943951023931953,
       "relative_error": 0.02033991803403755,
-      "condition_number": 2.083220496787288,
-      "forward_seconds": 2.115883219987154,
-      "gradient_seconds": 18.667075090110302,
-      "cost_ratio": 8.82235603259032,
-      "homogeneity_measured": 6.155385833038882,
-      "homogeneity_exact": 6.155385833038884,
-      "translation_invariance": 4.926614671774132e-16
+      "condition_number": 2.0832204967872876,
+      "forward_seconds": 0.6140798795968294,
+      "gradient_seconds": 8.628326090052724,
+      "cost_ratio": 14.05082038466657
     }
   ],
-  "functional_gradient_check": {
-    "panels": 80,
-    "value": 1.9300765626798233,
-    "value_from_fd_path": 1.9300765626798233,
-    "direction_cosine": 0.9999999999999999,
-    "relative_error": 1.740590562484841e-10,
-    "analytic_norm": 1.4027821344232154,
-    "finite_difference_norm": 1.4027821343483964,
-    "step": 1e-05,
-    "fd_translation_invariance": 2.1094218732864434e-10
-  },
+  "gates": [
+    {
+      "name": "panel area derivative vs central differences",
+      "measured": 1.202784226195441e-10,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "panel normal derivative vs central differences",
+      "measured": 1.1203432626061272e-10,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "single layer vs production assembly",
+      "measured": 7.073255287545142e-05,
+      "relation": "<",
+      "threshold": 0.001,
+      "passed": true
+    },
+    {
+      "name": "double layer vs production assembly",
+      "measured": 0.00043360196706362036,
+      "relation": "<",
+      "threshold": 0.01,
+      "passed": true
+    },
+    {
+      "name": "double-layer row sum + 1/2",
+      "measured": 1.1648041473966142e-05,
+      "relation": "<",
+      "threshold": 0.001,
+      "passed": true
+    },
+    {
+      "name": "self single layer vs production analytic term",
+      "measured": 7.721417479221024e-05,
+      "relation": "<",
+      "threshold": 0.001,
+      "passed": true
+    },
+    {
+      "name": "dS/dv vs central differences",
+      "measured": 5.15972185084573e-10,
+      "relation": "<",
+      "threshold": 1e-06,
+      "passed": true
+    },
+    {
+      "name": "dD/dv vs central differences",
+      "measured": 2.8125218432534255e-10,
+      "relation": "<",
+      "threshold": 1e-06,
+      "passed": true
+    },
+    {
+      "name": "potential sensitivity, direction cosine",
+      "measured": 0.9999999999999996,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "potential sensitivity vs central differences",
+      "measured": 3.701026183190197e-10,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "added-mass gradient vs central differences, best step",
+      "measured": 1.740591134413651e-10,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "added-mass gradient, direction cosine",
+      "measured": 1.0,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) surge: gradient vs central differences, best step",
+      "measured": 5.381838022366011e-11,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) surge: gradient direction cosine",
+      "measured": 1.0000000000000002,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) surge: scaling identity dA = 3A",
+      "measured": 1.9171686466071207e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) surge: translation invariance",
+      "measured": 5.689893001203927e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) sway: gradient vs central differences, best step",
+      "measured": 4.182437918291622e-11,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) sway: gradient direction cosine",
+      "measured": 1.0,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) sway: scaling identity dA = 3A",
+      "measured": 1.9171686982569498e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) sway: translation invariance",
+      "measured": 2.220446049250313e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) heave: gradient vs central differences, best step",
+      "measured": 4.1412257047857206e-11,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) heave: gradient direction cosine",
+      "measured": 0.9999999999999999,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) heave: scaling identity dA = 3A",
+      "measured": 1.9171686146857715e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(0) heave: translation invariance",
+      "measured": 2.498001805406602e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) surge: gradient vs central differences, best step",
+      "measured": 1.740591134413651e-10,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) surge: gradient direction cosine",
+      "measured": 1.0,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) surge: scaling identity dA = 3A",
+      "measured": 1.5339260574321984e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) surge: translation invariance",
+      "measured": 4.1800483023936644e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) sway: gradient vs central differences, best step",
+      "measured": 1.7720162768564761e-10,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) sway: gradient direction cosine",
+      "measured": 1.0000000000000002,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) sway: scaling identity dA = 3A",
+      "measured": 1.533926080685769e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) sway: translation invariance",
+      "measured": 2.1969250030962452e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) heave: gradient vs central differences, best step",
+      "measured": 1.6103394069283393e-10,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) heave: gradient direction cosine",
+      "measured": 0.9999999999999997,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) heave: scaling identity dA = 3A",
+      "measured": 3.067852086121401e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "icosphere(1) heave: translation invariance",
+      "measured": 9.700082087119397e-17,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) surge: gradient vs central differences, best step",
+      "measured": 2.1345353812264347e-10,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) surge: gradient direction cosine",
+      "measured": 1.0000000000000002,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) surge: scaling identity dA = 3A",
+      "measured": 1.5630254815836079e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) surge: translation invariance",
+      "measured": 2.1298219942235755e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) sway: gradient vs central differences, best step",
+      "measured": 2.2711580169198568e-10,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) sway: gradient direction cosine",
+      "measured": 0.9999999999999999,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) sway: scaling identity dA = 3A",
+      "measured": 1.3956897320078523e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) sway: translation invariance",
+      "measured": 2.2369727208424285e-16,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) heave: gradient vs central differences, best step",
+      "measured": 3.2742516341023263e-10,
+      "relation": "<",
+      "threshold": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) heave: gradient direction cosine",
+      "measured": 0.9999999999999997,
+      "relation": ">",
+      "threshold": 0.999999999,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) heave: scaling identity dA = 3A",
+      "measured": 0.0,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "ellipsoid(1.6,1.0,0.7) heave: translation invariance",
+      "measured": 1.7757157942778566e-15,
+      "relation": "<",
+      "threshold": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "added mass vs analytic half volume, 320 panels",
+      "measured": 0.02033991803403755,
+      "relation": "<",
+      "threshold": 0.05,
+      "passed": true
+    },
+    {
+      "name": "gradient cost / forward cost, finest level",
+      "measured": 14.05082038466657,
+      "relation": "<",
+      "threshold": 3.0,
+      "passed": false
+    }
+  ],
+  "failed_gates": [
+    "gradient cost / forward cost, finest level"
+  ],
+  "overall": "FAIL",
   "figure": "figure.png"
 }
