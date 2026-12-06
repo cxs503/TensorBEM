@@ -1,0 +1,56 @@
+{
+  "code": "BEM-2D-ACOUSTIC-CYL",
+  "title": "2-D rigid cylinder acoustic scattering: far-field pressure vs exact Hankel series",
+  "physics": "Time-harmonic acoustic scattering by a rigid (Neumann) circular cylinder of radius a in a 2-D plane wave of wavenumber k: the exterior Helmholtz BEM scattered pressure in the far field is graded against the exact Hankel-series solution p_s = p0*sum_n A_n*H_n^(1)(kr)*e^{in*theta}, A_n = -i^n*J_n'(ka)/H_n'(ka).",
+  "params": {
+    "ka": 1.0,
+    "a_m": 0.1,
+    "mesh": "flat-faceted circle, 128-1024 panels",
+    "p0_Pa": 1.0,
+    "k_rad_m": 10.0,
+    "boundary": "rigid (Neumann, dp/dn=0)",
+    "far_field_r": "10*a = 1.0 m",
+    "panels": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "incident_angle_rad": 0.0,
+    "panel_nodes": 12
+  },
+  "ref": [
+    {
+      "unit": "Pa (per unit p0)",
+      "value": 0.1733359,
+      "source": "Exact Hankel series (full/even expansion), Morse & Ingard, Theoretical Acoustics, Princeton Univ. Press (1968), Ch. 9; A_n=-i^n*J_n'(ka)/H_n'(ka)",
+      "locator": "p_s(10a,0)=1.186132e-01-1.263971e-01j -> |p_s|=1.733359e-01 (full/even expansion A_0 H_0 + 2*sum_{n>=1} A_n H_n cos(n*theta), series to n=59, tail |A_59|~2.9e-194, machine precision)",
+      "quantity": "|p_s| (r=10a, theta=0)"
+    },
+    {
+      "unit": "Pa (per unit p0)",
+      "value": 0.156326,
+      "source": "Morse & Ingard (1968), Ch. 9; same Hankel series (full/even expansion)",
+      "locator": "p_s(10a,pi/2)=8.051867e-02+1.339947e-01j -> |p_s|=1.563260e-01",
+      "quantity": "|p_s| (r=10a, theta=pi/2)"
+    },
+    {
+      "unit": "Pa (per unit p0)",
+      "value": 0.2313584,
+      "source": "Morse & Ingard (1968), Ch. 9; same Hankel series (full/even expansion)",
+      "locator": "p_s(10a,pi)=5.261411e-02+2.252964e-01j -> |p_s|=2.313584e-01",
+      "quantity": "|p_s| (r=10a, theta=pi)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|p_s| far field, worst of 3 angles, Helmholtz BEM vs Hankel series (1024-panel mesh)"
+  },
+  "suggested_command": "python benchmarks/BEM-2D-ACOUSTIC-CYL/run.py --a 0.1 --ka 1.0 --panels 1024 --json results.json",
+  "compute_estimate": "~3 min CPU (2-D exterior Helmholtz BEM, 1024 panels, single frequency)",
+  "reference_check": {
+    "checked": true,
+    "method": "independent re-computation of the full/even Hankel expansion with scipy.special (jvp/yvp/h1v), N=60 terms, ka=1, kr=10: theta=0 -> 1.186132e-01-1.263971e-01j (|p_s|=1.733359e-01); theta=pi/2 -> 8.051867e-02+1.339947e-01j (|p_s|=1.563260e-01); theta=pi -> 5.261411e-02+2.252964e-01j (|p_s|=2.313584e-01); tail |A_59|=2.876e-194 (machine precision)",
+    "correction": "R2: the original spec reference values [0.1023056, 0.2117212, 0.1724275] were computed with the ONE-SIDED sum sum_{n=0..59} A_n H_n e^{i n theta}, which omits the e^{-i n theta} terms and therefore does NOT satisfy the rigid-cylinder Neumann condition d(p_I+p_S)/dr=0 at r=a (residual O(1)). The correct full/even expansion (A_0 H_0 + 2*sum_{n>=1} A_n H_n cos(n theta)) satisfies the Neumann condition exactly (residual 0) and gives the values above. The BEM boundary solution matches the MacCamy-Fuchs surface potential (the full-expansion total) to ~5e-6, confirming the BEM is correct and the original spec reference was wrong."
+  }
+}

@@ -265,6 +265,86 @@ def assemble_helmholtz_double_layer(
     return matrix
 
 
+
+def assemble_helmholtz_single_layer(
+    mesh: PanelMesh,
+    wavenumber: float,
+    targets: FloatArray | None = None,
+    *,
+    panel_nodes: int = 12,
+) -> ComplexArray:
+    """Assemble ``S[i, j] = integral_{panel j} G_k(target_i, y) ds(y)``.
+
+    ``G_k(r) = (i/4)*H_0^{(1)}(k*r)`` is the 2-D outgoing Helmholtz Green
+    function (``-(Laplacian + k**2) G_k = delta``).  For targets off the
+    boundary the kernel is smooth and each panel integral is Gauss-Legendre.
+    For self-collocation the logarithmic singularity
+    ``-(1/(2*pi))*log(r)`` is integrated analytically on the containing
+    straight panel and the bounded remainder ``G_k + log(r)/(2*pi)`` by
+    Gauss-Legendre (limit ``i/4 - log(k/2)/(2*pi)`` at ``r = 0``).
+    """
+    if not isinstance(mesh, PanelMesh):
+        raise TypeError("mesh must be a PanelMesh")
+    k = _validate_positive("wavenumber", wavenumber)
+    nodes_count = _validate_panel_nodes(panel_nodes)
+
+    self_collocation = targets is None
+    eval_points = mesh.centers if self_collocation else np.asarray(targets, dtype=float)
+    if eval_points.ndim != 2 or eval_points.shape[1] != 2:
+        raise ValueError("targets must have shape (M, 2)")
+    if not np.isfinite(eval_points).all():
+        raise ValueError("targets must all be finite")
+
+    starts = mesh.vertices
+    vecs = mesh.vectors
+    lengths = mesh.lengths
+
+    nodes, weights = leggauss(nodes_count)
+    fraction = 0.5 * (nodes + 1.0)
+    quad_points = starts[:, None, :] + fraction[None, :, None] * vecs[:, None, :]
+    diff = eval_points[:, None, None, :] - quad_points[None, :, :, :]
+    r = np.linalg.norm(diff, axis=3)
+
+    if self_collocation:
+        # The target is the panel centre, which coincides with the middle
+        # Gauss point on its own panel (r = 0 there).  Split the kernel on
+        # the *containing* panel only:
+        #   G_k(r) = [G_k(r) + log(r)/(2*pi)] - log(r)/(2*pi)
+        # The bracketed term is bounded (limit i/4 - log(k/2)/(2*pi) at r=0)
+        # and is integrated by Gauss-Legendre; the log term is integrated
+        # analytically.  Off-diagonal panels keep the plain smooth G_k.
+        zero_mask = r <= 1.0e-14
+        r_safe = np.where(zero_mask, 1.0, r)
+        j0, _, y0, _ = bessel_j01_y01(k * r_safe)
+        h0 = j0 + 1.0j * y0
+        g = 0.25j * h0
+        g_smooth = g + np.log(r_safe) / _TWO_PI
+        g_smooth = np.where(
+            zero_mask,
+            0.25j - np.log(0.5 * k) / _TWO_PI,
+            g_smooth,
+        )
+        diag = np.eye(len(eval_points), dtype=bool)[:, :, None]
+        g_use = np.where(diag, g_smooth, g)
+        smooth_sl = 0.5 * lengths[None, :] * np.sum(
+            g_use * weights[None, None, :], axis=2
+        )
+        # Analytic integral of -log(r)/(2*pi) over the panel with the target
+        # at its centre (xi = L/2):  -(L/(2*pi)) * (log(L/2) - 1).
+        singular = -(lengths / _TWO_PI) * (np.log(0.5 * lengths) - 1.0)
+        matrix = smooth_sl
+        np.fill_diagonal(matrix, matrix.diagonal() + singular)
+    else:
+        # Off-boundary targets: G_k is smooth.
+        j0, _, y0, _ = bessel_j01_y01(k * r)
+        h0 = j0 + 1.0j * y0
+        g = 0.25j * h0
+        matrix = 0.5 * lengths[None, :] * np.sum(
+            g * weights[None, None, :], axis=2
+        )
+    return matrix
+
+
 def solve_helmholtz_diffraction(
     mesh: PanelMesh,
     wavenumber: float,
