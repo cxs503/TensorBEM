@@ -1,0 +1,42 @@
+{
+  "code": "BEM-SPHERE-SHELL-ELEC",
+  "title": "Concentric conducting spherical shell, 3-D Laplace (Dirichlet BEM vs textbook closed form)",
+  "physics": "Inner conducting sphere of radius a held at potential V0 inside a grounded conducting spherical shell of radius b, vacuum gap: 3-D Laplace problem on a doubly-connected domain. The Dirichlet BEM potential on both surfaces and the shell capacitance are graded against the exact radial solution V(r)=V0*a*(b/r-1)/(b-a) and C=4*pi*eps0*a*b/(b-a).",
+  "params": {
+    "a_m": 1.0,
+    "b_m": 2.0,
+    "V0_V": 1.0,
+    "mesh": "icosphere, 256-2048 triangles per surface (two surfaces)",
+    "eps_F_m": 8.8541878128e-12,
+    "formulation": "exterior (gap) Dirichlet BEM, doubly-connected"
+  },
+  "ref": [
+    {
+      "unit": "V",
+      "value": 0.333333,
+      "source": "Textbook electrostatics, e.g. Griffiths, Introduction to Electrodynamics, 4th ed., Ch. 3 (spherical coordinates, Laplace); V(r)=V0*a*(b/r-1)/(b-a)",
+      "locator": "V(1.5)=1.0*1.0*(2.0/1.5-1)/(2.0-1.0)=0.333333 V; V(a)=1.0 V, V(b)=0.0 V (boundary pins)",
+      "quantity": "V(r=1.5 m) (mid-gap potential)"
+    },
+    {
+      "unit": "F",
+      "value": 2.2253e-10,
+      "source": "Griffiths (2017), Ch. 5 (capacitance of spherical capacitor); C=4*pi*eps0*a*b/(b-a)",
+      "locator": "C=4*pi*8.8541878128e-12*1.0*2.0/(2.0-1.0)=2.225300e-10 F (normalized eps=1: C=25.132741)",
+      "quantity": "C (shell capacitance)"
+    },
+    {
+      "unit": "V/m",
+      "value": 2.0,
+      "source": "Griffiths (2017); E_r=-dV/dr=V0*a*b/(r^2*(b-a)), at r=a",
+      "locator": "E_r(a)=1.0*1.0*2.0/(1.0^2*(2.0-1.0))=2.0 V/m",
+      "quantity": "E_r(r=a) (field at inner surface)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "V(r) mid-gap + C + E_r(a), Dirichlet BEM vs closed form (2048-tri mesh)"
+  },
+  "suggested_command": "python benchmarks/BEM-SPHERE-SHELL-ELEC/run.py --a 1.0 --b 2.0 --V0 1.0 --panels 2048 --json results.json",
+  "compute_estimate": "~5 min CPU (3-D Dirichlet BEM, two icosphere surfaces, 2048 triangles each)"
+}

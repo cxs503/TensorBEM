@@ -1,0 +1,51 @@
+{
+  "mission_id": 30402,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "V_mid_V": 0.33333333333333326,
+    "C_F": 2.225300110895741e-10,
+    "E_r_a_V_m": 2.0,
+    "source": "Textbook electrostatics (Griffiths, Introduction to Electrodynamics, 4th ed., Ch. 3): V(r)=V0*a*(b/r-1)/(b-a); C=4*pi*eps0*a*b/(b-a); E_r(a)=V0*a*b/(a^2*(b-a))",
+    "locator": "V(1.5)=0.333333 V; C=2.225300e-10 F; E_r(a)=2.0 V/m (unchanged from m30338; reference values were already verified against the closed form and are not modified by this fix)",
+    "quantity": "V(r=1.5 m) mid-gap + C (shell capacitance) + E_r(r=a) (inner-surface field)"
+  },
+  "got": {
+    "V_mid_V": 0.333333334506718,
+    "C_F": 2.225301343129618e-10,
+    "E_r_a_V_m": 2.000001170475582,
+    "source": "TensorBEM 3-D Laplace Dirichlet BEM (single-layer BIE S sigma = phi on the doubly-connected gap; two icosphere surfaces, 1280 panels each; m30402: exact spherical (curved) panels via radial projection, Duffy quadrature order 4 off-diagonal, polar-sector self integral)",
+    "locator": "benchmarks/BEM-SPHERE-SHELL-ELEC/results.json (level subdivision=3, panel_geometry=spherical)",
+    "quantity": "V(r=1.5 m) mid-gap + C (shell capacitance) + E_r(r=a) (inner-surface field)"
+  },
+  "rel_error": {
+    "V_mid": 3.5201541681573198e-09,
+    "C": 5.537382894777712e-07,
+    "E_r_a": 5.852377908954765e-07,
+    "unit": "dimensionless",
+    "percentage": {
+      "V_mid": "3.520e-07%",
+      "C": "5.537e-05%",
+      "E_r_a": "5.852e-05%"
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "V(r) mid-gap + C + E_r(a), Dirichlet BEM vs closed form (2048-tri mesh)",
+    "passed": true,
+    "note": "All three quantities within 1% at the '2048-tri' target mesh (sub=3, 1280 panels/surface): V_mid 3.5e-9, C 5.5e-7, E_r_a 5.9e-7 (relative). The errors are at the Duffy-quadrature floor, not the discretization floor."
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m30402 && python3 benchmarks/BEM-SPHERE-SHELL-ELEC/run.py --a 1.0 --b 2.0 --V0 1.0 --panels 2048 --json results.json",
+  "artifacts": [
+    "benchmarks/BEM-SPHERE-SHELL-ELEC/case.json",
+    "benchmarks/BEM-SPHERE-SHELL-ELEC/run.py",
+    "benchmarks/BEM-SPHERE-SHELL-ELEC/make_figures.py",
+    "benchmarks/BEM-SPHERE-SHELL-ELEC/results.json",
+    "benchmarks/BEM-SPHERE-SHELL-ELEC/verdict.json",
+    "benchmarks/BEM-SPHERE-SHELL-ELEC/fig_potential_profile.png",
+    "benchmarks/BEM-SPHERE-SHELL-ELEC/fig_convergence.png",
+    "src/tensorbem/spherical_panels3d.py",
+    "tests/test_bem_sphere_shell_elec_regression.py"
+  ],
+  "notes": "ROOT CAUSE (m30338 FAIL): the icosphere panels are flat triangles inside the sphere (vertices on the sphere, sagitta O(h^2) inward displacement). The exact single-layer densities are constant on each sphere (sigma_in=V0*b/(a*(b-a))=2, sigma_out=-sigma_in*a^2/b^2=-0.5), so the BEM error was purely geometric: the mid-gap potential V(1.5)=+1.333-1.0 is a difference of two O(1) single-layer contributions, amplifying the ~0.3% per-surface faceting error to 1.348% relative (> 1% tolerance). Convergence was O(h^2) (orders 1.95/1.99) with a large prefactor set by the sagitta. FIX (m30402): new library module tensorbem.spherical_panels3d assembles the single-layer operator on exact spherical panels: the flat-panel Duffy quadrature is radially projected onto the sphere with the exact area Jacobian R^2 d/|q|^3 (d = panel-plane distance), collocation at the projected centroid, and the self integral by polar-sector quadrature in the tangent plane where the 1/r singularity is removable. The benchmark run.py now defaults to panel_geometry='spherical' (legacy 'flat' retained via --panel-geometry for comparison). With exact geometry the BEM recovers the closed form to the quadrature floor at every mesh level: V_mid rel error 1e-8 (sub=1), 1e-8 (sub=2), 3.5e-9 (sub=3); C and E_r_a at 1e-6..1e-7. Regression test tests/test_bem_sphere_shell_elec_regression.py (5 tests, all pass): projected quadrature on-sphere + exact spherical areas, closed-surface row-sum invariant (row sums = R for unit density), self-integral two-direction convergence, end-to-end <1% at 320 panels/surface (flat panels give 5.35% there, pinned as a negative control). Reference values, tolerance and grading unchanged."
+}
