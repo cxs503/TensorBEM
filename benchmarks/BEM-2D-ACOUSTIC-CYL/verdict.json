@@ -1,5 +1,5 @@
 {
-  "mission_id": 30366,
+  "mission_id": 30418,
   "round": 2,
   "verdict": "PASS",
   "ref": {
@@ -28,10 +28,10 @@
   "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-2D-ACOUSTIC-CYL/run.py --a 0.1 --ka 1.0 --panels 1024 --json benchmarks/BEM-2D-ACOUSTIC-CYL/results.json",
   "artifacts": [
     "benchmarks/BEM-2D-ACOUSTIC-CYL/case.json",
-    "benchmark s/BEM-2D-ACOUSTIC-CYL/run.py",
+    "benchmarks/BEM-2D-ACOUSTIC-CYL/run.py",
     "benchmarks/BEM-2D-ACOUSTIC-CYL/results.json",
     "benchmarks/BEM-2D-ACOUSTIC-CYL/verdict.json",
-    "tests/test_helmholtz_far_field.py"
+    "benchmarks/BEM-2D-ACOUSTIC-CYL/fig_farfield.png"
   ],
   "notes": "PASS: BEM far-field |p_s|=[0.1733364,0.1563253,0.2313588] vs corrected full/even Hankel ref [0.1733359,0.1563260,0.2313584]; worst rel error 4.31e-06 << 2% tol. Root cause of R1 FAIL: (1) the spec reference used a one-sided Hankel sum (n=0..59) that omits e^{-i n theta} terms and violates the Neumann condition -- the correct full/even expansion gives different values; (2) the benchmark far-field evaluation used the double-layer-only representation H p_s, which is missing the single-layer term -int G dp_I/dn ds (O(1) error). Fix: added assemble_helmholtz_single_layer to the module and a far_field_pressure helper (single+double layer) to the benchmark; regression test tests/test_helmholtz_far_field.py (3 tests) added. Convergence order ~2.0 (quadratic), ring-sensitivity r/a=5,10,20 all <5e-6. The BEM boundary solution matches the in-repo MacCamy-Fuchs surface potential (full-expansion total) to ~5e-6, confirming the BEM is correct."
 }

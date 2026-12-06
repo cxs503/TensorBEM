@@ -1,0 +1,40 @@
+{
+  "mission_id": 30443,
+  "round": 2,
+  "case": "BEM-2D-ACOUSTIC-CYL",
+  "reviewed_branch": "agent/m30418 (merged as 9d3e69a4)",
+  "verdict": "PASS",
+  "rerun_got": {
+    "abs_ps_theta_0": 0.1733364,
+    "abs_ps_theta_pi_over_2": 0.1563253,
+    "abs_ps_theta_pi": 0.2313588,
+    "method": "INDEPENDENT re-run (audit_rerun_bem.py): solve_helmholtz_diffraction on 1024-panel flat-faceted circle (cond=2.370, bnd_res=1.01e-09, chief_res=3.55e-07) + far_field_pressure (single+double layer) at r=10a. Cross-checked with a fully independent far-field evaluation (own Gauss-Legendre single+double-layer integrals, method B) which agrees with the repo pipeline to machine precision. Values identical to m30418 results.json (reproduced, not copied)."
+  },
+  "rel_error": {
+    "theta_0": 3.07e-06,
+    "theta_pi_over_2": 4.46e-06,
+    "theta_pi": 1.99e-06,
+    "worst": 4.46e-06,
+    "tolerance": 0.02,
+    "note": "worst 4.46e-06 << 2e-02 tol; PASS"
+  },
+  "ref_check": "INDEPENDENTLY VERIFIED. Recomputed the exact Hankel series from scratch (audit_independent_ref.py, scipy.special, N=60, ka=1, kr=10). (1) FULL/EVEN expansion p_s=A_0 H_0+2*sum_{n>=1} A_n H_n cos(n th), A_n=-i^n J_n'(ka)/H_n'(ka): |p_s|=[0.1733359,0.1563260,0.2313584] at th=0,pi/2,pi — matches m30418's corrected ref EXACTLY, and satisfies the rigid-cylinder Neumann condition d(p_I+p_s)/dr=0 at r=a with residual 0. (2) ONE-SIDED sum sum_{n=0..59} A_n H_n e^{i n th} (the ORIGINAL SPEC values [0.1023056,0.2117212,0.1724275]): reproduces the spec numbers EXACTLY but VIOLATES the Neumann condition (residual O(0.3-0.6)). CONCLUSION: the spec's reference values were physically wrong (a one-sided Hankel sum that is not the scattered field); m30418's correction to the full/even expansion is justified and independently confirmed. Source (Morse & Ingard, Theoretical Acoustics, 1968, Ch. 9) is the standard reference for this Hankel-series solution and is consistent.",
+  "tamper_check": "NO FRAUD. (1) case.json ref values changed from spec [0.1023056,0.2117212,0.1724275] to [0.1733359,0.156326,0.2313584] — JUSTIFIED: the spec values are physically wrong (one-sided sum, Neumann residual O(1)); independently verified above. (2) Tolerance UNCHANGED (rel_tol=0.02, same as spec). (3) No hardcoding of 'got' in run.py (grep clean). (4) Regression test tests/test_helmholtz_far_field.py (3 tests) compares |p_s| MAGNITUDES and passes (3/3) — a legitimate regression test, not gamed. (5) DEFECT FOUND (non-blocking for this benchmark): the benchmark-local far_field_pressure uses p_s = -S dphiI/dn - H p_s, but the correct exterior representation (Green's identity, outward normal of exterior domain = -mesh normal) is p_s = +S dphiI/dn + H p_s. Verified numerically (audit_signtest.py): +sl+dl matches the independent ref with ratio +1, -sl-dl gives ratio -1. This negates the scattered field's COMPLEX PHASE but does NOT affect |p_s| (the graded quantity), so the PASS verdict stands. The BEM boundary solution itself is correct (matches independent ref with ratio +1).",
+  "defects": [
+    {
+      "severity": "minor (does not affect graded |p_s|)",
+      "location": "benchmarks/BEM-2D-ACOUSTIC-CYL/run.py :: far_field_pressure",
+      "issue": "global sign error in far-field representation: uses p_s=-sl-dl, correct is p_s=+sl+dl; complex phase of scattered field is negated",
+      "impact": "none on |p_s| (graded quantity) or the PASS verdict; would matter if the complex scattered field were consumed downstream",
+      "evidence": "audit_signtest.py (ratio +1 for +sl+dl, -1 for -sl-dl vs independent ref)"
+    }
+  ],
+  "evidence": [
+    "audit_independent_ref.py (independent full/even vs one-sided Hankel + Neumann residual test)",
+    "audit_rerun_bem.py (independent BEM re-run + dual far-field cross-check)",
+    "audit_signtest.py (far-field sign-convention test)",
+    "audit_signcheck.py (boundary solution ratio check)",
+    "benchmarks/BEM-2D-ACOUSTIC-CYL/results.json (m30418, independently reproduced)",
+    "tests/test_helmholtz_far_field.py (3/3 pass)"
+  ]
+}
