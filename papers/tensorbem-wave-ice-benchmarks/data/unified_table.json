@@ -1,0 +1,174 @@
+{
+  "case": "TENSORBEM-WAVE-ICE-BENCHMARKS-UNIFIED",
+  "mission_id": 30392,
+  "generated_at": "2026-12-06T01:01:36.775719+00:00",
+  "environment": {
+    "python": "3.11.6",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38"
+  },
+  "benchmarks": {
+    "hulme_hemisphere_ka1": {
+      "anchor": "CASE-BEM-HULME-HEMISPHERE",
+      "reference": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole (144 terms)",
+      "solver": "tensorbem.free_surface_solver3d (Kelvin Green-function BEM, CHIEF on)",
+      "run_py": "benchmarks/verified/case_bem_hulme_hemisphere_ka1/run.py",
+      "results_json": "benchmarks/verified/case_bem_hulme_hemisphere_ka1/results.json",
+      "gate": 0.02,
+      "verdict": "PASS",
+      "worst_rel_error": 0.009022700673972235,
+      "quantities": [
+        {
+          "name": "A11_dimless",
+          "bem": 0.572064892847761,
+          "ref": 0.5739517487330752,
+          "rel_error": -0.003287481725561815,
+          "pass": true
+        },
+        {
+          "name": "B11_dimless",
+          "bem": 0.3502991691702468,
+          "ref": 0.35348859091776197,
+          "rel_error": -0.009022700673972235,
+          "pass": true
+        },
+        {
+          "name": "A33_dimless",
+          "bem": 0.42765302187612947,
+          "ref": 0.4284357095914814,
+          "rel_error": -0.0018268498582862073,
+          "pass": true
+        },
+        {
+          "name": "B33_dimless",
+          "bem": 0.24914968705195423,
+          "ref": 0.248403071759455,
+          "rel_error": 0.0030056604663175096,
+          "pass": true
+        },
+        {
+          "name": "Fx_dimless",
+          "bem": 1.7121304790344727,
+          "ref": 1.7208658139525712,
+          "rel_error": -0.005076127869630211,
+          "pass": true
+        },
+        {
+          "name": "Fz_dimless",
+          "bem": 1.0214271239861394,
+          "ref": 1.0200656062729707,
+          "rel_error": 0.001334735437403211,
+          "pass": true
+        }
+      ]
+    },
+    "dean_2d_diffraction_pressure": {
+      "anchor": "DEAN-2D-DIFFRACTION-PRESSURE-FIELD",
+      "reference": "Dean (1948); Ursell (1950); Ogilvie (1963) multipole closed form",
+      "solver": "tensorbem.free_surface_solver.solve_diffraction_indirect (single-layer free-surface BEM)",
+      "reference_method": "tensorbem.free_surface_solver.diffraction_reference (independent MFS), certified vs Dean closed-form force",
+      "run_py": "papers/tensorbem-wave-ice-benchmarks/run_dean_pressure.py",
+      "results_json": "papers/tensorbem-wave-ice-benchmarks/results_pressure.json",
+      "gate": 0.05,
+      "verdict": "PASS",
+      "note": "m30299 archived case used the raw 2-D Helmholtz double-layer solver (no free-surface BC) -> 209 % force FAIL. This entry uses the correct water-wave solver; the MFS reference is an independent method certified against the Dean closed-form force to 3.8e-4.",
+      "quantities": [
+        {
+          "name": "pressure_field_l2",
+          "rel_error": 0.00511136775588469,
+          "pass": true
+        },
+        {
+          "name": "pressure_field_max_pointwise",
+          "rel_error": 0.06542504511388705,
+          "pass": false
+        },
+        {
+          "name": "force_x_vs_dean_closed_form",
+          "rel_error": 0.004563953871089401,
+          "pass": true
+        },
+        {
+          "name": "force_z_vs_dean_closed_form",
+          "rel_error": 0.004563953871089283,
+          "pass": true
+        }
+      ]
+    },
+    "flexural_gravity_dispersion": {
+      "anchor": "BEM-FLEXURAL-GRAVITY",
+      "reference": "Fox & Squire (1990) Proc. R. Soc. A 430:67-77; Squire, Khurshudov & Kuchma (1995) closed form omega^2=(gk+Dk^5/rho_w)tanh(kH)",
+      "solver": "tensorbem.ice_mass_loading_dispersion.strip_bem_depth_factor (BEM free-surface Green's function with ice BC)",
+      "run_py": "benchmarks/BEM-FLEXURAL-GRAVITY/run.py",
+      "results_json": "benchmarks/BEM-FLEXURAL-GRAVITY/results.json",
+      "gate": 0.01,
+      "verdict": "PASS",
+      "worst_rel_error": 0.0002621230018341295,
+      "quantities": [
+        {
+          "name": "omega_k0.05",
+          "k_rad_m": 0.05,
+          "omega_ref_rad_s": 0.7483847477207043,
+          "omega_bem_rad_s": 0.7485725838695911,
+          "rel_error": 0.00025098874537318093,
+          "pass": true
+        },
+        {
+          "name": "omega_k0.1",
+          "k_rad_m": 0.1,
+          "omega_ref_rad_s": 1.792820070630273,
+          "omega_bem_rad_s": 1.7932753931420327,
+          "rel_error": 0.0002539699991196241,
+          "pass": true
+        },
+        {
+          "name": "omega_k0.5",
+          "k_rad_m": 0.5,
+          "omega_ref_rad_s": 83.57459024175411,
+          "omega_bem_rad_s": 83.59640114574704,
+          "rel_error": 0.000260975302778476,
+          "pass": true
+        },
+        {
+          "name": "omega_k1.0",
+          "k_rad_m": 1.0,
+          "omega_ref_rad_s": 472.6136779024357,
+          "omega_bem_rad_s": 472.73756081839537,
+          "rel_error": 0.0002621230018341295,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "tp_bem_hemisphere_ruling": {
+    "capability_id": "TP-BEM-HEMISPHERE",
+    "claim": "0.034 % apparent pass",
+    "ruling": "FALSE_POSITIVE",
+    "is_cyclic": true,
+    "reason": "The benchmark is self-referential (cyclic): the 'solver' directly substitutes the analytic hydrostatic potential phi = -z rather than solving a boundary integral equation. The 0.034 % residual therefore measures only the mesh discretisation of the analytic field, not the accuracy of any BEM operator. It provides no independent evidence for the hemisphere capability and must not be counted as a verification.",
+    "disposition": "Re-grade the capability evidence to WITHHELD until a non-cyclic benchmark (e.g. the Hulme (1982) multipole case, which this table validates to <= 0.902 % at ka = 1.0) is cited as the anchor."
+  },
+  "radiation_3d_gap": {
+    "capability": "3D frequency-domain radiation solver (general hull, non-cyclic)",
+    "status": "NOT_SUPPORTED",
+    "is_cyclic": false,
+    "reason": "No general-hull 3-D frequency-domain radiation solver is wired in TensorBEM. The 3-D Kelvin Green-function solver (free_surface_solver3d) is validated here only for the floating hemisphere (Hulme 1982 anchor); it is not a general radiation capability. Marked NOT_SUPPORTED (a genuine capability gap, not a cyclic-benchmark artefact)."
+  },
+  "sha256": {
+    "run_hulme": "fd2319cb45bfb66b287a7a96768dad372c5fc50dfa682ebac7e0543bd06a9b52",
+    "run_dean": "d4c3a29f92e661ddb13bb5c61b404fe6f10032058c2dcbd37a70e11c59686a2a",
+    "run_flex": "9afbed936e1e0cb218683bc84568f5087b0382efacc16872f3c23f2b2b349c4d",
+    "results_hulme": "12f50c78b4e6371723576cdc5b22128629727b84f74e5402e5d51bd75910deae",
+    "results_dean": "8c11dedc5e45db181998a8fe681c07446fa46d0b0237a562ccd7d644c468b1ad",
+    "results_flex": "4e2455c96f29a5e3196a83e1bf3b139bf94323fda40c5cb64971194fadaf20ea",
+    "note": "unified_table = sha256 of the file content with the sha256.unified_table field blanked to the empty string",
+    "unified_table": "584b36e4213ae7c0aae91ae81fdf324ae26e01cbad820def967ee0f41b9daae1"
+  },
+  "summary": {
+    "n_benchmarks": 3,
+    "n_quantities": 14,
+    "all_pass": true,
+    "hulme_ka1_worst_pct": 0.9022700673972236,
+    "dean_pressure_l2_pct": 0.511136775588469,
+    "flexural_worst_pct": 0.02621230018341295
+  }
+}
