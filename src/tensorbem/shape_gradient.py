@@ -68,17 +68,15 @@ Status (2026-11-12)
   ``vertex_operator_derivative`` (``dS/dv``, ``dD/dv``) against central
   differences to ~1e-8, see ``docs/shape_gradient_anchor/report.md`` and
   ``tests/test_shape_gradient.py``.
-* PARTIAL: ``potential_sensitivity_directional`` reproduces central differences
-  with the right magnitude on both test meshes but its **sign convention is not
-  stable** (icosphere(0): cosine +1; icosphere(1): cosine -1, relative error
-  2.0 -- a pure global sign).  It is exported for reuse of the derivative terms
-  only; the test carries an ``xfail`` with the measured numbers.
-* **NOT VERIFIED: ``added_mass_gradient``.**  Its functional gradient does not
-  reproduce central differences (direction cosine -0.22, and along uniform
-  scaling it returns ``A`` where the exact identity is ``3 A``).  The residual
-  is localised to the weight-sensitivity term ``d(rho A n_d)``: the
-  operator-level derivatives and the potential sensitivity are both clean, so a
-  consumer must not treat the assembled functional gradient as REAL yet.
+* VERIFIED (m30482): ``potential_sensitivity_directional`` and
+  ``added_mass_gradient``.  Both carried a **global sign error** in the
+  ``dr - dM phi`` assembly (``dr = -dS m - S dm`` and ``dM = -dD`` were
+  substituted with the wrong signs).  After the correction the directional
+  sensitivity reproduces central differences to ~1e-10 (cosine +1) and the
+  assembled functional gradient satisfies the uniform-scaling identity
+  ``dA = 3 A`` to < 1e-10 and matches per-vertex central differences with
+  relative error ~4e-10 (see ``docs/shape_gradient_anchor/report.md`` and
+  ``tests/test_shape_gradient.py``).
 
 Honest limits
 -------------
@@ -517,8 +515,10 @@ def added_mass_gradient(
             dM[panel] = d_normal[local][mode, :]
         d_double_phi = np.einsum("ija,j->ia", d_double, potentials)
         term_weights = dW.T @ potentials
-        term_rhs = adjoint @ (d_single_dm + single @ dM)
-        term_system = -(adjoint @ d_double_phi)
+        # dA = dw.phi + lambda.(dr - dM phi) with dr = -dS m - S dm and
+        # dM = -dD, so the RHS and system terms enter with the signs below.
+        term_rhs = -adjoint @ (d_single_dm + single @ dM)
+        term_system = adjoint @ d_double_phi
         gradient[vertex] = term_weights + term_rhs + term_system
     gradient_seconds = time.perf_counter() - clock
 
@@ -651,7 +651,7 @@ def potential_sensitivity_directional(
         residual += -(
             d_single_mode_normal + single @ d_mode_normal
         ) + d_double_potential
-    return -np.linalg.solve(system, residual)
+    return np.linalg.solve(system, residual)
 
 
 
