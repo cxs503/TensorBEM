@@ -1,0 +1,42 @@
+{
+  "mission_id": 30336,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "K_edge_Pa_sqrt_m": 19851483.130141784,
+    "K_edge_MPa_sqrt_m": 19.851483130141784,
+    "K_center_counterpart_Pa_sqrt_m": 17724538.50905516,
+    "edge_centre_ratio": 1.12,
+    "F_0_25": 1.5009609375,
+    "K_finite_width_0_25_Pa_sqrt_m": 26603839.937306285,
+    "source": "Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., ASME Press, 2000; F(a/W)=1.12-0.231(a/W)+10.55(a/W)^2-21.72(a/W)^3+30.39(a/W)^4, F(0)=1.12",
+    "locator": "K_I = 1.12*sigma*sqrt(pi*a) = 1.12*100e6*sqrt(pi*0.01) = 1.985148e+07 Pa*m^0.5; F(0.25)=1.500961 -> K = 2.660384e+07 Pa*m^0.5"
+  },
+  "got": {
+    "K_edge_constant_DD_Pa_sqrt_m": 20017131.41165918,
+    "K_edge_constant_DD_MPa_sqrt_m": 20.017131411659182,
+    "method": "constant-DD graded mesh on [0,a] with half-plane image kernel 1/(x+xi)^2",
+    "n_elements": 1280,
+    "n_fit": 3,
+    "K_edge_chebyshev_Pa_sqrt_m": 17724563.321599685,
+    "K_edge_chebyshev_MPa_sqrt_m": 17.724563321599685,
+    "chebyshev_note": "Interior-only collocation (shifted-semicircle weight) is attracted to the half-ellipse; under-predicts K_I by ~10% (documented limitation)"
+  },
+  "rel_error": {
+    "K_edge_constant_DD": 0.008344378121848395,
+    "K_edge_chebyshev": 0.10714160723400358
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "K_I edge crack (a/W -> 0), constant-DD route vs Tada closed form"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-EDGE-CRACK-SIF/run.py --json benchmarks/BEM-EDGE-CRACK-SIF/results.json",
+  "artifacts": [
+    "benchmarks/BEM-EDGE-CRACK-SIF/case.json",
+    "benchmarks/BEM-EDGE-CRACK-SIF/run.py",
+    "benchmarks/BEM-EDGE-CRACK-SIF/results.json",
+    "benchmarks/BEM-EDGE-CRACK-SIF/verdict.json",
+    "src/tensorbem/crack_sif.py"
+  ],
+  "notes": "Reference verified by independent re-derivation: K = 1.12*100e6*sqrt(pi*0.01) = 1.9851483e+07 Pa*m^0.5 (spec 19851483.0, rel 6.6e-9); F(0.25) = 1.5009609375 (spec 1.500961); K(a/W=0.25) = 2.660384e+07 (spec 26603840.0, rel 2.4e-9). Primary route (constant-DD, n=1280, n_fit=3): K = 20.0171 MPa*sqrt(m), rel_error 0.834% <= 2% -> PASS. Convergence (constant-DD, n_fit=3): all levels n=40..1280 within 1% (0.66%..0.83%), stable. Secondary route (Chebyshev collocation, n_terms=8): K = 17.7246 MPa*sqrt(m), rel_error 10.7% -> FAIL for the Chebyshev route; root cause = the non-convolution image kernel 1/(x+xi)^2 admits the half-ellipse D = 4 sigma/E' sqrt(a^2-x^2) as an interior-only solution (FP_0+K2_0 = -pi at all interior collocation points), so interior-only Chebyshev collocation cannot resolve the tip behaviour that carries the 1.12 free-surface factor; the constant-DD (with tip-resolved elements) captures it. This is ecosystem friction: the 'Chebyshev 1-term exact' design from the centre-crack case does not transfer to the edge-crack geometry. Compute: local, ~15 s wall, far below the 10 min cluster threshold."
+}

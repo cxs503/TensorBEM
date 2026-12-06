@@ -1,0 +1,25 @@
+{
+  "title": "Benchmark R1: Single-edge crack Mode-I SIF (BEM-EDGE-CRACK-SIF)",
+  "summary": "Independent verification of the single-edge crack Mode-I SIF benchmark using the displacement-discontinuity BEM. The primary route (constant-DD) achieves 0.83% relative error against the Tada closed form, well within the 2% tolerance. The secondary route (Chebyshev collocation) under-predicts by ~10% due to a known limitation with the non-convolution image kernel.",
+  "scenario_key": "BEM-EDGE-CRACK-SIF",
+  "mission_id": 30406,
+  "tags": ["benchmark", "BEM", "fracture-mechanics", "SIF", "independent-verification"],
+  "markdown": "# Benchmark R1: Single-edge crack Mode-I SIF (BEM-EDGE-CRACK-SIF)\n\n## 1. 案例介绍\n\n**物理背景**：无限大平板（a/W -> 0）中的单边缘裂纹（Single-edge crack），平面应变条件，远场均匀拉伸载荷。\n\n**几何与参数**：\n- 裂纹长度 $a = 0.01$ m\n- 远场应力 $\sigma = 100$ MPa\n- 弹性模量 $E = 200$ GPa\n- 泊松比 $\nu = 0.3$\n\n**参考值**：Tada, Paris & Irwin (2000) 解析解：\n$$K_I = 1.12 \\cdot \\sigma \\cdot \\sqrt{\\pi a} = 19.8515 \\text{ MPa}\\sqrt{\\text{m}}$$\n\n## 2. 方法与实现\n\n**数值方法**：位移不连续边界元法（Displacement-Discontinuity BEM）。\n\n**主要路线（constant-DD）**：\n- 在 $[0, a]$ 上使用余弦分级网格（cosine-graded mesh），尖端 $x=a$ 处网格加密。\n- 使用半平面镜像核 $1/(x+\\xi)^2$ 模拟自由表面。\n- SIF 通过尖端附近 $n_{fit}=3$ 个单元的 $D/\\sqrt{r}$ 拟合提取。\n\n**次要路线（Chebyshev collocation）**：\n- 使用移位半圆权重的 Chebyshev 多项式展开。\n- **局限性**：非卷积镜像核导致内部配点法被吸引到半椭圆解 $D = 4\\sigma/E' \\sqrt{a^2-x^2}$，该解在内部满足 BIE 但在尖端不满足，导致 SIF 低估约 10%。\n\n## 3. 计算结果\n\n| 方法 | 单元数 | $K_I$ (MPa$\\sqrt{\\text{m}}$) | 相对误差 |\n|------|--------|-----------------------------|----------|\n| 参考值 (Tada) | - | 19.8515 | - |\n| constant-DD | 1280 | 20.0171 | 0.83% |\n| Chebyshev | 8 | 17.7246 | 10.71% |\n\n**收敛性**：constant-DD 方法在 $n=40$ 到 $1280$ 的收敛研究中，相对误差在 0.66% 到 0.83% 之间波动，条件数随网格加密增加（1425 -> 1.45e6），但解保持稳定。\n\n## 4. 结果图\n\n### 4.1 COD 剖面\n![COD Profile](benchmarks/BEM-EDGE-CRACK-SIF/figures/cod_profile.png)\n\n### 4.2 收敛性\n![Convergence](benchmarks/BEM-EDGE-CRACK-SIF/figures/convergence.png)\n\n### 4.3 SIF 比较\n![SIF Comparison](benchmarks/BEM-EDGE-CRACK-SIF/figures/sif_comparison.png)\n\n## 5. 注意点\n\n- **Chebyshev 方法的局限性**：对于边缘裂纹，Chebyshev 配点法由于镜像核的非卷积特性，无法准确捕捉尖端行为。这是已知的数值局限性，已在代码中记录。\n- **constant-DD 方法的稳定性**：尽管条件数随网格加密显著增加，但 SIF 提取结果保持稳定，误差在 1% 以内。\n\n## 6. 误差判定\n\n- **主要路线（constant-DD）**：相对误差 0.83% < 2% 容差 -> **PASS**。\n- **次要路线（Chebyshev）**：相对误差 10.71% > 2% 容差 -> **FAIL**（已知局限性，非主要验证目标）。\n\n**结论**：独立复核确认上轮报告（m30336）的 PASS 判定正确。constant-DD 方法在 1280 单元下达到 0.83% 的相对误差，满足 2% 的容差要求。",
+  "figures": [
+    {
+      "name": "cod_profile",
+      "caption": "Crack-opening displacement profile",
+      "png_base64": "PLACEHOLDER_COD"
+    },
+    {
+      "name": "convergence",
+      "caption": "SIF convergence study",
+      "png_base64": "PLACEHOLDER_CONV"
+    },
+    {
+      "name": "sif_comparison",
+      "caption": "SIF comparison between methods",
+      "png_base64": "PLACEHOLDER_COMP"
+    }
+  ]
+}

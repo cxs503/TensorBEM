@@ -160,3 +160,126 @@ class TestEdgeCases:
         )
         expected_e_prime = 2.0e11 / (1 - 0.3 ** 2)
         assert result.e_prime == pytest.approx(expected_e_prime, rel=1e-12)
+
+
+# ===========================================================================
+# Edge-crack Mode-I SIF (BEM-EDGE-CRACK-SIF)
+# ===========================================================================
+
+from tensorbem.crack_sif import (
+    analytical_edge_sif,
+    edge_convergence_study,
+    solve_edge_crack_sif,
+    tada_geometry_factor,
+)
+
+
+class TestEdgeCrackReference:
+    """Verify the Tada closed-form reference for the single-edge crack."""
+
+    def test_edge_sif_formula(self):
+        """K_I = 1.12 * sigma * sqrt(pi * a) for a/W -> 0."""
+        sigma = 100.0e6
+        a = 0.01
+        expected = 1.12 * sigma * math.sqrt(math.pi * a)
+        assert analytical_edge_sif(sigma, a) == pytest.approx(expected, rel=1e-12)
+        # spec value
+        assert analytical_edge_sif(sigma, a) == pytest.approx(19851483.0, rel=1e-7)
+
+    def test_edge_centre_ratio(self):
+        """Edge/centre SIF ratio = 1.12."""
+        sigma = 100.0e6
+        a = 0.01
+        edge = analytical_edge_sif(sigma, a)
+        centre = sigma * math.sqrt(math.pi * a)
+        assert edge / centre == pytest.approx(1.12, rel=1e-12)
+
+    def test_tada_geometry_factor(self):
+        """F(0) = 1.12, F(0.25) = 1.500961."""
+        assert tada_geometry_factor(0.0) == pytest.approx(1.12, rel=1e-12)
+        assert tada_geometry_factor(0.25) == pytest.approx(1.500961, rel=1e-6)
+
+
+class TestEdgeConstantDD:
+    """Constant-DD edge-crack solver (primary, working route)."""
+
+    def test_sif_within_tolerance(self):
+        """K_I should be within 2% of the Tada reference at n=1280."""
+        result = solve_edge_crack_sif(
+            sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+            n_elements=1280, method="constant", n_fit=3,
+        )
+        assert result.error_pct < 2.0
+
+    def test_sif_within_tolerance_coarse(self):
+        """K_I should be within 2% even at n=640 (n_fit=3)."""
+        result = solve_edge_crack_sif(
+            sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+            n_elements=640, method="constant", n_fit=3,
+        )
+        assert result.error_pct < 2.0
+
+    def test_residual_small(self):
+        """The linear system should be solved to small residual."""
+        result = solve_edge_crack_sif(
+            sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+            n_elements=640, method="constant", n_fit=3,
+        )
+        # residual is in Pa; relative to the 100 MPa RHS it is ~1e-9
+        assert result.residual_l2 < 1.0
+        assert result.residual_l2 / result.remote_stress < 1e-8
+
+    def test_dd_positive(self):
+        """The DD should be positive (crack opens under tension)."""
+        result = solve_edge_crack_sif(
+            sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+            n_elements=640, method="constant", n_fit=3,
+        )
+        assert np.all(result.element_dd > 0)
+
+    def test_dd_zero_at_tip(self):
+        """The DD should vanish at the crack tip (x = a)."""
+        result = solve_edge_crack_sif(
+            sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+            n_elements=640, method="constant", n_fit=3,
+        )
+        # last element centre is near the tip
+        assert result.element_dd[0] > result.element_dd[-1]
+        # last element (near tip) is small relative to the mouth opening
+        assert result.element_dd[-1] < 0.1 * result.element_dd[0]
+
+
+class TestEdgeChebyshev:
+    """Chebyshev collocation edge-crack (secondary, documented limitation)."""
+
+    def test_chebyshev_runs(self):
+        """The Chebyshev route should run and return a finite SIF."""
+        result = solve_edge_crack_sif(
+            sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+            n_elements=8, method="chebyshev", n_terms=8,
+        )
+        assert math.isfinite(result.sif_got)
+        assert result.sif_got > 0
+
+    def test_chebyshev_limitation_documented(self):
+        """The Chebyshev route under-predicts (documented ~10% limitation)."""
+        result = solve_edge_crack_sif(
+            sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+            n_elements=8, method="chebyshev", n_terms=8,
+        )
+        # it should be within 5-20% (the documented limitation band)
+        assert 5.0 < result.error_pct < 20.0
+
+
+class TestEdgeConvergence:
+    """Convergence of the constant-DD edge-crack solver."""
+
+    def test_convergence_stable(self):
+        """All levels should be within 2% (n_fit=3)."""
+        results = edge_convergence_study(
+            sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+            n_list=[40, 80, 160, 320, 640], method="constant", n_fit=3,
+        )
+        for r in results:
+            assert r.error_pct < 2.0
+            assert r.sif_got > 0
