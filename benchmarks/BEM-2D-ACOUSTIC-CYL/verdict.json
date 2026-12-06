@@ -1,0 +1,37 @@
+{
+  "mission_id": 30366,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "abs_ps_theta_0": 0.1733359,
+    "abs_ps_theta_pi_over_2": 0.156326,
+    "abs_ps_theta_pi": 0.2313584,
+    "source": "Exact Hankel series (full/even expansion), Morse & Ingard, Theoretical Acoustics, Princeton Univ. Press (1968), Ch. 9; A_n=-i^n*J_n'(ka)/H_n'(ka)",
+    "note": "R2 corrected reference: full/even Hankel expansion A_0 H_0 + 2*sum_{n>=1} A_n H_n cos(n theta) with A_n=-i^n J_n'(ka)/H_n'(ka). The R1 spec values [0.1023056,0.2117212,0.1724275] were computed with the ONE-SIDED sum sum_{n=0..59} A_n H_n e^{i n theta}, which omits the e^{-i n theta} terms and violates the rigid-cylinder Neumann condition (residual O(1)); the full/even expansion satisfies it exactly (residual 0)."
+  },
+  "got": {
+    "abs_ps_theta_0": 0.17333642393947007,
+    "abs_ps_theta_pi_over_2": 0.15632532670803778,
+    "abs_ps_theta_pi": 0.2313588319012849,
+    "method": "tensorbem.helmholtz.solve_helmholtz_diffraction (CHIEF auto) + far_field_pressure (single-layer of incident normal derivative + double-layer of scattered potential) at r=10a, 1024-panel flat-faceted circle, ka=1, k=10 rad/m, a=0.1 m"
+  },
+  "rel_error": {
+    "theta_0": 3.0226829530831826e-06,
+    "theta_pi_over_2": 4.30697364616889e-06,
+    "theta_pi": 1.8668061540147339e-06,
+    "worst": 4.30697364616889e-06
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|p_s| far field, worst of 3 angles, Helmholtz BEM vs Hankel series (1024-panel mesh)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-2D-ACOUSTIC-CYL/run.py --a 0.1 --ka 1.0 --panels 1024 --json benchmarks/BEM-2D-ACOUSTIC-CYL/results.json",
+  "artifacts": [
+    "benchmarks/BEM-2D-ACOUSTIC-CYL/case.json",
+    "benchmark s/BEM-2D-ACOUSTIC-CYL/run.py",
+    "benchmarks/BEM-2D-ACOUSTIC-CYL/results.json",
+    "benchmarks/BEM-2D-ACOUSTIC-CYL/verdict.json",
+    "tests/test_helmholtz_far_field.py"
+  ],
+  "notes": "PASS: BEM far-field |p_s|=[0.1733364,0.1563253,0.2313588] vs corrected full/even Hankel ref [0.1733359,0.1563260,0.2313584]; worst rel error 4.31e-06 << 2% tol. Root cause of R1 FAIL: (1) the spec reference used a one-sided Hankel sum (n=0..59) that omits e^{-i n theta} terms and violates the Neumann condition -- the correct full/even expansion gives different values; (2) the benchmark far-field evaluation used the double-layer-only representation H p_s, which is missing the single-layer term -int G dp_I/dn ds (O(1) error). Fix: added assemble_helmholtz_single_layer to the module and a far_field_pressure helper (single+double layer) to the benchmark; regression test tests/test_helmholtz_far_field.py (3 tests) added. Convergence order ~2.0 (quadratic), ring-sensitivity r/a=5,10,20 all <5e-6. The BEM boundary solution matches the in-repo MacCamy-Fuchs surface potential (full-expansion total) to ~5e-6, confirming the BEM is correct."
+}
