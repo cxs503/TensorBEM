@@ -1,0 +1,85 @@
+{
+  "case": "BEM-SPHERE-SHELL-ELEC",
+  "params": {
+    "a_m": 1.0,
+    "b_m": 2.0,
+    "V0_V": 1.0,
+    "eps_F_m": 8.8541878128e-12,
+    "quadrature_order": 8
+  },
+  "levels": [
+    {
+      "subdivision": 3,
+      "panels_per_surface": {
+        "inner": 1280,
+        "outer": 1280
+      },
+      "total_panels": 2560,
+      "a_m": 1.0,
+      "b_m": 2.0,
+      "V0_V": 1.0,
+      "r_mid_m": 1.5,
+      "quadrature_order": 8,
+      "panel_geometry": "spherical",
+      "assemble_time_s": 17.109315633773804,
+      "sigma_a_mean": 2.000001170475582,
+      "sigma_a_min": 1.9999970426297242,
+      "sigma_a_max": 2.0000067548514706,
+      "sigma_b_mean": -0.500000385004743,
+      "condition_number": 479.860189135256,
+      "got": {
+        "V_mid_V": 0.333333334506718,
+        "C_F": 2.225301343129618e-10,
+        "E_r_a_V_m": 2.000001170475582
+      },
+      "ref": {
+        "V_mid_V": 0.33333333333333326,
+        "C_F": 2.225300110895741e-10,
+        "E_r_a_V_m": 2.0
+      },
+      "rel_error": {
+        "V_mid": 3.5201541681573198e-09,
+        "C": 5.537382894777712e-07,
+        "E_r_a": 5.852377908954765e-07
+      },
+      "rel_error_percent": {
+        "V_mid": 3.52015416815732e-07,
+        "C": 5.537382894777712e-05,
+        "E_r_a": 5.8523779089547645e-05
+      }
+    }
+  ],
+  "observed_order_V_mid": [],
+  "finest": {
+    "subdivision": 3,
+    "panels_per_surface": {
+      "inner": 1280,
+      "outer": 1280
+    },
+    "got": {
+      "V_mid_V": 0.333333334506718,
+      "C_F": 2.225301343129618e-10,
+      "E_r_a_V_m": 2.000001170475582
+    },
+    "ref": {
+      "V_mid_V": 0.33333333333333326,
+      "C_F": 2.225300110895741e-10,
+      "E_r_a_V_m": 2.0
+    },
+    "rel_error": {
+      "V_mid": 3.5201541681573198e-09,
+      "C": 5.537382894777712e-07,
+      "E_r_a": 5.852377908954765e-07
+    },
+    "rel_error_percent": {
+      "V_mid": 3.52015416815732e-07,
+      "C": 5.537382894777712e-05,
+      "E_r_a": 5.8523779089547645e-05
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "passed": true
+  },
+  "verdict": "PASS"
+}

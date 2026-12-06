@@ -21,7 +21,7 @@
       "r_mid_m": 1.5,
       "quadrature_order": 8,
       "panel_geometry": "spherical",
-      "assemble_time_s": 16.794481992721558,
+      "assemble_time_s": 16.609367609024048,
       "sigma_a_mean": 2.000001170475582,
       "sigma_a_min": 1.9999970426297242,
       "sigma_a_max": 2.0000067548514706,
