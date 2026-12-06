@@ -1,0 +1,107 @@
+{
+  "case": "BEM-EDGE-CRACK-SIF",
+  "description": "Single-edge crack Mode-I SIF, infinite plate (a/W -> 0), plane strain, displacement-discontinuity BEM",
+  "reference": "Tada, Paris & Irwin (2000), F(a/W)=1.12-0.231(a/W)+10.55(a/W)^2-21.72(a/W)^3+30.39(a/W)^4, F(0)=1.12",
+  "parameters": {
+    "sigma_Pa": 100000000.0,
+    "sigma_MPa": 100.0,
+    "a_m": 0.01,
+    "a_mm": 10.0,
+    "E_Pa": 200000000000.0,
+    "E_GPa": 200.0,
+    "nu": 0.3,
+    "e_prime_Pa": 219780219780.2198,
+    "plane": "plane strain"
+  },
+  "reference_check": {
+    "K_edge_ref_Pa_sqrt_m": 19851483.130141784,
+    "K_center_counterpart_Pa_sqrt_m": 17724538.50905516,
+    "edge_centre_ratio": 1.1200000000000003,
+    "F_0_25": 1.5009609375000001,
+    "K_finite_width_0_25_Pa_sqrt_m": 26603839.937306285,
+    "spec_K_edge_19851483": 19851483.0,
+    "spec_K_fw_26603840": 26603840.0,
+    "K_edge_spec_rel": 6.555771349963032e-09,
+    "K_fw_spec_rel": 2.356566386488568e-09
+  },
+  "primary_solve": {
+    "method": "constant-DD",
+    "n_elements": 1280,
+    "n_fit": 3,
+    "K_ref_Pa_sqrt_m": 19851483.130141784,
+    "K_ref_MPa_sqrt_m": 19.851483130141784,
+    "K_got_Pa_sqrt_m": 20017131.41165918,
+    "K_got_MPa_sqrt_m": 20.017131411659182,
+    "rel_error": 0.008344378121848395,
+    "error_pct": 0.8344378121848396,
+    "condition_number": 1445374.7501034064,
+    "residual_l2": 0.08576518945143305,
+    "tip_dd_amplitude": 1.8203393878769005e-05
+  },
+  "secondary_solve": {
+    "method": "Chebyshev collocation (shifted-semicircle weight)",
+    "n_terms": 8,
+    "K_ref_Pa_sqrt_m": 19851483.130141784,
+    "K_got_Pa_sqrt_m": 17724563.321599685,
+    "K_got_MPa_sqrt_m": 17.724563321599685,
+    "rel_error": 0.10714160723400358,
+    "error_pct": 10.714160723400358,
+    "note": "Interior-only collocation is attracted to the half-ellipse D = 4 sigma/E' sqrt(a^2-x^2) (satisfies the BIE in the interior but not at the tip); under-predicts K_I by ~10%. Documented limitation, not the primary route."
+  },
+  "convergence_study": [
+    {
+      "n_elements": 40,
+      "K_got_MPa_sqrt_m": 19.72066358590986,
+      "rel_error": 0.006589912873224556,
+      "error_pct": 0.6589912873224556,
+      "condition_number": 1425.2489275776659
+    },
+    {
+      "n_elements": 80,
+      "K_got_MPa_sqrt_m": 19.87363783852886,
+      "rel_error": 0.0011160228302256135,
+      "error_pct": 0.11160228302256134,
+      "condition_number": 5672.402544027511
+    },
+    {
+      "n_elements": 160,
+      "K_got_MPa_sqrt_m": 19.950214989889858,
+      "rel_error": 0.004973525610192923,
+      "error_pct": 0.49735256101929226,
+      "condition_number": 22633.065422300486
+    },
+    {
+      "n_elements": 320,
+      "K_got_MPa_sqrt_m": 19.9884736394534,
+      "rel_error": 0.00690076949986749,
+      "error_pct": 0.690076949986749,
+      "condition_number": 90419.86567125714
+    },
+    {
+      "n_elements": 640,
+      "K_got_MPa_sqrt_m": 20.007583819274846,
+      "rel_error": 0.007863427035133977,
+      "error_pct": 0.7863427035133976,
+      "condition_number": 361455.4595022948
+    },
+    {
+      "n_elements": 1280,
+      "K_got_MPa_sqrt_m": 20.017131411659182,
+      "rel_error": 0.008344378121848395,
+      "error_pct": 0.8344378121848396,
+      "condition_number": 1445374.7501034064
+    }
+  ],
+  "finite_width_check": {
+    "a_over_W": 0.25,
+    "F_0_25": 1.5009609375000001,
+    "K_ref_Pa_sqrt_m": 26603839.937306285,
+    "note": "Reference-only check of the Tada polynomial (F(0.25)=1.500961); a full finite-width BEM is out of scope for this round."
+  },
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "2.4.6",
+    "host": "ec6ae0b42a0c",
+    "wall_s": 27.99
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "mission_id": 30406,
+  "verdict": "PASS",
+  "rerun_got": {
+    "K_edge_constant_DD_Pa_sqrt_m": 20017131.41165918,
+    "K_edge_constant_DD_MPa_sqrt_m": 20.017131411659182,
+    "method": "constant-DD graded mesh on [0,a] with half-plane image kernel 1/(x+xi)^2",
+    "n_elements": 1280,
+    "n_fit": 3
+  },
+  "rel_error": {
+    "K_edge_constant_DD": 0.008344378121848395
+  },
+  "ref_check": "Reference K_I = 1.12 * 100e6 * sqrt(pi * 0.01) = 19851483.13 Pa*m^0.5. Spec value 19851483.0, rel error 6.6e-9. Independent verification via Tada polynomial F(0)=1.12 confirms spec.",
+  "tamper_check": "git diff main...HEAD shows no modification of reference values or tolerances in verdict.json or results.json. Results are dynamically computed by run.py.",
+  "evidence": [
+    "benchmarks/BEM-EDGE-CRACK-SIF/results.json",
+    "benchmarks/BEM-EDGE-CRACK-SIF/verdict.json",
+    "benchmarks/BEM-EDGE-CRACK-SIF/figures/convergence.png",
+    "benchmarks/BEM-EDGE-CRACK-SIF/figures/sif_comparison.png",
+    "benchmarks/BEM-EDGE-CRACK-SIF/figures/cod_profile.png"
+  ]
+}

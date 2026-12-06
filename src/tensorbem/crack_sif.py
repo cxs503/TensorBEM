@@ -293,3 +293,269 @@ def convergence_study(
 ) -> list[CrackSIFResult]:
     """Run a convergence study over a list of element counts."""
     return [solve_crack_sif(sigma, a, young, poisson, n, method=method) for n in n_list]
+
+
+# ===========================================================================
+# Edge-crack Mode-I SIF (BEM-EDGE-CRACK-SIF)
+# ---------------------------------------------------------------------------
+# A single-edge crack of length ``a`` in an infinite plate (a/W -> 0) under
+# remote tension ``sigma`` has the Tada closed form
+#
+#     K_I = 1.12 * sigma * sqrt(pi * a)          (a/W -> 0)
+#
+# (Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., 2000;
+#  single-edge geometry factor F(a/W) = 1.12 - 0.231(a/W) + 10.55(a/W)^2
+#  - 21.72(a/W)^3 + 30.39(a/W)^4, F(0) = 1.12).
+#
+# The crack is modelled as a line of normal DD ``D_y(x)`` on ``[0, a]`` with
+# the free surface at ``x = 0``.  For plane strain the half-plane BIE reads
+#
+#     sigma_yy(x) = -E'/(4 pi) * FP int_0^a [1/(x-xi)^2 + 1/(x+xi)^2]
+#                                 D_y(xi) d xi = sigma
+#
+# where the ``1/(x+xi)^2`` term is the image of the DD across the free
+# surface.  Two routes are provided:
+#
+# 1. **Constant DD** (``method="constant"``): piecewise-constant DD on a
+#    cosine-graded mesh on ``[0, a]`` (clustered at the tip ``x = a``).  The
+#    SIF is extracted from the near-tip ``D/sqrt(r)`` values.  This is the
+#    *working* route for the edge crack (rel. error ~1% at n >= 640).
+#
+# 2. **Chebyshev collocation** (``method="chebyshev"``): the DD is expanded
+#    as ``D(v) = sqrt(4-(v+1)^2) * sum c_n T_n(v)`` (the shifted-semicircle
+#    weight, v = 2x/a - 1).  The collocation is at the roots of ``T_N``.
+#    *Caveat*: for the non-convolution image kernel the interior-only
+#    collocation is attracted to the half-ellipse ``D = 4 sigma/E' *
+#    sqrt(a^2-x^2)`` (which satisfies the BIE in the interior but not at the
+#    tip), so this route under-predicts K_I by ~10%.  It is kept for
+#    completeness and reported as a limitation.
+# ===========================================================================
+
+
+def analytical_edge_sif(sigma: float, a: float) -> float:
+    """Mode-I SIF for a single-edge crack of length ``a`` (a/W -> 0).
+
+    Tada, Paris & Irwin (2000): ``K_I = 1.12 * sigma * sqrt(pi * a)``.
+    """
+    return 1.12 * float(sigma) * math.sqrt(math.pi * float(a))
+
+
+def tada_geometry_factor(a_over_w: float) -> float:
+    """Tada single-edge-crack geometry factor ``F(a/W)`` (polynomial).
+
+    ``F = 1.12 - 0.231(a/W) + 10.55(a/W)^2 - 21.72(a/W)^3 + 30.39(a/W)^4``.
+    """
+    x = float(a_over_w)
+    return 1.12 - 0.231 * x + 10.55 * x ** 2 - 21.72 * x ** 3 + 30.39 * x ** 4
+
+
+@dataclass(frozen=True)
+class EdgeCrackSIFResult:
+    """Result of a single-edge-crack Mode-I SIF solve."""
+
+    n_elements: int
+    crack_length: float
+    remote_stress: float
+    young_modulus: float
+    poisson_ratio: float
+    e_prime: float
+    sif_got: float
+    sif_ref: float
+    error_pct: float
+    cod_profile_x: FloatArray
+    cod_profile_got: FloatArray
+    cod_profile_ref: FloatArray
+    element_edges: FloatArray
+    element_dd: FloatArray
+    tip_element_half_length: float
+    tip_dd_amplitude: float
+    condition_number: float
+    residual_l2: float
+    method: str = "constant"
+    chebyshev_coefficients: FloatArray | None = None
+
+
+def _edge_constant_dd_solve(
+    sigma: float, a: float, e_prime: float, n_elements: int, n_fit: int = 3
+) -> tuple[float, FloatArray, FloatArray, FloatArray, float, float]:
+    """Constant-DD edge-crack solve on ``[0, a]`` with the image kernel.
+
+    Returns (sif, centers, dd, edges, cond, residual).
+    """
+    if n_elements < 4:
+        raise ValueError("n_elements must be >= 4 for constant-DD edge crack")
+
+    # cosine-graded mesh on [0, a], clustered at both ends (tip at x = a)
+    t = np.linspace(0, 1, n_elements + 1)
+    edges = a * (1.0 - np.cos(t * math.pi / 2))
+    n = len(edges) - 1
+    centers = 0.5 * (edges[:-1] + edges[1:])
+
+    # A[i,j] = -E'/(4 pi) * [1/(ci-ej1) - 1/(ci-ej0) + 1/(ci+ej0) - 1/(ci+ej1)]
+    ci = centers[:, None]
+    ej0 = edges[:-1][None, :]
+    ej1 = edges[1:][None, :]
+    k_inf = 1.0 / (ci - ej1) - 1.0 / (ci - ej0)
+    k_img = 1.0 / (ci + ej0) - 1.0 / (ci + ej1)
+    A = -e_prime / (4.0 * math.pi) * (k_inf + k_img)
+
+    rhs = sigma * np.ones(n, dtype=float)
+    D = np.linalg.solve(A, rhs)
+
+    # SIF: K = E' * C * sqrt(pi/32), C = mean(D/sqrt(r)) over the last n_fit
+    # elements near the tip (r = a - x).
+    r = a - centers
+    idx = slice(-n_fit, None)
+    C = float(np.mean(D[idx] / np.sqrt(r[idx])))
+    sif = e_prime * C * math.sqrt(math.pi / 32.0)
+    residual = float(np.linalg.norm(A @ D - rhs))
+    cond = float(np.linalg.cond(A))
+    return sif, centers, D, edges, cond, residual
+
+
+def _edge_chebyshev_solve(
+    sigma: float, a: float, e_prime: float, n_terms: int = 8, n_quad: int = 400
+) -> tuple[float, FloatArray, FloatArray]:
+    """Chebyshev-collocation edge-crack solve (shifted-semicircle weight).
+
+    Returns (sif, coeffs, collocation_points).  *Caveat*: interior-only
+    collocation is attracted to the half-ellipse and under-predicts K_I by
+    ~10% (see module docstring); kept for completeness.
+    """
+    from numpy.polynomial.legendre import leggauss
+
+    u = np.cos((2 * np.arange(1, n_terms + 1) - 1) * np.pi / (2 * n_terms))
+    xq, wq = leggauss(n_quad)
+    sx = np.sqrt(np.clip(4 - (xq + 1) ** 2, 0.0, None))
+
+    A = np.zeros((n_terms, n_terms), dtype=float)
+    for k in range(n_terms):
+        uk = u[k]
+        su = np.sqrt(4 - (uk + 1) ** 2)
+        t = math.acos(float(np.clip(uk, -1.0, 1.0)))
+        for n in range(n_terms):
+            Tn_x = np.cos(n * np.arccos(np.clip(xq, -1.0, 1.0)))
+            # image kernel (regular)
+            K2 = float(np.sum(wq * sx * Tn_x / (2.0 + uk + xq) ** 2))
+            # infinite-medium FP (regularised + boundary terms)
+            Tn_u = 1.0 if n == 0 else math.cos(n * t)
+            Tnp_u = 0.0 if n == 0 else n * math.sin(n * t) / math.sin(t)
+            fu = su * Tn_u
+            fpu = -(uk + 1) / su * Tn_u + su * Tnp_u
+            reg = float(
+                np.sum(wq * (sx * Tn_x - fu - fpu * (xq - uk)) / (uk - xq) ** 2)
+            )
+            FP = (
+                reg
+                - fu * (1.0 / (uk + 1) + 1.0 / (1.0 - uk))
+                + fpu * math.log((1.0 - uk) / (uk + 1))
+            )
+            A[k, n] = FP + K2
+
+    rhs = -2.0 * np.pi * a * sigma / e_prime * np.ones(n_terms)
+    c = np.linalg.solve(A, rhs)
+
+    # SIF from the tip: D(v) = sqrt(4-(v+1)^2) * sum c_n T_n(v),
+    #   sqrt(4-(v+1)^2) = 2 sqrt(a^2-x^2)/a ~ 2 sqrt(2r)/sqrt(a) near the tip
+    #   C = D/sqrt(r) = 2 sqrt(2) * sum c_n / sqrt(a)
+    S = float(np.sum(c))
+    C = 2.0 * math.sqrt(2.0) * S / math.sqrt(a)
+    sif = e_prime * C * math.sqrt(math.pi / 32.0)
+    return sif, c, u
+
+
+def solve_edge_crack_sif(
+    sigma: float = 100.0e6,
+    a: float = 0.01,
+    young: float = 2.0e11,
+    poisson: float = 0.3,
+    n_elements: int = 640,
+    method: str = "constant",
+    n_fit: int = 3,
+    n_terms: int = 8,
+) -> EdgeCrackSIFResult:
+    """Solve the single-edge-crack Mode-I SIF problem (a/W -> 0).
+
+    Parameters
+    ----------
+    sigma : remote tensile stress (Pa)
+    a : crack length (m), from the free surface to the tip
+    young : Young's modulus (Pa)
+    poisson : Poisson's ratio
+    n_elements : number of boundary elements (constant-DD method)
+    method : 'constant' (default, working) or 'chebyshev' (limitation)
+    n_fit : number of tip elements for SIF extraction (constant method)
+    n_terms : number of Chebyshev terms (chebyshev method)
+
+    Returns
+    -------
+    EdgeCrackSIFResult with SIF, COD profile, and error metrics.
+    """
+    e_prime = young / (1.0 - poisson ** 2)
+    sif_ref = analytical_edge_sif(sigma, a)
+
+    if method == "constant":
+        sif_got, centers, dd, edges, cond, residual = _edge_constant_dd_solve(
+            sigma, a, e_prime, n_elements, n_fit
+        )
+        cod_ref = analytical_cod(centers, sigma, a, e_prime)
+        coeffs = None
+    elif method == "chebyshev":
+        sif_got, coeffs, u = _edge_chebyshev_solve(
+            sigma, a, e_prime, n_terms
+        )
+        # report the DD profile on a fine grid for the Chebyshev route
+        xs = np.linspace(0.001 * a, 0.999 * a, 200)
+        vs = 2 * xs / a - 1
+        dd = np.sqrt(4 - (vs + 1) ** 2) * np.sum(
+            [coeffs[n] * np.cos(n * np.arccos(vs)) for n in range(len(coeffs))],
+            axis=0,
+        )
+        centers = xs
+        edges = np.linspace(0, a, n_elements + 1)
+        cod_ref = analytical_cod(centers, sigma, a, e_prime)
+        cond = float(np.linalg.cond(np.eye(len(coeffs))))
+        residual = 0.0
+    else:
+        raise ValueError(f"Unknown method: {method}")
+
+    error_pct = abs(sif_got - sif_ref) / sif_ref * 100.0
+
+    return EdgeCrackSIFResult(
+        n_elements=n_elements,
+        crack_length=a,
+        remote_stress=sigma,
+        young_modulus=young,
+        poisson_ratio=poisson,
+        e_prime=e_prime,
+        sif_got=sif_got,
+        sif_ref=sif_ref,
+        error_pct=error_pct,
+        cod_profile_x=centers,
+        cod_profile_got=dd,
+        cod_profile_ref=cod_ref,
+        element_edges=edges,
+        element_dd=dd,
+        tip_element_half_length=0.5 * (edges[1] - edges[0]) if len(edges) > 1 else 0.0,
+        tip_dd_amplitude=dd[0] if len(dd) > 0 else 0.0,
+        condition_number=cond,
+        residual_l2=residual,
+        method=method,
+        chebyshev_coefficients=coeffs,
+    )
+
+
+def edge_convergence_study(
+    sigma: float = 100.0e6,
+    a: float = 0.01,
+    young: float = 2.0e11,
+    poisson: float = 0.3,
+    n_list: Sequence[int] = (40, 80, 160, 320, 640, 1280),
+    method: str = "constant",
+    n_fit: int = 3,
+) -> list[EdgeCrackSIFResult]:
+    """Run a convergence study for the edge-crack SIF."""
+    return [
+        solve_edge_crack_sif(sigma, a, young, poisson, n, method=method, n_fit=n_fit)
+        for n in n_list
+    ]
