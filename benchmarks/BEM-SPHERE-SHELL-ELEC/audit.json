@@ -1,0 +1,62 @@
+{
+  "mission_id": 30465,
+  "round": 3,
+  "anchor": "BENCH-BEM-SPHERE-SHELL-ELEC",
+  "verdict": "PASS",
+  "reviewed": {
+    "branch": "agent/m30442",
+    "head": "18feaf1d",
+    "prior_verdict": "PASS (m30442, round 2)",
+    "note": "Independent re-review (R3). The m30442 PASS was NOT trusted on its word; every number was re-established from scratch in this worktree."
+  },
+  "rerun_got": {
+    "V_mid_V": 0.333333334506718,
+    "C_F": 2.225301343129618e-10,
+    "E_r_a_V_m": 2.000001170475582,
+    "source": "re-run of repro_cmd (config unchanged): python3 benchmarks/BEM-SPHERE-SHELL-ELEC/run.py --a 1.0 --b 2.0 --V0 1.0 --panels 2048 --json /tmp/m30465_rerun.json (18.8 s wall, local, sub=3, 1280 panels/surface, panel_geometry=spherical)",
+    "bit_for_bit_with_m30442": true
+  },
+  "ref": {
+    "V_mid_V": 0.33333333333333326,
+    "C_F": 2.225300110895741e-10,
+    "E_r_a_V_m": 2.0
+  },
+  "rel_error": {
+    "V_mid": 3.5201541681573198e-09,
+    "C": 5.537382894777712e-07,
+    "E_r_a": 5.852377908954765e-07,
+    "tolerance_rel": 0.01,
+    "all_within_tolerance": true
+  },
+  "ref_check": "PASS. Reference values independently re-derived in this worktree WITHOUT importing run.py: solved the two-point BVP V(r)=A+B/r with V(a)=V0, V(b)=0 (A=-V0*a/(b-a), B=V0*a*b/(b-a)) and computed C=eps0*E_r(a)*4*pi*a^2/V0, E_r=-dV/dr. Derived values match the spec closed forms exactly (rel 0.0) and the case.json refs are rounded forms (rel 1.0e-6 / 5.0e-8 / 0.0). Source: Griffiths, Introduction to Electrodynamics, 4th ed., Ch. 3 (spherical-coord Laplace) + Ch. 5 (spherical-capacitor capacitance) -- a standard, well-known result; corroborated by in-repo docs/m30338/BEM-SPHERE-SHELL-ELEC_REPORT.md. A fully independent 1-D Gauss-Legendre single-layer integration (exact analytic constant densities sigma_in=2.0/sigma_out=-0.5, my own quadrature, no tensorbem, no BEM solve) reproduces the closed form at gap points r in {1.05,1.25,1.5,1.75,1.95} to rel 4.0e-15..1.5e-5. Knowledge-base search engine (:8021) was offline during pre-work checks (consistent with m30442 friction note), so the independent source is the textbook + in-repo doc + first-principles re-derivation.",
+  "tamper_check": "PASS (no tampering). (1) refs: case.json has only 2 commits (m30338 creation + merge); ref values unchanged since creation. (2) tolerance: run.py rel_tol=0.01 matches the case spec; m30402's diff on run.py contains no tolerance change. (3) tests: tests/test_bem_sphere_shell_elec_regression.py was created in m30402 and asserts genuine invariants (projected points on-sphere, per-panel weight sums = exact spherical-triangle areas via independent spherical-excess formula, total area = 4*pi*R^2, closed-surface row-sum S@1=R, self-integral two-direction convergence) plus a negative control (flat panels must still show 3-15% faceting error) -- not rigged to pass; 5/5 pass in this worktree. (4) no hardcoded got-constants: grep for the m30442 got/rel digits across src/, benchmarks/, tests/ returns no match outside result/verdict JSONs; run.py refs are closed-form functions, not literals. (5) m30442's diff vs merge-base touches only benchmark artifacts (results.json, verdict.json, verify_*.py, docs, figures) -- no src/ or tests/ changes.",
+  "independent_physics_crosscheck": {
+    "bem_recovers_exact_density": {"sigma_in": {"bem_mean": 2.000001170476, "exact": 2.0, "rel": 5.852e-07, "spread": 9.712e-06}, "sigma_out": {"bem_mean": -0.500000385005, "exact": -0.5, "rel": 7.700e-07, "spread": 2.426e-06}},
+    "row_sum_invariant_S1_eq_R": {"inner_maxdev": 2.846e-07, "outer_maxdev": 5.691e-07},
+    "independent_1dGL_potential_vs_closedform_rel": {"r1.05": 9.452e-11, "r1.25": 2.720e-14, "r1.5": 3.997e-15, "r1.75": 1.313e-13, "r1.95": 1.514e-05},
+    "bem_midgap_vs_independent_rel": 3.520e-09,
+    "convergence_spherical_V_mid_rel": [1.603e-05, 1.070e-08, 6.391e-09, 3.520e-09],
+    "convergence_flat_V_mid_rel": [7.559e-01, 2.063e-01, 5.345e-02, 1.348e-02],
+    "convergence_flat_orders": [1.87, 1.95, 1.99],
+    "regression_tests": "5/5 pass (6.48 s)"
+  },
+  "evidence": [
+    "benchmarks/BEM-SPHERE-SHELL-ELEC/audit.json (this file)",
+    "/tmp/m30465_rerun.json (re-run of repro_cmd, config unchanged)",
+    "/tmp/m30465_refcheck.py + output (independent two-point-BVP reference derivation, no run.py import)",
+    "/tmp/m30465_indep.py + output (independent physics cross-check: exact density, row-sum invariant, 1-D GL quadrature)",
+    "/tmp/m30465_sweep_sph.json + /tmp/m30465_sweep_flat.json (my own convergence sweeps, bit-for-bit match m30442)",
+    "tests/test_bem_sphere_shell_elec_regression.py (5/5 pass)",
+    "git diff ab3e3650..agent/m30442 (tamper check: benchmark artifacts only)"
+  ],
+  "checks": {
+    "reason": "Independent R3 re-review of m30442 PASS: re-ran repro_cmd (bit-for-bit), re-derived refs from first principles, verified source (Griffiths + in-repo doc), tamper-checked the full chain (refs/tolerance/tests/got all clean), and independently cross-checked the BEM physics (exact density, row-sum invariant, independent quadrature, convergence, negative control). All confirm PASS.",
+    "rerun": "done",
+    "ref_independent_derivation": "done",
+    "ref_source": "done (textbook + in-repo doc; KB :8021 offline)",
+    "tamper_check": "done",
+    "independent_physics": "done",
+    "convergence": "done (spherical + flat negative control)",
+    "regression_tests": "done (5/5)"
+  }
+}
