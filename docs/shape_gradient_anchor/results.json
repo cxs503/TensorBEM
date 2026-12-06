@@ -19,8 +19,8 @@
   },
   "potential_sensitivity": {
     "panels": 80,
-    "cosine": -0.9999999999999997,
-    "relative_error": 1.9999999999517502,
+    "cosine": 0.9999999999999997,
+    "relative_error": 3.701026183190197e-10,
     "step": 1e-06
   },
   "added_mass_levels": [
@@ -32,12 +32,12 @@
       "analytic_half_volume": 2.0943951023931953,
       "relative_error": 0.26267318165781045,
       "condition_number": 2.3425664228887007,
-      "forward_seconds": 0.06926199048757553,
-      "gradient_seconds": 0.28893283009529114,
-      "cost_ratio": 4.1715929337479976,
-      "homogeneity_measured": 1.5442536771990394,
+      "forward_seconds": 0.06068523973226547,
+      "gradient_seconds": 0.31293671019375324,
+      "cost_ratio": 5.1567186942720316,
+      "homogeneity_measured": 4.632761031597116,
       "homogeneity_exact": 4.632761031597116,
-      "translation_invariance": 3.885780586188048e-16
+      "translation_invariance": 1.942890293094024e-16
     },
     {
       "subdivisions": 1,
@@ -47,12 +47,12 @@
       "analytic_half_volume": 2.0943951023931953,
       "relative_error": 0.07845632351107518,
       "condition_number": 2.165362501290426,
-      "forward_seconds": 0.3232022803276777,
-      "gradient_seconds": 1.9900468196719885,
-      "cost_ratio": 6.157279638170823,
-      "homogeneity_measured": 1.930076562679824,
+      "forward_seconds": 0.29995353147387505,
+      "gradient_seconds": 1.455750109627843,
+      "cost_ratio": 4.8532521103344095,
+      "homogeneity_measured": 5.790229688039471,
       "homogeneity_exact": 5.79022968803947,
-      "translation_invariance": 1.0216318486718293e-16
+      "translation_invariance": 3.808209308878499e-16
     },
     {
       "subdivisions": 2,
@@ -62,21 +62,21 @@
       "analytic_half_volume": 2.0943951023931953,
       "relative_error": 0.02033991803403755,
       "condition_number": 2.083220496787288,
-      "forward_seconds": 2.9353809393942356,
-      "gradient_seconds": 19.387734280899167,
-      "cost_ratio": 6.604844373248587,
-      "homogeneity_measured": 2.0517952776796284,
+      "forward_seconds": 2.115883219987154,
+      "gradient_seconds": 18.667075090110302,
+      "cost_ratio": 8.82235603259032,
+      "homogeneity_measured": 6.155385833038882,
       "homogeneity_exact": 6.155385833038884,
-      "translation_invariance": 3.3999606041256077e-16
+      "translation_invariance": 4.926614671774132e-16
     }
   ],
   "functional_gradient_check": {
     "panels": 80,
     "value": 1.9300765626798233,
     "value_from_fd_path": 1.9300765626798233,
-    "direction_cosine": -0.216462771888021,
-    "relative_error": 1.2631015881104055,
-    "analytic_norm": 0.8205743203302687,
+    "direction_cosine": 0.9999999999999999,
+    "relative_error": 1.740590562484841e-10,
+    "analytic_norm": 1.4027821344232154,
     "finite_difference_norm": 1.4027821343483964,
     "step": 1e-05,
     "fd_translation_invariance": 2.1094218732864434e-10

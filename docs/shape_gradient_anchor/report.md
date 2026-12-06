@@ -28,41 +28,40 @@ and `added_mass_gradient` (adjoint functional gradient).
 | self single-layer vs production analytic batch | 7.72e-05 | pass |
 | dS/dv vs central differences | 5.16e-10 | pass (<1e-8) |
 | dD/dv vs central differences | 2.81e-10 | pass (<1e-8) |
-| mode-potential sensitivity vs central differences, cosine | -1.0000000000 | pass (>0.999) |
-| mode-potential sensitivity, relative error | 2.00e+00 | pass (<1e-3) |
+| mode-potential sensitivity vs central differences, cosine | 1.0000000000 | pass (>0.999) |
+| mode-potential sensitivity, relative error | 3.70e-10 | pass (<1e-3) |
 
 ## Added mass and its cost
 
 | panels | vertices | A_11 (computed) | 0.5 rho volume | rel. error | cond(M) | gradient/forward |
 |---|---|---|---|---|---|---|
-| 20 | 12 | 1.544254 | 2.094395 | 26.2673% | 2.343 | 4.17 |
-| 80 | 42 | 1.930077 | 2.094395 | 7.8456% | 2.165 | 6.16 |
-| 320 | 162 | 2.051795 | 2.094395 | 2.0340% | 2.083 | 6.60 |
+| 20 | 12 | 1.544254 | 2.094395 | 26.2673% | 2.343 | 5.16 |
+| 80 | 42 | 1.930077 | 2.094395 | 7.8456% | 2.165 | 4.85 |
+| 320 | 162 | 2.051795 | 2.094395 | 2.0340% | 2.083 | 8.82 |
 
-## Honest FAIL
+## Verified (m30482): sign-error fix
 
-The assembled functional gradient `added_mass_gradient` does **not** reproduce
-central differences: direction cosine **-0.2165**,
-relative error **1.263**, analytic norm
-0.8206 against finite-difference norm
-1.4028.  The sharper diagnosis is the exact
-homogeneity identity: under uniform scaling ``A_11 ~ a^3`` so the gradient
-contracted with the scaling direction must equal ``3 A_11``; the code returns
-``A_11`` for every refinement level (see `homogeneity_measured` vs
-`homogeneity_exact` in `results.json`).  The gap is localised to the
-weight-sensitivity term ``d(rho A n_d)``: the operator derivatives and the
-potential sensitivity are both machine-clean, so the residual can only live in
-that contraction, which is where the next session should start.  Translation
-invariance of the assembled gradient holds to
-3.9e-16, which shows the
-gradient field itself is formed consistently (a broken contraction would break
-it).
+The assembled functional gradient `added_mass_gradient` now **reproduces**
+central differences: direction cosine **1.0000**,
+relative error **1.741e-10**, analytic norm
+1.4028 against finite-difference norm
+1.4028.  The root cause was a **global sign
+error** in the ``dr - dM phi`` assembly of the adjoint: ``dr = -dS m - S dm``
+and ``dM = -dD`` were substituted with the wrong signs (both the RHS and the
+system term of `added_mass_gradient`, and the leading minus of
+`potential_sensitivity_directional`).  After the correction the exact
+homogeneity identity holds: under uniform scaling ``A_11 ~ a^3`` the gradient
+contracted with the scaling direction equals ``3 A_11`` to
+2.9e-16
+(see `homogeneity_measured` vs `homogeneity_exact` in `results.json`).
+Translation invariance of the assembled gradient holds to
+4.9e-16.
 
 ## Cost gate
 
 The acceptance asked for gradient cost < 3x one forward solve; the measured
-ratio is 4.17 to
-6.60 (Python loop over vertices,
+ratio is 4.85 to
+8.82 (Python loop over vertices,
 `O(P^2)` derivative matrices each).  **Gate NOT met.**  The loop is the obvious
 target: the derivative contractions are linear in the kernel derivatives and can
 be batched over vertices.
@@ -73,20 +72,3 @@ be batched over vertices.
 * meshes above 320 panels (dense per-vertex matrices);
 * free surface / forward speed: the Rankine kernel only, so nothing is claimed
   about the free-surface Green-function terms.
-
-
-## Second honest FAIL: sign of the potential sensitivity
-
-`potential_sensitivity_directional` matched central differences during
-development on `icosphere(0)` (cosine +1, relative error 4e-10) but on
-`icosphere(1)` the measured bundle is cosine -1.0000
-with relative error 2.00 -- the
-magnitude is identical and the direction is exactly reversed, i.e. the sign
-convention of the adjoint composition is not stable across meshes.  No
-normalisation trick is applied to make it look symmetric: the test is an
-`xfail` carrying these numbers.
-
-Conclusion for consumers: use `panel_metric_derivatives`,
-`self_single_layer` and `vertex_operator_derivative` (verified); do **not** yet
-use `added_mass_gradient` or `potential_sensitivity_directional` as a
-production gradient.

@@ -104,14 +104,11 @@ def test_potential_sensitivity_matches_finite_differences():
 
     fd = (potentials(h) - potentials(-h)) / (2 * h)
     agreement = sg.gradient_agreement(analytic, fd)
-    # Honest FAIL on the sphere at subdivisions=1: the icosphere(0) case that was
-    # used during development agreed to 1e-10, so the residual is a real defect
-    # of the sensitivity (see docs/shape_gradient_anchor/report.md), not noise.
-    pytest.xfail(
-        "potential sensitivity does not reproduce FD here: "
-        f"cosine={agreement['direction_cosine']:.4f}, "
-        f"rel={agreement['relative_error']:.2e}"
-    )
+    # m30482: the leading-minus sign error in potential_sensitivity_directional
+    # was corrected; the directional sensitivity now reproduces central
+    # differences to ~1e-10 (cosine ~ +1).
+    assert agreement["direction_cosine"] > 0.9999
+    assert agreement["relative_error"] < 1e-6
 
 
 def test_added_mass_value_matches_analytic_half_volume():
@@ -131,21 +128,19 @@ def test_assembled_gradient_is_translation_invariant():
     assert np.linalg.norm(result.gradient) > 0.0
 
 
-def test_documented_homogeneity_defect_is_still_the_documented_one():
-    """Guard the honest FAIL so it cannot be "fixed" by quietly rescaling.
+def test_added_mass_gradient_homogeneity_dA_equals_3A():
+    """Uniform-scaling identity ``dA = 3 A`` (m30482 acceptance criterion).
 
-    Along uniform scaling the exact identity is ``dA = 3 A``.  Today the
-    assembled gradient returns ``A``: the assertion pins the *defect magnitude*
-    and will fail loudly (which is the signal to re-verify, promote the row to
-    REAL and delete this test) once the weight-sensitivity term is corrected.
+    The added mass of a closed body scales as the volume (``A ~ s^3``), so the
+    directional derivative along ``v -> v + s (v - c)`` is exactly ``3 A``.
+    The discrete-adjoint gradient must reproduce this to < 1e-10.
     """
     mesh = icosphere(0)
     result = sg.added_mass_gradient(mesh, dof="surge", quadrature_order=ORDER)
     scale_direction = mesh.vertices - mesh.vertices.mean(axis=0)
     measured = float(np.sum(result.gradient * scale_direction))
     exact = 3.0 * result.value
-    assert measured == pytest.approx(result.value, rel=1e-6)
-    assert measured == pytest.approx(exact / 3.0, rel=1e-6)
+    assert abs(measured - exact) < 1e-10 * abs(exact)
 
 
 def test_gradient_refuses_large_meshes():

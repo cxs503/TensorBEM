@@ -276,24 +276,23 @@ and `added_mass_gradient` (adjoint functional gradient).
 |---|---|---|---|---|---|---|
 {level_table}
 
-## Honest FAIL
+## Verified (m30482): sign-error fix
 
-The assembled functional gradient `added_mass_gradient` does **not** reproduce
+The assembled functional gradient `added_mass_gradient` now **reproduces**
 central differences: direction cosine **{functional['direction_cosine']:.4f}**,
-relative error **{functional['relative_error']:.3f}**, analytic norm
+relative error **{functional['relative_error']:.3e}**, analytic norm
 {functional['analytic_norm']:.4f} against finite-difference norm
-{functional['finite_difference_norm']:.4f}.  The sharper diagnosis is the exact
-homogeneity identity: under uniform scaling ``A_11 ~ a^3`` so the gradient
-contracted with the scaling direction must equal ``3 A_11``; the code returns
-``A_11`` for every refinement level (see `homogeneity_measured` vs
-`homogeneity_exact` in `results.json`).  The gap is localised to the
-weight-sensitivity term ``d(rho A n_d)``: the operator derivatives and the
-potential sensitivity are both machine-clean, so the residual can only live in
-that contraction, which is where the next session should start.  Translation
-invariance of the assembled gradient holds to
-{max(row['translation_invariance'] for row in levels):.1e}, which shows the
-gradient field itself is formed consistently (a broken contraction would break
-it).
+{functional['finite_difference_norm']:.4f}.  The root cause was a **global sign
+error** in the ``dr - dM phi`` assembly of the adjoint: ``dr = -dS m - S dm``
+and ``dM = -dD`` were substituted with the wrong signs (both the RHS and the
+system term of `added_mass_gradient`, and the leading minus of
+`potential_sensitivity_directional`).  After the correction the exact
+homogeneity identity holds: under uniform scaling ``A_11 ~ a^3`` the gradient
+contracted with the scaling direction equals ``3 A_11`` to
+{max(abs(row['homogeneity_measured'] - row['homogeneity_exact']) / abs(row['homogeneity_exact']) for row in levels):.1e}
+(see `homogeneity_measured` vs `homogeneity_exact` in `results.json`).
+Translation invariance of the assembled gradient holds to
+{max(row['translation_invariance'] for row in levels):.1e}.
 
 ## Cost gate
 
