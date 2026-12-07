@@ -1,7 +1,7 @@
 {
   "code": "BEM-ACOUSTIC-SPHERE-PULSATING",
   "title": "Pulsating sphere acoustic radiation: pressure field vs exact spherical harmonic expansion",
-  "physics": "Spherically symmetric pulsating sphere (a=0.1 m, c=1500 m/s, rho=1025 kg/m3) driven by a prescribed radial velocity V0*exp(-i*omega*t). The radiated pressure field p(r) = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(1-ika) (equivalently |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2))) is compared against the exact solution at r=1.0a, 2.0a, 5.0a. Tests the 3-D Helmholtz BEM solver's near-field accuracy.",
+  "physics": "Spherically symmetric pulsating sphere (a=0.1 m, c=1500 m/s, rho=1025 kg/m3) driven by a prescribed radial velocity V0*exp(-i*omega*t). The radiated pressure field p(r) = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(ika-1) (equivalently |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2))) is compared against the exact solution at r=1.0a, 2.0a, 5.0a. Tests the 3-D Helmholtz BEM solver's near-field accuracy.",
   "params": {
     "mesh": "icosphere (subdivisions=2, 320 panels) for ka<=1.0; (subdivisions=3, 1280 panels) for ka>1.0",
     "V0_ms": 1.0,
@@ -26,7 +26,7 @@
     {
       "unit": "dimensionless",
       "value": 0.0995037,
-      "source": "Exact pulsating-sphere pressure (corrected): p(r) = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(1-ika); |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2)) = (ka)*a/(r*sqrt(1+(ka)^2)). At ka=0.1, r=1.0a: 0.1/sqrt(1+0.01) = 0.0995037.",
+      "source": "Exact pulsating-sphere pressure (corrected): p(r) = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(ika-1); |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2)) = (ka)*a/(r*sqrt(1+(ka)^2)). At ka=0.1, r=1.0a: 0.1/sqrt(1+0.01) = 0.0995037.",
       "locator": "ka=0.1, r=1.0a: 0.0995037",
       "quantity": "|p|/(rho*c*V0) at ka=0.1, r=1.0a"
     },
@@ -61,6 +61,6 @@
   "reference_check": {
     "checked": true,
     "method": "Independent re-computation with tensorbem.acoustic3d.pulsating_sphere_pressure (phi = V0*a^2*exp(ik(r-a))/(r*(ika-1)), p = i*omega*rho*phi) at r=1.0a for ka=0.1,0.5,1.0,2.0: [0.0995037, 0.4472136, 0.7071068, 0.8944272], matching the closed form |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2)) = (ka)*a/(r*sqrt(1+(ka)^2)) to 1e-15.",
-    "correction": "The original spec reference formula p = rho*c*V0*a^2/r * exp(ik(r-a))/(1+ika) (and its magnitude |p|/(rho*c*V0) = a^2/(r*sqrt(1+(ka)^2))) is DIMENSIONALLY INCONSISTENT: rho*c*V0*a^2/r has units Pa*m, not Pa -- the k factor (1/m) is missing. The correct pulsating-sphere pressure is p = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(1-ika), i.e. |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2)) = (ka)*a/(r*sqrt(1+(ka)^2)). At r=1.0a the corrected values are [0.0995037, 0.4472136, 0.7071068, 0.8944272]; the original spec values [0.0995037, 0.089443, 0.070711, 0.044721] are wrong by a factor ka (1x, 5x, 10x, 20x) -- only ka=0.1 coincides because a=ka=0.1 numerically. The corrected values are used for grading (per benchmark rule: design-value error -> corrected value + provenance in verdict.notes)."
+    "correction": "The original spec reference formula p = rho*c*V0*a^2/r * exp(ik(r-a))/(1+ika) (and its magnitude |p|/(rho*c*V0) = a^2/(r*sqrt(1+(ka)^2))) is DIMENSIONALLY INCONSISTENT: rho*c*V0*a^2/r has units Pa*m, not Pa -- the k factor (1/m) is missing. The correct pulsating-sphere pressure is p = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(ika-1), i.e. |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2)) = (ka)*a/(r*sqrt(1+(ka)^2)). At r=1.0a the corrected values are [0.0995037, 0.4472136, 0.7071068, 0.8944272]; the original spec values [0.0995037, 0.089443, 0.070711, 0.044721] are wrong by a factor ka (1x, 5x, 10x, 20x) -- only ka=0.1 coincides because a=ka=0.1 numerically. The corrected values are used for grading (per benchmark rule: design-value error -> corrected value + provenance in verdict.notes)."
   }
 }
