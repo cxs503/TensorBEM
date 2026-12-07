@@ -75,11 +75,17 @@ def mie_sigma_over_pi_a2(ka: float, n_terms: int = 50) -> float:
 
 
 def mie_far_field(ka: float, cos_theta: np.ndarray, n_terms: int = 50) -> np.ndarray:
-    """Exact far-field amplitude f(d) = (1/k) sum (2n+1) i^n A_n P_n(cos theta)."""
+    """Exact far-field amplitude f(d) = (1/k) sum (2n+1) A_n P_n(cos theta).
+
+    The i^n factors of the partial-wave expansion cancel against the
+    (-i)^(n+1) in the Hankel far-field asymptotic, so the far-field
+    pattern carries NO i^n.  Verified against the BEM far-field
+    (m30680): with i^n the pattern deviates >90%, without it <1.5%.
+    """
     A = mie_coefficients(ka, n_terms)
     f = np.zeros_like(cos_theta, dtype=np.complex128)
     for n in range(len(A)):
-        f += (2 * n + 1) * (1j**n) * A[n] * lpmv(0, n, cos_theta)
+        f += (2 * n + 1) * A[n] * lpmv(0, n, cos_theta)
     return f / ka
 
 

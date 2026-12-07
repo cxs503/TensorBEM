@@ -1,0 +1,25 @@
+{
+  "mission_id": 30714,
+  "verdict": "PASS",
+  "rerun_got": {
+    "ka=0.5": 0.03818253566518265,
+    "ka=1.0": 0.31844810792801903,
+    "ka=1.5": 0.6041083924687181,
+    "ka=2.0": 0.7805033559697636
+  },
+  "rel_error": {
+    "ka=0.5": 0.01448045390814253,
+    "ka=1.0": 0.00988951076088441,
+    "ka=1.5": 0.0013763615253691312,
+    "ka=2.0": 0.0012753473822424103
+  },
+  "ref_check": "Reference values (Mie series) independently verified by my own Python implementation (scipy.special spherical Bessel functions). Confirmed m30680's correction of the spec design values: ka=0.5 0.038637->0.03874356; ka=1.0 0.3221->0.32162886; ka=1.5 0.5892->0.60494101 (spec 2.7% low); ka=2.0 0.8945->0.78150004 (spec 14.5% high). The spec's cited formula (Bowman 1969 / Johnson 1993 Table 3.1) does NOT reproduce the spec's own ka=1.5/2.0 numbers; the corrected values are the ones the formula actually gives.",
+  "tamper_check": "m30680 did NOT fake reference values. They correctly identified and corrected the spec's erroneous Mie series values. Tolerance (5%) unchanged. BEM results (got) are deterministic and reproducible (ka=0.5 diff 3.6e-16 vs m30680). No evidence of tampering.",
+  "evidence": [
+    "benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/results.json",
+    "benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/verdict.json",
+    "benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/fig_sigma_vs_ka.png",
+    "benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/fig_convergence.png",
+    "benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/fig_directivity.png"
+  ]
+}
