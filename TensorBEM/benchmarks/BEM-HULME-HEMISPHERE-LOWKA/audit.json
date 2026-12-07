@@ -1,0 +1,56 @@
+{
+  "mission_id": 30669,
+  "audited_mission": 30601,
+  "anchor": "BENCH-BEM-HULME-HEMISPHERE-LOWKA",
+  "verdict": "FAIL",
+  "headline": "FAIL: m30601 PASS verdict is not reproducible against the task-spec reference (rigid-lid 8/9); the spec reference itself is unverified (actual ka->0 limit is 0.831, not 0.8889), and the m30601 config silently substituted the Hulme(1982) ka=0.05 value for the spec reference without documenting the mismatch.",
+  "rerun_got": {
+    "A33_ka05": 0.8376240767625039,
+    "A11_ka05": 0.4987551689298808,
+    "A33_ka10": 0.851839622037841,
+    "A33_ka20": 0.8732688525541102,
+    "A33_ka50": 0.7532691496102543,
+    "A11_ka10": 0.5001784082725548,
+    "A11_ka20": 0.5062598586757192,
+    "A11_ka50": 0.5656104889067805
+  },
+  "rerun_matches_m30601": true,
+  "rel_error": {
+    "vs_spec_rigid_lid_8_9": {
+      "A33_ka05": 0.057673,
+      "A33_ka05_pct": 5.767,
+      "pass_5pct": false,
+      "note": "spec reference A33/(rho*nabla) at ka->0 = 8/9 = 0.8889; got A33(ka=0.05)=0.8376 -> 5.77% > 5% tolerance -> FAIL"
+    },
+    "vs_m30601_hulme_ka05_ref": {
+      "A33_ka05": 0.044212,
+      "A33_ka05_pct": 4.421,
+      "pass_5pct": true,
+      "A11_ka05": 0.022499,
+      "A11_ka05_pct": 2.250,
+      "pass_5pct_A11": true,
+      "note": "m30601 config reference = hulme_hemisphere_radiation(ka=0.05, n_terms=144) = 0.876370; got A33(ka=0.05)=0.8376 -> 4.42% < 5% -> PASS (this is the reference the m30601 verdict actually used)"
+    },
+    "vs_true_rigid_lid_0_831": {
+      "A33_ka05": 0.008027,
+      "A33_ka05_pct": 0.803,
+      "pass_5pct": true,
+      "note": "true ka->0 rigid-lid limit per repo benchmark bem_rigid_lid_hemisphere (even-mode double-body series) = 0.830954; got A33(ka=0.05)=0.8376 -> 0.80% < 5% -> PASS. The solver is actually correct; the spec 8/9 reference is the defect."
+    }
+  },
+  "ref_check": "FAIL - spec reference 8/9=0.8889 is NOT the actual rigid-lid limit. Independent sources in-repo: (1) benchmarks/verified/bem_rigid_lid_hemisphere/summary.md + results.json: even-parity double-body Legendre series gives rigid_lid_added_mass_dimless = 0.8309541475908423 (NOT 8/9); (2) benchmarks/verified/bem_rigid_lid_hemisphere_ka0/results.json: same 0.830954 value, with solver at ka=0.001/1024 panels = 0.8333 (rel err +0.28%); (3) tensorbem.analytic.hulme_hemisphere_radiation at ka->0: A33(ka=0.0001)=0.831537, A33(ka=0.001)=0.835014, i.e. the Hulme(1982) multipole series itself approaches ~0.831, NOT 0.8889. The spec's 'extrapolation to ka=0 gives 0.8889' is contradicted by the analytic series. The m30601 reference (hulme_hemisphere_radiation ka=0.05 = 0.876370) IS a legitimate Hulme(1982) value and is self-consistent, but it is NOT the spec reference and the m30601 case.json/verdict.json did not document the substitution.",
+  "tamper_check": "No hardcoding of 'got' values: all 8 rerun values (A11/A33 at ka=0.05/0.1/0.2/0.5) reproduce the m30601 results.json to 1e-10 (independent local rerun, 1024-panel mesh, subdivisions=4). However, the m30601 branch DID change the reference and tolerance relative to the task spec: spec ref = rigid-lid 8/9=0.8889 with tolerance 'vs rigid-lid limit 8/9'; m30601 case.json/verdict.json ref = hulme_hemisphere_radiation(ka=0.05)=0.876370 with tolerance 'vs Hulme (1982) reference'. This substitution flips the ka=0.05 A33 verdict from FAIL (5.77% vs 8/9) to PASS (4.42% vs 0.87637) and is not documented as a spec-mismatch correction. The m30601 case.json 'physics' text also asserts 'A33 -> 8/9 = 0.8889 (rigid-lid limit)' which is factually wrong (true limit 0.831).",
+  "evidence": [
+    "independent_rerun: local BEM solve_radiation_3d, 1024 panels (subdivisions=4), ka=0.05/0.1/0.2/0.5, modes=[0,2], rho=1025, g=9.80665, a=1.0; all A11/A33 match m30601 results.json to 1e-10",
+    "analytic_ref: tensorbem.analytic.hulme_hemisphere_radiation(ka=0.05, n_terms=144) = A33 0.876370298358 / A11 0.510235027050 (matches m30601 case.json ref)",
+    "spec_ref_contradiction: tensorbem.analytic.hulme_hemisphere_radiation at ka=0.0001 -> A33 0.831537, ka=0.001 -> 0.835014 (NOT 0.8889); even-mode rigid-lid series = 0.830954 (benchmarks/verified/bem_rigid_lid_hemisphere)",
+    "spec_8_9_formula: A33=(8/9)*rho*(2*pi*a^3/3)=(16/27)*pi*rho*a^3 is algebraically 8/9 of rho*nabla, but no in-repo benchmark or analytic series supports 0.8889 as the floating-hemisphere ka->0 limit; the repo's own rigid-lid benchmark pins 0.830954",
+    "tamper_scan: git diff main...HEAD shows only new files (case.json/run.py/results.json/verdict.json/lowka_results.json/run_benchmark.py); no modification of existing ref/tolerance files; no hardcoded got"
+  ],
+  "disposition": "request_changes",
+  "remediation": [
+    "Correct the spec/case reference: the floating-hemisphere ka->0 rigid-lid limit is 0.830954 (even-mode double-body series), not 8/9=0.8889; the 8/9 formula in the spec and in m30601 case.json 'physics' is a reference artifact and must be corrected or annotated",
+    "Either (a) re-run the benchmark against the true rigid-lid limit 0.831 (got A33(ka=0.05)=0.8376 -> 0.80% error, PASS) or (b) keep the Hulme(1982) ka=0.05 point reference but document explicitly that it replaces the spec's 8/9 reference because the latter is unverified",
+    "The m30601 PASS verdict (4.42% vs Hulme ka=0.05) is substantively correct for the solver (which matches both the Hulme series and the true rigid-lid limit), but the benchmark as-specified (vs 8/9) does not pass and the spec reference must be fixed before the anchor is trusted"
+  ]
+}
