@@ -86,11 +86,11 @@ from typing import Sequence
 
 import numpy as np
 from numpy.typing import NDArray
-from numpy.polynomial.legendre import leggauss, legval
+from numpy.polynomial.legendre import legval
 from scipy.special import spherical_jn, spherical_yn
 
 from .geometry3d import TriangleMesh, icosphere
-from .kernels3d import duffy_quadrature, duffy_quadrature_batch
+from .kernels3d import duffy_quadrature, duffy_quadrature_batch, leggauss
 
 FloatArray = NDArray[np.float64]
 ComplexArray = NDArray[np.complex128]
@@ -625,6 +625,7 @@ class HelmholtzSolution:
     chief_relative_residual: float
     surface_area: float
     panels_per_wavelength: float
+    solve_path: str = "lstsq"  # "lstsq" or "normal-equations-gesv" (residual-guard fallback)
 
 
 def _system_matrix(layers: HelmholtzLayerMatrices) -> ComplexArray:
@@ -644,6 +645,72 @@ def _condition_estimate_1norm(matrix: ComplexArray) -> float:
     except np.linalg.LinAlgError:  # pragma: no cover - exactly singular matrix
         return float("inf")
     return float(np.linalg.norm(matrix, 1) * np.linalg.norm(inverse, 1))
+
+
+#: Normal-equation residual above which a least-squares solve is rejected and
+#: the gesv fallback is used.  A true least-squares minimiser satisfies the
+#: normal equations ``A^H (A x - b) = 0`` to round-off (~1e-12 for these
+#: systems) *regardless of the discretisation error*; the loong64 cluster
+#: LAPACK gelsd/SVD defect observed 2026-12-07 (mission 30602, cj8502)
+#: returns non-minimising solutions whose normal-equation residual is O(0.1).
+#: (The plain stacked residual ``||Ax-b||/||b||`` is NOT a usable guard: for
+#: the inconsistent CHIEF-augmented system its minimum is at the
+#: discretisation-error level, up to ~2e-2 on coarse meshes near irregular
+#: frequencies, which would reject healthy solves.)
+LEAST_SQUARES_RESIDUAL_GUARD = 1.0e-6
+
+
+def _normal_equation_residual(
+    matrix: ComplexArray, solution: ComplexArray, rhs: ComplexArray
+) -> float:
+    """Return ``||A^H (A x - b)|| / max(||A^H b||, tiny)``.
+
+    Zero (to round-off) iff ``x`` is a least-squares minimiser of ``A x = b``;
+    O(1) for a non-minimising solution.  Costs one extra ``A^H`` matvec,
+    i.e. ``O(N**2)`` -- negligible next to the ``O(N**3)`` solve.
+    """
+    residual = matrix @ solution - rhs
+    normal_residual = matrix.conj().T @ residual
+    scale = max(float(np.linalg.norm(matrix.conj().T @ rhs)), np.finfo(float).tiny)
+    return float(np.linalg.norm(normal_residual) / scale)
+
+
+def _guarded_least_squares(
+    matrix: ComplexArray,
+    rhs: ComplexArray,
+    *,
+    residual_guard: float = LEAST_SQUARES_RESIDUAL_GUARD,
+) -> tuple[ComplexArray, str]:
+    """Solve the (over-)determined system ``A x = b`` with a residual guard.
+
+    Primary path: ``np.linalg.lstsq`` (LAPACK gelsd).  Some cluster LAPACK
+    builds (loong64 nodes, numpy 2.0.1; observed 2026-12-07, mission 30602)
+    return non-minimising solutions from gelsd/SVD (normal-equation residual
+    O(0.1) instead of O(1e-12)).  The guard checks the normal-equation
+    residual of the primary solution; when it exceeds ``residual_guard`` the
+    system is re-solved through the normal equations with a direct gesv
+    factorisation, which is bit-identical across x86 and loong64 (cj8505).
+    If the fallback still fails the guard the solve raises instead of
+    silently returning a wrong field.
+
+    Returns ``(x, path)`` with ``path`` in ``{"lstsq", "normal-equations-gesv"}``.
+    """
+    solution, *_ = np.linalg.lstsq(matrix, rhs, rcond=None)
+    residual = _normal_equation_residual(matrix, solution, rhs)
+    if residual <= residual_guard:
+        return solution, "lstsq"
+    normal = matrix.conj().T @ matrix
+    normal_rhs = matrix.conj().T @ rhs
+    fallback = np.linalg.solve(normal, normal_rhs)
+    fallback_residual = _normal_equation_residual(matrix, fallback, rhs)
+    if fallback_residual > residual_guard:
+        raise np.linalg.LinAlgError(
+            "Helmholtz BEM least-squares solve failed the residual guard: "
+            f"lstsq normal-equation residual {residual:.3e}, "
+            f"normal-equations/gesv residual {fallback_residual:.3e} "
+            f"(guard {residual_guard:.1e}); the linear algebra backend is defective"
+        )
+    return fallback, "normal-equations-gesv"
 
 
 def solve_exterior_neumann(
@@ -670,6 +737,12 @@ def solve_exterior_neumann(
         them with :func:`interior_chief_points`.
     diagnostics:
         Compute the condition number (SVD, ``O(N**3)``) and the residuals.
+
+    The CHIEF-augmented (overdetermined) system is solved with
+    :func:`_guarded_least_squares`: a primary ``np.linalg.lstsq`` whose
+    residual is checked against ``LEAST_SQUARES_RESIDUAL_GUARD``, with a
+    normal-equations/gesv fallback for defective LAPACK builds (see that
+    function).  ``HelmholtzSolution.solve_path`` records which path was used.
     """
 
     k = float(wavenumber)
@@ -696,14 +769,14 @@ def solve_exterior_neumann(
             raise ValueError("chief_points must be finite")
     chief_used = 0
     chief_residual = 0.0
+    solve_path = "lstsq"
     if points.shape[0] > 0:
         interior = assemble_helmholtz_layer_matrices(mesh, k, targets=points, **assembly_kwargs)  # type: ignore[arg-type]
         chief_rows = interior.double_layer
         chief_rhs = interior.single_layer @ q
         stacked = np.vstack([matrix, chief_rows])
         stacked_rhs = np.concatenate([rhs, chief_rhs])
-        solution, *_ = np.linalg.lstsq(stacked, stacked_rhs, rcond=None)
-        phi = solution
+        phi, solve_path = _guarded_least_squares(stacked, stacked_rhs)
         chief_used = int(points.shape[0])
         chief_residual = float(
             np.linalg.norm(chief_rows @ phi - chief_rhs)
@@ -714,6 +787,7 @@ def solve_exterior_neumann(
         )
     else:
         phi = np.linalg.solve(matrix, rhs)
+        solve_path = "gesv"
         boundary_residual = float(
             np.linalg.norm(matrix @ phi - rhs) / max(np.linalg.norm(rhs), np.finfo(float).tiny)
         )
@@ -737,6 +811,7 @@ def solve_exterior_neumann(
         chief_relative_residual=chief_residual,
         surface_area=float(mesh.surface_area),
         panels_per_wavelength=panels_per_wavelength,
+        solve_path=solve_path,
     )
 
 
@@ -880,7 +955,13 @@ def far_field_amplitude(
 
 
 def sphere_directions(n_theta: int = 64, n_phi: int = 64) -> tuple[FloatArray, FloatArray]:
-    """Return Gauss-Legendre directions on the unit sphere and their weights."""
+    """Return Gauss-Legendre directions on the unit sphere and their weights.
+
+    Uses the backend-independent :func:`tensorbem.kernels3d.leggauss` wrapper:
+    on cluster nodes whose LAPACK ``eigvalsh`` is defective (loong64, observed
+    2026-12-07) the raw NumPy rule raises ``LinAlgError``; the wrapper falls
+    back to a Newton iteration that agrees to round-off.
+    """
     nodes, weights = leggauss(n_theta)
     phi_azimuth = 2.0 * math.pi * np.arange(n_phi) / n_phi
     cos_theta = np.repeat(nodes, n_phi)

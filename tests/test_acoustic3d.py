@@ -215,6 +215,86 @@ def test_chief_points_are_inside_the_body() -> None:
 
 
 # ---------------------------------------------------------------------------
+# 6b. solve robustness: residual guard against a defective LAPACK (m30639)
+# ---------------------------------------------------------------------------
+
+
+def test_lstsq_residual_guard_falls_back_on_defective_lapack(monkeypatch) -> None:
+    """Regression: loong64 gelsd/SVD defect (mission 30602, cj8502).
+
+    On the loong64 cluster nodes ``np.linalg.lstsq`` (LAPACK gelsd) returned
+    a non-minimising solution for the CHIEF-augmented system (boundary
+    residual ~0.5 instead of ~1e-6), which silently corrupted the scattering
+    cross-section by 7.5-11.6 %.  This test simulates that defect by patching
+    ``np.linalg.lstsq`` to return a close-but-non-minimising solution and
+    checks that :func:`solve_exterior_neumann` detects it through the
+    residual guard and falls back to the normal-equations/gesv solve, which
+    is bit-identical across x86 and loong64 (cj8505).
+    """
+    radius = 1.0
+    mesh = icosphere(2, radius)
+    wavenumber = 1.0 / radius
+
+    # Reference solution through the gesv path only (normal equations +
+    # np.linalg.solve), independent of lstsq: the test must stay valid on
+    # nodes where lstsq itself is defective (loong64, mission 30602).
+    layers = ac.assemble_helmholtz_layer_matrices(mesh, wavenumber)
+    matrix = 0.5 * np.eye(layers.panel_count, dtype=np.complex128) - layers.double_layer
+    q = np.full(layers.panel_count, 1.0 + 0j)
+    rhs = -(layers.single_layer @ q)
+    points = ac.interior_chief_points(mesh, 5)
+    interior = ac.assemble_helmholtz_layer_matrices(mesh, wavenumber, targets=points)
+    stacked = np.vstack([matrix, interior.double_layer])
+    stacked_rhs = np.concatenate([rhs, interior.single_layer @ q])
+    ref_phi = np.linalg.solve(stacked.conj().T @ stacked, stacked.conj().T @ stacked_rhs)
+
+    rng = np.random.default_rng(30639)
+
+    def defective_lstsq(a, b, rcond=None):
+        a = np.asarray(a)
+        b = np.asarray(b)
+        x_true = np.linalg.solve(a.conj().T @ a, a.conj().T @ b)
+        # ~5 % per-component relative perturbation: close, but non-minimising
+        x_bad = x_true * (1.0 + 0.05 * rng.standard_normal(a.shape[1]))
+        return x_bad, np.zeros(a.shape[0] - a.shape[1]), a.shape[1], np.ones(a.shape[1])
+
+    monkeypatch.setattr(np.linalg, "lstsq", defective_lstsq)
+    guarded = ac.solve_exterior_neumann(mesh, wavenumber, 1.0, n_chief=5)
+
+    assert guarded.solve_path == "normal-equations-gesv"
+    # the guard quantity: normal-equation residual of the returned solution
+    assert ac._normal_equation_residual(stacked, guarded.phi, stacked_rhs) < ac.LEAST_SQUARES_RESIDUAL_GUARD
+    # the fallback must reproduce the gesv reference
+    assert np.linalg.norm(guarded.phi - ref_phi) / np.linalg.norm(ref_phi) < 1e-6
+    assert guarded.boundary_relative_residual < 1.0e-3
+
+
+def test_lstsq_residual_guard_raises_when_every_solve_is_defective(monkeypatch) -> None:
+    """If lstsq AND the gesv fallback both fail the guard, fail loudly."""
+    radius = 1.0
+    mesh = icosphere(2, radius)
+    wavenumber = 1.0 / radius
+
+    def defective_lstsq(a, b, rcond=None):
+        a = np.asarray(a)
+        return (
+            np.ones(a.shape[1]),
+            np.zeros(a.shape[0] - a.shape[1]),
+            a.shape[1],
+            np.ones(a.shape[1]),
+        )
+
+    def defective_solve(a, b):
+        a = np.asarray(a)
+        return np.ones(a.shape[0])
+
+    monkeypatch.setattr(np.linalg, "lstsq", defective_lstsq)
+    monkeypatch.setattr(np.linalg, "solve", defective_solve)
+    with pytest.raises(np.linalg.LinAlgError, match="residual guard"):
+        ac.solve_exterior_neumann(mesh, wavenumber, 1.0, n_chief=5)
+
+
+# ---------------------------------------------------------------------------
 # 7. ICES 209 bands (criterion d)
 # ---------------------------------------------------------------------------
 

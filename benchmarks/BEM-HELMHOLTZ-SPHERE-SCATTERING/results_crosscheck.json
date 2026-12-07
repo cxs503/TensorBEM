@@ -1,0 +1,85 @@
+{
+  "case": "BEM-HELMHOLTZ-SPHERE-SCATTERING",
+  "mode": "cross-check (normal equations + gesv; diagnostic, not the production path)",
+  "rows": [
+    {
+      "ka": 0.5,
+      "subdivisions": 3,
+      "panel_count": 1280,
+      "sigma_over_pi_a2": 0.03818253566518265,
+      "ref_sigma_over_pi_a2": 0.03874356,
+      "rel_error": 0.01448045390814253,
+      "pass": true,
+      "solve_time_s": 5.01,
+      "solve_residual": 2.3311851257180547e-05
+    },
+    {
+      "ka": 1.0,
+      "subdivisions": 3,
+      "panel_count": 1280,
+      "sigma_over_pi_a2": 0.31844810792801903,
+      "ref_sigma_over_pi_a2": 0.32162886,
+      "rel_error": 0.00988951076088441,
+      "pass": true,
+      "solve_time_s": 4.67,
+      "solve_residual": 3.081879901041709e-05
+    },
+    {
+      "ka": 1.5,
+      "subdivisions": 4,
+      "panel_count": 5120,
+      "sigma_over_pi_a2": 0.6041083924687181,
+      "ref_sigma_over_pi_a2": 0.60494101,
+      "rel_error": 0.0013763615253691312,
+      "pass": true,
+      "solve_time_s": 102.63,
+      "solve_residual": 6.5351731883267305e-06
+    },
+    {
+      "ka": 2.0,
+      "subdivisions": 4,
+      "panel_count": 5120,
+      "sigma_over_pi_a2": 0.7805033559697636,
+      "ref_sigma_over_pi_a2": 0.78150004,
+      "rel_error": 0.0012753473822424103,
+      "pass": true,
+      "solve_time_s": 112.43,
+      "solve_residual": 1.3634613791720575e-05
+    },
+    {
+      "ka": 1.5,
+      "subdivisions": 3,
+      "panel_count": 1280,
+      "sigma_over_pi_a2": 0.6016558582711723,
+      "ref_sigma_over_pi_a2": 0.60494101,
+      "rel_error": 0.005430532356911473,
+      "pass": true,
+      "solve_time_s": 5.07,
+      "solve_residual": 5.011512490709534e-05
+    },
+    {
+      "ka": 2.0,
+      "subdivisions": 3,
+      "panel_count": 1280,
+      "sigma_over_pi_a2": 0.7776363826625678,
+      "ref_sigma_over_pi_a2": 0.78150004,
+      "rel_error": 0.004943899091076314,
+      "pass": true,
+      "solve_time_s": 5.24,
+      "solve_residual": 0.00010381496882004482
+    },
+    {
+      "ka": 2.0,
+      "subdivisions": 2,
+      "panel_count": 320,
+      "sigma_over_pi_a2": 0.7667590104873578,
+      "ref_sigma_over_pi_a2": 0.78150004,
+      "rel_error": 0.018862480816561587,
+      "pass": true,
+      "solve_time_s": 0.4,
+      "solve_residual": 0.0007252575895477056
+    }
+  ],
+  "worst_rel_error_main": 0.01448045390814253,
+  "verdict_crosscheck": "PASS"
+}

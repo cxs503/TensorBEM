@@ -1,0 +1,35 @@
+{
+  "mission_id": 30639,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "ka=0.5": 0.03874356,
+    "ka=1.0": 0.32162886,
+    "ka=1.5": 0.60494101,
+    "ka=2.0": 0.78150004
+  },
+  "got": {
+    "ka=0.5": 0.03818253566518265,
+    "ka=1.0": 0.31844810792801903,
+    "ka=1.5": 0.6041083924687181,
+    "ka=2.0": 0.7805033559697636
+  },
+  "rel_error": {
+    "ka=0.5": 0.01448045390814253,
+    "ka=1.0": 0.00988951076088441,
+    "ka=1.5": 0.0013763615253691312,
+    "ka=2.0": 0.0012753473822424103
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "sigma/(pi*a^2) vs Mie series, worst of 4 ka values"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/run.py",
+  "artifacts": [
+    "benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/results.json",
+    "benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/fig_sigma_vs_ka.png",
+    "benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/fig_convergence.png",
+    "benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/fig_directivity.png"
+  ],
+  "notes": "R2 (mission 30639): R1 FAIL root cause was the loong64 cluster LAPACK gelsd/SVD defect in the production lstsq solve path (boundary residual ~0.5 instead of ~1e-6; cj8502). Fixed in tensorbem.acoustic3d: the CHIEF-augmented least-squares solve now carries a normal-equation residual guard (LEAST_SQUARES_RESIDUAL_GUARD=1e-6; a true LS minimiser satisfies A^H(Ax-b)=0 to round-off regardless of discretisation error) with a normal-equations/gesv fallback (bit-identical x86/loong64, cj8505) and fails loudly if both paths fail; HelmholtzSolution.solve_path records the path used. Also made sphere_directions use the backend-independent kernels3d.leggauss wrapper (raw numpy leggauss raises LinAlgError on loong64). Regression tests: tests/test_acoustic3d.py::test_lstsq_residual_guard_* (fail pre-fix, pass post-fix, valid on both architectures). Reference values unchanged from R1 (independently recomputed, partial-wave sum N=50 + direct far-field integration, 5-digit agreement; spec design values corrected: ka=0.5 0.038637->0.03874356; ka=1.0 0.3221->0.32162886; ka=1.5 0.5892->0.60494101; ka=2.0 0.8945->0.78150004). Worst rel_error over the 4 main ka values: 1.448% vs tolerance 5%."
+}
