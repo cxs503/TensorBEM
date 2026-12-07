@@ -28,7 +28,7 @@ Reference (corrected, see case.json reference_check)
 ----------------------------------------------------
 The original spec formula ``p = rho*c*V0*a^2/r * exp(ik(r-a))/(1+ika)`` is
 missing the ``k`` factor (dimensionally ``Pa*m``, not ``Pa``).  The correct
-pulsating-sphere pressure is ``p = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(1-ika)``
+pulsating-sphere pressure is ``p = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(ika-1)``
 with magnitude ``|p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2))``, which is exactly
 what ``tensorbem.acoustic3d.pulsating_sphere_pressure`` returns.  Corrected
 reference values at ``r = 1.0*a``: [0.0995037, 0.4472136, 0.7071068,
@@ -235,7 +235,7 @@ def main() -> int:
         "verdict": verdict,
         "ref": {
             "r1a": {str(ka): ref_by_ka[ka] for ka in ka_values},
-            "source": "Exact pulsating-sphere pressure (corrected): p = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(1-ika); |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2)) = (ka)*a/(r*sqrt(1+(ka)^2)). Matches tensorbem.acoustic3d.pulsating_sphere_pressure to 1e-15.",
+            "source": "Exact pulsating-sphere pressure (corrected): p = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(ika-1); |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2)) = (ka)*a/(r*sqrt(1+(ka)^2)). Matches tensorbem.acoustic3d.pulsating_sphere_pressure to 1e-15.",
             "note": "R1 reference correction: original spec formula p = rho*c*V0*a^2/r * exp(ik(r-a))/(1+ika) is missing the k factor (dimensionally Pa*m, not Pa). Corrected values at r=1.0a: ka=0.1 -> 0.0995037 (unchanged, a=ka=0.1 numerically); ka=0.5 -> 0.4472136 (was 0.089443, x5); ka=1.0 -> 0.7071068 (was 0.070711, x10); ka=2.0 -> 0.8944272 (was 0.044721, x20).",
         },
         "got": {
