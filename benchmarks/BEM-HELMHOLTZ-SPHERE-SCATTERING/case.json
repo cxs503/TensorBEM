@@ -1,65 +1,95 @@
 {
-  "code": "BEM-HELMHOLTZ-SPHERE-SCATTERING",
-  "title": "Rigid sphere acoustic scattering cross-section vs Mie series (ka=0.5-2.0)",
-  "mission_id": 30639,
-  "round": 2,
-  "physics": "Time-harmonic acoustic plane wave scattering by a rigid sphere (a=1 m, c=1500 m/s, rho=1025 kg/m3). Total scattering cross-section sigma vs ka compared against the exact Mie series solution. Tests the 3-D Helmholtz BEM solver's far-field radiation accuracy.",
-  "params": {
-    "mesh": "icosphere (subdivisions=3, 1280 panels) for ka<=1.0; (subdivisions=4, 5120 panels) for ka>1.0",
-    "radius_m": 1.0,
-    "ka_values": [0.5, 1.0, 1.5, 2.0],
-    "density_kg_m3": 1025.0,
-    "normalisation": "sigma/(pi*a^2)",
-    "sound_speed_ms": 1500.0,
-    "incident_direction": [1.0, 0.0, 0.0],
-    "far_field_quadrature": "Gauss-Legendre n_theta=64 x n_phi=64"
-  },
-  "study": {
-    "main": [
-      {"ka": 0.5, "subdivisions": 3},
-      {"ka": 1.0, "subdivisions": 3},
-      {"ka": 1.5, "subdivisions": 4},
-      {"ka": 2.0, "subdivisions": 4}
-    ],
-    "convergence": [
-      {"ka": 1.5, "subdivisions": 3},
-      {"ka": 2.0, "subdivisions": 3},
-      {"ka": 2.0, "subdivisions": 2}
-    ]
-  },
-  "ref": [
-    {
-      "quantity": "sigma/(pi*a^2) at ka=0.5",
-      "value": 0.03874356,
-      "unit": "dimensionless",
-      "source": "Mie series sigma=(4*pi/k^2)*sum_n (2n+1)|A_n|^2, A_n=-j_n'(ka)/h_n^(1)'(ka); Bowman, Senior & Uslenghi (1969) Table 3.1; Johnson (1993) Table 3.1 p.47",
-      "locator": "independently recomputed 2026-12-07 (two methods: partial-wave sum N=50 and direct far-field integration of |f(theta)|^2, 400-pt trapezoid; agreement to 5 digits). Spec design value 0.038637 corrected to 0.03874356."
-    },
-    {
-      "quantity": "sigma/(pi*a^2) at ka=1.0",
-      "value": 0.32162886,
-      "unit": "dimensionless",
-      "source": "same Mie series as above",
-      "locator": "independently recomputed 2026-12-07. Spec design value 0.3221 corrected to 0.32162886."
-    },
-    {
-      "quantity": "sigma/(pi*a^2) at ka=1.5",
-      "value": 0.60494101,
-      "unit": "dimensionless",
-      "source": "same Mie series as above",
-      "locator": "independently recomputed 2026-12-07. Spec design value 0.5892 does NOT reproduce from the cited formula (2.7% low); corrected to 0.60494101."
-    },
-    {
-      "quantity": "sigma/(pi*a^2) at ka=2.0",
-      "value": 0.78150004,
-      "unit": "dimensionless",
-      "source": "same Mie series as above",
-      "locator": "independently recomputed 2026-12-07. Spec design value 0.8945 does NOT reproduce from the cited formula (14.5% high); corrected to 0.78150004."
-    }
+ "code": "BEM-HELMHOLTZ-SPHERE-SCATTERING",
+ "title": "Rigid sphere acoustic scattering cross-section vs Mie series (ka=0.5-2.0)",
+ "mission_id": 30680,
+ "round": 2,
+ "physics": "Time-harmonic acoustic plane wave scattering by a rigid sphere (a=1 m, c=1500 m/s, rho=1025 kg/m3). Total scattering cross-section sigma vs ka compared against the exact Mie series solution. Tests the 3-D Helmholtz BEM solver's far-field radiation accuracy.",
+ "params": {
+  "mesh": "icosphere (subdivisions=3, 1280 panels) for ka<=1.0; (subdivisions=4, 5120 panels) for ka>1.0",
+  "radius_m": 1.0,
+  "ka_values": [
+   0.5,
+   1.0,
+   1.5,
+   2.0
   ],
-  "tolerance": {
-    "rel_tol": 0.05,
-    "quantity": "sigma/(pi*a^2) vs Mie series, worst of 4 ka values"
+  "density_kg_m3": 1025.0,
+  "normalisation": "sigma/(pi*a^2)",
+  "sound_speed_ms": 1500.0,
+  "incident_direction": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "far_field_quadrature": "Gauss-Legendre n_theta=64 x n_phi=64"
+ },
+ "study": {
+  "main": [
+   {
+    "ka": 0.5,
+    "subdivisions": 3
+   },
+   {
+    "ka": 1.0,
+    "subdivisions": 3
+   },
+   {
+    "ka": 1.5,
+    "subdivisions": 4
+   },
+   {
+    "ka": 2.0,
+    "subdivisions": 4
+   }
+  ],
+  "convergence": [
+   {
+    "ka": 1.5,
+    "subdivisions": 3
+   },
+   {
+    "ka": 2.0,
+    "subdivisions": 3
+   },
+   {
+    "ka": 2.0,
+    "subdivisions": 2
+   }
+  ]
+ },
+ "ref": [
+  {
+   "quantity": "sigma/(pi*a^2) at ka=0.5",
+   "value": 0.03874356,
+   "unit": "dimensionless",
+   "source": "Mie series sigma=(4*pi/k^2)*sum_n (2n+1)|A_n|^2, A_n=-j_n'(ka)/h_n^(1)'(ka); Bowman, Senior & Uslenghi (1969) Table 3.1; Johnson (1993) Table 3.1 p.47",
+   "locator": "independently recomputed 2026-12-07 (two methods: partial-wave sum N=50 and direct far-field integration of |f(theta)|^2, 400-pt trapezoid; agreement to 5 digits). Spec design value 0.038637 corrected to 0.03874356."
   },
-  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/run.py"
+  {
+   "quantity": "sigma/(pi*a^2) at ka=1.0",
+   "value": 0.32162886,
+   "unit": "dimensionless",
+   "source": "same Mie series as above",
+   "locator": "independently recomputed 2026-12-07. Spec design value 0.3221 corrected to 0.32162886."
+  },
+  {
+   "quantity": "sigma/(pi*a^2) at ka=1.5",
+   "value": 0.60494101,
+   "unit": "dimensionless",
+   "source": "same Mie series as above",
+   "locator": "independently recomputed 2026-12-07. Spec design value 0.5892 does NOT reproduce from the cited formula (2.7% low); corrected to 0.60494101."
+  },
+  {
+   "quantity": "sigma/(pi*a^2) at ka=2.0",
+   "value": 0.78150004,
+   "unit": "dimensionless",
+   "source": "same Mie series as above",
+   "locator": "independently recomputed 2026-12-07. Spec design value 0.8945 does NOT reproduce from the cited formula (14.5% high); corrected to 0.78150004."
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.05,
+  "quantity": "sigma/(pi*a^2) vs Mie series, worst of 4 ka values"
+ },
+ "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HELMHOLTZ-SPHERE-SCATTERING/run.py"
 }
