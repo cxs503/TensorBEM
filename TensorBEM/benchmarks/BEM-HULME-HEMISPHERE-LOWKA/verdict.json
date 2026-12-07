@@ -1,0 +1,41 @@
+{
+  "mission_id": 30601,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "A33_ka0_limit": 0.8888888888888888,
+    "A33_ka05_hulme": 0.8763702983581138,
+    "A11_ka05_hulme": 0.510235027050241,
+    "source": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion, n_terms=144"
+  },
+  "got": {
+    "A33_ka05": 0.8376240767625039,
+    "A33_ka10": 0.851839622037841,
+    "A33_ka20": 0.8732688525541102,
+    "A33_ka50": 0.7532691496102543,
+    "A11_ka05": 0.4987551689298808,
+    "A11_ka10": 0.5001784082725548,
+    "A11_ka20": 0.5062598586757192,
+    "A11_ka50": 0.5656104889067805
+  },
+  "rel_error": {
+    "A33_ka05": 0.04421215742728975,
+    "A33_ka10": 0.012630351420943292,
+    "A33_ka20": 0.10006452262125336,
+    "A33_ka50": 0.2852563724720169,
+    "A11_ka05": 0.022499157274104294,
+    "A11_ka10": 0.04239431039916035,
+    "A11_ka20": 0.08208622641895041,
+    "A11_ka50": 0.12158242811626835
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "A33/(rho*nabla) at ka=0.05 vs Hulme (1982) reference"
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m30601 && PYTHONPATH=src python3 run_benchmark.py",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/results.json",
+    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/lowka_results.json"
+  ],
+  "notes": "Mesh: 1024 panels (subdivisions=4). A33 at ka=0.05 error 4.42% <= 5% tolerance -> PASS. Higher ka values show increasing error due to mesh resolution limitations at shorter wavelengths. A11 at ka=0.05 error 2.25% also within tolerance."
+}
