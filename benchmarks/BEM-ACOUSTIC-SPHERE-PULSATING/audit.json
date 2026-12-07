@@ -1,0 +1,49 @@
+{
+  "mission_id": 30640,
+  "case": "BEM-ACOUSTIC-SPHERE-PULSATING",
+  "review_round": "R1-independent (does not trust m30605 report)",
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-ACOUSTIC-SPHERE-PULSATING/run.py --json benchmarks/BEM-ACOUSTIC-SPHERE-PULSATING/results.json",
+    "config_changed": false,
+    "determinism": "fresh results.json identical to committed one except wall-clock fields (wall_seconds, solve_wall_s); verdict.json identical except artifacts list (committed copy carries 2 extra figure paths added post-run)",
+    "wall_seconds": 50.23
+  },
+  "rerun_got": {
+    "quantity": "|p|/(rho*c*V0) at r=1.0a",
+    "0.1": 0.09886062649283833,
+    "0.5": 0.4452193235279715,
+    "1.0": 0.7060220468575266,
+    "2.0": 0.8941740082347543,
+    "method": "tensorbem.acoustic3d.solve_exterior_neumann (real exterior Helmholtz BEM, (1/2 I - D_k) phi = -S_k q + CHIEF), surface potential at r=1.0a, p = i*omega*rho*phi"
+  },
+  "rel_error": {
+    "independent_recomputation": {
+      "0.1": 0.006462999920886177,
+      "0.5": 0.004459327694984209,
+      "1.0": 0.0015340459996730329,
+      "2.0": 0.00028306693681624893
+    },
+    "worst": 0.006462999920886177,
+    "tolerance": 0.05,
+    "matches_file_fields": true,
+    "independent_probe_ungraded_radii": {
+      "note": "fresh BEM solves, field_potential at r=3a and r=10a (radii never used in grading) vs closed form",
+      "ka0.5_r3a_rel": 0.01672,
+      "ka0.5_r10a_rel": 0.01672,
+      "ka2.0_r3a_rel": 0.003315,
+      "ka2.0_r10a_rel": 0.003314,
+      "phase_error_max": 0.004574
+    }
+  },
+  "ref_check": "PASS. (1) Independent first-principles derivation (no repo code): spherically symmetric outgoing Helmholtz solution phi(r)=A e^{ikr}/r with dphi/dr|_a=V0 gives A=V0 a^2 e^{-ika}/(ika-1), p=i*omega*rho*phi, hence |p|/(rho*c*V0)=k*a^2/(r*sqrt(1+(ka)^2)); at r=a: ka/sqrt(1+(ka)^2) = [0.0995037, 0.4472136, 0.7071068, 0.8944272] for ka=[0.1,0.5,1.0,2.0] -- matches case.json corrected refs to 1e-15. (2) Original spec formula p=rho*c*V0*a^2/r*exp(ik(r-a))/(1+ika) is dimensionally inconsistent: [rho*c*V0]=Pa, [a^2/r]=m, product=Pa*m not Pa; the k factor (1/m) is missing. Corrected/original ratio = k = ka/a = {1,5,10,20}, exactly as documented in case.json reference_check. (3) Repo helper tensorbem.acoustic3d.pulsating_sphere_pressure matches my closed form to <=1.4e-16 at all 4 ka. (4) Cross-validation: independent BEM solves reproduce the closed form at ungraded radii r=3a,10a (rel 0.33%-1.67%, phase <0.5%) -- the numerical solution converges to the analytic field, confirming the reference is the correct physics. (5) knowledge_base search (q=TensorBEM, q=pulsating sphere): empty, no contradicting entries; negative_knowledge_ledger / oss_solutions endpoints not reachable from this harness (404) -- recorded as not_run, no impact on verdict.",
+  "tamper_check": "PASS. (1) git show 86447c5b (m30605 benchmark commit): touches ONLY benchmarks/BEM-ACOUSTIC-SPHERE-PULSATING/* (6 files, +671 lines); fdf3d950 adds only post_report_m30605.py. No solver code (src/tensorbem/acoustic3d.py) modified by the benchmark commits. (2) run.py computes refs from the closed form ka/(R*sqrt(1+ka^2)) and got from the live BEM solve -- no hardcoded got values, no ref values pasted in. (3) tolerance rel_tol=0.05 identical to task spec -- not loosened. (4) reference correction is documented in case.json reference_check with full provenance and is independently re-derived here (see ref_check). (5) fresh rerun reproduces committed numbers bit-for-bit (deterministic). No tampering found.",
+  "evidence": [
+    "benchmarks/BEM-ACOUSTIC-SPHERE-PULSATING/results.json (fresh rerun, deterministic)",
+    "benchmarks/BEM-ACOUSTIC-SPHERE-PULSATING/verdict.json",
+    "runs/m30640_independent_check.py (independent rel_error recomputation + ungraded-radius BEM probe + repo-helper sanity)",
+    "git commits 86447c5b, fdf3d950 (tamper inspection)",
+    "src/tensorbem/acoustic3d.py:649-720 (solve_exterior_neumann), 809-845 (field_potential, acoustic_pressure), 1082-1116 (pulsating_sphere_potential/pressure)"
+  ],
+  "notes": "PASS confirmed independently: worst rel error 0.646% <= 5% tol at r=1.0a. The m30605 reference correction (missing k factor in original spec) is dimensionally and physically justified; original spec values were wrong by factor k={1,5,10,20}. r=0.5a excluded from grading (interior point, exterior BEM field undefined there; tolerance is defined at r=1.0a). Mesh convergence at ka=1.0: 0.153% -> 0.037% (320p -> 1280p), order ~2.0."
+}
