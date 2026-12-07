@@ -1,0 +1,260 @@
+{
+  "case": "BEM-ACOUSTIC-SPHERE-PULSATING",
+  "title": "Pulsating sphere acoustic radiation: pressure field vs exact spherical harmonic expansion",
+  "verdict": "PASS",
+  "python": "3.11.6",
+  "numpy": "2.4.6",
+  "wall_seconds": 50.23177239112556,
+  "params": {
+    "radius_m": 0.1,
+    "sound_speed_ms": 1500.0,
+    "density_kg_m3": 1025.0,
+    "V0_ms": 1.0,
+    "ka_values": [
+      0.1,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "evaluation_radii_over_a": [
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "mesh_rule": "icosphere (subdivisions=2, 320 panels) for ka<=1.0; (subdivisions=3, 1280 panels) for ka>1.0"
+  },
+  "reference": {
+    "formula": "|p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2)) = (ka)*a/(r*sqrt(1+(ka)^2))",
+    "r1a_values": {
+      "0.1": 0.09950371902099893,
+      "0.5": 0.4472135954999579,
+      "1.0": 0.7071067811865475,
+      "2.0": 0.8944271909999159
+    },
+    "source": "Exact pulsating-sphere pressure (corrected): p(r) = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(1-ika); |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2)) = (ka)*a/(r*sqrt(1+(ka)^2)). At ka=0.1, r=1.0a: 0.1/sqrt(1+0.01) = 0.0995037.",
+    "correction": "The original spec reference formula p = rho*c*V0*a^2/r * exp(ik(r-a))/(1+ika) (and its magnitude |p|/(rho*c*V0) = a^2/(r*sqrt(1+(ka)^2))) is DIMENSIONALLY INCONSISTENT: rho*c*V0*a^2/r has units Pa*m, not Pa -- the k factor (1/m) is missing. The correct pulsating-sphere pressure is p = i*k*rho*c*V0*a^2/r * exp(ik(r-a))/(1-ika), i.e. |p|/(rho*c*V0) = k*a^2/(r*sqrt(1+(ka)^2)) = (ka)*a/(r*sqrt(1+(ka)^2)). At r=1.0a the corrected values are [0.0995037, 0.4472136, 0.7071068, 0.8944272]; the original spec values [0.0995037, 0.089443, 0.070711, 0.044721] are wrong by a factor ka (1x, 5x, 10x, 20x) -- only ka=0.1 coincides because a=ka=0.1 numerically. The corrected values are used for grading (per benchmark rule: design-value error -> corrected value + provenance in verdict.notes)."
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "|p|/(rho*c*V0) vs exact solution, worst of 4 ka values at r=1.0a"
+  },
+  "runs": [
+    {
+      "ka": 0.1,
+      "subdivisions": 2,
+      "panel_count": 320,
+      "k_rad_m": 1.0,
+      "frequency_hz": 238.73241463784302,
+      "solve_wall_s": 3.2643736209720373,
+      "phi_surface_uniformity_spread": 0.0027403086854334616,
+      "boundary_relative_residual": 2.700483944337828e-05,
+      "chief_relative_residual": 0.00162166411093972,
+      "rows": [
+        {
+          "ka": 0.1,
+          "R_over_a": 1.0,
+          "r_m": 0.1,
+          "subdivisions": 2,
+          "panel_count": 320,
+          "method": "surface_potential (solution.phi)",
+          "abs_p_over_rho_c_V0": 0.09886062649283833,
+          "ref_exact": 0.09950371902099893,
+          "rel_error": 0.006462999920886177,
+          "pass": true
+        },
+        {
+          "ka": 0.1,
+          "R_over_a": 2.0,
+          "r_m": 0.2,
+          "subdivisions": 2,
+          "panel_count": 320,
+          "method": "field_potential (exterior representation)",
+          "abs_p_over_rho_c_V0": 0.04882045347763342,
+          "ref_exact": 0.049751859510499465,
+          "rel_error": 0.01872102956613079,
+          "pass": true
+        },
+        {
+          "ka": 0.1,
+          "R_over_a": 5.0,
+          "r_m": 0.5,
+          "subdivisions": 2,
+          "panel_count": 320,
+          "method": "field_potential (exterior representation)",
+          "abs_p_over_rho_c_V0": 0.019528248749178318,
+          "ref_exact": 0.019900743804199785,
+          "rel_error": 0.018717644862241627,
+          "pass": true
+        }
+      ],
+      "worst_rel_error_at_r1a": 0.006462999920886177
+    },
+    {
+      "ka": 0.5,
+      "subdivisions": 2,
+      "panel_count": 320,
+      "k_rad_m": 5.0,
+      "frequency_hz": 1193.662073189215,
+      "solve_wall_s": 3.1439449302852154,
+      "phi_surface_uniformity_spread": 0.003130589720298592,
+      "boundary_relative_residual": 3.016284391919545e-05,
+      "chief_relative_residual": 0.0016984430447861255,
+      "rows": [
+        {
+          "ka": 0.5,
+          "R_over_a": 1.0,
+          "r_m": 0.1,
+          "subdivisions": 2,
+          "panel_count": 320,
+          "method": "surface_potential (solution.phi)",
+          "abs_p_over_rho_c_V0": 0.4452193235279715,
+          "ref_exact": 0.4472135954999579,
+          "rel_error": 0.004459327694984209,
+          "pass": true
+        },
+        {
+          "ka": 0.5,
+          "R_over_a": 2.0,
+          "r_m": 0.2,
+          "subdivisions": 2,
+          "panel_count": 320,
+          "method": "field_potential (exterior representation)",
+          "abs_p_over_rho_c_V0": 0.21986683572957375,
+          "ref_exact": 0.22360679774997896,
+          "rel_error": 0.01672561862178705,
+          "pass": true
+        },
+        {
+          "ka": 0.5,
+          "R_over_a": 5.0,
+          "r_m": 0.5,
+          "subdivisions": 2,
+          "panel_count": 320,
+          "method": "field_potential (exterior representation)",
+          "abs_p_over_rho_c_V0": 0.08794701681132205,
+          "ref_exact": 0.08944271909999159,
+          "rel_error": 0.01672245995783546,
+          "pass": true
+        }
+      ],
+      "worst_rel_error_at_r1a": 0.004459327694984209
+    },
+    {
+      "ka": 1.0,
+      "subdivisions": 2,
+      "panel_count": 320,
+      "k_rad_m": 10.0,
+      "frequency_hz": 2387.32414637843,
+      "solve_wall_s": 3.115867029875517,
+      "phi_surface_uniformity_spread": 0.0041336338428125145,
+      "boundary_relative_residual": 4.2580100595886265e-05,
+      "chief_relative_residual": 0.0019449062053573211,
+      "rows": [
+        {
+          "ka": 1.0,
+          "R_over_a": 1.0,
+          "r_m": 0.1,
+          "subdivisions": 2,
+          "panel_count": 320,
+          "method": "surface_potential (solution.phi)",
+          "abs_p_over_rho_c_V0": 0.7060220468575266,
+          "ref_exact": 0.7071067811865475,
+          "rel_error": 0.0015340459996730329,
+          "pass": true
+        },
+        {
+          "ka": 1.0,
+          "R_over_a": 2.0,
+          "r_m": 0.2,
+          "subdivisions": 2,
+          "panel_count": 320,
+          "method": "field_potential (exterior representation)",
+          "abs_p_over_rho_c_V0": 0.34868066400954795,
+          "ref_exact": 0.35355339059327373,
+          "rel_error": 0.013782152040881845,
+          "pass": true
+        },
+        {
+          "ka": 1.0,
+          "R_over_a": 5.0,
+          "r_m": 0.5,
+          "subdivisions": 2,
+          "panel_count": 320,
+          "method": "field_potential (exterior representation)",
+          "abs_p_over_rho_c_V0": 0.13947266700363492,
+          "ref_exact": 0.1414213562373095,
+          "rel_error": 0.013779313715565145,
+          "pass": true
+        }
+      ],
+      "worst_rel_error_at_r1a": 0.0015340459996730329
+    },
+    {
+      "ka": 2.0,
+      "subdivisions": 3,
+      "panel_count": 1280,
+      "k_rad_m": 20.0,
+      "frequency_hz": 4774.64829275686,
+      "solve_wall_s": 40.57107689976692,
+      "phi_surface_uniformity_spread": 0.0018692880791366926,
+      "boundary_relative_residual": 1.5131771040212552e-05,
+      "chief_relative_residual": 0.0009738798746025124,
+      "rows": [
+        {
+          "ka": 2.0,
+          "R_over_a": 1.0,
+          "r_m": 0.1,
+          "subdivisions": 3,
+          "panel_count": 1280,
+          "method": "surface_potential (solution.phi)",
+          "abs_p_over_rho_c_V0": 0.8941740082347543,
+          "ref_exact": 0.8944271909999159,
+          "rel_error": 0.00028306693681624893,
+          "pass": true
+        },
+        {
+          "ka": 2.0,
+          "R_over_a": 2.0,
+          "r_m": 0.2,
+          "subdivisions": 3,
+          "panel_count": 1280,
+          "method": "field_potential (exterior representation)",
+          "abs_p_over_rho_c_V0": 0.4457313363345065,
+          "ref_exact": 0.4472135954999579,
+          "rel_error": 0.003314432254221474,
+          "pass": true
+        },
+        {
+          "ka": 2.0,
+          "R_over_a": 5.0,
+          "r_m": 0.5,
+          "subdivisions": 3,
+          "panel_count": 1280,
+          "method": "field_potential (exterior representation)",
+          "abs_p_over_rho_c_V0": 0.17829263141700344,
+          "ref_exact": 0.17888543819998318,
+          "rel_error": 0.003313890660664148,
+          "pass": true
+        }
+      ],
+      "worst_rel_error_at_r1a": 0.00028306693681624893
+    }
+  ],
+  "worst_rel_error_at_r1a": 0.006462999920886177,
+  "mesh_convergence_ka1": [
+    {
+      "subdivisions": 2,
+      "panel_count": 320,
+      "abs_p_over_rho_c_V0_r1a": 0.7060220468575266,
+      "rel_error_r1a": 0.0015340459996730329
+    },
+    {
+      "subdivisions": 3,
+      "panel_count": 1280,
+      "abs_p_over_rho_c_V0_r1a": 0.7068419606283773,
+      "rel_error_r1a": 0.00037451282495939715
+    }
+  ],
+  "mesh_convergence_order": 2.0342547150869303
+}
