@@ -1,0 +1,31 @@
+{
+  "code": "BEM-PEKERIS-WAVEGUIDE",
+  "mission_id": 30778,
+  "round": 1,
+  "title": "Pekeris two-layer waveguide dispersion: trapped-mode wavenumbers vs exact eigenfunction solution",
+  "physics": "Acoustic wave propagation in a two-layer waveguide: water layer (depth H, c1, rho1) over a fluid half-space (c2, rho2), pressure-release surface (p=0 at z=0). Trapped-mode dispersion relation tan(k_z*H) = -(rho2/rho1)*(k_z/alpha), alpha = sqrt(k_r^2 - k2^2), k_z = sqrt(k1^2 - k_r^2). The TensorBEM pekeris_acoustics module (analytic dispersion route + independent finite-difference route) must reproduce the trapped-mode wavenumbers k_r.",
+  "params": {
+    "H_m": 100.0,
+    "c1_ms": 1500.0,
+    "c2_ms": 1600.0,
+    "rho1_kg_m3": 1000.0,
+    "rho2_kg_m3": 1800.0,
+    "density_ratio_rho2_over_rho1": 1.8,
+    "surface_condition": "pressure-release (p=0 at z=0)",
+    "frequency_range_hz": [20.0, 100.0, 200.0, 400.0]
+  },
+  "reference": {
+    "method": "independent from-scratch solution of the exact dispersion relation (ref_solver.py, no tensorbem import)",
+    "source": "Exact eigenfunction solution of tan(k_z*H) = -(rho2/rho1)*(k_z/alpha); Urick, Principles of Underwater Sound, 3rd ed., McGraw-Hill, 1983, Ch. 3",
+    "note": "Spec ref values were WRONG (see verdict.notes): ref[0] 0.9999999999999999->0.968899014, ref[1] 0.9375->0.999834560, ref[2] 5->19."
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "k_r/k1 (modal wavenumber) vs exact eigenfunction solution, all trapped modes at all 4 frequencies (stricter than spec's 'worst of 5 modes at f=400 Hz')"
+  },
+  "routes": {
+    "got_analytic": "tensorbem.pekeris_acoustics.analytic_roots (module dispersion route)",
+    "got_fd": "tensorbem.pekeris_acoustics.FDVerticalSolver.roots (independent 2nd-order finite-difference route)",
+    "ref": "ref_solver.solve_modes (independent exact dispersion solution)"
+  }
+}
