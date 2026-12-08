@@ -1,0 +1,68 @@
+{
+  "mission_id": 30737,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "sigma": {
+      "ka=0.5": 0.03874356304363876,
+      "ka=1.0": 0.3216288590901782,
+      "ka=2.0": 0.781500043254246,
+      "ka=4.0": 1.193088151667636,
+      "ka=8.0": 1.4956780637660207
+    },
+    "backscatter": {
+      "ka=0.5": 0.03353723910113806,
+      "ka=1.0": 0.22001836602024644,
+      "ka=2.0": 0.14506440650242722,
+      "ka=4.0": 0.20819261192349506,
+      "ka=8.0": 0.21487237090447708
+    }
+  },
+  "got": {
+    "sigma": {
+      "ka=0.5": 0.03818253566518266,
+      "ka=1.0": 0.3184481079280187,
+      "ka=2.0": 0.7805033559697636,
+      "ka=4.0": 1.1911993860585164,
+      "ka=8.0": 1.4901180766094213
+    },
+    "backscatter": {
+      "ka=0.5": 0.033075238965700575,
+      "ka=1.0": 0.21861779669857312,
+      "ka=2.0": 0.14441067967414353,
+      "ka=4.0": 0.20843074917670146,
+      "ka=8.0": 0.2197512910983706
+    }
+  },
+  "rel_error": {
+    "sigma": {
+      "ka=0.5": 0.01448053132914456,
+      "ka=1.0": 0.009889507960066705,
+      "ka=2.0": 0.0012753515410339916,
+      "ka=4.0": 0.001583089737736084,
+      "ka=8.0": 0.003717368925368709
+    },
+    "backscatter": {
+      "ka=0.5": 0.01377573550536565,
+      "ka=1.0": 0.006365692769231977,
+      "ka=2.0": 0.004506459193163602,
+      "ka=4.0": 0.0011438314309342949,
+      "ka=8.0": 0.022706130962097854
+    }
+  },
+  "tolerance": {
+    "sigma_rel_tol": 0.05,
+    "backscatter_rel_tol": 0.1,
+    "quantity": "sigma/(pi*a^2) vs Mie series (worst of 5 ka) <5%; backscattering |f(pi)|^2 (worst of 5 ka) <10%"
+  },
+  "worst_sigma_rel_error": 0.01448053132914456,
+  "worst_backscatter_rel_error": 0.022706130962097854,
+  "repro_cmd": "PYTHONPATH=src python3 papers/artifacts/tensorbem-helmholtz-sphere-mie/run.py",
+  "artifacts": [
+    "papers/artifacts/tensorbem-helmholtz-sphere-mie/results.json",
+    "papers/artifacts/tensorbem-helmholtz-sphere-mie/fig_sigma_vs_ka.png",
+    "papers/artifacts/tensorbem-helmholtz-sphere-mie/fig_backscatter_vs_ka.png",
+    "papers/artifacts/tensorbem-helmholtz-sphere-mie/fig_convergence.png",
+    "papers/artifacts/tensorbem-helmholtz-sphere-mie/fig_directivity.png"
+  ]
+}

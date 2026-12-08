@@ -1,0 +1,21 @@
+{
+  "ka": 0.5,
+  "subdivisions": 3,
+  "panel_count": 1280,
+  "frequency_hz": 119.36620731892151,
+  "sigma_m2": 0.11995397354116812,
+  "sigma_over_pi_a2": 0.03818253566518266,
+  "ref_sigma_over_pi_a2": 0.03874356304363876,
+  "sigma_rel_error": 0.01448053132914456,
+  "sigma_pass": true,
+  "backscatter_intensity": 0.033075238965700575,
+  "ref_backscatter_intensity": 0.03353723910113806,
+  "backscatter_rel_error": 0.01377573550536565,
+  "backscatter_pass": true,
+  "solve_time_s": 18.67,
+  "far_field_time_s": 13.77,
+  "backscatter_time_s": 0.0,
+  "boundary_relative_residual": 1.3885231841257644e-06,
+  "chief_relative_residual": 0.0004938124600087695,
+  "panels_per_wavelength": 0.007865981464844664
+}
