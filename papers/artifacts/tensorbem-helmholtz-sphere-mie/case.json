@@ -1,0 +1,99 @@
+{
+  "code": "TENSORBEM-HELMHOLTZ-SPHERE-MIE",
+  "title": "Rigid sphere acoustic scattering: total cross-section and backscattering vs Mie series (ka=0.5/1/2/4/8)",
+  "mission_id": 30737,
+  "round": 1,
+  "physics": "Time-harmonic acoustic plane wave scattering by a rigid sphere (a=1 m, c=1500 m/s, rho=1025 kg/m3). Total scattering cross-section sigma and backscattering intensity |f(pi)|^2 (far-field amplitude in the direction opposite to incidence) vs ka, compared against the exact Mie series. Extends the ka=0.5-2.0 verification (BEM-HELMHOLTZ-SPHERE-SCATTERING, m30639/m30680) to ka=4 and ka=8 and adds the backscattering channel.",
+  "params": {
+    "mesh": "icosphere (subdivisions=3, 1280 panels) for ka<=1.0; (subdivisions=4, 5120 panels) for ka>=2.0",
+    "radius_m": 1.0,
+    "ka_values": [0.5, 1.0, 2.0, 4.0, 8.0],
+    "density_kg_m3": 1025.0,
+    "normalisation": "sigma/(pi*a^2); backscattering intensity |f(pi)|^2 (dimensionless, unit-amplitude incident wave)",
+    "sound_speed_ms": 1500.0,
+    "incident_direction": [1.0, 0.0, 0.0],
+    "backscatter_direction": [-1.0, 0.0, 0.0],
+    "far_field_quadrature": "midpoint n_theta=128 x n_phi=128 (mu=cos(theta) midpoint + periodic trapezoid in azimuth)"
+  },
+  "study": {
+    "main": [
+      {"ka": 0.5, "subdivisions": 3},
+      {"ka": 1.0, "subdivisions": 3},
+      {"ka": 2.0, "subdivisions": 4},
+      {"ka": 4.0, "subdivisions": 4},
+      {"ka": 8.0, "subdivisions": 4}
+    ],
+    "convergence": [
+      {"ka": 4.0, "subdivisions": 5},
+      {"ka": 8.0, "subdivisions": 5}
+    ]
+  },
+  "ref": [
+    {
+      "quantity": "sigma/(pi*a^2) at ka=0.5",
+      "value": 0.0387435630,
+      "unit": "dimensionless",
+      "source": "Mie series sigma=(4*pi/k^2)*sum_n (2n+1)|A_n|^2, A_n=-j_n'(ka)/h_n^(1)'(ka); independently recomputed 2026-12-08 (own partial-wave sum, N=50..120 converged to 10 digits); matches BEM-HELMHOLTZ-SPHERE-SCATTERING case.json (0.03874356)"
+    },
+    {
+      "quantity": "sigma/(pi*a^2) at ka=1.0",
+      "value": 0.3216288591,
+      "unit": "dimensionless",
+      "source": "same Mie series; independently recomputed 2026-12-08; matches BEM-HELMHOLTZ-SPHERE-SCATTERING case.json (0.32162886)"
+    },
+    {
+      "quantity": "sigma/(pi*a^2) at ka=2.0",
+      "value": 0.7815000433,
+      "unit": "dimensionless",
+      "source": "same Mie series; independently recomputed 2026-12-08; matches BEM-HELMHOLTZ-SPHERE-SCATTERING case.json (0.78150004)"
+    },
+    {
+      "quantity": "sigma/(pi*a^2) at ka=4.0",
+      "value": 1.1930881517,
+      "unit": "dimensionless",
+      "source": "same Mie series; independently recomputed 2026-12-08 (N=50..120 converged to 10 digits)"
+    },
+    {
+      "quantity": "sigma/(pi*a^2) at ka=8.0",
+      "value": 1.4956780638,
+      "unit": "dimensionless",
+      "source": "same Mie series; independently recomputed 2026-12-08 (N=50..120 converged to 10 digits)"
+    },
+    {
+      "quantity": "backscattering intensity |f(pi)|^2 at ka=0.5",
+      "value": 0.0335372391,
+      "unit": "dimensionless",
+      "source": "Mie far-field f(theta)=(1/k)*sum_n (2n+1) A_n P_n(cos theta); at theta=pi, P_n(-1)=(-1)^n; independently recomputed 2026-12-08"
+    },
+    {
+      "quantity": "backscattering intensity |f(pi)|^2 at ka=1.0",
+      "value": 0.2200183660,
+      "unit": "dimensionless",
+      "source": "same Mie far-field; independently recomputed 2026-12-08"
+    },
+    {
+      "quantity": "backscattering intensity |f(pi)|^2 at ka=2.0",
+      "value": 0.1450644065,
+      "unit": "dimensionless",
+      "source": "same Mie far-field; independently recomputed 2026-12-08"
+    },
+    {
+      "quantity": "backscattering intensity |f(pi)|^2 at ka=4.0",
+      "value": 0.2081926119,
+      "unit": "dimensionless",
+      "source": "same Mie far-field; independently recomputed 2026-12-08"
+    },
+    {
+      "quantity": "backscattering intensity |f(pi)|^2 at ka=8.0",
+      "value": 0.2148723709,
+      "unit": "dimensionless",
+      "source": "same Mie far-field; independently recomputed 2026-12-08"
+    }
+  ],
+  "tolerance": {
+    "sigma_rel_tol": 0.05,
+    "backscatter_rel_tol": 0.10,
+    "quantity": "sigma/(pi*a^2) vs Mie series (worst of 5 ka) <5%; backscattering intensity |f(pi)|^2 vs Mie series (worst of 5 ka) <10%"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 papers/artifacts/tensorbem-helmholtz-sphere-mie/run.py"
+}
