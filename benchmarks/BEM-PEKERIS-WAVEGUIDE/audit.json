@@ -1,0 +1,23 @@
+{
+  "mission_id": 30809,
+  "verdict": "PASS",
+  "rerun_got": {
+    "analytic": {
+      "mode1_f20Hz_kr_over_k1": 0.9688990140251225,
+      "mode1_f400Hz_kr_over_k1": 0.9998345601426627,
+      "mode_count_f400Hz": 19
+    },
+    "fd": {
+      "mode1_f20Hz_kr_over_k1": 0.9688990189022576,
+      "mode1_f400Hz_kr_over_k1": 0.9998345603189521,
+      "mode_count_f400Hz": 19
+    }
+  },
+  "ref_check": "Independent verification via ref_solver.py (Urick 1983 Ch.3 dispersion relation) confirms: mode1 f=20Hz=0.968899014, mode1 f=400Hz=0.999834560, count f=400Hz=19. Spec ref values were incorrect (1.0, 0.9375, 5) and were correctly corrected by m30778.",
+  "tamper_check": "git diff main...HEAD shows only new files (benchmarks/BEM-PEKERIS-WAVEGUIDE/*, src/tensorbem/pekeris_acoustics.py, src/tensorbem/__init__.py). No modifications to existing test files or tolerance parameters. No hardcoding of results.",
+  "evidence": [
+    "benchmarks/BEM-PEKERIS-WAVEGUIDE/results.json (fresh rerun)",
+    "benchmarks/BEM-PEKERIS-WAVEGUIDE/ref_solver.py (independent reference)",
+    "benchmarks/BEM-PEKERIS-WAVEGUIDE/verdict.json (m30778)"
+  ]
+}
