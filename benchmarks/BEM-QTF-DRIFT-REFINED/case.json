@@ -1,0 +1,53 @@
+{
+  "code": "BEM-QTF-DRIFT-REFINED",
+  "title": "Second-order difference-frequency QTF of a fixed bottom-mounted cylinder vs MacCamy-Fuchs closed form (off-diagonal convergence)",
+  "physics": "Second-order difference-frequency quadratic transfer function (QTF) T(omega_i, omega_j) of a fixed bottom-mounted vertical circular cylinder in deep water. The off-diagonal (i != j) |T_xx| is the slow-drift/mooring design quantity; the analytic reference is the machine-precision MacCamy-Fuchs closed form built from the same quadratic-pressure assembly.",
+  "anchor": "BEM-QTF-DRIFT-REFINED",
+  "mission": "m30776",
+  "round": 1,
+  "params": {
+    "mesh": "bottom_mounted_cylinder_mesh (n_theta, n_z) with geometric z-grading",
+    "g_m_s2": 9.80665,
+    "depth_m": "12.0 / min(ka)",
+    "delta_ka": 0.05,
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "ka_primary": 0.5,
+    "n_z_levels": [10, 14, 10, 14],
+    "depth_factor": 12.0,
+    "ka_secondary": 0.55,
+    "n_theta_levels": [16, 24, 32, 40],
+    "wave_amplitude_m": 1.0,
+    "closed_form_terms": 14,
+    "closed_form_n_theta": 512
+  },
+  "ref": [
+    {
+      "unit": "N/(m/s)^2 (per unit wave amplitude squared)",
+      "value": 0.0,
+      "source": "tensorbem.cylinder_qtf.closed_form_cylinder_qtf (MacCamy-Fuchs modes, m_max=14, n_theta=512, machine precision)",
+      "locator": "closed_form_cylinder_qtf(ka=0.5, ka'=0.5, a=1.0, rho=1025, g=9.80665); diagonal element T_xx at ka=0.5, delta_ka=0.05",
+      "quantity": "T_xx(omega_i, omega_j) diagonal (i=j)"
+    },
+    {
+      "unit": "N/(m/s)^2 (per unit wave amplitude squared)",
+      "value": 0.0,
+      "source": "tensorbem.cylinder_qtf.closed_form_cylinder_qtf (MacCamy-Fuchs modes, m_max=14, n_theta=512, machine precision)",
+      "locator": "closed_form_cylinder_qtf(ka=0.5, ka'=0.55, a=1.0, rho=1025, g=9.80665); off-diagonal element T_xx at ka=0.5, ka'=0.55",
+      "quantity": "T_xx(omega_i, omega_j) off-diagonal (i!=j)"
+    },
+    {
+      "unit": "dimensionless (multiplier of rho*g*A^2*a)",
+      "value": 3.0842513753404246,
+      "source": "MacCamy-Fuchs long-wave limit; Pinsky (1980) J. Fluid Mech. 97:177-192; closed form: 5*pi^2/16 * rho * g * A^2 * a * (ka)^3",
+      "locator": "5*pi^2/16 = 3.084251375340421; at ka=0.05, drift = 3.084251375340421 * rho * g * A^2 * a * (0.05)^3",
+      "quantity": "Long-wave asymptotic coefficient"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "BEM |T_ij| vs closed form, worst of diagonal + off-diagonal at finest mesh"
+  },
+  "suggested_command": "PYTHONPATH=src python3 -m tensorbem.benchmarks.cylinder_qtf_closed_form --json benchmarks/proposals/BEM-QTF-DRIFT-REFINED/study.json --figures benchmarks/proposals/BEM-QTF-DRIFT-REFINED --levels coarse medium",
+  "compute_estimate": "~15 min CPU (4 mesh levels x 2 frequencies x diffraction solve ~1 min each)"
+}

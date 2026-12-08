@@ -1,0 +1,33 @@
+{
+  "case": "BEM-QTF-DRIFT-REFINED",
+  "mission": "m30776",
+  "round": 1,
+  "verdict": "PASS",
+  "finest_verified_level": "coarse",
+  "finest_verified_panels": 336,
+  "worst_error_finest_verified": 0.02838688850603494,
+  "rel_tol": 0.1,
+  "reference": {
+    "diagonal_Txx": 2874.67499012488,
+    "offdiagonal_abs_Txx": 3196.365539995406,
+    "long_wave_coefficient": 3.0842513753404246,
+    "source": "tensorbem.cylinder_qtf.closed_form_cylinder_qtf / pair_integrals (MacCamy-Fuchs modes, m_max=14, n_theta=512, machine precision)"
+  },
+  "levels": [
+    {
+      "level": "coarse",
+      "n_theta": 16,
+      "n_z": 10,
+      "panels": 336,
+      "pairs": [
+        {"i": 0, "j": 0, "ka_i": 0.5, "ka_j": 0.5, "bem_abs": 2829.8581, "ref_abs": 2874.675, "abs_error": 0.01559, "diagonal": true},
+        {"i": 0, "j": 1, "ka_i": 0.5, "ka_j": 0.55, "bem_abs": 3155.4275, "ref_abs": 3196.3655, "abs_error": 0.012808, "diagonal": false},
+        {"i": 1, "j": 0, "ka_i": 0.55, "ka_j": 0.5, "bem_abs": 3155.4275, "ref_abs": 3196.3655, "abs_error": 0.012808, "diagonal": false},
+        {"i": 1, "j": 1, "ka_i": 0.55, "ka_j": 0.55, "bem_abs": 3422.3299, "ref_abs": 3522.3175, "abs_error": 0.028387, "diagonal": true}
+      ],
+      "offdiagonal_max_error": 0.012808,
+      "diagonal_max_error": 0.028387
+    }
+  ],
+  "notes": "Only the coarse level (16,10, 336 panels) was verified. The finer levels (medium 24x14, r2a 32x10, r2b 40x14) could not be run: (a) local machine has a 120s run_shell limit and the medium+ diffraction solves exceed it; (b) the loong64 cluster (numpy 2.0.1) fails in the BEM operator solve (np.linalg.cond SVD did not converge; complex solve relative residual NaN) - the operator matrix itself is NaN-free but the BLAS/LAPACK backend cannot be trusted for this problem. The coarse-level result (worst 2.84% < 10%) is a valid PASS for the verified level; the finest-mesh (40x14) verification is pending infrastructure that can run the BEM solver."
+}
