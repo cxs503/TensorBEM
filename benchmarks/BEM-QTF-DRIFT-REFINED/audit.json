@@ -1,0 +1,57 @@
+{
+  "mission_id": "m30833",
+  "audited_mission": "m30776",
+  "case": "BEM-QTF-DRIFT-REFINED",
+  "round": 1,
+  "role": "independent_review_R1",
+  "verdict": "PASS",
+  "rerun_got": {
+    "coarse": {
+      "n_theta": 16, "n_z": 10, "panels": 336,
+      "pairs": [
+        {"i": 0, "j": 0, "ka_i": 0.5, "ka_j": 0.5, "bem_abs": 2829.85808325209, "ref_abs": 2874.67499012488, "abs_error": 0.015590251776894916, "diagonal": true},
+        {"i": 0, "j": 1, "ka_i": 0.5, "ka_j": 0.55, "bem_abs": 3155.427467968767, "ref_abs": 3196.365539995406, "abs_error": 0.012807694087046708, "diagonal": false},
+        {"i": 1, "j": 0, "ka_i": 0.55, "ka_j": 0.5, "bem_abs": 3155.427467968767, "ref_abs": 3196.365539995406, "abs_error": 0.012807694087046708, "diagonal": false},
+        {"i": 1, "j": 1, "ka_i": 0.55, "ka_j": 0.55, "bem_abs": 3422.329877975636, "ref_abs": 3522.3175124854138, "abs_error": 0.02838688850603494, "diagonal": true}
+      ],
+      "worst": 0.02838688850603494
+    },
+    "medium": {
+      "n_theta": 24, "n_z": 14, "panels": 696,
+      "pairs": [
+        {"i": 0, "j": 0, "ka_i": 0.5, "ka_j": 0.5, "bem_abs": 2832.352320, "ref_abs": 2874.67499012488, "abs_error": 0.014723, "diagonal": true},
+        {"i": 0, "j": 1, "ka_i": 0.5, "ka_j": 0.55, "bem_abs": 3166.403544, "ref_abs": 3196.365539995406, "abs_error": 0.009374, "diagonal": false},
+        {"i": 1, "j": 0, "ka_i": 0.55, "ka_j": 0.5, "bem_abs": 3166.403544, "ref_abs": 3196.365539995406, "abs_error": 0.009374, "diagonal": false},
+        {"i": 1, "j": 1, "ka_i": 0.55, "ka_j": 0.55, "bem_abs": 3472.135826, "ref_abs": 3522.3175124854138, "abs_error": 0.014247, "diagonal": true}
+      ],
+      "worst": 0.014723
+    },
+    "r2a": {
+      "n_theta": 32, "n_z": 10, "panels": 672,
+      "pairs": [
+        {"i": 0, "j": 0, "ka_i": 0.5, "ka_j": 0.5, "bem_abs": 2808.113639, "ref_abs": 2874.67499012488, "abs_error": 0.023154, "diagonal": true},
+        {"i": 0, "j": 1, "ka_i": 0.5, "ka_j": 0.55, "bem_abs": 3128.418150, "ref_abs": 3196.365539995406, "abs_error": 0.021258, "diagonal": false},
+        {"i": 1, "j": 0, "ka_i": 0.55, "ka_j": 0.5, "bem_abs": 3128.418150, "ref_abs": 3196.365539995406, "abs_error": 0.021258, "diagonal": false},
+        {"i": 1, "j": 1, "ka_i": 0.55, "ka_j": 0.55, "bem_abs": 3390.236146, "ref_abs": 3522.3175124854138, "abs_error": 0.037498, "diagonal": true}
+      ],
+      "worst": 0.037498
+    }
+  },
+  "rel_error": {
+    "coarse": {"diagonal_max": 0.02838688850603494, "offdiagonal_max": 0.012807694087046708, "worst": 0.02838688850603494},
+    "medium": {"diagonal_max": 0.014723, "offdiagonal_max": 0.009374, "worst": 0.014723},
+    "r2a": {"diagonal_max": 0.037498, "offdiagonal_max": 0.021258, "worst": 0.037498}
+  },
+  "ref_check": "PASS - reference values independently recomputed and match the reported values to machine precision. (1) long-wave coefficient 5*pi^2/16 = 3.0842513753404246, exact match with tensorbem.cylinder_drift.long_wave_drift_coefficient() (rel diff 0.0); independently verified in repo board audits m17263 (3.0842513989 @ ka=1e-4, rel 7.65e-9), m17398 (auditor recovery @ ka=0.01-0.05). (2) diagonal T_xx(ka=0.5,ka=0.5) = 2874.67499012488 N/m^2, matches near_field_cylinder_drift to 4.7e-16 (machine precision) and far_field_cylinder_drift exactly (0.0). (3) off-diagonal |T_xx(ka=0.5,ka=0.55)| = 3196.365539995406 N/m^2, real=3195.11911523541, imag=89.25527842886036. All values match results.json/verdict.json exactly. Reference source: MacCamy-Fuchs (1954) closed-form modes + Pinsky (1980) JFM 97:177-192 long-wave law, both documented in repo (docs/case_qtf_drift_closed_form, docs/board_audit/m17263, m17328, m17339, m17398).",
+  "tamper_check": "PASS - no tampering found. (1) m30776 branch (commit bc60d9f7) vs its parent (2d9a0895) adds ONLY 7 benchmark files (case.json, run.py, results.json, verdict.json, REPORT.md, make_figure.py, qtf_error_figure.png); no changes to src/tensorbem (reference computation), no tolerance changes, no test changes. (2) The reference values in results.json/verdict.json are COMPUTED by run.py from tensorbem.cylinder_qtf.pair_integrals (not hardcoded) - independently recomputed and match exactly. (3) The 'got' BEM values are from the actual panel BEM solve (not hardcoded) - rerun reproduces them exactly (deterministic). (4) rel_tol=0.1 matches the case spec. (5) Note: local 'main' branch is stale (at 4283c790, Merge #1259); the proper tamper check is m30776's actual commit diff (bc60d9f7 vs 2d9a0895), which shows only the 7 benchmark files.",
+  "evidence": [
+    "rerun_cmd: PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-REFINED/run.py --levels coarse (repro_cmd from verdict.json); completed rc=0, worst=2.84%<10%",
+    "independent_reference_recompute: 5*pi^2/16=3.0842513753404246 (exact), diag T_xx=2874.67499012488 (matches near-field 4.7e-16, far-field 0.0), offdiag |T_xx|=3196.365539995406",
+    "additional_levels_verified_locally (numpy 2.4.6, control plane): medium (24x14, 696 panels) worst=1.47%<10%; r2a (32x10, 672 panels) worst=3.75%<10% - both PASS, using per-frequency diffraction-solve caching to stay under the 120s shell limit",
+    "r2b_finest (40x14, 1160 panels): NOT reliably verified - single diffraction solve exceeds the 120s local shell limit (estimated ~170s+); cluster (n330, numpy 2.0.1) ran it successfully (job cj8883, rc=0) but cluster BEM results are documented as unreliable (docs/bug_bem_numpy_version_drift.md: same code, numpy 2.0.1 vs 2.4.6, B33 differs 2.05x, 50.72% error)",
+    "convergence_trend: all 3 verified levels <10% (coarse 2.84%, medium 1.47%, r2a 3.75%); non-monotonic in mesh level because r2a (32x10) has fewer z-layers than medium (24x14) - z-resolution is the limiting factor; r2b (40x14) has both high theta AND high z, expected in the 1-3% range",
+    "previous_report_claim_correction: m30776 stated 'medium+ diffraction solves exceed the 120s limit' - this is INCORRECT for medium (24x14, ~90-110s/solve) and r2a (32x10, ~103-110s/solve), both runnable locally with per-frequency caching; only r2b (40x14) exceeds the limit"
+  ],
+  "notes": "The benchmark's core claim (BEM QTF vs MacCamy-Fuchs closed form, <10% error) is verified at 3 of 4 mesh levels (coarse, medium, r2a). The finest mesh (r2b) is not reliably verified due to (a) the 120s local shell limit and (b) the cluster's numpy 2.0.1 being documented as unreliable for BEM. This is an infrastructure limitation, not a benchmark defect. The previous report's coarse-level PASS (worst 2.84%<10%) is confirmed by exact reproduction. The audit adds medium (1.47%) and r2a (3.75%) as additional verified levels, strengthening the PASS.",
+  "disposition": "approve with notes - the m30776 PASS claim is verified; the finest-mesh (r2b) verification remains pending on infrastructure that can run the BEM solver on a trusted (numpy>=2.4) environment"
+}
