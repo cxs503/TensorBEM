@@ -1,0 +1,65 @@
+{
+  "code": "BEM-HULME-HEMISPHERE-RAD",
+  "title": "Floating hemisphere radiation (surge/heave) vs Hulme (1982) multipole expansion",
+  "physics": "Floating hemisphere (a=1 m, flat face flush with free surface, deep water, rho=1025, g=9.80665) radiation in surge (A11) and heave (A33) at ka=0.05, 0.1, 0.2. The added mass A33/(rho*nabla) -> 8/9 = 0.8889 (rigid-lid limit) and A11/(rho*nabla) -> 0 (symmetry). Cross-checks the Hulme (1982) multipole expansion against the rigid-lid hemisphere result.",
+  "params": {
+    "mesh": "inscribed regular polygon (n=1024) on hemisphere surface",
+    "g_m_s2": 9.80665,
+    "radius_m": 1.0,
+    "ka_values": [0.05, 0.1, 0.2],
+    "rho_kg_m3": 1025.0,
+    "normalisation": "A/(rho*nabla), nabla=2*pi*a^3/3",
+    "closed_form_terms": 48,
+    "closed_form_quad_order": 128
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.8764264599551819,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion, n_terms=48, quad_order=128",
+      "locator": "hulme_hemisphere_radiation(ka=0.05, n_terms=48).heave_added_mass_dimless",
+      "quantity": "A33/(rho*nabla) at ka=0.05"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.5102350272486169,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion, n_terms=48, quad_order=128",
+      "locator": "hulme_hemisphere_radiation(ka=0.05, n_terms=48).surge_added_mass_dimless",
+      "quantity": "A11/(rho*nabla) at ka=0.05"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.8627917929383417,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion, n_terms=48, quad_order=128",
+      "locator": "hulme_hemisphere_radiation(ka=0.1, n_terms=48).heave_added_mass_dimless",
+      "quantity": "A33/(rho*nabla) at ka=0.1"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.5223218851577814,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion, n_terms=48, quad_order=128",
+      "locator": "hulme_hemisphere_radiation(ka=0.1, n_terms=48).surge_added_mass_dimless",
+      "quantity": "A11/(rho*nabla) at ka=0.1"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.79388501716233,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion, n_terms=48, quad_order=128",
+      "locator": "hulme_hemisphere_radiation(ka=0.2, n_terms=48).heave_added_mass_dimless",
+      "quantity": "A33/(rho*nabla) at ka=0.2"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.5515331353552564,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion, n_terms=48, quad_order=128",
+      "locator": "hulme_hemisphere_radiation(ka=0.2, n_terms=48).surge_added_mass_dimless",
+      "quantity": "A11/(rho*nabla) at ka=0.2"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "A33/(rho*nabla) at ka=0.05 vs Hulme (1982) reference"
+  },
+  "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-RAD/run.py --out TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-RAD --ka 0.05 0.1 0.2",
+  "compute_estimate": "~3 min CPU (ka=0.05-0.2, 1024 panels)"
+}

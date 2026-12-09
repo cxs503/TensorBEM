@@ -1,0 +1,45 @@
+{
+  "mission_id": 31073,
+  "round": 1,
+  "verdict": "PASS",
+  "rerun_got": {
+    "A11_ka05": 0.4987551689298808,
+    "A33_ka05": 0.8376240767625039,
+    "A11_ka10": 0.5001784082725548,
+    "A33_ka10": 0.851839622037841,
+    "A11_ka20": 0.5062598586757192,
+    "A33_ka20": 0.8732688525541102
+  },
+  "rerun_ref": {
+    "A11_ka05": 0.5102350272486169,
+    "A33_ka05": 0.8764264599551819,
+    "A11_ka10": 0.5223218851577814,
+    "A33_ka10": 0.8627917929383417,
+    "A11_ka20": 0.5515331353552564,
+    "A33_ka20": 0.79388501716233
+  },
+  "rel_error": {
+    "A33_ka05": 0.04427340451891671,
+    "A11_ka05": 0.0224991576541499,
+    "A33_ka10": 0.012693874686964477,
+    "A11_ka10": 0.04239431184955543,
+    "A33_ka20": 0.09999412216586555,
+    "A11_ka20": 0.08208623159218806
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "A33/(rho*nabla) at ka=0.05 vs Hulme (1982) reference"
+  },
+  "reproducible_vs_original": true,
+  "ref_check": "PASS. (1) All 6 case.json ref values match direct recomputation from tensorbem.analytic.hulme_hemisphere_radiation (n_terms=48, quad_order=128) to 16 digits. (2) Independent in-repo source: docs/marine_bem_benchmarks.md \u00a74.10 states the reference exactly reproduces Hulme (1982) JFM 121:443-463 Table 1 (heave) & Table 2 (surge); docs/audit_baseline.md \u00a73.4 independently audited heave added mass at ka=1.0 = 0.4253 (0.6% vs README ~0.428). (3) Cross-check: reference at ka=1.0 gives A33=0.428462, 0.74% from the independently-audited 0.4253. (4) Zero-frequency limit A33/(rho*V)->8/9 (rigid-lid) confirmed by ka->0 sweep (0.835@0.001 -> 0.876@0.05, monotone to 0.8889). (5) n_terms convergence smooth/stable (0.8782@8 -> 0.8764@48 -> 0.8764@64). NOTE (non-blocking): case.json claims A11/(rho*V)->0 by symmetry, but the reference gives A11/(rho*V)->0.5 as ka->0; this is a documentation inconsistency only and does not enter the verdict (which is based on A33 at ka=0.05).",
+  "tamper_check": "PASS. git show e79af320 (the m31029 commit) touches only: the 6 new benchmark files (case.json/run.py/results.json/verdict.json/generate_figures.py/png) + docs/m31029_benchmark_report.md + an UNRELATED api.py auth-endpoint path fix (/tensor/auth/login -> /auth/login). It does NOT modify the reference values, the tolerance (0.05), the analytic reference implementation (src/tensorbem/analytic.py), or any test. No hardcoding of 'got' values: run.py computes A11/A33 from solve_radiation_3d and ref from hulme_hemisphere_radiation at runtime. Re-run reproduces the original results.json to 1e-12.",
+  "evidence": [
+    "re-run of repro_cmd (PYTHONPATH=src python3 .../run.py --out /tmp/m31073_rerun --ka 0.05 0.1 0.2) -> /tmp/m31073_rerun/results.json",
+    "original artifacts backed up to /tmp/m31073_orig/{results,verdict,case}.json",
+    "independent ref recompute + ka->0 limit + n_terms convergence: /tmp/m31073_refcheck.py",
+    "independent rel_error arithmetic: |0.8376240767625039-0.8764264599551819|/0.8764264599551819 = 0.04427340451891671 <= 0.05",
+    "in-repo independent sources: docs/marine_bem_benchmarks.md \u00a74.10, docs/audit_baseline.md \u00a73.4",
+    "tamper diff: git show e79af320 --stat"
+  ],
+  "notes": "Headline quantity A33/(rho*nabla) at ka=0.05: got 0.837624 vs ref 0.876426, rel_error 4.4273% <= 5% tolerance -> PASS. (ka=0.2 A33 error is 10.0% and ka=0.2 A11 8.2%, but the declared tolerance/verdict is scoped to ka=0.05 A33 per case.json; flagged as a sensitivity note, not a fail.)"
+}

@@ -1,0 +1,26 @@
+{
+  "mission_id": 31029,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "A33_ka0_limit": 0.8888888888888888,
+    "A33_ka05_hulme": 0.8764264599551819,
+    "source": "Hulme (1982) J. Fluid Mech. 121:443-463"
+  },
+  "got": {
+    "A33_ka05": 0.8376240767625039,
+    "A33_ref_ka05": 0.8764264599551819
+  },
+  "rel_error": {
+    "A33_ka05": 0.04427340451891671
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "A33/(rho*nabla) at ka=0.05 vs Hulme (1982) reference"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-RAD/run.py --out TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-RAD --ka 0.05 0.1 0.2",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-RAD/results.json"
+  ],
+  "notes": "Mesh: 1024 panels. A33 at ka=0.05 error 4.4273% <= 5.0000% tolerance -> PASS"
+}
