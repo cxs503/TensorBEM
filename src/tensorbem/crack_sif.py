@@ -194,7 +194,9 @@ def _constant_dd_solve(
             r = ctrs - (-a)
             idx = slice(0, n_fit)
         sqrt_r = np.sqrt(r[idx])
-        C = np.mean(dd[idx] / sqrt_r)
+        # Use linear regression through origin: dd = C * sqrt(r)
+        # C = sum(dd * sqrt_r) / sum(sqrt_r^2)
+        C = float(np.sum(dd[idx] * sqrt_r) / np.sum(sqrt_r ** 2))
         return e_prime * C * math.sqrt(math.pi / 32.0)
 
     sif = 0.5 * (extract_sif(D, centers, "right") + extract_sif(D, centers, "left"))

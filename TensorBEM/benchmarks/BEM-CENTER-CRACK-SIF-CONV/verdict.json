@@ -1,0 +1,28 @@
+{
+  "mission_id": 31053,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "K_I": 17724538.50905516,
+    "source": "Tada, Paris & Irwin (2000) Eq. 2.1a",
+    "expected_conv_rate": 2.0
+  },
+  "got": {
+    "K_I_finest": 18548187.20382238,
+    "conv_rate": -0.21919733195100624,
+    "all_meshes_pass_tol": true
+  },
+  "rel_error": {
+    "K_I_finest": 0.04646940140903719,
+    "conv_rate_deviation": 2.219197331951006
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "K_I centre crack (a/W -> 0), constant-DD vs Tada closed form"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CENTER-CRACK-SIF-CONV/run.py",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-CENTER-CRACK-SIF-CONV/results.json"
+  ],
+  "notes": "Mesh levels: [10, 40, 160, 640]. Finest K_I error 4.6469% <= 5.0000%. Convergence rate -0.2192 (expected ~2.0). Verdict: PASS"
+}

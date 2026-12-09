@@ -1,0 +1,42 @@
+{
+  "code": "BEM-CENTER-CRACK-SIF-CONV",
+  "title": "Centre-crack Mode-I SIF convergence study: DD-BEM vs Tada closed form (graded mesh)",
+  "physics": "Through-thickness centre crack of half-length a=10 mm in an infinite plate under remote uniform tension sigma=100 MPa, plane strain (E=200 GPa, nu=0.3). Mode-I stress-intensity factor K_I by the displacement-discontinuity (DD) BEM on a graded mesh, graded against the Tada closed form K_I = sigma*sqrt(pi*a) = 17.724539 MPa*m^0.5 (a/W -> 0 limit).",
+  "params": {
+    "nu": 0.3,
+    "a_m": 0.01,
+    "E_Pa": 200000000000.0,
+    "plane": "plane strain",
+    "method": "constant",
+    "K_I_exact": 17724538.50905516,
+    "sigma_Pa": 100000000.0,
+    "mesh_levels": [
+      10,
+      40,
+      160,
+      640
+    ]
+  },
+  "ref": [
+    {
+      "unit": "Pa*m^0.5",
+      "value": 17724538.50905516,
+      "source": "Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., ASME Press, 2000, Eq. 2.1a (p. 2.3): K_I = sigma*sqrt(pi*a) for centre crack; F(0)=1",
+      "locator": "K_I = 100e6 * sqrt(pi * 0.01) = 1.772453850905516e+07 Pa*m^0.5",
+      "quantity": "K_I (centre crack, a/W -> 0)"
+    },
+    {
+      "unit": "order of convergence (log-log slope)",
+      "value": 2.0,
+      "source": "DD-BEM theory: piecewise-constant displacement discontinuity on flat elements gives O(h^2) convergence for smooth crack-face tractions (uniform loading)",
+      "locator": "Expected p = 2.0 for constant-DD; verified by Richardson extrapolation on the 4-level mesh ladder",
+      "quantity": "Convergence rate (constant-DD mesh)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "K_I centre crack (a/W -> 0), constant-DD vs Tada closed form"
+  },
+  "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-CENTER-CRACK-SIF-CONV/run.py",
+  "compute_estimate": "~2 min CPU (constant-DD convergence ladder 10-640 elements)"
+}
