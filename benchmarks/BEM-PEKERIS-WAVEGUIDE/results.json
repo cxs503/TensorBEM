@@ -1,7 +1,7 @@
 {
   "case": "BEM-PEKERIS-WAVEGUIDE",
-  "mission_id": 30778,
-  "round": 1,
+  "mission_id": 31054,
+  "round": 2,
   "params": {
     "H_m": 100.0,
     "c1_ms": 1500.0,
@@ -342,6 +342,32 @@
         }
       ]
     }
+  },
+  "mode_count_check": {
+    "formula": "N_upper = floor(2*H*f/c1) (simple-waveguide upper bound)",
+    "per_frequency": {
+      "20": {
+        "N_upper_floor_2HF_c1": 2,
+        "n_trapped": 1,
+        "consistent": true
+      },
+      "100": {
+        "N_upper_floor_2HF_c1": 13,
+        "n_trapped": 5,
+        "consistent": true
+      },
+      "200": {
+        "N_upper_floor_2HF_c1": 26,
+        "n_trapped": 9,
+        "consistent": true
+      },
+      "400": {
+        "N_upper_floor_2HF_c1": 53,
+        "n_trapped": 19,
+        "consistent": true
+      }
+    },
+    "all_consistent": true
   },
   "convergence_fd_vs_nnodes": {
     "f_hz": 400.0,
