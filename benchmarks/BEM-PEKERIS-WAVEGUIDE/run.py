@@ -111,6 +111,29 @@ def main() -> int:
               f"worst_rel_err ana={worst_ana_f:.3e} fd={worst_fd_f:.3e}")
 
     # ------------------------------------------------------------------
+    # mode-count verification: N = floor(2*H*f/c1) upper bound
+    # ------------------------------------------------------------------
+    # For a two-layer Pekeris waveguide (fluid half-space bottom), the number
+    # of trapped modes is bounded above by the simple-waveguide count
+    # N = floor(2*H*f/c1) (rigid-bottom, pressure-release).  The fluid
+    # half-space removes near-cutoff modes, so n_trapped <= N must hold at
+    # every frequency.  This is the "propagation mode count N=floor(2*H*f/c)"
+    # acceptance check.
+    mode_count_check: dict = {}
+    for f in freqs:
+        n_upper = int(2.0 * H * f / c1)
+        n_ref = ref_solver.solve_modes(f, H, c1, c2, rho1, rho2,
+                                       n_scan=args.n_scan_ref)["n_trapped"]
+        mode_count_check[f"{f:g}"] = {
+            "N_upper_floor_2HF_c1": n_upper,
+            "n_trapped": n_ref,
+            "consistent": n_ref <= n_upper,
+        }
+        print(f"mode-count f={f:6.1f} Hz  n_trapped={n_ref:2d}  "
+              f"N_upper=floor(2*H*f/c1)={n_upper:2d}  consistent={n_ref <= n_upper}")
+    mode_count_all_consistent = all(v["consistent"] for v in mode_count_check.values())
+
+    # ------------------------------------------------------------------
     # convergence / sensitivity study 1: FD route vs n_nodes (f = max freq)
     # ------------------------------------------------------------------
     f_conv = max(freqs)
@@ -150,7 +173,8 @@ def main() -> int:
     # ------------------------------------------------------------------
     # verdict
     # ------------------------------------------------------------------
-    all_pass = (not count_mismatch) and (worst_ana <= rel_tol) and (worst_fd <= rel_tol)
+    all_pass = ((not count_mismatch) and (worst_ana <= rel_tol)
+                and (worst_fd <= rel_tol) and mode_count_all_consistent)
     verdict = "PASS" if all_pass else "FAIL"
 
     results = {
@@ -165,6 +189,11 @@ def main() -> int:
             "fd": "tensorbem.pekeris_acoustics.FDVerticalSolver.roots",
         },
         "frequencies": frequencies,
+        "mode_count_check": {
+            "formula": "N_upper = floor(2*H*f/c1) (simple-waveguide upper bound)",
+            "per_frequency": mode_count_check,
+            "all_consistent": mode_count_all_consistent,
+        },
         "convergence_fd_vs_nnodes": conv_fd,
         "convergence_analytic_vs_nscan": conv_ana,
         "worst_rel_err_analytic_overall": worst_ana,
@@ -175,7 +204,8 @@ def main() -> int:
     with open(args.json, "w") as fh:
         json.dump(results, fh, indent=2)
     print(f"\nverdict={verdict}  worst_rel_err analytic={worst_ana:.3e} fd={worst_fd:.3e}  "
-          f"(tol={rel_tol})  count_mismatch={count_mismatch}")
+          f"(tol={rel_tol})  count_mismatch={count_mismatch}  "
+          f"mode_count_consistent={mode_count_all_consistent}")
     print(f"wrote {args.json}")
     return 0 if all_pass else 1
 

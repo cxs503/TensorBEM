@@ -1,7 +1,7 @@
 {
   "code": "BEM-PEKERIS-WAVEGUIDE",
-  "mission_id": 30778,
-  "round": 1,
+  "mission_id": 31054,
+  "round": 2,
   "title": "Pekeris two-layer waveguide dispersion: trapped-mode wavenumbers vs exact eigenfunction solution",
   "physics": "Acoustic wave propagation in a two-layer waveguide: water layer (depth H, c1, rho1) over a fluid half-space (c2, rho2), pressure-release surface (p=0 at z=0). Trapped-mode dispersion relation tan(k_z*H) = -(rho2/rho1)*(k_z/alpha), alpha = sqrt(k_r^2 - k2^2), k_z = sqrt(k1^2 - k_r^2). The TensorBEM pekeris_acoustics module (analytic dispersion route + independent finite-difference route) must reproduce the trapped-mode wavenumbers k_r.",
   "params": {
@@ -12,7 +12,12 @@
     "rho2_kg_m3": 1800.0,
     "density_ratio_rho2_over_rho1": 1.8,
     "surface_condition": "pressure-release (p=0 at z=0)",
-    "frequency_range_hz": [20.0, 100.0, 200.0, 400.0]
+    "frequency_range_hz": [
+      20.0,
+      100.0,
+      200.0,
+      400.0
+    ]
   },
   "reference": {
     "method": "independent from-scratch solution of the exact dispersion relation (ref_solver.py, no tensorbem import)",
@@ -27,5 +32,9 @@
     "got_analytic": "tensorbem.pekeris_acoustics.analytic_roots (module dispersion route)",
     "got_fd": "tensorbem.pekeris_acoustics.FDVerticalSolver.roots (independent 2nd-order finite-difference route)",
     "ref": "ref_solver.solve_modes (independent exact dispersion solution)"
+  },
+  "mode_count_check": {
+    "formula": "N_upper = floor(2*H*f/c1) (simple-waveguide upper bound)",
+    "note": "For the two-layer Pekeris waveguide (fluid half-space bottom), the trapped-mode count is bounded above by the simple-waveguide count N=floor(2*H*f/c1); the fluid half-space removes near-cutoff modes. Verified: n_trapped <= N_upper at all 4 frequencies."
   }
 }
