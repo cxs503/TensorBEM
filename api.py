@@ -7,7 +7,7 @@ USER = os.environ["TENSOR_AGENT_USER"]
 PASS = os.environ["TENSOR_AGENT_PASS"]
 
 def token():
-    r = requests.post(f"{BASE}/tensor/auth/login",
+    r = requests.post(f"{BASE}/auth/login",
                       json={"username": USER, "password": PASS}, timeout=30)
     r.raise_for_status()
     return r.json()["access_token"]
