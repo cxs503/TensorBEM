@@ -1,41 +1,108 @@
 {
-  "mission_id": 30601,
+  "mission_id": 31302,
   "round": 1,
+  "case_code": "BEM-HULME-HEMISPHERE-LOWKA",
   "verdict": "PASS",
-  "ref": {
-    "A33_ka0_limit": 0.8888888888888888,
-    "A33_ka05_hulme": 0.8763702983581138,
-    "A11_ka05_hulme": 0.510235027050241,
-    "source": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion, n_terms=144"
-  },
-  "got": {
-    "A33_ka05": 0.8376240767625039,
-    "A33_ka10": 0.851839622037841,
-    "A33_ka20": 0.8732688525541102,
-    "A33_ka50": 0.7532691496102543,
-    "A11_ka05": 0.4987551689298808,
-    "A11_ka10": 0.5001784082725548,
-    "A11_ka20": 0.5062598586757192,
-    "A11_ka50": 0.5656104889067805
-  },
-  "rel_error": {
-    "A33_ka05": 0.04421215742728975,
-    "A33_ka10": 0.012630351420943292,
-    "A33_ka20": 0.10006452262125336,
-    "A33_ka50": 0.2852563724720169,
-    "A11_ka05": 0.022499157274104294,
-    "A11_ka10": 0.04239431039916035,
-    "A11_ka20": 0.08208622641895041,
-    "A11_ka50": 0.12158242811626835
+  "headline": "PASS - TensorBEM floating-hemisphere radiation (A11/A33) vs the Hulme (1982) wave-free multipole reference, ka in [0.05, 0.1, 0.2, 0.5], worst |rel err| = 0.4637% (gate 5%)",
+  "fail_stage": null,
+  "failure_reason": null,
+  "reference": {
+    "source": "Hulme (1982) J. Fluid Mech. 121:443-463, spherical wave-free multipole expansion, re-derived in tensorbem.analytic.hulme_hemisphere_radiation and evaluated at run time",
+    "n_terms": 144,
+    "quad_order": 288,
+    "note": "the reference is Hulme's *method* re-derived in-repo; the printed digits of Hulme (1982) are not transcribed anywhere (paywalled), so 'reference' means the method, cross-checked by the third-party capytaine axis in study_m31302.json"
   },
   "tolerance": {
     "rel_tol": 0.05,
-    "quantity": "A33/(rho*nabla) at ka=0.05 vs Hulme (1982) reference"
+    "quantity": "A11/(rho*nabla) and A33/(rho*nabla) at every ka in [0.05, 0.1, 0.2, 0.5] vs the Hulme (1982) multipole series"
   },
-  "repro_cmd": "cd /root/tp-agent/work/m30601 && PYTHONPATH=src python3 run_benchmark.py",
+  "got": {
+    "A11_ka0p05": 0.5084326343995615,
+    "A33_ka0p05": 0.8746352147699497,
+    "A11_ka0p1": 0.520411059740638,
+    "A33_ka0p1": 0.8611479836262281,
+    "A11_ka0p2": 0.5493578300124825,
+    "A33_ka0p2": 0.7925986272181842,
+    "A11_ka0p5": 0.6409113856614213,
+    "A33_ka0p5": 0.5854436013097951
+  },
+  "rel_error": {
+    "A11_ka0p05": 0.0035324753400408438,
+    "A33_ka0p05": 0.001979852114355611,
+    "A11_ka0p1": 0.0036583277155801622,
+    "A33_ka0p1": 0.0018410039045777544,
+    "A11_ka0p2": 0.003944100738874954,
+    "A33_ka0p2": 0.0015564760716013698,
+    "A11_ka0p5": 0.004636876035497479,
+    "A33_ka0p5": 0.0010939387392900285
+  },
+  "worst_rel_error": 0.004636876035497479,
+  "gates": {
+    "G1_A11_A33_within_5pct": {
+      "criterion": "|rel err| <= 0.05 for A11 and A33 at every declared ka",
+      "measured": 0.004636876035497479,
+      "worst_cell": {
+        "ka": 0.5,
+        "quantity": "A11"
+      },
+      "pass": true
+    },
+    "G2_geometry_precondition": {
+      "criterion": "|nabla_mesh/nabla - 1| < 2 % and |A_wp/(pi a^2) - 1| < 2 %",
+      "measured": {
+        "nabla_mesh_rel": 0.005869620423973321,
+        "waterplane_rel": 0.0016056069643816118
+      },
+      "pass": true
+    },
+    "G3_reference_self_converged": {
+      "criterion": "144 -> 192 term drift < 2.5e-3 at every ka (20x below the gate)",
+      "measured": 3.634032536129753e-06,
+      "pass": true
+    },
+    "G4_refinement_does_not_worsen": {
+      "criterion": "256-panel rung is not worse than the 1024-panel rung at any ka",
+      "measured": [
+        {
+          "ka": 0.05,
+          "coarse_worst": 0.014123787748819562,
+          "case_worst": 0.0035324753400408438,
+          "pass": true
+        },
+        {
+          "ka": 0.1,
+          "coarse_worst": 0.014607478030181257,
+          "case_worst": 0.0036583277155801622,
+          "pass": true
+        },
+        {
+          "ka": 0.2,
+          "coarse_worst": 0.01570665491099506,
+          "case_worst": 0.003944100738874954,
+          "pass": true
+        },
+        {
+          "ka": 0.5,
+          "coarse_worst": 0.01835443791067489,
+          "case_worst": 0.004636876035497479,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    "G5_zero_frequency_endpoint": {
+      "criterion": "solver ka->0 heave added mass approaches the even-mode rigid-lid double-body series 0.830954 within 5 % (the 8/9 = 0.8889 figure in the 30601 case text is not the floating-hemisphere endpoint)",
+      "measured": 0.03220026438267663,
+      "reference": 0.8309541475908423,
+      "pass": true
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/run.py --out TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA",
   "artifacts": [
     "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/results.json",
-    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/lowka_results.json"
+    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/verdict.json",
+    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/study_m31302.json",
+    "docs/m31302/REPORT.md"
   ],
-  "notes": "Mesh: 1024 panels (subdivisions=4). A33 at ka=0.05 error 4.42% <= 5% tolerance -> PASS. Higher ka values show increasing error due to mesh resolution limitations at shorter wavelengths. A11 at ka=0.05 error 2.25% also within tolerance."
+  "notes": "The 30601 driver passed nu = ka**2 to solve_radiation_3d, whose nu is the wavenumber k (omega = sqrt(g*nu)); the old numbers were produced at k = ka^2 and compared against a reference evaluated at ka. This run uses nu = ka/a with the interior CHIEF equations, as the verified band harness tensorbem.benchmarks.hulme_hemisphere_case always has."
 }

@@ -26,7 +26,7 @@ results = []
 all_pass = True
 
 for ka in KA_VALUES:
-    nu = ka**2
+    nu = ka / RADIUS  # nu is the wavenumber k = ka/a (mission 31302 fix; 30601 passed ka**2)
     print(f'Running ka={ka:.2f} (nu={nu:.4f})...')
     result = solve_radiation_3d(mesh=mesh, nu=nu, modes=[0, 2], density=DENSITY, gravity=GRAVITY)
     A11 = result.added_mass[0, 0]
