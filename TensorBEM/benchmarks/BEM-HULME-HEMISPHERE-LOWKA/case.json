@@ -1,12 +1,17 @@
 {
   "code": "BEM-HULME-HEMISPHERE-LOWKA",
   "title": "Hulme floating hemisphere radiation, ka->0 added mass limit vs rigid-lid result",
-  "physics": "Floating hemisphere (a=1 m, flat face flush with free surface, deep water) radiation in surge (A11) and heave (A33) at ka->0. The added mass A33/(rho*nabla) -> 8/9 = 0.8889 (rigid-lid limit) and A11/(rho*nabla) -> 0 (symmetry). Cross-checks the Hulme (1982) multipole expansion against the rigid-lid hemisphere result.",
+  "physics": "Floating hemisphere (a=1 m, flat face flush with the free surface, deep water) radiation in surge (A11) and heave (A33) at ka=0.05, 0.1, 0.2, 0.5. The added mass A/(rho*nabla) is normalised by the exact displaced volume nabla=2*pi*a^3/3. The reference is Hulme (1982) J. Fluid Mech. 121:443-463, wave-free spherical multipole expansion, re-derived in-repo and evaluated at run time. Zero-frequency endpoints of the *floating* hemisphere (ka -> 0, free surface degenerating to a rigid lid): A33/(rho*nabla) -> 0.830954 (even-mode double-body series, benchmarks/verified/bem_rigid_lid_hemisphere) and A11/(rho*nabla) -> 0.5 (pressure-release endpoint); the figures 8/9 = 0.8889 and 0 used by mission 30601 are not those endpoints and are corrected in the 'corrections' block below.",
   "params": {
     "mesh": "inscribed regular polygon (n=1024) on hemisphere surface",
     "g_m_s2": 9.80665,
     "radius_m": 1.0,
-    "ka_values": [0.05, 0.1, 0.2, 0.5],
+    "ka_values": [
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
     "rho_kg_m3": 1025.0,
     "normalisation": "A/(rho*nabla), nabla=2*pi*a^3/3"
   },
@@ -31,5 +36,37 @@
     "quantity": "A33/(rho*nabla) at ka=0.05 vs Hulme (1982) reference"
   },
   "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/run.py --out TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA",
-  "compute_estimate": "~3 min CPU (ka=0.05-0.5, 1024 panels)"
+  "compute_estimate": "~3 min CPU (ka=0.05-0.5, 1024 panels)",
+  "mission_criterion": {
+    "mission_id": 31302,
+    "metric": "A11/A33 error",
+    "target": "<=5%",
+    "rel_tol": 0.05,
+    "quantity": "A11/(rho*nabla) and A33/(rho*nabla) at every declared ka in [0.05, 0.5] against the Hulme (1982) wave-free multipole series",
+    "note": "this is the acceptance criterion frozen for mission 31302; it is broader than the case-level tolerance block (which grades A33 at ka=0.05 only) and is not a relaxation of it"
+  },
+  "corrections": [
+    {
+      "id": "C1_driver_wavenumber",
+      "found_by": "mission 31302",
+      "statement": "the driver committed by mission 30601 passed nu = ka**2 to tensorbem.free_surface_solver3d.solve_radiation_3d; that argument is the wavenumber k (the solver forms omega = sqrt(g*nu) and the deep-water dispersion omega^2 = g k gives nu = k = ka/a), so the old run solved the radiation problem at k = ka^2 -- a factor 20 too small at ka=0.05 -- and compared it against a reference evaluated at ka",
+      "evidence": "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/results.json (legacy_nu_arm) reproduces the old numbers and shows their errors against the ka reference; the fixed driver uses nu = ka/a",
+      "numeric_values_changed": false,
+      "tolerance_changed": false
+    },
+    {
+      "id": "C2_zero_frequency_endpoint",
+      "found_by": "mission 31302 (audit of mission 30669)",
+      "statement": "the physics text asserted A33/(rho*nabla) -> 8/9 = 0.8889 and A11/(rho*nabla) -> 0 as the ka -> 0 limits; the in-repo even-mode double-body series gives 0.830954 for the heave endpoint and 0.5 for the surge endpoint, and the analytic multipole series tends to 0.831537 and 0.500019 at ka = 1e-4",
+      "evidence": "benchmarks/verified/bem_rigid_lid_hemisphere/results.json (criteria R1/R2/R3); TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/results.json (zero_ka_probe)",
+      "numeric_values_changed": false,
+      "tolerance_changed": false
+    }
+  ],
+  "provenance": {
+    "verified_by_mission": 31302,
+    "driver": "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/run.py",
+    "study": "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/study_m31302.py",
+    "repro_cmd": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA/run.py --out TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-LOWKA"
+  }
 }

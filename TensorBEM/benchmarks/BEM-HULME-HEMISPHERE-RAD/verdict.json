@@ -1,18 +1,19 @@
 {
   "mission_id": 31029,
+  "reverified_by_mission": 31302,
   "round": 1,
   "verdict": "PASS",
   "ref": {
-    "A33_ka0_limit": 0.8888888888888888,
-    "A33_ka05_hulme": 0.8764264599551819,
+    "A33_ka0_limit": 0.8309541475908423,
+    "A33_ka05_hulme": 0.8764264599551793,
     "source": "Hulme (1982) J. Fluid Mech. 121:443-463"
   },
   "got": {
-    "A33_ka05": 0.8376240767625039,
-    "A33_ref_ka05": 0.8764264599551819
+    "A33_ka05": 0.8746352147699497,
+    "A33_ref_ka05": 0.8764264599551793
   },
   "rel_error": {
-    "A33_ka05": 0.04427340451891671
+    "A33_ka05": 0.0020438054612377477
   },
   "tolerance": {
     "rel_tol": 0.05,
@@ -22,5 +23,5 @@
   "artifacts": [
     "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-RAD/results.json"
   ],
-  "notes": "Mesh: 1024 panels. A33 at ka=0.05 error 4.4273% <= 5.0000% tolerance -> PASS"
+  "notes": "Mesh: 1024 panels. A33 at ka=0.05 error 0.2044% <= 5.0000% tolerance -> PASS. Driver fixed by mission 31302: the nu argument of solve_radiation_3d is the wavenumber k = ka/a (mission 31029 passed ka**2 and solved the wrong frequency); the interior CHIEF equations are now enabled."
 }

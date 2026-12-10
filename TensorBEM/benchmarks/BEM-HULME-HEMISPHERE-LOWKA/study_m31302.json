@@ -1,0 +1,219 @@
+{
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "2.4.6",
+    "host": "ec6ae0b42a0c",
+    "machine": "loongarch64",
+    "generated_at": "2026-12-10T16:25:07Z"
+  },
+  "constants": {
+    "radius_m": 1.0,
+    "density_kg_m3": 1025.0,
+    "gravity_m_s2": 9.80665,
+    "nabla_exact_m3": 2.0943951023931953,
+    "rel_tol": 0.05,
+    "ref_n_terms": 144,
+    "rigid_lid_even_mode_series": 0.8309541475908423
+  },
+  "capytaine": {
+    "available": true,
+    "capytaine_version": "3.1.dev0",
+    "rows": [
+      {
+        "ka": 0.05,
+        "reference": {
+          "A11_dimless": 0.510235027050241,
+          "A33_dimless": 0.8763702983581138
+        },
+        "subdivisions_3": {
+          "panels": 256,
+          "subdivisions": 3,
+          "A11": 0.5277026457494758,
+          "A33": 0.8996147131835427,
+          "seconds": 0.11121273040771484,
+          "err_A11": 0.03423445622739414,
+          "err_A33": 0.026523508235020653
+        },
+        "subdivisions_4": {
+          "panels": 1024,
+          "subdivisions": 4,
+          "A11": 0.5215576681775511,
+          "A33": 0.8904867572526414,
+          "seconds": 0.3942568302154541,
+          "err_A11": 0.02219103065653541,
+          "err_A33": 0.016107870064714546
+        },
+        "referee_drift_A11": 0.011781971480539652,
+        "referee_drift_A33": 0.010250524060642054,
+        "referee_drift_worst": 0.011781971480539652
+      },
+      {
+        "ka": 0.1,
+        "reference": {
+          "A11_dimless": 0.5223218843666697,
+          "A33_dimless": 0.8627362844946068
+        },
+        "subdivisions_3": {
+          "panels": 256,
+          "subdivisions": 3,
+          "A11": 0.5399790545018107,
+          "A33": 0.8854463226489402,
+          "seconds": 0.6517598628997803,
+          "err_A11": 0.03380515093016031,
+          "err_A33": 0.02632326768038621
+        },
+        "subdivisions_4": {
+          "panels": 1024,
+          "subdivisions": 4,
+          "A11": 0.5338665758972785,
+          "A33": 0.8764063501954501,
+          "seconds": 0.4468209743499756,
+          "err_A11": 0.022102638001865547,
+          "err_A33": 0.015845010748390214
+        },
+        "referee_drift_A11": 0.011449449882227389,
+        "referee_drift_A33": 0.010314818521652717,
+        "referee_drift_worst": 0.011449449882227389
+      },
+      {
+        "ka": 0.2,
+        "reference": {
+          "A11_dimless": 0.5515331322468904,
+          "A33_dimless": 0.7938342111726953
+        },
+        "subdivisions_3": {
+          "panels": 256,
+          "subdivisions": 3,
+          "A11": 0.5696673989009244,
+          "A33": 0.8148987324453016,
+          "seconds": 0.16675806045532227,
+          "err_A11": 0.0328797412045889,
+          "err_A33": 0.026535164365729114
+        },
+        "subdivisions_4": {
+          "panels": 1024,
+          "subdivisions": 4,
+          "A11": 0.563623086888586,
+          "A33": 0.8062485069154666,
+          "seconds": 0.4297981262207031,
+          "err_A11": 0.021920631662584518,
+          "err_A33": 0.015638398506953022
+        },
+        "referee_drift_A11": 0.010724031986882161,
+        "referee_drift_A33": 0.010728981766340231,
+        "referee_drift_worst": 0.010728981766340231
+      },
+      {
+        "ka": 0.5,
+        "reference": {
+          "A11_dimless": 0.6438970564919952,
+          "A33_dimless": 0.5860847421137021
+        },
+        "subdivisions_3": {
+          "panels": 256,
+          "subdivisions": 3,
+          "A11": 0.6630648905519393,
+          "A33": 0.6035343686191759,
+          "seconds": 0.6728560924530029,
+          "err_A11": 0.029768475980263057,
+          "err_A33": 0.02977321409621084
+        },
+        "subdivisions_4": {
+          "panels": 1024,
+          "subdivisions": 4,
+          "A11": 0.657419030273592,
+          "A33": 0.5959634856997833,
+          "seconds": 0.45468759536743164,
+          "err_A11": 0.02100021058531568,
+          "err_A33": 0.016855486717592627
+        },
+        "referee_drift_A11": 0.008587917322681778,
+        "referee_drift_A33": 0.012703601984109471,
+        "referee_drift_worst": 0.012703601984109471
+      }
+    ],
+    "worst_err_vs_reference_fine_rung": 0.02219103065653541
+  },
+  "ladder": {
+    "rows": [
+      {
+        "ka": 0.05,
+        "subdivisions": 3,
+        "panels": 256,
+        "nu": 0.05,
+        "condition_number": 2.1839954111503603,
+        "relative_residual": 0.00013766780944089954,
+        "A11_dimless": 0.5030285758261708,
+        "A33_dimless": 0.8693909814556436,
+        "reference": {
+          "A11_dimless": 0.5102350270502416,
+          "A33_dimless": 0.8763702983581124
+        },
+        "wall_seconds": 1.421659231185913,
+        "err_A11": 0.014123787748819562,
+        "err_A33": 0.007963890281932867
+      },
+      {
+        "ka": 0.05,
+        "subdivisions": 4,
+        "panels": 1024,
+        "nu": 0.05,
+        "condition_number": 2.1253698900163194,
+        "relative_residual": 1.8989015335372858e-05,
+        "A11_dimless": 0.5084326343995615,
+        "A33_dimless": 0.8746352147699497,
+        "reference": {
+          "A11_dimless": 0.5102350270502416,
+          "A33_dimless": 0.8763702983581124
+        },
+        "wall_seconds": 20.051682233810425,
+        "err_A11": 0.0035324753400408438,
+        "err_A33": 0.001979852114355611
+      },
+      {
+        "ka": 0.5,
+        "subdivisions": 3,
+        "panels": 256,
+        "nu": 0.5,
+        "condition_number": 2.7012792118910687,
+        "relative_residual": 0.00014005138487301844,
+        "A11_dimless": 0.6320786879477479,
+        "A33_dimless": 0.5834681460219876,
+        "reference": {
+          "A11_dimless": 0.6438970564919952,
+          "A33_dimless": 0.5860847421137021
+        },
+        "wall_seconds": 3.2615668773651123,
+        "err_A11": 0.018354437910672854,
+        "err_A33": 0.00446453542243362
+      },
+      {
+        "ka": 0.5,
+        "subdivisions": 4,
+        "panels": 1024,
+        "nu": 0.5,
+        "condition_number": 2.6225412082512563,
+        "relative_residual": 1.9433749672363387e-05,
+        "A11_dimless": 0.640911385661422,
+        "A33_dimless": 0.5854436013097952,
+        "reference": {
+          "A11_dimless": 0.6438970564919952,
+          "A33_dimless": 0.5860847421137021
+        },
+        "wall_seconds": 45.56238293647766,
+        "err_A11": 0.004636876035494556,
+        "err_A33": 0.0010939387392932451
+      }
+    ],
+    "ladder_ka": [
+      0.05,
+      0.5
+    ],
+    "ladder_subdivisions": [
+      3,
+      4,
+      5
+    ],
+    "notes": "the 4096-panel rung (subdivisions=5) could not be obtained on the ecosystem cluster: both nodes (n330, n315) abort inside the dense complex solve with 'malloc(): invalid size (unsorted)' at N=4096 (jobs cj9946 / cj9953). The rung is an open debt of this repository as well (docs/CASE-BEM-HULME-HEMISPHERE-RUNG4096.md is INCOMPLETE for the same reason; the earlier attempt cj4699 never left the queue). The discretisation evidence of this mission is therefore the 256 -> 1024 ladder at both band ends plus the referee (capytaine) ladder, and the in-repo band case that measured 1024 panels at <= 1.15 % over ka <= 2."
+  }
+}

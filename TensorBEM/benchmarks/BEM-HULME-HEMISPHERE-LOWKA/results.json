@@ -1,42 +1,478 @@
-[
-  {
-    "ka": 0.05,
-    "A11_dimless": 0.4987551689298808,
-    "A33_dimless": 0.8376240767625039,
-    "ref_A11": 0.510235027050241,
-    "ref_A33": 0.8763702983581138,
-    "err_A11": 0.022499157274104294,
-    "err_A33": 0.04421215742728975,
-    "pass_A33": true
+{
+  "case_code": "BEM-HULME-HEMISPHERE-LOWKA",
+  "mission_id": 31302,
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "2.0.1",
+    "host": "node330",
+    "machine": "loongarch64",
+    "generated_at": "2026-12-10T16:20:34Z"
   },
-  {
-    "ka": 0.1,
-    "A11_dimless": 0.5001784082725548,
-    "A33_dimless": 0.851839622037841,
-    "ref_A11": 0.5223218843666697,
-    "ref_A33": 0.8627362844946068,
-    "err_A11": 0.04239431039916035,
-    "err_A33": 0.012630351420943292,
-    "pass_A33": true
+  "constants": {
+    "radius_m": 1.0,
+    "density_kg_m3": 1025.0,
+    "gravity_m_s2": 9.80665,
+    "nabla_exact_m3": 2.0943951023931953,
+    "ka_values": [
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "case_panels": 1024,
+    "coarse_panels": 256,
+    "rel_tol": 0.05,
+    "ref_n_terms": 144,
+    "ref_ladder": [
+      48,
+      96,
+      144,
+      192
+    ],
+    "ref_quad_order": 288
   },
-  {
-    "ka": 0.2,
-    "A11_dimless": 0.5062598586757192,
-    "A33_dimless": 0.8732688525541102,
-    "ref_A11": 0.5515331322468904,
-    "ref_A33": 0.7938342111726953,
-    "err_A11": 0.08208622641895041,
-    "err_A33": 0.10006452262125336,
-    "pass_A33": false
-  },
-  {
-    "ka": 0.5,
-    "A11_dimless": 0.5656104889067805,
-    "A33_dimless": 0.7532691496102543,
-    "ref_A11": 0.6438970564919952,
-    "ref_A33": 0.5860847421137021,
-    "err_A11": 0.12158242811626835,
-    "err_A33": 0.2852563724720169,
-    "pass_A33": false
+  "cells": [
+    {
+      "ka": 0.05,
+      "nu": 0.05,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 4,
+      "panels": 1024,
+      "chief": true,
+      "condition_number": 2.1253698900163194,
+      "relative_residual": 1.8989015335375497e-05,
+      "mesh_volume": 2.0821017981243184,
+      "mesh_waterplane_area": 3.1365484905459393,
+      "A11_dimless": 0.5084326343995615,
+      "A33_dimless": 0.8746352147699497,
+      "wall_seconds": 18.41480565071106,
+      "reference": {
+        "A11_dimless": 0.5102350270502416,
+        "A33_dimless": 0.8763702983581124
+      },
+      "err_A11": 0.0035324753400408438,
+      "err_A33": 0.001979852114355611
+    },
+    {
+      "ka": 0.1,
+      "nu": 0.1,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 4,
+      "panels": 1024,
+      "chief": true,
+      "condition_number": 2.1905275813845595,
+      "relative_residual": 1.8384898126562506e-05,
+      "mesh_volume": 2.0821017981243184,
+      "mesh_waterplane_area": 3.1365484905459393,
+      "A11_dimless": 0.520411059740638,
+      "A33_dimless": 0.8611479836262281,
+      "wall_seconds": 18.772387981414795,
+      "reference": {
+        "A11_dimless": 0.5223218843666706,
+        "A33_dimless": 0.8627362844946036
+      },
+      "err_A11": 0.0036583277155801622,
+      "err_A33": 0.0018410039045777544
+    },
+    {
+      "ka": 0.2,
+      "nu": 0.2,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 4,
+      "panels": 1024,
+      "chief": true,
+      "condition_number": 2.320981001917962,
+      "relative_residual": 1.7981798113918676e-05,
+      "mesh_volume": 2.0821017981243184,
+      "mesh_waterplane_area": 3.1365484905459393,
+      "A11_dimless": 0.5493578300124825,
+      "A33_dimless": 0.7925986272181842,
+      "wall_seconds": 18.63977885246277,
+      "reference": {
+        "A11_dimless": 0.5515331322468915,
+        "A33_dimless": 0.793834211172693
+      },
+      "err_A11": 0.003944100738874954,
+      "err_A33": 0.0015564760716013698
+    },
+    {
+      "ka": 0.5,
+      "nu": 0.5,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 4,
+      "panels": 1024,
+      "chief": true,
+      "condition_number": 2.622541208251257,
+      "relative_residual": 1.943374967236847e-05,
+      "mesh_volume": 2.0821017981243184,
+      "mesh_waterplane_area": 3.1365484905459393,
+      "A11_dimless": 0.6409113856614213,
+      "A33_dimless": 0.5854436013097951,
+      "wall_seconds": 19.03031325340271,
+      "reference": {
+        "A11_dimless": 0.6438970564919964,
+        "A33_dimless": 0.5860847421137001
+      },
+      "err_A11": 0.004636876035497479,
+      "err_A33": 0.0010939387392900285
+    }
+  ],
+  "coarse_cells": [
+    {
+      "ka": 0.05,
+      "nu": 0.05,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 3,
+      "panels": 256,
+      "chief": true,
+      "condition_number": 2.1839954111503603,
+      "relative_residual": 0.00013766780944089954,
+      "mesh_volume": 2.0458003100429996,
+      "mesh_waterplane_area": 3.121445152258052,
+      "A11_dimless": 0.5030285758261708,
+      "A33_dimless": 0.8693909814556436,
+      "wall_seconds": 1.1588249206542969,
+      "reference": {
+        "A11_dimless": 0.5102350270502416,
+        "A33_dimless": 0.8763702983581124
+      },
+      "err_A11": 0.014123787748819562,
+      "err_A33": 0.007963890281932867
+    },
+    {
+      "ka": 0.1,
+      "nu": 0.1,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 3,
+      "panels": 256,
+      "chief": true,
+      "condition_number": 2.2513762574059255,
+      "relative_residual": 0.0001333199986282343,
+      "mesh_volume": 2.0458003100429996,
+      "mesh_waterplane_area": 3.121445152258052,
+      "A11_dimless": 0.5146920789161016,
+      "A33_dimless": 0.8563394793210253,
+      "wall_seconds": 1.1622326374053955,
+      "reference": {
+        "A11_dimless": 0.5223218843666706,
+        "A33_dimless": 0.8627362844946036
+      },
+      "err_A11": 0.014607478030181257,
+      "err_A33": 0.007414554468780241
+    },
+    {
+      "ka": 0.2,
+      "nu": 0.2,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 3,
+      "panels": 256,
+      "chief": true,
+      "condition_number": 2.386463810252943,
+      "relative_residual": 0.00013035589712390283,
+      "mesh_volume": 2.0458003100429996,
+      "mesh_waterplane_area": 3.121445152258052,
+      "A11_dimless": 0.5428703916667094,
+      "A33_dimless": 0.7888400435912364,
+      "wall_seconds": 1.1752569675445557,
+      "reference": {
+        "A11_dimless": 0.5515331322468915,
+        "A33_dimless": 0.793834211172693
+      },
+      "err_A11": 0.01570665491099506,
+      "err_A33": 0.0062911972187228
+    },
+    {
+      "ka": 0.5,
+      "nu": 0.5,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 3,
+      "panels": 256,
+      "chief": true,
+      "condition_number": 2.701279211891069,
+      "relative_residual": 0.0001400513848729994,
+      "mesh_volume": 2.0458003100429996,
+      "mesh_waterplane_area": 3.121445152258052,
+      "A11_dimless": 0.6320786879477477,
+      "A33_dimless": 0.5834681460219883,
+      "wall_seconds": 1.1849262714385986,
+      "reference": {
+        "A11_dimless": 0.6438970564919964,
+        "A33_dimless": 0.5860847421137001
+      },
+      "err_A11": 0.01835443791067489,
+      "err_A33": 0.004464535422429089
+    }
+  ],
+  "zero_ka_probe": [
+    {
+      "ka": 0.005,
+      "nu": 0.005,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 3,
+      "panels": 256,
+      "chief": true,
+      "condition_number": 2.127909423962786,
+      "relative_residual": 0.0001472937142432534,
+      "mesh_volume": 2.0458003100429996,
+      "mesh_waterplane_area": 3.121445152258052,
+      "A11_dimless": 0.49406140014234684,
+      "A33_dimless": 0.8380555773708532,
+      "wall_seconds": 1.170565128326416,
+      "reference": {
+        "A11_dimless": 0.5009452557399667,
+        "A33_dimless": 0.8450349645090605
+      },
+      "err_A11": 0.013741732292586477,
+      "err_A33": 0.008259287995570738,
+      "err_vs_rigid_lid_series": 0.008546115090224744
+    },
+    {
+      "ka": 0.01,
+      "nu": 0.01,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 3,
+      "panels": 256,
+      "chief": true,
+      "condition_number": 2.133710402779341,
+      "relative_residual": 0.000145469469289758,
+      "mesh_volume": 2.0458003100429996,
+      "mesh_waterplane_area": 3.121445152258052,
+      "A11_dimless": 0.4949895305831456,
+      "A33_dimless": 0.8465439260150439,
+      "wall_seconds": 1.1563847064971924,
+      "reference": {
+        "A11_dimless": 0.5019066366240095,
+        "A33_dimless": 0.8535903642442952
+      },
+      "err_A11": 0.013781658850718978,
+      "err_A33": 0.008255058309485154,
+      "err_vs_rigid_lid_series": 0.01876129804442344
+    },
+    {
+      "ka": 0.02,
+      "nu": 0.02,
+      "nu_convention": "nu = k = ka/a  (solver: omega = sqrt(g*nu), dispersion omega^2 = g k)",
+      "subdivisions": 3,
+      "panels": 256,
+      "chief": true,
+      "condition_number": 2.1457315306791656,
+      "relative_residual": 0.00014274342953510947,
+      "mesh_volume": 2.0458003100429996,
+      "mesh_waterplane_area": 3.121445152258052,
+      "A11_dimless": 0.49689488123192854,
+      "A33_dimless": 0.8577110908331491,
+      "wall_seconds": 1.1503329277038574,
+      "reference": {
+        "A11_dimless": 0.5038803508389499,
+        "A33_dimless": 0.8648129450696895
+      },
+      "err_A11": 0.013863349891280118,
+      "err_A33": 0.008212011946662207,
+      "err_vs_rigid_lid_series": 0.03220026438267663
+    }
+  ],
+  "reference_ladder": [
+    {
+      "ka": 0.05,
+      "values": {
+        "48": {
+          "A11_dimless": 0.5102350272486169,
+          "A33_dimless": 0.8764264599551825
+        },
+        "96": {
+          "A11_dimless": 0.510235027069067,
+          "A33_dimless": 0.8763792363879668
+        },
+        "144": {
+          "A11_dimless": 0.5102350270502416,
+          "A33_dimless": 0.8763702983581124
+        },
+        "192": {
+          "A11_dimless": 0.510235027045593,
+          "A33_dimless": 0.8763671451099329
+        }
+      },
+      "drift_144_to_192": 3.5980903633378706e-06
+    },
+    {
+      "ka": 0.1,
+      "values": {
+        "48": {
+          "A11_dimless": 0.5223218851577816,
+          "A33_dimless": 0.862791792938342
+        },
+        "96": {
+          "A11_dimless": 0.5223218844417269,
+          "A33_dimless": 0.862745117484355
+        },
+        "144": {
+          "A11_dimless": 0.5223218843666706,
+          "A33_dimless": 0.8627362844946036
+        },
+        "192": {
+          "A11_dimless": 0.5223218843481305,
+          "A33_dimless": 0.8627331684594343
+        }
+      },
+      "drift_144_to_192": 3.611817979481837e-06
+    },
+    {
+      "ka": 0.2,
+      "values": {
+        "48": {
+          "A11_dimless": 0.5515331353552565,
+          "A33_dimless": 0.7938850171623303
+        },
+        "96": {
+          "A11_dimless": 0.551533132541638,
+          "A33_dimless": 0.7938422939238047
+        },
+        "144": {
+          "A11_dimless": 0.5515331322468915,
+          "A33_dimless": 0.793834211172693
+        },
+        "192": {
+          "A11_dimless": 0.5515331321740915,
+          "A33_dimless": 0.7938313600804794
+        }
+      },
+      "drift_144_to_192": 3.5915590603053196e-06
+    },
+    {
+      "ka": 0.5,
+      "values": {
+        "48": {
+          "A11_dimless": 0.6438970734549382,
+          "A33_dimless": 0.586122733584807
+        },
+        "96": {
+          "A11_dimless": 0.6438970580976089,
+          "A33_dimless": 0.5860907819040145
+        },
+        "144": {
+          "A11_dimless": 0.6438970564919964,
+          "A33_dimless": 0.5860847421137001
+        },
+        "192": {
+          "A11_dimless": 0.6438970560956789,
+          "A33_dimless": 0.5860826122704182
+        }
+      },
+      "drift_144_to_192": 3.634032536129753e-06
+    }
+  ],
+  "legacy_nu_arm": [
+    {
+      "ka": 0.05,
+      "nu": 0.0025000000000000005,
+      "ka_actually_solved": 0.0025000000000000005,
+      "A11_dimless": 0.49875516224690913,
+      "A33_dimless": 0.8376225797831967,
+      "reference": {
+        "A11_dimless": 0.5102350270502416,
+        "A33_dimless": 0.8763702983581124
+      },
+      "err_A11": 0.02249917037193542,
+      "err_A33": 0.044213865585711845
+    },
+    {
+      "ka": 0.1,
+      "nu": 0.010000000000000002,
+      "ka_actually_solved": 0.010000000000000002,
+      "A11_dimless": 0.5001784016087878,
+      "A33_dimless": 0.8518381269501304,
+      "reference": {
+        "A11_dimless": 0.5223218843666706,
+        "A33_dimless": 0.8627362844946036
+      },
+      "err_A11": 0.042394323157132076,
+      "err_A33": 0.012632084381216699
+    },
+    {
+      "ka": 0.2,
+      "nu": 0.04000000000000001,
+      "ka_actually_solved": 0.04000000000000001,
+      "A11_dimless": 0.5062598520956169,
+      "A33_dimless": 0.8732673669079665,
+      "reference": {
+        "A11_dimless": 0.5515331322468915,
+        "A33_dimless": 0.793834211172693
+      },
+      "err_A11": 0.08208623834951811,
+      "err_A33": 0.10006265113962606
+    },
+    {
+      "ka": 0.5,
+      "nu": 0.25,
+      "ka_actually_solved": 0.25,
+      "A11_dimless": 0.5656104832897696,
+      "A33_dimless": 0.7532677279006782,
+      "reference": {
+        "A11_dimless": 0.6438970564919964,
+        "A33_dimless": 0.5860847421137001
+      },
+      "err_A11": 0.12158243683973086,
+      "err_A33": 0.28525394669725884
+    }
+  ],
+  "gates": {
+    "G1_A11_A33_within_5pct": {
+      "criterion": "|rel err| <= 0.05 for A11 and A33 at every declared ka",
+      "measured": 0.004636876035497479,
+      "worst_cell": {
+        "ka": 0.5,
+        "quantity": "A11"
+      },
+      "pass": true
+    },
+    "G2_geometry_precondition": {
+      "criterion": "|nabla_mesh/nabla - 1| < 2 % and |A_wp/(pi a^2) - 1| < 2 %",
+      "measured": {
+        "nabla_mesh_rel": 0.005869620423973321,
+        "waterplane_rel": 0.0016056069643816118
+      },
+      "pass": true
+    },
+    "G3_reference_self_converged": {
+      "criterion": "144 -> 192 term drift < 2.5e-3 at every ka (20x below the gate)",
+      "measured": 3.634032536129753e-06,
+      "pass": true
+    },
+    "G4_refinement_does_not_worsen": {
+      "criterion": "256-panel rung is not worse than the 1024-panel rung at any ka",
+      "measured": [
+        {
+          "ka": 0.05,
+          "coarse_worst": 0.014123787748819562,
+          "case_worst": 0.0035324753400408438,
+          "pass": true
+        },
+        {
+          "ka": 0.1,
+          "coarse_worst": 0.014607478030181257,
+          "case_worst": 0.0036583277155801622,
+          "pass": true
+        },
+        {
+          "ka": 0.2,
+          "coarse_worst": 0.01570665491099506,
+          "case_worst": 0.003944100738874954,
+          "pass": true
+        },
+        {
+          "ka": 0.5,
+          "coarse_worst": 0.01835443791067489,
+          "case_worst": 0.004636876035497479,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    "G5_zero_frequency_endpoint": {
+      "criterion": "solver ka->0 heave added mass approaches the even-mode rigid-lid double-body series 0.830954 within 5 % (the 8/9 = 0.8889 figure in the 30601 case text is not the floating-hemisphere endpoint)",
+      "measured": 0.03220026438267663,
+      "reference": 0.8309541475908423,
+      "pass": true
+    }
   }
-]
+}

@@ -1,0 +1,89 @@
+{
+ "mission_id": 31302,
+ "keywords": "TensorBEM",
+ "login_endpoint": "/auth/login",
+ "knowledge_base_search": {
+  "TensorBEM": {
+   "available": false,
+   "reason": "engine_offline",
+   "detail": "[Errno 111] Connection refused",
+   "engine": {
+    "base": "http://127.0.0.1:8021",
+    "reachable": false
+   },
+   "checked_at": "2026-12-10T16:18:36Z",
+   "q": "TensorBEM",
+   "count": null,
+   "items": []
+  },
+  "Hulme hemisphere radiation": {
+   "available": false,
+   "reason": "engine_offline",
+   "detail": "[Errno 111] Connection refused",
+   "engine": {
+    "base": "http://127.0.0.1:8021",
+    "reachable": false
+   },
+   "checked_at": "2026-12-10T16:18:36Z",
+   "q": "Hulme hemisphere radiation",
+   "count": null,
+   "items": []
+  }
+ },
+ "capability_ledger": {
+  "total": 503,
+  "by_repo": {
+   "TensorDEM": 376,
+   "TensorDG": 29,
+   "TensorFVM": 52,
+   "TensorLBM": 25,
+   "TensorPhysics": 1,
+   "TensorPlatform": 1,
+   "TensorSPH": 19
+  },
+  "TensorBEM_rows": 0
+ },
+ "negative_knowledge_search": {
+  "Hulme": {
+   "query": "Hulme",
+   "hits": [],
+   "count": 0
+  },
+  "TensorBEM": {
+   "query": "TensorBEM",
+   "hits": [],
+   "count": 0
+  }
+ },
+ "negative_knowledge_rows_same_anchor": [
+  "negk:loop:30744 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:30713 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:30601 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:29268 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:29127 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:25178 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:25130 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:25032 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:24963 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:24799 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:23343 | result 未提供 checks.reason（见来源单 result 原文）",
+  "negk:loop:22541 | result 未提供 checks.reason（见来源单 result 原文）"
+ ],
+ "oss_solutions_rows": [
+  "457 | TensorBEM | CASE-BEM-LAPLACE-CYLINDER | migration-plan",
+  "456 | TensorBEM | CASE-BEM-LAPLACE-CYLINDER | method-selection",
+  "449 | TensorBEM | CASE-BEM-RIGID-BODY-MASS | no-mass-analogue-in-oss-inventory",
+  "448 | TensorBEM | CASE-BEM-RIGID-BODY-MASS | r2-oss-crossval-capytaine",
+  "447 | TensorBEM | KPI-TRACE-100 | round2-method-selection-content-addressed-trace-audit",
+  "437 | TensorBEM | CASE-BEM-HULME-HEMISPHERE | method-lineage|chief-vs-lid|band-extension-harness|honest-partial",
+  "424 | TensorBEM | CASE-BEM-CATHODIC-SPHERE | two-route-gauss-law-current",
+  "423 | TensorBEM | CASE-BEM-CATHODIC-SPHERE | round2-method-selection",
+  "422 | TensorBEM | CASE-BEM-CATHODIC-SPHERE | no-bem-cp-repo-in-oss-inventory"
+ ],
+ "oss_solutions_detail_437": "求解：深水 Kelvin/Havelock Green 函数常数面元 BIE + 内部 CHIEF 空场方程抑制不规则频率；基准：Hulme(1982, JFM 121:443-463) 球谐波-free 多极级数（spherical wave-free potential，dpsi/dz-K*psi=0，奇次 Legendre 谐波投影，Kochin 幅值经 Haskind 得激励力）；独立第三方轴：capytaine 3.1.dev0（Delhommeau Green 函数 + Hess-Smith 面元，不规则频率用刚盖 lid 而非 CHIEF）。选型结论：保留 Kelvin+CHIEF 主路线（自由面无限域无需建盖，1024 面元在 ka<=2 带内已达 1.15%），capytaine 只作独立轴，不引入 lid（lid 改变物体拓扑，使 nabla/A_wp 几何前置校验失效）。OSS 横向结论：oss_inventory 33 条全为 LBM 域，无 BEM/势流半球实现可学结构（NOT_AVAILABLE，非已对齐）。\nCONVENTIONS: 时间约定 exp(-i*omega*t); A/(rho*nabla)、B/(rho*omega*nabla)，nabla=2*pi*a^3/3 精确值（绝不用网格体积）; 力按 rho*g*A*a^2 归一，波幅 A=1 m; ka=k*a=nu*a，omega*sqrt(a/g)=sqrt(ka); capytaine>=3.0 的 DiffractionResult.forces 只含绕射部分，必须另加 Froude-Krylov 力才是总激励力（旧版陷阱）\nTRANSFER: 迁移四步：(1) 先用 geometry*_hull_mesh 出网格并验证 nabla 与 A_wp 前置 <2%，否则系数表不可读; (2) 参考解优先取半解析多极/级数并做 96/144/192 截断阶梯，要求最细两档漂移 x20 < 容差; (3) 求解侧一律 chief_points='auto' 并单独跑 chief=off 对照臂，把不规则频率频点纳入扫描而不是绕开; (4) 独立轴用 capytaine 同几何同归一化三路对照，注意 FK 项。研究台可直接改 KA_EXTENDED/MESH_EXT 常量复用，evaluate() 判据与渲染器可跨锚点复用；并行必须用逐单元子进程（fork 池在热 BLAS 下会死锁） xval:XVAL-LBM-METHOD-LINEAGE-CHIEF-VS-LID-BAND-EXTENSI",
+ "feature_ledger_hulme": [
+  "CASE-BEM-HULME-DIFF-VERIF | TensorBEM | case-feeder",
+  "CASE-BEM-HULME-HEMISPHERE | TensorBEM | case-feeder"
+ ],
+ "feature_ledger_total_rows": "607"
+}

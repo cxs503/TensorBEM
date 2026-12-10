@@ -21,7 +21,10 @@ if TENSORBEM_SRC.exists():
 else:
     raise FileNotFoundError(f"TensorBEM source not found at {TENSORBEM_SRC}")
 
-from tensorbem.free_surface_solver3d import solve_radiation_3d
+from tensorbem.free_surface_solver3d import (
+    assemble_free_surface_operators_3d,
+    solve_radiation_3d,
+)
 from tensorbem.geometry3d import hemisphere_hull_mesh
 from tensorbem.analytic import hulme_hemisphere_radiation
 
@@ -49,16 +52,24 @@ def run_case(out_dir: Path, ka_values: list):
     all_pass = True
 
     for ka in ka_values:
-        nu = ka**2
+        # `nu` is the wavenumber k: the solver forms omega = sqrt(g*nu) and the
+        # deep-water dispersion omega^2 = g k gives nu = k = ka/a.  Passing
+        # ka**2 (mission 31029) silently solved the problem at k = ka^2, i.e.
+        # at the wrong frequency; see mission 31302.
+        nu = ka / RADIUS
         print(f"Running ka={ka:.2f} (nu={nu:.4f})...")
 
-        # Solve radiation for surge (mode 0) and heave (mode 2)
+        # Solve radiation for surge (mode 0) and heave (mode 2); the interior
+        # CHIEF null-field equations are the ones the verified band harness
+        # (tensorbem.benchmarks.hulme_hemisphere_case) uses.
+        ops = assemble_free_surface_operators_3d(mesh, nu, chief_points="auto")
         result = solve_radiation_3d(
             mesh=mesh,
             nu=nu,
             modes=[0, 2],  # surge and heave
             density=DENSITY,
             gravity=GRAVITY,
+            operators=ops,
         )
 
         # Extract added mass
@@ -112,10 +123,15 @@ def run_case(out_dir: Path, ka_values: list):
 
     verdict = {
         "mission_id": 31029,
+        "reverified_by_mission": 31302,
         "round": 1,
         "verdict": "PASS" if ka05_pass else "FAIL",
         "ref": {
-            "A33_ka0_limit": 8/9,
+            # ka -> 0 rigid-lid endpoint of the *floating* hemisphere: the
+            # even-mode double-body series (benchmarks/verified/
+            # bem_rigid_lid_hemisphere, 0.830954).  The 8/9 = 0.8889 figure
+            # used by missions 30601/31029 is not that endpoint (mission 31302).
+            "A33_ka0_limit": 0.8309541475908423,
             "A33_ka05_hulme": float(ka05_result["ref_A33"]),
             "source": "Hulme (1982) J. Fluid Mech. 121:443-463"
         },
@@ -132,7 +148,7 @@ def run_case(out_dir: Path, ka_values: list):
         },
         "repro_cmd": f"PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-RAD/run.py --out TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-RAD --ka 0.05 0.1 0.2",
         "artifacts": [str(results_path)],
-        "notes": f"Mesh: {n_panels} panels. A33 at ka=0.05 error {ka05_result['err_A33']:.4%} {'<=' if ka05_pass else '>'} {REL_TOL:.4%} tolerance -> {'PASS' if ka05_pass else 'FAIL'}"
+        "notes": f"Mesh: {n_panels} panels. A33 at ka=0.05 error {ka05_result['err_A33']:.4%} {'<=' if ka05_pass else '>'} {REL_TOL:.4%} tolerance -> {'PASS' if ka05_pass else 'FAIL'}. Driver fixed by mission 31302: the nu argument of solve_radiation_3d is the wavenumber k = ka/a (mission 31029 passed ka**2 and solved the wrong frequency); the interior CHIEF equations are now enabled."
     }
 
     verdict_path = out_dir / "verdict.json"
