@@ -1,0 +1,38 @@
+{
+  "mission_id": 31588,
+  "verdict": "PASS",
+  "rerun_got": {
+    "pressure_normalised": {
+      "r=0.2_theta=0deg": 6.73570690155095e-06,
+      "r=0.2_theta=45deg": 0.0005848530694857865,
+      "r=0.2_theta=90deg": 0.0008271483749179209,
+      "r=0.2_theta=135deg": 0.0005848530193914272,
+      "r=0.2_theta=180deg": 6.735706834604288e-06,
+      "r=0.5_theta=0deg": 2.898496854910809e-06,
+      "r=0.5_theta=45deg": 9.357931060203074e-05,
+      "r=0.5_theta=90deg": 0.00013235007015255395,
+      "r=0.5_theta=135deg": 9.35793039728804e-05,
+      "r=0.5_theta=180deg": 2.8984969968852595e-06,
+      "r=1_theta=0deg": 1.4638369313950071e-06,
+      "r=1_theta=45deg": 2.3394976683809722e-05,
+      "r=1_theta=90deg": 3.309366673815101e-05,
+      "r=1_theta=135deg": 2.3394975148687842e-05,
+      "r=1_theta=180deg": 1.4638370332115277e-06
+    },
+    "sigma_scat_m2": 4.748474692055253e-11
+  },
+  "rel_error": {
+    "pressure_worst_case": 0.008583863449312746,
+    "pressure_worst_case_label": "r=1_theta=0deg",
+    "sigma_scat": 0.016143046300914173
+  },
+  "ref_check": "Independent Mie series calculation (scipy.special spherical_jn/spherical_yn, 20 terms) matches previous verdict.json ref values to <1e-15 absolute difference. Source: Morse & Ingard (1968) §8.4; Tranter (1953) p.243.",
+  "tamper_check": "No tampering detected. case.json rel_tol=0.05 matches spec. verdict.json PASS is consistent with re-run results. No hardcoding of got values found.",
+  "evidence": [
+    "benchmarks/BEM-ACOUSTIC-SPHERE-SCATTERING/run.py (reproducible)",
+    "benchmarks/BEM-ACOUSTIC-SPHERE-SCATTERING/results.json",
+    "benchmarks/BEM-ACOUSTIC-SPHERE-SCATTERING/verdict.json",
+    "benchmarks/BEM-ACOUSTIC-SPHERE-SCATTERING/scattering_comparison.png",
+    "verify_mie_ref.py (independent Mie verification)"
+  ]
+}

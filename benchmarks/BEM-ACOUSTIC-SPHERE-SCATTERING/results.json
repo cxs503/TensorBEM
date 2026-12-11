@@ -1,0 +1,108 @@
+{
+  "case": "BEM-ACOUSTIC-SPHERE-SCATTERING",
+  "mission_id": 31571,
+  "round": 1,
+  "params": {
+    "ka": 0.006666666666666667,
+    "mesh": "icosphere (n=640 panels)",
+    "mesh_realised": "icosphere subdivisions=3 -> 1280 panels (640 not a valid icosphere count 20*4^s; 1280 is the closest >= 640)",
+    "c_m_s": 1500.0,
+    "radius_m": 0.1,
+    "rho_kg_m3": 1025.0,
+    "n_mie_terms": 20,
+    "omega_rad_s": 100.0,
+    "incident_amplitude": 1.0,
+    "incident_direction": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "observation_radii_m": [
+      0.2,
+      0.5,
+      1.0
+    ],
+    "observation_angles_deg": [
+      0,
+      45,
+      90,
+      135,
+      180
+    ],
+    "k_rad_per_m": 0.06666666666666667,
+    "mesh_panels": 1280,
+    "mesh_note": "spec 640 panels not a valid icosphere count (20*4^s); used 1280"
+  },
+  "normalisation": "|p_scat|/(rho*c*U_0) with unit incident potential amplitude (U_0 = k)",
+  "ref": {
+    "pressure_normalised": {
+      "r=0.2_theta=0deg": 6.789972942337887e-06,
+      "r=0.2_theta=45deg": 0.0005892519272480991,
+      "r=0.2_theta=90deg": 0.0008333423423071298,
+      "r=0.2_theta=135deg": 0.0005892519272480992,
+      "r=0.2_theta=180deg": 6.789972942337885e-06,
+      "r=0.5_theta=0deg": 2.9233930569117217e-06,
+      "r=0.5_theta=45deg": 9.428044173814369e-05,
+      "r=0.5_theta=90deg": 0.00013334156591207104,
+      "r=0.5_theta=135deg": 9.42804417381437e-05,
+      "r=0.5_theta=180deg": 2.9233930569117213e-06,
+      "r=1_theta=0deg": 1.476511101067969e-06,
+      "r=1_theta=45deg": 2.357023870935258e-05,
+      "r=1_theta=90deg": 3.334155949421732e-05,
+      "r=1_theta=135deg": 2.3570238709352584e-05,
+      "r=1_theta=180deg": 1.4765111010679686e-06
+    },
+    "sigma_scat_m2": 4.8263872854707506e-11,
+    "sigma_scat_lowka_asymptote_m2": 8.274153490936082e-11,
+    "mie_crosscheck_max_abs_diff": 6.617444900424222e-24,
+    "sigma_mie_repo_value": 4.826387285470752e-11
+  },
+  "got": {
+    "pressure_normalised": {
+      "r=0.2_theta=0deg": 6.73570690155095e-06,
+      "r=0.2_theta=45deg": 0.0005848530694857865,
+      "r=0.2_theta=90deg": 0.0008271483749179209,
+      "r=0.2_theta=135deg": 0.0005848530193914272,
+      "r=0.2_theta=180deg": 6.735706834604288e-06,
+      "r=0.5_theta=0deg": 2.898496854910809e-06,
+      "r=0.5_theta=45deg": 9.357931060203074e-05,
+      "r=0.5_theta=90deg": 0.00013235007015255395,
+      "r=0.5_theta=135deg": 9.35793039728804e-05,
+      "r=0.5_theta=180deg": 2.8984969968852595e-06,
+      "r=1_theta=0deg": 1.4638369313950071e-06,
+      "r=1_theta=45deg": 2.3394976683809722e-05,
+      "r=1_theta=90deg": 3.309366673815101e-05,
+      "r=1_theta=135deg": 2.3394975148687842e-05,
+      "r=1_theta=180deg": 1.4638370332115277e-06
+    },
+    "sigma_scat_m2": 4.748474692055253e-11
+  },
+  "rel_error": {
+    "pressure_normalised": {
+      "r=0.2_theta=0deg": 0.007992084982926652,
+      "r=0.2_theta=45deg": 0.007465156342985611,
+      "r=0.2_theta=90deg": 0.0074326805140619255,
+      "r=0.2_theta=135deg": 0.00746524135646967,
+      "r=0.2_theta=180deg": 0.00799209484256243,
+      "r=0.5_theta=0deg": 0.008516200701117155,
+      "r=0.5_theta=45deg": 0.00743665518730048,
+      "r=0.5_theta=90deg": 0.007435759080337386,
+      "r=0.5_theta=135deg": 0.007436725500402873,
+      "r=0.5_theta=180deg": 0.008516152136162646,
+      "r=1_theta=0deg": 0.008583863449312746,
+      "r=1_theta=45deg": 0.007435734007789895,
+      "r=1_theta=90deg": 0.007434947849674066,
+      "r=1_theta=135deg": 0.007435799137460495,
+      "r=1_theta=180deg": 0.008583794491808202
+    },
+    "pressure_worst_case": 0.008583863449312746,
+    "worst_case_label": "r=1_theta=0deg",
+    "sigma_scat": 0.016143046300914173
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Scattered pressure field |p_scat(r, theta)| vs Mie series, worst case over all (r, theta)"
+  },
+  "verdict": "PASS",
+  "wall_time_s": 20.9
+}
