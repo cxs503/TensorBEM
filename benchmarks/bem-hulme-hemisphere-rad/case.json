@@ -1,0 +1,44 @@
+{
+  "case": "BEM-HULME-HEMISPHERE-RAD",
+  "mission_id": 31560,
+  "task": "T1 (research_plan bem-hulme-hemisphere-rad): full ka range [0.05, 2.0] validation of floating-hemisphere radiation A11/A33 vs Hulme (1982) multipole expansion",
+  "decision": "Does the 3-D deep-water Kelvin Green-function BEM in TensorBEM reproduce the Hulme (1982) floating-hemisphere radiation added mass A11 (surge) and A33 (heave) to better than 3 % relative error across the full band ka in [0.05, 2.0], on the verified 1024-panel case mesh?",
+  "alternatives": [
+    "1024-panel case mesh across the whole band (tested)",
+    "push the panel count at high ka (out of scope for T1)",
+    "honest-FAIL branch (report the full table, no threshold relaxation)"
+  ],
+  "hypothesis": "The 1024-panel CHIEF BEM stays within 3 % of the Hulme (1982) reference for A11 and A33 at every ka in [0.05, 2.0]; the case-pool evidence (A11/A33 error < 0.6 % on the 6-point band [0.2, 2.0]) suggests the full band passes.",
+  "metrics": {
+    "A11_dimless": "A11 / (rho * nabla), nabla = 2*pi*a^3/3 (exact), a = 1",
+    "A33_dimless": "A33 / (rho * nabla)",
+    "B11_dimless": "B11 / (rho * omega * nabla) (reported, not gated)",
+    "B33_dimless": "B33 / (rho * omega * nabla) (reported, not gated)",
+    "rel_error": "(BEM - R1) / R1, signed",
+    "ref_spread": "max pairwise relative spread among routes R1..R4"
+  },
+  "unit_of_analysis": "one (ka) cell on the fixed 1024-panel mesh; deterministic solve (no random seeds)",
+  "target_workload": "ka grid 0.05, 0.10, ..., 2.00 (40 points, step 0.05), deep water, a = 1 m, rho = 1025 kg/m^3, g = 9.80665 m/s^2, unit velocity amplitude, exp(-i*omega*t)",
+  "baseline_control": "R1 = in-repo tensorbem.analytic.hulme_hemisphere_radiation (144 terms, 288-pt Gauss-Legendre) is the primary reference; R2/R3/R4 are independent recomputations (see reference_routes.py)",
+  "predeclared_thresholds": {
+    "G1": "worst |rel err| of A11 and A33 (BEM vs R1) over all 40 ka < 3 %",
+    "G2": "geometry precondition: |nabla_mesh/nabla - 1| < 2 % and |A_wp,mesh/(pi*a^2) - 1| < 2 %",
+    "G3": "max pairwise relative spread among R1..R4 for A11 and A33 < 0.5 % at every ka"
+  },
+  "stopping_rule": "if G1 fails at any ka, report FAIL with the full 40-row table; no threshold is relaxed after inspecting results; out-of-gate ka are recorded verbatim in ka_range_validation.json",
+  "variables": {
+    "controlled": ["mesh (1024 constant panels, subdivisions=4)", "CHIEF on (chief_points=auto)", "deep water", "a=1, rho=1025, g=9.80665", "unit velocity amplitude"],
+    "changed": ["ka (0.05 .. 2.00, step 0.05)"],
+    "confounders": [
+      "panel resolution (fixed at the verified case mesh; the case pool shows A11/A33 < 0.6 % at ka=2.0 on it)",
+      "reference truncation (144 vs 288 terms) shown negligible by G3",
+      "irregular frequency (first one at ka ~ 2.58, outside the band)"
+    ]
+  },
+  "repetition_rationale": "deterministic assembly + direct solve: each (ka, mesh) cell is computed once; sensitivity is established by the four-route reference spread (G3) and the case-pool mesh ladder, not by repeated sampling",
+  "environment": "cluster loong64 128-core nodes, one shard per ka, BLAS pinned to 1 thread per shard",
+  "analysis": "per-ka signed relative error of BEM vs R1 for A11/A33; worst-case over the band; four-route reference spread; all numbers read from the per-ka JSON rows (zero hand-copy)",
+  "safety_resource_limits": "40 shards x ~40 s CPU each; cluster queue, no node pinning",
+  "artefact": "benchmarks/bem-hulme-hemisphere-rad/ka_range_validation.json",
+  "external_anchor": "Hulme (1982) J. Fluid Mech. 121:443-463 (the multipole expansion is the comparison core; the four routes verify the in-repo reimplementation)"
+}
