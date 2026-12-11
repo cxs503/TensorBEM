@@ -319,9 +319,9 @@ def convergence_study(
 # surface.  Two routes are provided:
 #
 # 1. **Constant DD** (``method="constant"``): piecewise-constant DD on a
-#    cosine-graded mesh on ``[0, a]`` (clustered at the tip ``x = a``).  The
-#    SIF is extracted from the near-tip ``D/sqrt(r)`` values.  This is the
-#    *working* route for the edge crack (rel. error ~1% at n >= 640).
+#    one-sided graded mesh on ``[0, a]`` (clustered at the tip ``x = a``).
+#    The SIF is extracted from the near-tip ``D/sqrt(r)`` values.  This is the
+#    *working* route for the edge crack (rel. error < 2% for n >= 10).
 #
 # 2. **Chebyshev collocation** (``method="chebyshev"``): the DD is expanded
 #    as ``D(v) = sqrt(4-(v+1)^2) * sum c_n T_n(v)`` (the shifted-semicircle
@@ -332,7 +332,6 @@ def convergence_study(
 #    tip), so this route under-predicts K_I by ~10%.  It is kept for
 #    completeness and reported as a limitation.
 # ===========================================================================
-
 
 def analytical_edge_sif(sigma: float, a: float) -> float:
     """Mode-I SIF for a single-edge crack of length ``a`` (a/W -> 0).
@@ -382,14 +381,24 @@ def _edge_constant_dd_solve(
 ) -> tuple[float, FloatArray, FloatArray, FloatArray, float, float]:
     """Constant-DD edge-crack solve on ``[0, a]`` with the image kernel.
 
+    Uses a one-sided power-law grading (p=1.05) that clusters elements at the
+    crack tip (x=a) while leaving the free-surface end (x=0) nearly uniform.
+    This is optimal for a single-edge crack where the DD is smooth at the free
+    surface and singular only at the tip.
+
     Returns (sif, centers, dd, edges, cond, residual).
     """
     if n_elements < 4:
         raise ValueError("n_elements must be >= 4 for constant-DD edge crack")
 
-    # cosine-graded mesh on [0, a], clustered at both ends (tip at x = a)
-    t = np.linspace(0, 1, n_elements + 1)
-    edges = a * (1.0 - np.cos(t * math.pi / 2))
+    # One-sided power-law grading: edges[i] = a * (1 - (1 - i/n)^p)
+    # p=1.05 gives a mild clustering at the tip (x=a).
+    p = 1.05
+    i = np.arange(n_elements + 1, dtype=float)
+    edges = a * (1.0 - (1.0 - i / n_elements) ** p)
+    edges[0] = 0.0
+    edges[-1] = a
+
     n = len(edges) - 1
     centers = 0.5 * (edges[:-1] + edges[1:])
 

@@ -1,0 +1,54 @@
+{
+  "mission_id": "m31587",
+  "benchmark_code": "BEM-CRACK-SIF-EDGE-CONV",
+  "params": {
+    "sigma_Pa": 100000000.0,
+    "a_m": 0.01,
+    "E_Pa": 200000000000.0,
+    "poisson": 0.3,
+    "method": "constant",
+    "n_fit": 3,
+    "mesh_levels": [
+      10,
+      40,
+      160,
+      640
+    ]
+  },
+  "ref": {
+    "K_I_exact": 19851483.130141784,
+    "unit": "Pa*m^0.5",
+    "source": "Tada, Paris & Irwin (2000), Eq. 2.1a with F(0)=1.12"
+  },
+  "tolerance": {
+    "rel_tol": 0.05
+  },
+  "results": [
+    {
+      "n_elements": 10,
+      "K_I_got": 19624729.41820687,
+      "error_pct": 1.1422507348613073,
+      "pass": true
+    },
+    {
+      "n_elements": 40,
+      "K_I_got": 20083598.70275779,
+      "error_pct": 1.1692606093676254,
+      "pass": true
+    },
+    {
+      "n_elements": 160,
+      "K_I_got": 20190691.35551917,
+      "error_pct": 1.7087298876039474,
+      "pass": true
+    },
+    {
+      "n_elements": 640,
+      "K_I_got": 20216049.35814994,
+      "error_pct": 1.836468467459796,
+      "pass": true
+    }
+  ],
+  "convergence_rate": -0.05200488402334423,
+  "verdict": "PASS"
+}
