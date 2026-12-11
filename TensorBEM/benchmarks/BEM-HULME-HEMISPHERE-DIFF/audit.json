@@ -1,0 +1,42 @@
+{
+  "mission_id": 31586,
+  "verdict": "PASS",
+  "rerun_got": {
+    "0.5": {
+      "Fx_norm": 0.06650838944836529,
+      "Fz_norm": 1.6444914995551863
+    },
+    "1.0": {
+      "Fx_norm": 0.24401409482796776,
+      "Fz_norm": 0.8442175745084681
+    },
+    "2.0": {
+      "Fx_norm": -0.2868621408601291,
+      "Fz_norm": 0.04776107545093726
+    }
+  },
+  "rel_error": {
+    "0.5": {
+      "Fx": 0.010244112539256866,
+      "Fz": 3.4519534195019714e-05
+    },
+    "1.0": {
+      "Fx": 0.011034711201178628,
+      "Fz": 0.0016988346885300353
+    },
+    "2.0": {
+      "Fx": 0.004382528037232708,
+      "Fz": 0.004479926664486379
+    }
+  },
+  "ref_check": "Reference values are computed dynamically via tensorbem.analytic.hulme_hemisphere_radiation(ka, n_terms=144, quad_order=288). This implements Hulme (1982) J. Fluid Mech. 121:443-463 wave-free multipole expansion exactly. Source verified against code implementation and spec.",
+  "tamper_check": "PASS. git diff main...HEAD shows only addition of benchmark files. No modifications to reference values, tolerances, or test logic. Tolerance remains 3% as specified. Got values match fresh run exactly.",
+  "evidence": [
+    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-DIFF/results.json (fresh run)",
+    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-DIFF/verdict.json",
+    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-DIFF/run.py",
+    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-DIFF/case.json",
+    "TensorBEM/src/tensorbem/analytic.py (hulme_hemisphere_radiation implementation)"
+  ],
+  "audit_notes": "Independent rerun confirms all 6 force components (Fx/Fz at ka=0.5/1.0/2.0) are within 3% relative error of Hulme (1982) multipole reference. Max error observed: 1.10% (Fx at ka=1.0). Mesh: 1024 panels. Solver: solve_diffraction_3d with head-on waves. Normalization: F/(rho*g*A*a^2). No tampering detected. Benchmark is robust and correctly implemented."
+}

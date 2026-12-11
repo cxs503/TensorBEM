@@ -1,0 +1,62 @@
+{
+  "mission_id": 31568,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "source": "Hulme (1982) J. Fluid Mech. 121:443-463, wave-free multipole expansion, n_terms=144, quad_order=288",
+    "values": {
+      "0.5": {
+        "ka": 0.5,
+        "Fx_norm": 0.06719676062649663,
+        "Fz_norm": 1.6445482685953794
+      },
+      "1.0": {
+        "ka": 1.0,
+        "Fx_norm": 0.2467367637587591,
+        "Fz_norm": 0.8427858207212257
+      },
+      "2.0": {
+        "ka": 2.0,
+        "Fx_norm": -0.2881248561203,
+        "Fz_norm": 0.047548063612913076
+      }
+    }
+  },
+  "got": {
+    "0.5": {
+      "Fx_norm": 0.06650838944836529,
+      "Fz_norm": 1.6444914995551863
+    },
+    "1.0": {
+      "Fx_norm": 0.24401409482796776,
+      "Fz_norm": 0.8442175745084681
+    },
+    "2.0": {
+      "Fx_norm": -0.2868621408601291,
+      "Fz_norm": 0.04776107545093726
+    }
+  },
+  "rel_error": {
+    "0.5": {
+      "Fx": 0.010244112539256866,
+      "Fz": 3.4519534195019714e-05
+    },
+    "1.0": {
+      "Fx": 0.011034711201178628,
+      "Fz": 0.0016988346885300353
+    },
+    "2.0": {
+      "Fx": 0.004382528037232708,
+      "Fz": 0.004479926664486379
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "Fx and Fz excitation forces vs Hulme (1982) multipole, ka=0.5/1.0/2.0"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-DIFF/run.py --out TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-DIFF --ka 0.5 1.0 2.0",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-DIFF/results.json"
+  ],
+  "notes": "Mesh: 1024 panels. All ka values checked against Hulme (1982) reference. Driver uses solve_diffraction_3d with head-on waves (wave_angle=0). Excitation forces normalized by rho*g*A*a^2."
+}
