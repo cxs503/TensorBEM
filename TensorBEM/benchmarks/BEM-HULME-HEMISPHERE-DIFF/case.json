@@ -1,0 +1,40 @@
+{
+  "code": "BEM-HULME-HEMISPHERE-DIFF",
+  "title": "Hulme floating hemisphere head-on diffraction excitation force vs multipole expansion",
+  "physics": "Floating hemisphere (a=1 m, flat face flush with free surface, deep water, rho=1025, g=9.80665) in head-on regular waves (wave_angle=0). Excitation forces Fx and Fz at ka=0.5, 1.0, 2.0 compared against Hulme (1982) J. Fluid Mech. 121:443-463 wave-free multipole expansion (144 terms, quad_order=288). Normalised as F / (rho * g * A * a^2).",
+  "params": {
+    "mesh": "inscribed regular polygon (n=1024) on hemisphere surface",
+    "g_m_s2": 9.80665,
+    "radius_m": 1.0,
+    "ka_values": [0.5, 1.0, 2.0],
+    "rho_kg_m3": 1025.0,
+    "normalisation": "F / (rho * g * A * a^2)",
+    "wave_angle_deg": 0.0,
+    "wave_amplitude_m": 1.0,
+    "closed_form_terms": 144,
+    "closed_form_quad_order": 288
+  },
+  "ref": [
+    {
+      "ka": 0.5,
+      "Fx_norm": 0.06719676062649663,
+      "Fz_norm": 1.6445482685953794
+    },
+    {
+      "ka": 1.0,
+      "Fx_norm": 0.2467367637587591,
+      "Fz_norm": 0.8427858207212257
+    },
+    {
+      "ka": 2.0,
+      "Fx_norm": -0.2881248561203,
+      "Fz_norm": 0.047548063612913076
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "Fx and Fz excitation forces vs Hulme (1982) multipole, ka=0.5/1.0/2.0"
+  },
+  "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-DIFF/run.py --out TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-DIFF --ka 0.5 1.0 2.0",
+  "compute_estimate": "~5 min CPU (ka=0.5/1.0/2.0, 1024 panels)"
+}
