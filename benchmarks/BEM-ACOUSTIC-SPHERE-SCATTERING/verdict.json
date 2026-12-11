@@ -1,0 +1,62 @@
+{
+  "mission_id": 31571,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "pressure_normalised": {
+      "r=0.2_theta=0deg": 6.789972942337887e-06,
+      "r=0.2_theta=45deg": 0.0005892519272480991,
+      "r=0.2_theta=90deg": 0.0008333423423071298,
+      "r=0.2_theta=135deg": 0.0005892519272480992,
+      "r=0.2_theta=180deg": 6.789972942337885e-06,
+      "r=0.5_theta=0deg": 2.9233930569117217e-06,
+      "r=0.5_theta=45deg": 9.428044173814369e-05,
+      "r=0.5_theta=90deg": 0.00013334156591207104,
+      "r=0.5_theta=135deg": 9.42804417381437e-05,
+      "r=0.5_theta=180deg": 2.9233930569117213e-06,
+      "r=1_theta=0deg": 1.476511101067969e-06,
+      "r=1_theta=45deg": 2.357023870935258e-05,
+      "r=1_theta=90deg": 3.334155949421732e-05,
+      "r=1_theta=135deg": 2.3570238709352584e-05,
+      "r=1_theta=180deg": 1.4765111010679686e-06
+    },
+    "sigma_scat_m2": 4.8263872854707506e-11
+  },
+  "got": {
+    "pressure_normalised": {
+      "r=0.2_theta=0deg": 6.73570690155095e-06,
+      "r=0.2_theta=45deg": 0.0005848530694857865,
+      "r=0.2_theta=90deg": 0.0008271483749179209,
+      "r=0.2_theta=135deg": 0.0005848530193914272,
+      "r=0.2_theta=180deg": 6.735706834604288e-06,
+      "r=0.5_theta=0deg": 2.898496854910809e-06,
+      "r=0.5_theta=45deg": 9.357931060203074e-05,
+      "r=0.5_theta=90deg": 0.00013235007015255395,
+      "r=0.5_theta=135deg": 9.35793039728804e-05,
+      "r=0.5_theta=180deg": 2.8984969968852595e-06,
+      "r=1_theta=0deg": 1.4638369313950071e-06,
+      "r=1_theta=45deg": 2.3394976683809722e-05,
+      "r=1_theta=90deg": 3.309366673815101e-05,
+      "r=1_theta=135deg": 2.3394975148687842e-05,
+      "r=1_theta=180deg": 1.4638370332115277e-06
+    },
+    "sigma_scat_m2": 4.748474692055253e-11
+  },
+  "rel_error": {
+    "pressure_worst_case": 0.008583863449312746,
+    "pressure_worst_case_label": "r=1_theta=0deg",
+    "sigma_scat": 0.016143046300914173
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Scattered pressure field |p_scat(r, theta)| vs Mie series, worst case over all (r, theta)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-ACOUSTIC-SPHERE-SCATTERING/run.py",
+  "artifacts": [
+    "benchmarks/BEM-ACOUSTIC-SPHERE-SCATTERING/case.json",
+    "benchmarks/BEM-ACOUSTIC-SPHERE-SCATTERING/run.py",
+    "benchmarks/BEM-ACOUSTIC-SPHERE-SCATTERING/results.json",
+    "benchmarks/BEM-ACOUSTIC-SPHERE-SCATTERING/scattering_comparison.png"
+  ],
+  "notes": "Reference = exact Mie series (Tranter 1953 p.243; Morse & Ingard 1968 sec 8.4), 20 terms, evaluated independently with scipy.special (spherical_jn/spherical_yn) and cross-checked against tensorbem.acoustic3d.rigid_sphere_mie_coefficients (max abs diff 6.62e-24). Spec ref values were 0.0 placeholders ('evaluated at run time'); realised reference: |p_scat|/(rho c U_0) at r=0.2, theta=0 is 6.789973e-06; sigma_scat exact Mie = 4.826387e-11 m^2 (low-ka asymptote (4 pi a^2/3)(ka)^4 = 8.274153e-11 m^2, ratio 0.583 -> asymptote NOT used as reference at ka=0.667). Mesh: spec 'icosphere 640 panels' is not a valid icosphere count (20*4^s); used subdivisions=3 -> 1280 panels. Spec suggested_command references tensorbem.benchmarks.acoustic3d_pulse_case which does not exist in the repo; run.py above is the one-click reproduction. Friction: spec locator rigid_sphere_scattered_potential is broken for all input shapes (scalar-only _sphere_hankel) and has no test coverage. Verdict rule: PASS iff worst-case pressure rel_error <= 0.05 AND sigma rel_error <= 0.05."
+}

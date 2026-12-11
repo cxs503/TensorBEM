@@ -1,0 +1,41 @@
+{
+  "code": "BEM-ACOUSTIC-SPHERE-SCATTERING",
+  "title": "Pulsating sphere acoustic scattering: pressure field vs exact Mie series solution",
+  "physics": "Rigid sphere (a=0.1 m) in an unbounded fluid (rho=1025, c=1500 m/s) subjected to a monochromatic incident plane acoustic wave (omega=100 rad/s, ka=0.667). Scattered pressure field p_scat(r, theta) compared against the exact Mie series solution (Tranter 1953, p. 243; Morse & Ingard 1968, sec 8.4). Normalised as |p_scat|/(rho*c*U_0).",
+  "params": {
+    "ka": 0.667,
+    "mesh": "icosphere (n=640 panels)",
+    "mesh_realised": "icosphere subdivisions=3 -> 1280 panels (640 not a valid icosphere count 20*4^s; 1280 is the closest >= 640)",
+    "c_m_s": 1500.0,
+    "radius_m": 0.1,
+    "rho_kg_m3": 1025.0,
+    "n_mie_terms": 20,
+    "omega_rad_s": 100.0,
+    "incident_amplitude": 1.0,
+    "incident_direction": [1.0, 0.0, 0.0],
+    "observation_radii_m": [0.2, 0.5, 1.0],
+    "observation_angles_deg": [0, 45, 90, 135, 180]
+  },
+  "ref": [
+    {
+      "unit": "Pa (normalised by rho*c*U_0)",
+      "value": 0.0,
+      "source": "Morse & Ingard, Theoretical Acoustics, McGraw-Hill, 1968, sec 8.4; Tranter, C. J., Integral Transforms in Mathematical Physics, Methuen, 1953, p. 243. Mie series: p_scat = U_0 * sum_n (2n+1) * i^n * (j_n'(ka)/h_n'(ka)) * h_n(kr) * P_n(cos theta)",
+      "locator": "Mie series truncated at n=20 terms; evaluated at run time by tensorbem.acoustic3d.rigid_sphere_scattered_potential",
+      "quantity": "Scattered pressure |p_scat(r, theta)| at ka=0.667, r=0.2m, theta=0"
+    },
+    {
+      "unit": "m^2",
+      "value": 0.0,
+      "source": "Morse & Ingard (1968) sec 8.4; low-ka limit: sigma_scat ~ (ka)^4 * (4*pi*a^2)/3 (Rayleigh scattering)",
+      "locator": "sigma_scat = integral |f(theta)|^2 dOmega; Mie series truncated at n=20 terms",
+      "quantity": "Total scattering cross-section sigma_scat"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Scattered pressure field |p_scat(r, theta)| vs Mie series, worst case over all (r, theta)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 -m tensorbem.benchmarks.acoustic3d_pulse_case --scattering --ka 0.667 --mesh icosphere640 --out benchmarks/proposals/BEM-ACOUSTIC-SPHERE-SCATTERING",
+  "compute_estimate": "~3 min CPU (icosphere 640 panels, single frequency)"
+}
