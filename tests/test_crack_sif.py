@@ -283,3 +283,53 @@ class TestEdgeConvergence:
         for r in results:
             assert r.error_pct < 2.0
             assert r.sif_got > 0
+
+
+# ===========================================================================
+# Regression: BEM-CRACK-SIF-EDGE-CONV (m31587)
+# ---------------------------------------------------------------------------
+# Pre-fix (cosine-graded mesh, clustered at BOTH the free surface and the
+# tip): n=10 gave a 5.13% error, exceeding the 5% benchmark tolerance.
+# Root cause: the single-edge-crack DD is smooth at the free surface
+# (x=0) and singular only at the tip (x=a); wasting elements at the free
+# surface left the tip under-resolved on coarse meshes.
+# Post-fix (one-sided power-law grading p=1.05, clustered at the tip):
+# all ladder levels n in {10, 40, 160, 640} are within 2%.
+# ===========================================================================
+
+class TestEdgeCrackCoarseMeshRegression:
+    """Regression guard for the BEM-CRACK-SIF-EDGE-CONV benchmark (m31587)."""
+
+    def test_n10_within_5pct(self):
+        """n=10 must be within the 5% benchmark tolerance (was 5.13% pre-fix)."""
+        result = solve_edge_crack_sif(
+            sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+            n_elements=10, method="constant", n_fit=3,
+        )
+        assert result.error_pct < 5.0
+
+    def test_full_ladder_within_5pct(self):
+        """Every level of the benchmark ladder must be within 5%."""
+        for n in (10, 40, 160, 640):
+            result = solve_edge_crack_sif(
+                sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+                n_elements=n, method="constant", n_fit=3,
+            )
+            assert result.error_pct < 5.0, f"n={n}: error {result.error_pct:.3f}% >= 5%"
+
+    def test_mesh_clustered_at_tip(self):
+        """The graded mesh must be clustered at the tip (x=a), not the mouth.
+
+        Element size must decrease monotonically from the free surface
+        (x=0) to the tip (x=a) — the opposite of the pre-fix cosine mesh,
+        which clustered at both ends.
+        """
+        result = solve_edge_crack_sif(
+            sigma=100.0e6, a=0.01, young=2.0e11, poisson=0.3,
+            n_elements=40, method="constant", n_fit=3,
+        )
+        h = np.diff(result.element_edges)
+        # strictly decreasing element sizes toward the tip
+        assert np.all(np.diff(h) < 0.0)
+        # tip element smaller than the mouth element (clustered at tip)
+        assert h[-1] < h[0]

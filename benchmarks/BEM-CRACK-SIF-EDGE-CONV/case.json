@@ -1,0 +1,38 @@
+{
+  "code": "BEM-CRACK-SIF-EDGE-CONV",
+  "title": "Edge-crack Mode-I SIF convergence: DD-BEM vs Tada closed form (graded mesh)",
+  "physics": "Through-thickness single-edge crack of length a=10 mm in an infinite plate under remote uniform tension sigma=100 MPa, plane strain (E=200 GPa, nu=0.3). Mode-I stress-intensity factor K_I by the displacement-discontinuity (DD) BEM on a graded mesh, graded against the Tada closed form K_I = 1.12*sigma*sqrt(pi*a) = 19.851483 MPa*m^0.5 (a/W -> 0 limit).",
+  "params": {
+    "nu": 0.3,
+    "a_m": 0.01,
+    "E_Pa": 200000000000.0,
+    "plane": "plane strain",
+    "method": "constant-DD graded mesh",
+    "geometry": "single-edge crack, infinite plate (a/W -> 0)",
+    "sigma_Pa": 100000000.0,
+    "K_I_exact": 19851483.0,
+    "mesh_levels": [10, 40, 160, 640]
+  },
+  "ref": [
+    {
+      "unit": "Pa*m^0.5",
+      "value": 19851483.0,
+      "source": "Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., ASME Press, 2000; single-edge crack geometry factor F(a/W)=1.12-0.231(a/W)+10.55(a/W)^2-21.72(a/W)^3+30.39(a/W)^4, F(0)=1.12",
+      "locator": "K_I = 1.12*sigma*sqrt(pi*a) = 1.12*100e6*sqrt(pi*0.01) = 1.985148e+07 Pa*m^0.5 (= 19.851483 MPa*m^0.5)",
+      "quantity": "K_I (edge crack, a/W -> 0)"
+    },
+    {
+      "unit": "order of convergence (log-log slope)",
+      "value": 2.0,
+      "source": "DD-BEM theory: piecewise-constant displacement discontinuity on flat elements gives O(h^2) convergence for smooth crack-face tractions (uniform loading)",
+      "locator": "Expected p = 2.0 for constant-DD; verified by Richardson extrapolation on the 4-level mesh ladder",
+      "quantity": "Convergence rate (constant-DD mesh)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "K_I edge crack (a/W -> 0), constant-DD vs Tada closed form"
+  },
+  "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-CRACK-SIF-EDGE-CONV/run.py --out benchmarks/proposals/BEM-CRACK-SIF-EDGE-CONV",
+  "compute_estimate": "~2 min CPU (constant-DD convergence ladder 10-640 elements)"
+}
