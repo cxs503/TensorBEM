@@ -1,0 +1,28 @@
+{
+  "mission_id": 31583,
+  "verdict": "PASS",
+  "rerun_got": {
+    "omega_1": 0.3247808471161767,
+    "omega_2": 0.682390488995014,
+    "omega_3": 1.099248315696223,
+    "omega_4": 1.5459080408975643,
+    "omega_5": 1.8663062875469874
+  },
+  "rel_error": {
+    "omega_1": 1.145155930689445e-14,
+    "omega_2": 2.4404421863944046e-15,
+    "omega_3": 1.4139773627861084e-15,
+    "omega_4": 7.181688659699014e-16,
+    "omega_5": 1.5466806725596144e-15,
+    "worst": 1.145155930689445e-14,
+    "worst_omega": "omega_1"
+  },
+  "ref_check": "Reference values audited by 4 independent routes (library closed form, independent closed form + independent dispersion bisection, library dispersion + independent closed form, full eigenfunction field). Spread <= 4.2e-15. The original anchor values (0.001844, 0.064896, 0.030125) were found to be incorrect (computed with deep-water dispersion k=omega^2/g instead of finite-depth). The corrected values (0.324781, 1.09925, 1.86631) are used for scoring.",
+  "tamper_check": "git diff main...HEAD shows no changes to reference values, tolerances, or test logic. Only results.json and verdict.json were updated with fresh run data. No hardcoding of 'got' values detected.",
+  "evidence": [
+    "benchmarks/BEM-WAVE-FLUME-TRANSFER/results.json",
+    "benchmarks/BEM-WAVE-FLUME-TRANSFER/verdict.json",
+    "benchmarks/BEM-WAVE-FLUME-TRANSFER/reference.py",
+    "docs/m31583/REPORT.md"
+  ]
+}
