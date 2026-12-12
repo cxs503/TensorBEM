@@ -1,0 +1,42 @@
+{
+  "audited_mission": "m31567",
+  "case": "BEM-QTF-DRIFT-CONV",
+  "evidence": [
+    "rerun_job: cj10431 (n315, 8 cores, stage_dir=/root/tp-agent/work/m31612), rc=0, results in /root/tp-agent/work/m31612/benchmarks/BEM-QTF-DRIFT-CONV/rerun/results.json",
+    "independent_reference_recompute: 5*pi^2/16=3.0842513753404246 (exact), diag T_xx=2874.67499012488, offdiag |T_xx|=3196.365539995406",
+    "scipy_independent_reconstruction: matches pair_integrals to 1.4e-16",
+    "pytest: test_cylinder_qtf.py 19 passed, test_qtf_drift.py 16 passed",
+    "prior_independent_verification: m30833 audit of m30776 re-ran coarse/medium and confirmed same reference values; m31567 coarse/medium BEM values match m30833 audit exactly"
+  ],
+  "mission_id": "m31612",
+  "ref_check": "PASS - reference values independently recomputed and match the reported values to machine precision. (1) long-wave coefficient 5*pi^2/16 = 3.0842513753404246, exact match with long_wave_drift_coefficient() (rel diff 0.0); independently verified in m17263 (3.0842513989 @ ka=1e-4, rel 7.65e-9) and m17328 (scipy reconstruction). (2) diagonal T_xx(ka=0.5,ka=0.5)=2874.67499012488 N/m^2, matches near-field drift to 4.7e-16 and far-field exactly (0.0). (3) off-diagonal |T_xx(ka=0.5,ka=0.55)|=3196.365539995406 N/m^2. Independent scipy Bessel/Hankel reconstruction (NOT importing tensorbem.cylinder_drift) matches pair_integrals to rel diff 1.4e-16 (real) / 7.7e-15 (imag).",
+  "rel_error": {
+    "diagonal": [
+      0.008340540375311874,
+      0.005472063224750692
+    ],
+    "offdiagonal": [
+      0.006654079052486537,
+      0.006654079052486537
+    ],
+    "worst_finest": 0.008340540375311874
+  },
+  "rerun_got": {
+    "diagonal_bem": [
+      2850.6986473038432,
+      3503.043168359446
+    ],
+    "finest_level": "ultra",
+    "n_theta": 48,
+    "n_z": 28,
+    "offdiagonal_bem": [
+      3175.096671011632,
+      3175.096671011632
+    ],
+    "panels": 2736
+  },
+  "role": "independent_review_R1",
+  "round": 1,
+  "tamper_check": "PASS - no tampering. m31567 branch (8b8d857d+0d0a977a) vs parent (e6f18854) adds ONLY 10 benchmark files; NO src/tensorbem changes, NO tolerance changes, NO test changes. Reference values are COMPUTED by run.py (not hardcoded); got values are from the actual BEM solve (not hardcoded); rel_tol=0.08 matches case spec.",
+  "verdict": "PASS"
+}

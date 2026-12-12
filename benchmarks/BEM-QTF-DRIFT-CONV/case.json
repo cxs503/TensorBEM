@@ -1,0 +1,48 @@
+{
+  "code": "BEM-QTF-DRIFT-CONV",
+  "title": "QTF off-diagonal convergence: bottom-mounted cylinder second-order drift vs MacCamy-Fuchs closed form",
+  "physics": "Second-order difference-frequency quadratic transfer function T(omega_i, omega_j) of a fixed bottom-mounted vertical circular cylinder (a=1 m, deep water, rho=1025, g=9.80665). The off-diagonal |T_xx(ka=0.5, ka'=0.55)| is the slow-drift/mooring design quantity; reference is the machine-precision MacCamy-Fuchs closed form from tensorbem.cylinder_qtf.",
+  "anchor": "BEM-QTF-DRIFT-CONV",
+  "mission": "m31567",
+  "round": 1,
+  "params": {
+    "g_m_s2": 9.80665,
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "ka_primary": 0.5,
+    "mesh_levels": [
+      [16, 10],
+      [24, 14],
+      [34, 20],
+      [48, 28]
+    ],
+    "ka_secondary": 0.55,
+    "wave_amplitude_m": 1.0,
+    "closed_form_terms": 14,
+    "closed_form_n_theta": 512,
+    "depth_factor": 12.0,
+    "mesh_growth": 1.35
+  },
+  "ref": [
+    {
+      "unit": "N/(m/s)^2 (per unit wave amplitude squared)",
+      "value": 0.0,
+      "source": "tensorbem.cylinder_qtf.closed_form_cylinder_qtf (MacCamy-Fuchs modes, m_max=14, n_theta=512, machine precision)",
+      "locator": "closed_form_cylinder_qtf(ka=0.5, ka_prime=0.55, a=1.0, rho=1025, g=9.80665); evaluated at run time, not hand-typed",
+      "quantity": "T_xx(ka=0.5, ka'=0.55) off-diagonal"
+    },
+    {
+      "unit": "dimensionless multiplier of rho*g*A^2*a*(ka)^3",
+      "value": 3.0842513753404246,
+      "source": "MacCamy-Fuchs long-wave limit; Pinsky (1980) J. Fluid Mech. 97:177-192; closed form: 5*pi^2/16",
+      "locator": "5*pi^2/16 = 3.084251375340421; drift = 3.084251375340421 * rho * g * A^2 * a * (ka)^3",
+      "quantity": "Long-wave asymptotic coefficient 5*pi^2/16"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "BEM |T_xx(ka=0.5, ka'=0.55)| vs closed form, finest mesh level"
+  },
+  "suggested_command": "PYTHONPATH=src python3 -m tensorbem.benchmarks.cylinder_qtf_closed_form --json benchmarks/proposals/BEM-QTF-DRIFT-CONV/study.json --figures benchmarks/proposals/BEM-QTF-DRIFT-CONV --levels coarse medium fine ultra",
+  "compute_estimate": "~20 min CPU (4 mesh levels x 2 frequencies x diffraction solve ~1 min each)"
+}
