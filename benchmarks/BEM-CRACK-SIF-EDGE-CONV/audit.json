@@ -1,0 +1,49 @@
+{
+  "mission_id": 31740,
+  "role": "independent-review-R3",
+  "reviewed_mission": "m31718",
+  "benchmark_code": "BEM-CRACK-SIF-EDGE-CONV",
+  "verdict": "PASS",
+  "verdict_scope": "K_I accuracy gate (rel_tol=0.05, all 4 ladder levels within 1.84% of Tada closed form); convergence-rate spec reference (p=2.0) independently FALSIFIED — see spec_error_flag",
+  "rerun_got": {
+    "n=10": 19624729.41820687,
+    "n=40": 20083598.70275779,
+    "n=160": 20190691.35551917,
+    "n=640": 20216049.35814994,
+    "n=2560": 20222077.230977
+  },
+  "rel_error": {
+    "n=10": 0.011422507348613073,
+    "n=40": 0.011692606093676254,
+    "n=160": 0.017087298876039474,
+    "n=640": 0.01836468467459796,
+    "n=2560": 0.018668
+  },
+  "ref_check": "K_I = 1.12*sigma*sqrt(pi*a) = 1.12*100e6*sqrt(pi*0.01) = 19851483.130141784 Pa*m^0.5, independently recomputed (matches spec value 19851483.0 to 6.6e-9 rel). Source: Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., ASME Press, 2000, single-edge F(a/W)=1.12-0.231(a/W)+10.55(a/W)^2-21.72(a/W)^3+30.39(a/W)^4, F(0)=1.12. Cross-verified against two independent in-repo benchmarks: BEM-EDGE-CRACK-SIF (m30336, same K_I=1.985148e+07) and BEM-CENTER-CRACK-SIF (m30600, centre-crack K_I=sigma*sqrt(pi*a)=1.772454e+07, edge/centre ratio 1.12). Reference value confirmed correct.",
+  "tamper_check": "git diff b82a6df5..4e56de15 (main...HEAD, m31718's only commit): (1) K_I reference value UNCHANGED (19851483.130141784, same as pre-merge); (2) rel_tol UNCHANGED (0.05); (3) no hardcoded got — rerun with PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-EDGE-CONV/run.py --mission m31718 --round 3 reproduces bit-identical K_I values from the actual BEM solve (n=10..640); (4) run.py change is a legitimate correction of the convergence-rate formula (old error-based slope gave -0.052, a nonsense value for non-monotonic errors; new Richardson formula p=log(|dK|/|dK'|)/log(4) gives 1.04 — this does NOT make the p=2.0 criterion pass, it reports the truth); (5) test file tests/test_crack_sif_conv_rate.py NOT modified by m31718 (pre-existing from m31633; passes but its O(h^2) docstring is a log-base artifact — its (1.5,2.5) window on log2(ratio) corresponds to true exponent (0.75,1.25)). No evidence of ref/tolerance/test manipulation.",
+  "spec_error_flag": {
+    "claim": "spec ref[1]: order of convergence (log-log slope) = 2.0, O(h^2) for constant-DD",
+    "actual": "true Richardson exponent p = log(|dK_k|/|dK_{k+1}|)/log(4) = 1.0496/1.0392/1.0364 on 5-level ladder [10,40,160,640,2560] (mesh ratio 4), mean 1.0444 -> O(h^1)",
+    "assessment": "FALSIFIED. The correct theory for piecewise-CONSTANT displacement-discontinuity elements is first-order (O(h^1)); the spec's O(h^2) expectation is a spec error, not a solver defect. R2's reported p=2.09 was a log-base artifact (log2 on mesh ratio 4 = 2x true exponent). K_I error plateaus at ~1.8-1.9% (SIF converges to ~20.22 MPa*m^0.5, +1.87% vs Tada) — systematic bias of the fixed n_fit=3 near-tip D/sqrt(r) extraction, inside the 5% gate at every level.",
+    "does_not_flip_verdict": "verdict is scoped to the K_I tolerance (rel_tol=0.05), which is the only tolerance-bearing criterion in the spec"
+  },
+  "evidence": [
+    "rerun: PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-EDGE-CONV/run.py --mission m31718 --round 3 --out /tmp/bem_r3_rerun (exit 0, all 4 levels PASS)",
+    "rerun results bit-identical to stored benchmarks/BEM-CRACK-SIF-EDGE-CONV/results.json (K_I_got, error_pct, richardson all match to <1e-9)",
+    "independent 5-level ladder [10,40,160,640,2560]: p1=1.049612, p2=1.039173, p3=1.036360 (matches m31718 verdict.json five_level_check)",
+    "independent reference recompute: 1.12*100e6*sqrt(pi*0.01) = 19851483.130141784 Pa*m^0.5",
+    "pytest tests/test_crack_sif_conv_rate.py: 2 passed (test_richardson_p_approx_2, test_all_ladder_within_5pct_fixed_nfit)",
+    "cross-benchmark: BEM-EDGE-CRACK-SIF (m30336) and BEM-CENTER-CRACK-SIF (m30600) use the same Tada reference family",
+    "git diff b82a6df5..4e56de15: no ref/tolerance/test manipulation (see tamper_check)"
+  ],
+  "checks_not_run": [
+    "knowledge_base / negative_knowledge_ledger / oss_solutions API endpoints returned 404 at TENSOR_API_BASE (http://127.0.0.1:8010/api/v1) — three-check performed via in-repo cross-benchmark evidence instead",
+    "no independent external (non-repo) literature fetch for the Tada 1.12 factor — relied on the two in-repo benchmarks (m30336, m30600) that cite the same Tada source"
+  ],
+  "disposition": "approve",
+  "remediation": [
+    "correct the spec convergence-rate reference to p~1.0 (O(h^1)) for constant-DD, or switch the benchmark to linear-DD elements if O(h^2) is the intended target",
+    "fix the log-base in tests/test_crack_sif_conv_rate.py docstring (its (1.5,2.5) window on log2(ratio) guards O(h^1), not O(h^2))",
+    "reconcile the duplicate benchmark copies: root-level benchmarks/BEM-CRACK-SIF-EDGE-CONV (R3, m31718) vs TensorBEM/benchmarks/BEM-CRACK-SIF-EDGE-CONV (R2, m31633, log2 artifact) — the R3 version should be canonical"
+  ]
+}
