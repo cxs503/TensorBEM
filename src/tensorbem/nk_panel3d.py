@@ -247,7 +247,7 @@ def rankine_kernel(
     r = np.sqrt(dx * dx + dy * dy + dz * dz)
     safe = np.maximum(r, 1e-300)
     G = np.where(r > 0.0, 1.0 / (_FOUR_PI * safe), 0.0)
-    inv3 = np.where(r > 0.0, 1.0 / safe**3, 0.0)
+    inv3 = np.divide(1.0, safe**3, out=np.zeros_like(r), where=r > 0.0)
     Gx = -dx / _FOUR_PI * inv3
     Gy = -dy / _FOUR_PI * inv3
     Gz = -dz / _FOUR_PI * inv3
