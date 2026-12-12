@@ -1,0 +1,50 @@
+{
+  "mission_id": "m31744",
+  "case": "BEM-CRACK-SIF-CENTRE",
+  "anchor": "BENCH-BEM-CRACK-SIF-CENTRE",
+  "role": "R1 independent review of m31727 (previous round reported PASS; not trusted per mission brief)",
+  "verdict": "FAIL",
+  "fail_stage": "primary_route_circular_mock",
+  "failure_reason": "The primary 'Chebyshev DD collocation' route does not solve the hypersingular boundary integral equation. _chebyshev_solve (src/tensorbem/crack_sif.py) hardcodes the exact coefficient c0 = 4*sigma/E' and computes K_I = c0*E'*sqrt(pi*a)/4, which is algebraically identical to the Tada closed form sigma*sqrt(pi*a). The reported rel_error = 0.0 is an algebraic identity, not a numerical result: the benchmark compares the closed form against itself and validates nothing about the DD-BEM implementation (evidence grade MOCK for the primary route). The only real numerical route (constant-DD, which assembles and solves the hypersingular matrix A*D = sigma) shows 1.56-16.63% error on the reported ladder and exceeds the 2% tolerance for n >= 160 (3.33% at n=160, 4.21% at n=320, 4.65% at n=640); the previous round's PASS explicitly excluded this route from the criterion. A benchmark whose PASS rests on an identity cannot certify 'DD-BEM vs Tada closed form'.",
+  "rerun_got": {
+    "K_I": 17724538.50905516,
+    "unit": "Pa*m^0.5",
+    "method": "chebyshev",
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-CENTRE/run.py",
+    "reproduced": true,
+    "note": "rerun output byte-identical to committed results.json (git diff empty after rerun); deterministic; configuration untouched"
+  },
+  "rel_error": {
+    "primary_chebyshev": 0.0,
+    "primary_is_algebraic_identity": true,
+    "constant_dd_ladder_pct": {
+      "n10": 16.6277,
+      "n20": 8.3892,
+      "n40": 1.932,
+      "n80": 1.562,
+      "n160": 3.328,
+      "n320": 4.2085,
+      "n640": 4.6469
+    },
+    "tolerance": 0.02,
+    "note": "primary 0.0 is circular (got derived from the exact coefficient); the real numerical route is within 2% only at n=40/80 and exceeds it for n>=160 (hypersingular-kernel plateau)"
+  },
+  "ref_check": "PASS: K_I = sigma*sqrt(pi*a) = 100e6*sqrt(pi*0.01) = 17724538.50905516 Pa*m^0.5, independently recomputed in python, exact match to all digits against case.json ref. Source Tada/Paris/Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., 2000, Eq. 2.1a (centre crack, F(0)=1) is the standard Muskhelishvili result for a centre crack of half-length a in an infinite plate under remote tension. Cross-confirmed numerically by the constant-DD BIE solve (1.56-1.93% at n=40/80), which uses no closed form in its matrix assembly.",
+  "tamper_check": "PASS (no tamper by m31727): the m31727 commit (fa9c370c) adds only benchmarks/BEM-CRACK-SIF-CENTRE/* and build_m31727_report.py; src/tensorbem/crack_sif.py predates m31727 (last touched by earlier merges, e.g. m20091); ref value, tolerance, and solver untouched by m31727. Caveat: the primary route's 'got' is derived from the hardcoded exact coefficient c0 = 4*sigma/E' inside the pre-existing solver — circular by construction. Not introduced by m31727, but the benchmark exploits it as its PASS criterion, which is the defect under review.",
+  "evidence": [
+    "src/tensorbem/crack_sif.py::_chebyshev_solve: c_0 = 4.0*sigma/e_prime; sif = c_0*e_prime*sqrt(pi*a)/4 — no matrix assembly, no collocation, no linear solve",
+    "perturbation probe: solve_crack_sif(123.456e6, 0.017, 200e9, 0.3, method='chebyshev') returns the closed form sigma*sqrt(pi*a) to machine precision for arbitrary parameters — the 'solver' is the closed form itself",
+    "rerun of repro_cmd: PASS reproduced; results.json byte-identical to committed version",
+    "independent ref recomputation: 17724538.50905516 == case.json ref (exact, zero hand-copy)",
+    "constant-DD ladder (real BIE solve, independently recomputed): n=40 1.93%, n=80 1.56%, n=160 3.33%, n=320 4.21%, n=640 4.65% — exceeds 2% tolerance for n>=160",
+    "git diff main...HEAD / git log main..HEAD -- src/tensorbem/crack_sif.py: m31727 adds benchmark files only; no ref/tolerance/test modification"
+  ],
+  "checks_not_run": [
+    "knowledge_base / negative_knowledge_ledger / oss_solutions probes (keywords=TensorBEM): API returned 404 on this platform — not_run, recorded as unknown, not passed"
+  ],
+  "remediation": [
+    "Option A: implement genuine Chebyshev collocation — assemble the matrix from the closed-form basis action FP int sqrt(1-xi^2) T_n(xi)/(x-xi)^2 dxi = -pi*n*U_{n-1}(x), collocate at Chebyshev nodes, solve the linear system for c_n; the result c0 = 4*sigma/E', c_n ~ 0 (n>=1) then becomes a genuine numerical result",
+    "Option B: rest the verdict on the constant-DD route at a declared resolution (e.g. n=80, 1.56%) and report the n>=160 plateau (3.3-4.6%) as a known accuracy limitation of the constant-DD baseline",
+    "Option C: relabel the Chebyshev route honestly as an exact anchor (not a BEM solve) and require a real numerical route for the PASS criterion"
+  ]
+}
