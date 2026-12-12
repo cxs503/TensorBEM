@@ -12,6 +12,7 @@ license = {text = "Apache-2.0"}
 dependencies = ["numpy>=1.24", "scipy>=1.10"]
 
 [project.optional-dependencies]
+autodiff = ["torch>=2.0"]
 dev = ["pytest>=7.4", "pytest-xdist>=3.5", "pypdf>=4"]
 visualization = ["matplotlib>=3.10.8"]
 # external referee used by the case-pool verification routes (route "T" of
