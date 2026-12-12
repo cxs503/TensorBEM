@@ -1,0 +1,28 @@
+{
+  "mission_id": 31633,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "K_I": 19851483.130141784,
+    "source": "Tada, Paris & Irwin (2000) Eq. 2.1a (edge crack, a/W->0)",
+    "expected_conv_rate": 2.0
+  },
+  "got": {
+    "K_I_finest": 20216049.35814994,
+    "conv_rate": 2.0887851106879483,
+    "all_meshes_pass_tol": true
+  },
+  "rel_error": {
+    "K_I_finest": 0.01836468467459796,
+    "conv_rate_deviation": 0.08878511068794825
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "K_I edge crack (a/W -> 0), constant-DD vs Tada closed form"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-EDGE-CONV/run.py",
+  "artifacts": [
+    "/tmp/bem_r2_out/results.json"
+  ],
+  "notes": "Mesh levels: [10, 40, 160, 640], fixed n_fit=3. Finest K_I error 1.8365% <= 5.0000%. Richardson convergence rate 2.0888 (expected ~2.0 for constant-DD). Verdict: PASS"
+}

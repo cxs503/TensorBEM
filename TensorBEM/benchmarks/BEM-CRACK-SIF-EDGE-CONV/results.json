@@ -1,0 +1,50 @@
+{
+  "mesh_levels": [
+    10,
+    40,
+    160,
+    640
+  ],
+  "n_fit": 3,
+  "K_ref": 19851483.130141784,
+  "results": [
+    {
+      "n_elements": 10,
+      "K_I_got": 19624729.41820687,
+      "K_I_ref": 19851483.130141784,
+      "rel_error": 0.011422507348613073,
+      "condition_number": 17.85580615415165,
+      "residual_l2": 4.7403495671113926e-07,
+      "pass": true
+    },
+    {
+      "n_elements": 40,
+      "K_I_got": 20083598.70275779,
+      "K_I_ref": 19851483.130141784,
+      "rel_error": 0.011692606093676254,
+      "condition_number": 74.87570728742365,
+      "residual_l2": 5.7530062255924486e-06,
+      "pass": true
+    },
+    {
+      "n_elements": 160,
+      "K_I_got": 20190691.35551917,
+      "K_I_ref": 19851483.130141784,
+      "rel_error": 0.017087298876039474,
+      "condition_number": 319.29960529471816,
+      "residual_l2": 7.163357528005189e-05,
+      "pass": true
+    },
+    {
+      "n_elements": 640,
+      "K_I_got": 20216049.35814994,
+      "K_I_ref": 19851483.130141784,
+      "rel_error": 0.01836468467459796,
+      "condition_number": 1367.0792949304307,
+      "residual_l2": 0.0010201988668026936,
+      "pass": true
+    }
+  ],
+  "convergence_rate": 2.0887851106879483,
+  "convergence_method": "Richardson extrapolation (4-level ladder)"
+}
