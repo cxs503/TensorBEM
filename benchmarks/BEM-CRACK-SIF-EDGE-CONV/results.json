@@ -1,5 +1,6 @@
 {
-  "mission_id": "m31587",
+  "mission_id": "m31718",
+  "round": 3,
   "benchmark_code": "BEM-CRACK-SIF-EDGE-CONV",
   "params": {
     "sigma_Pa": 100000000.0,
@@ -18,7 +19,7 @@
   "ref": {
     "K_I_exact": 19851483.130141784,
     "unit": "Pa*m^0.5",
-    "source": "Tada, Paris & Irwin (2000), Eq. 2.1a with F(0)=1.12"
+    "source": "Tada, Paris & Irwin (2000), single-edge F(a/W) with F(0)=1.12"
   },
   "tolerance": {
     "rel_tol": 0.05
@@ -49,6 +50,10 @@
       "pass": true
     }
   ],
-  "convergence_rate": -0.05200488402334423,
+  "richardson": {
+    "p1": 1.0496118672664116,
+    "p2": 1.0391732434215364,
+    "mean": 1.0443925553439741
+  },
   "verdict": "PASS"
 }
