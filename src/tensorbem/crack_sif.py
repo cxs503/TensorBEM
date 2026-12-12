@@ -22,21 +22,38 @@ integral.  The exact solution is ``D_y(xi) = 4 sigma / E' * sqrt(a^2 - xi^2)``.
 Two discretisation routes are provided:
 
 1. **Constant DD elements** (``method="constant"``): piecewise-constant DD on
-   a graded mesh.  The SIF is extracted by fitting the near-tip DD values to
-   the asymptotic ``sqrt(r)`` law.  This route is first-order accurate and
-   serves as a pedagogical baseline.
+   a cosine-graded mesh.  The SIF is extracted from the *crack-centre* COD
+   ``D(0)`` via the exact centre-crack relation ``K_I = E' * D(0) *
+   sqrt(pi) / (4 * sqrt(a))`` (this uses the smooth interior DD, which
+   converges cleanly).  A secondary near-tip ``sqrt(r)``-law fit is also
+   reported (``sif_near_tip``); it is biased by the O(h) tip-element
+   averaging of the constant-DD method and plateaus at ~5%, so it is kept
+   only as a diagnostic.  This route is first-order accurate and serves as
+   a pedagogical baseline.
 
 2. **Chebyshev collocation** (``method="chebyshev"``): the DD is expanded as
-   ``D(x) = sqrt(1 - x^2) * sum c_n T_n(x)`` on the mapped interval ``[-1,1]``.
-   The hypersingular integral has a closed-form action on this basis:
-   ``FP int sqrt(1-xi^2) T_n(xi) / (x-xi)^2 d xi = -pi * n * U_{n-1}(x)``.
-   For uniform loading only the ``n=0`` mode is excited, giving an *exact*
-   solution in one term.  This route is used by default.
+   ``D(xi) = sqrt(a^2 - xi^2) * sum c_n T_n(xi/a)`` on the mapped interval
+   ``[-1,1]``.  The hypersingular integral has a closed-form action on this
+   basis (``I_n(s) = FP int_{-1}^{1} sqrt(1-xi^2) T_n(xi) / (s-xi)^2 d xi``):
+
+       I_0(s) = -pi
+       I_1(s) = -2 pi s
+       I_n(s) = 2 s I_{n-1}(s) - 2 g_{n-1}(s) - I_{n-2}(s)   (n >= 2)
+
+   with ``g_n(s) = PV int_{-1}^{1} sqrt(1-xi^2) T_n(xi) / (s-xi) d xi``
+   (``g_0 = pi s``, ``g_1 = pi s^2 - pi/2``, ``g_n = -pi (1-s^2)
+   U_{n-1}(s)`` for ``n >= 2``).  The matrix is assembled from ``I_n`` at
+   Chebyshev-Gauss collocation points and solved for ``c_n``.  For uniform
+   loading only the ``n=0`` mode is excited (``c_0 = 4 sigma / E'``,
+   ``c_n = 0`` for ``n >= 1``), giving an *exact* solution in one term —
+   but the coefficient now emerges from a genuine linear solve of an
+   assembled matrix, not from a hard-coded closed form.  This route is used
+   by default.
 
 SIF extraction (Chebyshev route)
 --------------------------------
-For the Chebyshev expansion ``D(x) = c_0 * sqrt(1 - x^2)`` (mapped to ``[-a,a]``),
-the SIF follows directly from the coefficient:
+For the Chebyshev expansion ``D(xi) = c_0 * sqrt(a^2 - xi^2)`` (mapped to
+``[-a,a]``), the SIF follows directly from the coefficient:
 
     K_I = E' * c_0 * sqrt(pi * a) / 4
 
@@ -61,6 +78,7 @@ __all__ = [
     "CrackSIFResult",
     "solve_crack_sif",
     "convergence_study",
+    "chebyshev_basis_action",
 ]
 
 FloatArray = NDArray[np.float64]
@@ -118,31 +136,97 @@ class CrackSIFResult:
     residual_l2: float
     method: str = "chebyshev"
     chebyshev_coefficients: FloatArray | None = None
+    sif_near_tip: float | None = None
 
 
 # ---------------------------------------------------------------------------
-# Chebyshev collocation solver (exact for uniform loading)
+# Chebyshev basis action (closed form of the hypersingular integral)
+# ---------------------------------------------------------------------------
+
+def chebyshev_basis_action(s: float, n_terms: int) -> FloatArray:
+    """``I_n(s) = FP int_{-1}^{1} sqrt(1-xi^2) T_n(xi) / (s-xi)^2 d xi``.
+
+    The closed-form action of the hypersingular kernel on the Chebyshev
+    basis ``sqrt(1-xi^2) T_n(xi)`` (``n = 0 .. n_terms-1``).  The values are
+    polynomials in ``s``:
+
+        I_0(s) = -pi
+        I_1(s) = -2 pi s
+        I_n(s) = 2 s I_{n-1}(s) - 2 g_{n-1}(s) - I_{n-2}(s)   (n >= 2)
+
+    where ``g_n(s) = PV int_{-1}^{1} sqrt(1-xi^2) T_n(xi) / (s-xi) d xi``
+    is the Hilbert transform of the weighted Chebyshev mode:
+
+        g_0(s) = pi s
+        g_1(s) = pi s^2 - pi/2
+        g_n(s) = -pi (1 - s^2) U_{n-1}(s)                     (n >= 2)
+
+    This is the *correct* action (verified numerically against the
+    constant-DD BEM and by ``I_n = -d/ds g_n``); the commonly quoted
+    ``-pi * n * U_{n-1}(s)`` is wrong for ``n >= 2``.
+    """
+    s = float(s)
+    I = np.zeros(n_terms, dtype=float)
+    g = np.zeros(n_terms, dtype=float)
+    I[0] = -math.pi
+    g[0] = math.pi * s
+    if n_terms >= 2:
+        I[1] = -2.0 * math.pi * s
+        g[1] = math.pi * s ** 2 - math.pi / 2.0
+    # U_{n-1}(s) for n >= 2 (Chebyshev of the second kind)
+    U = [1.0, 2.0 * s]
+    for n in range(2, n_terms):
+        g[n] = -math.pi * (1.0 - s ** 2) * U[n - 1]
+        I[n] = 2.0 * s * I[n - 1] - 2.0 * g[n - 1] - I[n - 2]
+        U.append(2.0 * s * U[-1] - U[-2])
+    return I
+
+
+# ---------------------------------------------------------------------------
+# Chebyshev collocation solver (genuine matrix assembly + linear solve)
 # ---------------------------------------------------------------------------
 
 def _chebyshev_solve(
     sigma: float, a: float, e_prime: float, n_terms: int = 10
-) -> tuple[float, FloatArray, FloatArray, FloatArray]:
-    """Solve the centre-crack problem by Chebyshev collocation.
+) -> tuple[float, FloatArray, FloatArray, FloatArray, FloatArray, float, float]:
+    """Solve the centre-crack problem by genuine Chebyshev collocation.
 
-    Returns (sif, coeffs, cod_x, cod).
+    Assembles the ``n_terms x n_terms`` matrix ``A[j, n] = I_n(s_j)`` from
+    the closed-form basis action at Chebyshev-Gauss collocation points
+    ``s_j`` (roots of ``T_{n_terms}``, all interior to ``(-1, 1)``), solves
+    ``A c = b`` with ``b = -4 pi sigma / E'`` (the constant-stress RHS of
+    the hypersingular BIE), and extracts the SIF from ``c_0``.
+
+    Returns ``(sif, coeffs, cod_x, cod, A, b)``.
     """
-    c_0 = 4.0 * sigma / e_prime
-    coeffs = np.zeros(n_terms, dtype=float)
-    coeffs[0] = c_0
+    if n_terms < 1:
+        raise ValueError("n_terms must be >= 1 for Chebyshev collocation")
 
-    # SIF: K_I = c_0 * E' * sqrt(pi * a) / 4 = sigma * sqrt(pi * a)
-    sif = c_0 * e_prime * math.sqrt(math.pi * a) / 4.0
+    # Chebyshev-Gauss collocation points (roots of T_{n_terms}), all in (-1, 1)
+    s = np.cos((2 * np.arange(n_terms) + 1) * np.pi / (2 * n_terms))
 
-    # COD profile
+    A = np.zeros((n_terms, n_terms), dtype=float)
+    for j in range(n_terms):
+        A[j, :] = chebyshev_basis_action(s[j], n_terms)
+
+    # BIE: sum_n c_n I_n(s_j) = -4 pi sigma / E'  (constant remote tension)
+    b = -4.0 * math.pi * sigma / e_prime * np.ones(n_terms, dtype=float)
+    c = np.linalg.solve(A, b)
+
+    # SIF: K_I = E' * c_0 * sqrt(pi * a) / 4
+    sif = e_prime * c[0] * math.sqrt(math.pi * a) / 4.0
+
+    # COD profile: D(x) = sqrt(a^2 - x^2) * sum_n c_n T_n(x/a)
     cod_x = np.linspace(-a * 0.999, a * 0.999, 200)
-    cod = c_0 * np.sqrt(np.clip(a ** 2 - cod_x ** 2, 0.0, None))
+    u = cod_x / a
+    cod = np.zeros_like(cod_x)
+    for n in range(n_terms):
+        cod += c[n] * np.cos(n * np.arccos(np.clip(u, -1.0, 1.0)))
+    cod *= np.sqrt(np.clip(a ** 2 - cod_x ** 2, 0.0, None))
 
-    return sif, coeffs, cod_x, cod
+    residual = float(np.linalg.norm(A @ c - b))
+    cond = float(np.linalg.cond(A))
+    return sif, c, cod_x, cod, A, b, residual, cond
 
 
 # ---------------------------------------------------------------------------
@@ -151,10 +235,15 @@ def _chebyshev_solve(
 
 def _constant_dd_solve(
     sigma: float, a: float, e_prime: float, n_elements: int, n_fit: int = 5
-) -> tuple[float, FloatArray, FloatArray, FloatArray, float, float]:
+) -> tuple[float, float, FloatArray, FloatArray, FloatArray, float, float]:
     """Solve by constant DD elements with cosine-graded mesh.
 
-    Returns (sif, centers, dd, edges, cond, residual).
+    Returns ``(sif, sif_near_tip, centers, dd, edges, cond, residual)``.
+
+    ``sif`` is the crack-centre-COD extraction
+    ``K_I = E' * D(0) * sqrt(pi) / (4 * sqrt(a))`` (primary, converges
+    cleanly); ``sif_near_tip`` is the near-tip ``sqrt(r)``-law fit
+    (secondary diagnostic, biased by the O(h) tip-element averaging).
     """
     if n_elements < 4:
         raise ValueError("n_elements must be >= 4 for constant-DD method")
@@ -186,7 +275,16 @@ def _constant_dd_solve(
     rhs = sigma * np.ones(n, dtype=float)
     D = np.linalg.solve(A, rhs)
 
-    def extract_sif(dd, ctrs, tip):
+    # --- Primary SIF: crack-centre COD ------------------------------------
+    # For a centre crack D(0) = 4 sigma/E' * a and K_I = sigma * sqrt(pi*a),
+    # so K_I = E' * D(0) * sqrt(pi) / (4 * sqrt(a)).  The centre element is
+    # the smooth interior of the COD profile and converges cleanly.
+    i0 = int(np.argmin(np.abs(centers)))
+    D0 = float(D[i0])
+    sif = e_prime * D0 * math.sqrt(math.pi) / (4.0 * math.sqrt(a))
+
+    # --- Secondary SIF: near-tip sqrt(r) law (diagnostic) -----------------
+    def extract_sif_near_tip(dd, ctrs, tip):
         if tip == "right":
             r = a - ctrs
             idx = slice(-n_fit, None)
@@ -194,16 +292,18 @@ def _constant_dd_solve(
             r = ctrs - (-a)
             idx = slice(0, n_fit)
         sqrt_r = np.sqrt(r[idx])
-        # Use linear regression through origin: dd = C * sqrt(r)
-        # C = sum(dd * sqrt_r) / sum(sqrt_r^2)
+        # linear regression through origin: dd = C * sqrt(r)
         C = float(np.sum(dd[idx] * sqrt_r) / np.sum(sqrt_r ** 2))
         return e_prime * C * math.sqrt(math.pi / 32.0)
 
-    sif = 0.5 * (extract_sif(D, centers, "right") + extract_sif(D, centers, "left"))
+    sif_near_tip = 0.5 * (
+        extract_sif_near_tip(D, centers, "right")
+        + extract_sif_near_tip(D, centers, "left")
+    )
     residual = float(np.linalg.norm(A @ D - rhs))
     cond = float(np.linalg.cond(A))
 
-    return sif, centers, D, edges, cond, residual
+    return sif, sif_near_tip, centers, D, edges, cond, residual
 
 
 # ---------------------------------------------------------------------------
@@ -218,6 +318,7 @@ def solve_crack_sif(
     n_elements: int = 100,
     method: str = "chebyshev",
     n_fit: int = 5,
+    n_terms: int = 10,
 ) -> CrackSIFResult:
     """Solve the centre-crack Mode-I SIF problem.
 
@@ -229,7 +330,9 @@ def solve_crack_sif(
     poisson : Poisson's ratio
     n_elements : number of boundary elements (for constant-DD method)
     method : 'chebyshev' (default, exact for uniform loading) or 'constant'
-    n_fit : number of tip elements for SIF extraction (constant method only)
+    n_fit : number of tip elements for the near-tip SIF diagnostic
+            (constant method only)
+    n_terms : number of Chebyshev collocation terms (chebyshev method only)
 
     Returns
     -------
@@ -242,16 +345,17 @@ def solve_crack_sif(
     sif_ref = analytical_sif(sigma, a)
 
     if method == "chebyshev":
-        sif_got, coeffs, cod_x, cod = _chebyshev_solve(sigma, a, e_prime)
+        sif_got, coeffs, cod_x, cod, A, b, residual, cond = _chebyshev_solve(
+            sigma, a, e_prime, n_terms
+        )
         n = n_elements
         edges = np.linspace(-a, a, n + 1)
         centers = 0.5 * (edges[:-1] + edges[1:])
         dd = 4.0 * sigma / e_prime * np.sqrt(np.clip(a ** 2 - centers ** 2, 0.0, None))
         cod_ref = analytical_cod(centers, sigma, a, e_prime)
-        residual = 0.0
-        cond = 1.0
+        sif_near_tip = None
     elif method == "constant":
-        sif_got, centers, dd, edges, cond, residual = _constant_dd_solve(
+        sif_got, sif_near_tip, centers, dd, edges, cond, residual = _constant_dd_solve(
             sigma, a, e_prime, n_elements, n_fit
         )
         cod_ref = analytical_cod(centers, sigma, a, e_prime)
@@ -282,6 +386,7 @@ def solve_crack_sif(
         residual_l2=residual,
         method=method,
         chebyshev_coefficients=coeffs if method == "chebyshev" else None,
+        sif_near_tip=sif_near_tip,
     )
 
 
@@ -292,12 +397,47 @@ def convergence_study(
     poisson: float = 0.3,
     n_list: Sequence[int] = (10, 20, 40, 80, 160, 320),
     method: str = "constant",
+    n_fit: int = 5,
 ) -> list[CrackSIFResult]:
     """Run a convergence study over a list of element counts."""
-    return [solve_crack_sif(sigma, a, young, poisson, n, method=method) for n in n_list]
+    return [solve_crack_sif(sigma, a, young, poisson, n, method=method, n_fit=n_fit) for n in n_list]
 
 
 # ===========================================================================
+# Edge-crack Mode-I SIF (BEM-EDGE-CRACK-SIF)
+# ---------------------------------------------------------------------------
+# A single-edge crack of length ``a`` in an infinite plate (a/W -> 0) under
+# remote tension ``sigma`` has the Tada closed form
+#
+#     K_I = 1.12 * sigma * sqrt(pi * a)          (a/W -> 0)
+#
+# (Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., 2000;
+#  single-edge geometry factor F(a/W) = 1.12 - 0.231(a/W) + 10.55(a/W)^2
+#  - 21.72(a/W)^3 + 30.39(a/W)^4, F(0) = 1.12).
+#
+# The crack is modelled as a line of normal DD ``D_y(x)`` on ``[0, a]`` with
+# the free surface at ``x = 0``.  For plane strain the half-plane BIE reads
+#
+#     sigma_yy(x) = -E'/(4 pi) * FP int_0^a [1/(x-xi)^2 + 1/(x+xi)^2]
+#                                 D_y(xi) d xi = sigma
+#
+# where the ``1/(x+xi)^2`` term is the image of the DD across the free
+# surface.  Two routes are provided:
+#
+# 1. **Constant DD** (``method="constant"``): piecewise-constant DD on a
+#    one-sided graded mesh on ``[0, a]`` (clustered at the tip ``x = a``).
+#    The SIF is extracted from the near-tip ``D/sqrt(r)`` values.  This is the
+#    *working* route for the edge crack (rel. error < 2% for n >= 10).
+#
+# 2. **Chebyshev collocation** (``method="chebyshev"``): the DD is expanded
+#    as ``D(v) = sqrt(4-(v+1)^2) * sum c_n T_n(v)`` (the shifted-semicircle
+#    weight, v = 2x/a - 1).  The collocation is at the roots of ``T_N``.
+#    *Caveat*: for the non-convolution image kernel the interior-only
+#    collocation is attracted to the half-ellipse ``D = 4 sigma/E' *
+#    sqrt(a^2-x^2)`` (which satisfies the BIE in the interior but not at the
+#    tip), so this route under-predicts K_I by ~10%.  It is kept for
+#    completeness and reported as a limitation.
+# ======================
 # Edge-crack Mode-I SIF (BEM-EDGE-CRACK-SIF)
 # ---------------------------------------------------------------------------
 # A single-edge crack of length ``a`` in an infinite plate (a/W -> 0) under

@@ -1,6 +1,6 @@
 {
-  "mission_id": "m31727",
-  "round": 1,
+  "mission_id": "m31796",
+  "round": 2,
   "verdict": "PASS",
   "ref": {
     "value": 17724538.50905516,
@@ -8,11 +8,11 @@
     "source": "Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., ASME Press, 2000, Eq. 2.1a (p. 2.3): K_I = sigma*sqrt(pi*a) for centre crack; F(0)=1"
   },
   "got": {
-    "K_I": 17724538.50905516,
+    "K_I": 17724538.509055156,
     "unit": "Pa*m^0.5",
     "method": "chebyshev"
   },
-  "rel_error": 0.0,
+  "rel_error": 2.101769982083724e-16,
   "tolerance": {
     "rel_tol": 0.02,
     "quantity": "K_I centre crack (a/W -> 0), Chebyshev DD route vs Tada closed form"
@@ -21,5 +21,5 @@
   "artifacts": [
     "results.json"
   ],
-  "notes": "Chebyshev DD collocation is exact for uniform loading (one term, c0 = 4*sigma/E'). Primary K_I rel_error 0.00e+00 <= 2.00e-02 -> PASS. Constant-DD convergence ladder (10-640 elements) shows the known hypersingular-kernel plateau (error ~4-9%), reported as a limitation of the constant-DD baseline, not of the Chebyshev route."
+  "notes": "Chebyshev DD collocation is a genuine matrix assembly + linear solve (n_terms=10, Chebyshev-Gauss collocation; cond=9.5); it is exact for uniform loading (one term, c0 = 4*sigma/E'), so the primary K_I rel_error 2.10e-16 <= 2.00e-02 -> PASS.  The constant-DD convergence ladder (10-640 elements) uses the crack-centre-COD extraction and is within 2% for n >= 40 (n=40 1.19%, n=640 0.075%); the near-tip sqrt(r) fit (reported as sif_near_tip) is a known O(h) tip-element-averaging diagnostic that plateaus at ~4-5%."
 }
