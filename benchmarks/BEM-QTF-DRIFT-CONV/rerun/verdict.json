@@ -1,0 +1,48 @@
+{
+  "artifacts": [
+    "case.json",
+    "run.py",
+    "results.json",
+    "verdict.json"
+  ],
+  "got": {
+    "diagonal_bem": [
+      2850.6986473038432,
+      3503.043168359446
+    ],
+    "finest_level": "ultra",
+    "n_theta": 48,
+    "n_z": 28,
+    "offdiagonal_bem": [
+      3175.096671011632,
+      3175.096671011632
+    ],
+    "panels": 2736
+  },
+  "mission_id": "m31567",
+  "notes": "case.json ref[0]/ref[1] are 0.0 placeholders; the true reference values are computed by run.py from tensorbem.cylinder_qtf (MacCamy-Fuchs closed form, m_max=14, n_theta=512): diagonal T_xx(ka=0.5,ka=0.5)=2874.674990 N/m^2, off-diagonal |T_xx(ka=0.5,ka=0.55)|=3196.365540 N/m^2. Diagonal identity vs near-field drift 7.91e-16; long-wave coefficient 3.084251375340425 = 5*pi^2/16 (Pinsky 1980). g=9.80665 (case spec), rho=1025, a=1.0, depth=12/min(ka), mesh growth=1.35.",
+  "ref": {
+    "diagonal_Txx": 2874.674990124879,
+    "long_wave_coefficient": 3.0842513753404246,
+    "offdiagonal_abs_Txx": 3196.3655399954055,
+    "source": "tensorbem.cylinder_qtf.closed_form_cylinder_qtf / pair_integrals (MacCamy-Fuchs modes, m_max=14, n_theta=512, machine precision)"
+  },
+  "rel_error": {
+    "diagonal": [
+      0.008340540375311874,
+      0.005472063224750692
+    ],
+    "offdiagonal": [
+      0.006654079052486537,
+      0.006654079052486537
+    ],
+    "worst_finest": 0.008340540375311874
+  },
+  "repro_cmd": "PYTHONPATH=src python3 BEM-QTF-DRIFT-CONV/run.py --levels coarse medium fine ultra",
+  "round": 1,
+  "tolerance": {
+    "quantity": "BEM |T_xx(ka=0.5, ka'=0.55)| vs closed form, finest mesh level",
+    "rel_tol": 0.08
+  },
+  "verdict": "PASS"
+}
