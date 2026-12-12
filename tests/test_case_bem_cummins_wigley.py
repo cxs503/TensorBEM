@@ -1156,9 +1156,20 @@ def test_time_domain_budget_passes_on_the_committed_sweep() -> None:
     assert values["baseline"]["dt"] == pytest.approx(case.DT)
 
 
-def test_time_domain_budget_fails_a_step_that_is_too_coarse(monkeypatch) -> None:
+# The corrected stage trapezoid (15f1912d2) makes 50 ms a passing case.
+# Retain that probe and exercise rejection at 75 ms against the same 2% bar.
+def test_corrected_stage_trapezoid_at_fifty_ms(monkeypatch) -> None:
     sweep = _budget_sweep()
     monkeypatch.setitem(case.TIME_DOMAIN_CONVERGENCE, "dt_coarse", 0.05)
+    gate = case.time_domain_convergence_gate(sweep, dt=case.DT, tau_max=6.0, duration=10.0)
+    assert gate["values"]["bar"] == 0.02
+    assert gate["values"]["coarse_step"]["zeta_relative_shift"] == pytest.approx(0.01006570958, abs=1e-8)
+    assert gate["passed"] is True
+
+
+def test_time_domain_budget_fails_a_step_that_is_too_coarse(monkeypatch) -> None:
+    sweep = _budget_sweep()
+    monkeypatch.setitem(case.TIME_DOMAIN_CONVERGENCE, "dt_coarse", 0.075)
     gate = case.time_domain_convergence_gate(sweep, dt=case.DT, tau_max=6.0, duration=10.0)
     assert gate["passed"] is False
     assert gate["values"]["coarse_step"]["zeta_relative_shift"] > case.TIME_DOMAIN_CONVERGENCE["zeta_bar"]
