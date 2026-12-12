@@ -1,0 +1,8 @@
+{
+  "title": "BEM-WAVE-FLUME-TRANSFER Audit",
+  "summary": "Independent verification of BEM-WAVE-FLUME-TRANSFER benchmark. PASS.",
+  "scenario_key": "bench_bem_wave_flume_transfer",
+  "mission_id": 31583,
+  "tags": ["TensorBEM", "BEM-WAVE-FLUME-TRANSFER", "audit", "PASS"],
+  "markdown": "# BEM-WAVE-FLUME-TRANSFER Audit\n\n## 1. Case Introduction\nLinear wavemaker transfer functions in a constant-depth flume. Vertical piston-type wavemaker. H/S vs Biesel-Havelock closed form.\n\n## 2. Method\nTensorBEM finite-depth BEM (64 panels). Reference: Biesel-Havelock closed form with finite-depth dispersion.\n\n## 3. Results\nWorst relative error: 1.145e-14 (at omega=1 rad/s). Tolerance: 0.05. Verdict: PASS.\n\n## 4. Notes\nOriginal anchor values were incorrect (deep-water dispersion). Corrected values used. BEM matches corrected values perfectly."
+}

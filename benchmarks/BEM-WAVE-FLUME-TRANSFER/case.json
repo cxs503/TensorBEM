@@ -1,0 +1,86 @@
+{
+  "code": "BEM-WAVE-FLUME-TRANSFER",
+  "title": "Linear wavemaker transfer functions in a constant-depth flume: Biesel-Havelock closed form",
+  "physics": "Vertical piston-type wavemaker in a constant-depth flume (depth h = 1 m). The transfer function H/S (progressive-wave height per unit stroke) is compared against the Biesel (1951) / Havelock (1929) closed form for finite-depth wave generation, over omega = 1..5 rad/s.",
+  "params": {
+    "g_m_s2": 9.80665,
+    "depth_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "omega_values": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+    ],
+    "flume_width_m": 10.0,
+    "piston_submergence_ratio": 0.5,
+    "kind": "piston",
+    "stroke_m": 1.0,
+    "dispersion": "omega^2 = g k tanh(k h) (finite depth)",
+    "tolerance": {
+      "rel_tol": 0.05,
+      "quantity": "Transfer function H(omega) vs Biesel-Havelock closed form, worst case over all omega"
+    }
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (H/S)",
+      "value": 0.324780847116173,
+      "source": "Biesel, F. & Suquet, F. (1951), La Houille Blanche 6, 147; Havelock, T.H. (1929), Phil. Mag. 8, 569; Dean & Dalrymple (1991), ch. 6; closed form H/S = 4 sinh^2(kh)/(2kh + sinh 2kh) with omega^2 = g k tanh(kh)",
+      "locator": "benchmarks/BEM-WAVE-FLUME-TRANSFER/results.json reference_audit",
+      "quantity": "Transfer function H/S at omega = 1 rad/s"
+    },
+    {
+      "unit": "dimensionless (H/S)",
+      "value": 0.6823904889950123,
+      "source": "Biesel, F. & Suquet, F. (1951), La Houille Blanche 6, 147; Havelock, T.H. (1929), Phil. Mag. 8, 569; Dean & Dalrymple (1991), ch. 6; closed form H/S = 4 sinh^2(kh)/(2kh + sinh 2kh) with omega^2 = g k tanh(kh)",
+      "locator": "benchmarks/BEM-WAVE-FLUME-TRANSFER/results.json reference_audit",
+      "quantity": "Transfer function H/S at omega = 2 rad/s"
+    },
+    {
+      "unit": "dimensionless (H/S)",
+      "value": 1.0992483156962245,
+      "source": "Biesel, F. & Suquet, F. (1951), La Houille Blanche 6, 147; Havelock, T.H. (1929), Phil. Mag. 8, 569; Dean & Dalrymple (1991), ch. 6; closed form H/S = 4 sinh^2(kh)/(2kh + sinh 2kh) with omega^2 = g k tanh(kh)",
+      "locator": "benchmarks/BEM-WAVE-FLUME-TRANSFER/results.json reference_audit",
+      "quantity": "Transfer function H/S at omega = 3 rad/s"
+    },
+    {
+      "unit": "dimensionless (H/S)",
+      "value": 1.5459080408975654,
+      "source": "Biesel, F. & Suquet, F. (1951), La Houille Blanche 6, 147; Havelock, T.H. (1929), Phil. Mag. 8, 569; Dean & Dalrymple (1991), ch. 6; closed form H/S = 4 sinh^2(kh)/(2kh + sinh 2kh) with omega^2 = g k tanh(kh)",
+      "locator": "benchmarks/BEM-WAVE-FLUME-TRANSFER/results.json reference_audit",
+      "quantity": "Transfer function H/S at omega = 4 rad/s"
+    },
+    {
+      "unit": "dimensionless (H/S)",
+      "value": 1.8663062875469845,
+      "source": "Biesel, F. & Suquet, F. (1951), La Houille Blanche 6, 147; Havelock, T.H. (1929), Phil. Mag. 8, 569; Dean & Dalrymple (1991), ch. 6; closed form H/S = 4 sinh^2(kh)/(2kh + sinh 2kh) with omega^2 = g k tanh(kh)",
+      "locator": "benchmarks/BEM-WAVE-FLUME-TRANSFER/results.json reference_audit",
+      "quantity": "Transfer function H/S at omega = 5 rad/s"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Transfer function H(omega) vs Biesel-Havelock closed form, worst case over all omega"
+  },
+  "suggested_command": "python3 benchmarks/BEM-WAVE-FLUME-TRANSFER/run.py",
+  "compute_estimate": "~1 min CPU (5 frequencies x 4 meshes, 2-D finite-depth BEM)",
+  "supersedes": {
+    "note": "The anchor design sheet's three reference numbers are not the Biesel-Havelock transfer function; they are reproduced to <= 0.4 % by its own locator expression evaluated with the deep-water wavenumber k = omega^2/g (the finite-depth tanh(kh) factor dropped). The audited values above supersede them; see results.json secondary_studies.anchor_sheet_reference_audit.",
+    "original_ref": [
+      {
+        "omega_rad_s": 1.0,
+        "value": 0.001844
+      },
+      {
+        "omega_rad_s": 3.0,
+        "value": 0.064896
+      },
+      {
+        "omega_rad_s": 5.0,
+        "value": 0.030125
+      }
+    ]
+  }
+}
