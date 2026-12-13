@@ -158,7 +158,7 @@ print(f"Results: {results_path}")
 # Write verdict.json
 # ---------------------------------------------------------------------------
 verdict_data = {
-    "mission_id": "m31796",
+    "mission_id": "m31836",
     "round": 2,
     "verdict": verdict,
     "ref": {
@@ -222,7 +222,7 @@ ax.legend()
 ax.grid(True, alpha=0.3)
 fig.tight_layout()
 fig_path = FIG_DIR / "cod_profile.png"
-fig.savefig(fig_path, dpi=150)
+fig.savefig(fig_path, dpi=100)
 plt.close(fig)
 print(f"Figure: {fig_path}")
 
@@ -249,7 +249,7 @@ ax.legend()
 ax.grid(True, alpha=0.3)
 fig.tight_layout()
 fig_path2 = FIG_DIR / "convergence.png"
-fig.savefig(fig_path2, dpi=150)
+fig.savefig(fig_path2, dpi=100)
 plt.close(fig)
 print(f"Figure: {fig_path2}")
 
@@ -267,7 +267,7 @@ for bar, val in zip(bars, values):
 ax.grid(True, alpha=0.3, axis="y")
 fig.tight_layout()
 fig_path3 = FIG_DIR / "sif_comparison.png"
-fig.savefig(fig_path3, dpi=150)
+fig.savefig(fig_path3, dpi=100)
 plt.close(fig)
 print(f"Figure: {fig_path3}")
 

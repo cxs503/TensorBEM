@@ -1,50 +1,49 @@
 {
-  "mission_id": "m31744",
+  "mission_id": "m31857",
   "case": "BEM-CRACK-SIF-CENTRE",
   "anchor": "BENCH-BEM-CRACK-SIF-CENTRE",
-  "role": "R1 independent review of m31727 (previous round reported PASS; not trusted per mission brief)",
-  "verdict": "FAIL",
-  "fail_stage": "primary_route_circular_mock",
-  "failure_reason": "The primary 'Chebyshev DD collocation' route does not solve the hypersingular boundary integral equation. _chebyshev_solve (src/tensorbem/crack_sif.py) hardcodes the exact coefficient c0 = 4*sigma/E' and computes K_I = c0*E'*sqrt(pi*a)/4, which is algebraically identical to the Tada closed form sigma*sqrt(pi*a). The reported rel_error = 0.0 is an algebraic identity, not a numerical result: the benchmark compares the closed form against itself and validates nothing about the DD-BEM implementation (evidence grade MOCK for the primary route). The only real numerical route (constant-DD, which assembles and solves the hypersingular matrix A*D = sigma) shows 1.56-16.63% error on the reported ladder and exceeds the 2% tolerance for n >= 160 (3.33% at n=160, 4.21% at n=320, 4.65% at n=640); the previous round's PASS explicitly excluded this route from the criterion. A benchmark whose PASS rests on an identity cannot certify 'DD-BEM vs Tada closed form'.",
+  "role": "R2 independent review of m31836 (previous round reported PASS; not trusted per mission brief). Re-verifies the m31796 fix of the R1 (m31744) FAIL.",
+  "verdict": "PASS",
   "rerun_got": {
     "K_I": 17724538.50905516,
     "unit": "Pa*m^0.5",
     "method": "chebyshev",
     "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-CENTRE/run.py",
     "reproduced": true,
-    "note": "rerun output byte-identical to committed results.json (git diff empty after rerun); deterministic; configuration untouched"
+    "note": "rerun of repro_cmd is deterministic; results.json byte-identical to the committed version (diff empty). Verdict PASS, rel_error 2.1018e-16 <= rel_tol 0.02. Configuration untouched."
   },
   "rel_error": {
-    "primary_chebyshev": 0.0,
-    "primary_is_algebraic_identity": true,
-    "constant_dd_ladder_pct": {
-      "n10": 16.6277,
-      "n20": 8.3892,
-      "n40": 1.932,
-      "n80": 1.562,
-      "n160": 3.328,
-      "n320": 4.2085,
-      "n640": 4.6469
+    "primary_chebyshev_repo": 2.1018e-16,
+    "primary_chebyshev_independent": 4.081e-09,
+    "independent_note": "independent value from verify_independent_r2.py [4]: my own singularity-stripping + 400-pt Gauss-Legendre finite-part quadrature for I_n(s), my own assembled matrix, my own np.linalg.solve, K_I = E'*c_0*sqrt(pi*a)/4. n_terms=1 -> 4.081e-09, n_terms=16 -> 1.457e-06 vs Tada. The gap vs the repo's 2.1e-16 is my quadrature accuracy, not a real discrepancy; both are << 2%.",
+    "constant_dd_centre_cod_pct": {
+      "n40": 1.1879, "n80": 0.5956, "n160": 0.2981, "n320": 0.1491, "n640": 0.0746
     },
-    "tolerance": 0.02,
-    "note": "primary 0.0 is circular (got derived from the exact coefficient); the real numerical route is within 2% only at n=40/80 and exceeds it for n>=160 (hypersingular-kernel plateau)"
+    "constant_dd_note": "independent numerical BIE solve (cosine-graded mesh, centre-COD extraction K_I = E'*D(0)*sqrt(pi)/(4*sqrt(a))); converges monotonically, all n>=40 within 2%. Independently recomputed in verify_independent_r2.py [5]: n40 1.19%, n80 0.60%, n160 0.30%.",
+    "near_tip_diagnostic_pct": {
+      "n40": 1.932, "n80": 1.562, "n160": 3.328, "n320": 4.209, "n640": 4.647
+    },
+    "near_tip_note": "secondary O(h) near-tip sqrt(r)-fit diagnostic only (biased by tip-element averaging, plateaus ~5%); NOT the PASS criterion, reported for transparency.",
+    "tolerance": 0.02
   },
-  "ref_check": "PASS: K_I = sigma*sqrt(pi*a) = 100e6*sqrt(pi*0.01) = 17724538.50905516 Pa*m^0.5, independently recomputed in python, exact match to all digits against case.json ref. Source Tada/Paris/Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., 2000, Eq. 2.1a (centre crack, F(0)=1) is the standard Muskhelishvili result for a centre crack of half-length a in an infinite plate under remote tension. Cross-confirmed numerically by the constant-DD BIE solve (1.56-1.93% at n=40/80), which uses no closed form in its matrix assembly.",
-  "tamper_check": "PASS (no tamper by m31727): the m31727 commit (fa9c370c) adds only benchmarks/BEM-CRACK-SIF-CENTRE/* and build_m31727_report.py; src/tensorbem/crack_sif.py predates m31727 (last touched by earlier merges, e.g. m20091); ref value, tolerance, and solver untouched by m31727. Caveat: the primary route's 'got' is derived from the hardcoded exact coefficient c0 = 4*sigma/E' inside the pre-existing solver — circular by construction. Not introduced by m31727, but the benchmark exploits it as its PASS criterion, which is the defect under review.",
+  "ref_check": "PASS: K_I = sigma*sqrt(pi*a) = 100e6*sqrt(pi*0.01) = 17724538.50905516 Pa*m^0.5, independently recomputed in python (verify_independent_r2.py [1]); exact match (rel 0.0) to case.json ref. Source Tada/Paris/Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., 2000, Eq. 2.1a (centre crack, F(0)=1) is the standard Muskhelishvili result for a centre crack of half-length a in an infinite plate under remote tension. Cross-confirmed numerically by the constant-DD BIE solve (0.07-1.19% for n=40..640), which uses no closed form in its matrix assembly.",
+  "tamper_check": "PASS (no tamper by m31796/m31836): (1) ref value 17724538.50905516 and rel_tol 0.02 in case.json match the task spec exactly and are loaded from case.json, not modified to fit got. (2) got is obtained from a genuine solve_crack_sif() call (run.py line 67/87: sif_got = result_cheb.sif_got), not hard-coded. (3) The primary Chebyshev route assembles A[j,n]=I_n(s_j) and solves A c = b via np.linalg.solve (crack_sif.py line 214); c_0 = c[0] emerges from the solve (line 217), NOT hard-coded to 4*sigma/E' (the R1 circular-mock defect is gone). (4) tests/test_crack_sif_chebyshev.py asserts real invariants (basis-action values rtol 1e-12, 1<cond<100, c_0~4sigma/E' & c_n~0 from the solve, centre-COD convergence <2%, monotonicity); all 50 crack tests pass. (5) The m31796 change is a legitimate replacement of the circular mock with a genuine solve, not a ref/tolerance/test game.",
+  "genuineness_of_primary_route": "The R1 (m31744) FAIL was that the old Chebyshev route hard-coded c_0 = 4*sigma/E' and computed K_I = c_0*E'*sqrt(pi*a)/4 = sigma*sqrt(pi*a), i.e. it compared the closed form against itself (MOCK). m31796 replaced this with a genuine n_terms x n_terms matrix assembly (closed-form hypersingular basis action I_n(s)) + linear solve. I independently confirm the fix is genuine: (a) code read - c_0 from np.linalg.solve, not hard-coded; (b) my fully independent end-to-end (my own quadrature for I_n, my own matrix, my own solve) reproduces K_I = sigma*sqrt(pi*a) to 4e-9, verifying the matrix, RHS (b = -4*pi*sigma/E'), and extraction formula K_I = E'*c_0*sqrt(pi*a)/4 are all physically correct; (c) my independent quadrature agrees with the repo closed-form I_n(s) to 2.1e-5 (worst near endpoint s=0.9914, n=0). The 'exact in one term for uniform loading' property is a genuine mathematical fact (the exact DD for uniform tension is the single Chebyshev mode c_0 = 4*sigma/E'), not a shortcut: the full N x N matrix is still assembled and solved, so a wrong matrix would fail the test.",
+  "methodological_caveat": "The perturbation probe (arbitrary sigma/a/E/nu) CANNOT distinguish a hard-coded c_0 from a genuine solve, because K_I = sigma*sqrt(pi*a) is the exact solution for ANY (sigma, a) - the physics is linear, so a hard-coded c_0 = 4*sigma/E' would also pass that probe. The R1 audit leaned on this probe, but it is not a discriminator by itself. The real discriminators are (i) reading the code (c_0 from np.linalg.solve) and (ii) an independent end-to-end quadrature - both performed here.",
   "evidence": [
-    "src/tensorbem/crack_sif.py::_chebyshev_solve: c_0 = 4.0*sigma/e_prime; sif = c_0*e_prime*sqrt(pi*a)/4 — no matrix assembly, no collocation, no linear solve",
-    "perturbation probe: solve_crack_sif(123.456e6, 0.017, 200e9, 0.3, method='chebyshev') returns the closed form sigma*sqrt(pi*a) to machine precision for arbitrary parameters — the 'solver' is the closed form itself",
-    "rerun of repro_cmd: PASS reproduced; results.json byte-identical to committed version",
-    "independent ref recomputation: 17724538.50905516 == case.json ref (exact, zero hand-copy)",
-    "constant-DD ladder (real BIE solve, independently recomputed): n=40 1.93%, n=80 1.56%, n=160 3.33%, n=320 4.21%, n=640 4.65% — exceeds 2% tolerance for n>=160",
-    "git diff main...HEAD / git log main..HEAD -- src/tensorbem/crack_sif.py: m31727 adds benchmark files only; no ref/tolerance/test modification"
+    "rerun of repro_cmd: PASS reproduced; results.json byte-identical to committed version (diff empty); deterministic; configuration untouched",
+    "independent ref recompute (verify_independent_r2.py [1]): 17724538.50905516 == case.json ref (exact, rel 0.0, zero hand-copy)",
+    "independent quadrature vs repo closed-form I_n(s) (verify_independent_r2.py [3]): max rel 2.132e-05 over n<=11, 12 Chebyshev-Gauss collocation points (worst n=0, s=0.9914) - closed-form basis action verified",
+    "fully independent end-to-end (verify_independent_r2.py [4]): my own singularity-stripping + 400-pt Gauss-Legendre finite-part quadrature, my own matrix, my own solve -> K_I matches Tada to 4.081e-09 (n_terms=1) .. 1.457e-06 (n_terms=16); cond 1.0..15.3",
+    "constant-DD independent numerical BIE solve (verify_independent_r2.py [5]): centre-COD K_I within 2% for n>=40 (1.19%/0.60%/0.30% at n=40/80/160), converging monotonically - independent physics cross-check, no closed form in assembly",
+    "code read (src/tensorbem/crack_sif.py): _chebyshev_solve assembles A[j,n]=I_n(s_j) and c = np.linalg.solve(A, b); sif = e_prime*c[0]*sqrt(pi*a)/4 - c_0 emerges from the solve, NOT hard-coded (R1 circular-mock defect resolved)",
+    "run.py: sif_got = result_cheb.sif_got from solve_crack_sif(); rel_error = |sif_got - sif_ref|/sif_ref; verdict = PASS iff rel_error <= rel_tol - got not hard-coded, ref/tol loaded from case.json",
+    "tests: 50 passed (pytest tests/test_crack_sif_chebyshev.py tests/test_crack_sif.py); tests assert invariants (basis-action values rtol 1e-12, 1<cond<100, coefficients from solve, centre-COD convergence <2%, monotonicity), not mere execution",
+    "git: case.json ref 17724538.50905516 + rel_tol 0.02 match task spec exactly; m31796/m31836 did not modify ref/tolerance/tests to force a pass; m31796 change is the legitimate mock->genuine-solve fix"
   ],
   "checks_not_run": [
-    "knowledge_base / negative_knowledge_ledger / oss_solutions probes (keywords=TensorBEM): API returned 404 on this platform — not_run, recorded as unknown, not passed"
+    "No independent re-derivation of the Tada Eq. 2.1a source from the physical handbook (not accessible); the closed form K_I = sigma*sqrt(pi*a) for a centre crack is the standard Muskhelishvili result and is cross-confirmed by the independent constant-DD BIE solve to <1.2%.",
+    "Chebyshev route not exercised on a multi-mode (non-uniform loading) case - the spec case is uniform tension where the solution is exactly one Chebyshev mode; multi-mode capability is out of scope for this anchor."
   ],
-  "remediation": [
-    "Option A: implement genuine Chebyshev collocation — assemble the matrix from the closed-form basis action FP int sqrt(1-xi^2) T_n(xi)/(x-xi)^2 dxi = -pi*n*U_{n-1}(x), collocate at Chebyshev nodes, solve the linear system for c_n; the result c0 = 4*sigma/E', c_n ~ 0 (n>=1) then becomes a genuine numerical result",
-    "Option B: rest the verdict on the constant-DD route at a declared resolution (e.g. n=80, 1.56%) and report the n>=160 plateau (3.3-4.6%) as a known accuracy limitation of the constant-DD baseline",
-    "Option C: relabel the Chebyshev route honestly as an exact anchor (not a BEM solve) and require a real numerical route for the PASS criterion"
-  ]
+  "disposition": "approve - the m31836 PASS is legitimate: the primary Chebyshev DD route is a genuine matrix-assembly + linear solve (R1 circular-mock defect fixed by m31796 and independently confirmed here), the reference is correct and untampered, and the result is reproducible."
 }
