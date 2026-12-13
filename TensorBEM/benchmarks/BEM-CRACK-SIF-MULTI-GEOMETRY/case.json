@@ -1,0 +1,79 @@
+{
+  "code": "BEM-CRACK-SIF-MULTI-GEOMETRY",
+  "title": "Multi-geometry Mode-I SIF convergence study: Edge/Centre/Slant cracks vs Tada closed form (constant-DD, graded mesh)",
+  "physics": "Mode-I stress-intensity factor for three canonical crack geometries in an infinite plate under remote uniform tension sigma=100 MPa, plane strain (E=200 GPa, nu=0.3). Crack length a=10 mm. Geometries: (1) Centre crack: K_I = sigma*sqrt(pi*a); (2) Single-edge crack: K_I = 1.12*sigma*sqrt(pi*a); (3) Slant crack (beta=45 deg): K_I = sigma*sqrt(pi*a)*cos^2(beta). Constant-DD BEM on cosine-graded mesh with n=10/40/160/640 elements.",
+  "params": {
+    "nu": 0.3,
+    "a_m": 0.01,
+    "E_Pa": 200000000000.0,
+    "plane": "plane strain",
+    "method": "constant",
+    "sigma_Pa": 100000000.0,
+    "mesh_levels": [
+      10,
+      40,
+      160,
+      640
+    ],
+    "slant_angle_deg": 45
+  },
+  "geometries": [
+    {
+      "name": "centre",
+      "description": "Through-thickness centre crack of half-length a=10 mm",
+      "K_I_formula": "sigma * sqrt(pi * a)",
+      "K_I_ref": 17724538.50905516,
+      "unit": "Pa*m^0.5"
+    },
+    {
+      "name": "edge",
+      "description": "Single-edge crack of length a=10 mm (a/W -> 0)",
+      "K_I_formula": "1.12 * sigma * sqrt(pi * a)",
+      "K_I_ref": 19851483.13014178,
+      "unit": "Pa*m^0.5"
+    },
+    {
+      "name": "slant",
+      "description": "Slant crack of length a=10 mm, beta=45 deg",
+      "K_I_formula": "sigma * sqrt(pi * a) * cos^2(beta)",
+      "K_I_ref": 8862269.25452758,
+      "unit": "Pa*m^0.5"
+    }
+  ],
+  "ref": [
+    {
+      "unit": "Pa*m^0.5",
+      "value": 17724538.50905516,
+      "source": "Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., ASME Press, 2000, Eq. 2.1a (p. 2.3): K_I = sigma*sqrt(pi*a) for centre crack; F(0)=1",
+      "locator": "K_I = 100e6 * sqrt(pi * 0.01) = 1.772453850905516e+07 Pa*m^0.5",
+      "quantity": "K_I (centre crack, a/W -> 0)"
+    },
+    {
+      "unit": "Pa*m^0.5",
+      "value": 19851483.13014178,
+      "source": "Tada, Paris & Irwin (2000): K_I = 1.12*sigma*sqrt(pi*a) for single-edge crack; F(0)=1.12",
+      "locator": "K_I = 1.12 * 100e6 * sqrt(pi * 0.01) = 1.985148313014178e+07 Pa*m^0.5",
+      "quantity": "K_I (edge crack, a/W -> 0)"
+    },
+    {
+      "unit": "Pa*m^0.5",
+      "value": 8862269.25452758,
+      "source": "Tada, Paris & Irwin (2000): K_I = sigma*sqrt(pi*a)*cos^2(beta) for slant crack; beta=45 deg",
+      "locator": "K_I = 100e6 * sqrt(pi * 0.01) * cos^2(45 deg) = 8.86226925452758e+06 Pa*m^0.5",
+      "quantity": "K_I (slant crack, beta=45 deg)"
+    },
+    {
+      "unit": "order of convergence (log-log slope)",
+      "value": 1.0,
+      "source": "DD-BEM theory: piecewise-constant displacement discontinuity on flat elements gives O(h) convergence for SIF extraction (near-tip sqrt(r) law fit)",
+      "locator": "Expected p >= 1.0 for constant-DD; verified by log-log regression on the 4-level mesh ladder",
+      "quantity": "Convergence rate (constant-DD mesh)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "K_I all geometries (edge/centre/slant) vs Tada closed form, constant-DD"
+  },
+  "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-CRACK-SIF-MULTI-GEOMETRY/run.py",
+  "compute_estimate": "~10 min CPU (constant-DD convergence ladder 10-640 elements x 3 geometries)"
+}
