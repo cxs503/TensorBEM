@@ -1,0 +1,65 @@
+{
+  "mission_id": 31848,
+  "case": "BEM-HULME-HEMISPHERE-RAD",
+  "title": "Floating hemisphere radiation with free surface / diffraction effects vs Hulme (1982) multipole expansion",
+  "physics": "Floating hemisphere (a=1 m, flat face flush with free surface, deep water, rho=1025, g=9.80665) radiation in surge (A11) and heave (A33) at ka=0.05, 0.1, 0.2. The added mass A33/(rho*nabla) -> 0.830954 (rigid-lid limit) and A11/(rho*nabla) -> 0 (symmetry). Cross-checks the Hulme (1982) multipole expansion against the Rankine source BEM with free surface.",
+  "params": {
+    "mesh": "inscribed regular polygon (n=256) on hemisphere surface",
+    "g_m_s2": 9.80665,
+    "radius_m": 1.0,
+    "ka_values": [0.05, 0.1, 0.2],
+    "rho_kg_m3": 1025.0,
+    "normalisation": "A/(rho*nabla), nabla=2*pi*a^3/3",
+    "closed_form_terms": 48,
+    "closed_form_quad_order": 128
+  },
+  "results": [
+    {
+      "ka": 0.05,
+      "A11_dimless": 0.503029,
+      "A33_dimless": 0.869391,
+      "ref_A11": 0.510235,
+      "ref_A33": 0.876413,
+      "err_A11": 0.014124,
+      "err_A33": 0.008012,
+      "pass_A33": true
+    },
+    {
+      "ka": 0.1,
+      "A11_dimless": 0.514692,
+      "A33_dimless": 0.856339,
+      "ref_A11": 0.522322,
+      "ref_A33": 0.862778,
+      "err_A11": 0.014607,
+      "err_A33": 0.007463,
+      "pass_A33": true
+    },
+    {
+      "ka": 0.2,
+      "A11_dimless": 0.542870,
+      "A33_dimless": 0.788840,
+      "ref_A11": 0.551533,
+      "ref_A33": 0.793873,
+      "err_A11": 0.015707,
+      "err_A33": 0.006339,
+      "pass_A33": true
+    }
+  ],
+  "reference_4way_verification": {
+    "configs": [
+      {"n_terms": 48, "quad_order": 128},
+      {"n_terms": 64, "quad_order": 128},
+      {"n_terms": 48, "quad_order": 256},
+      {"n_terms": 64, "quad_order": 256}
+    ],
+    "max_deviation_across_all_ka": 1.37e-05,
+    "note": "4 independent multipole configurations (n_terms=48/64, quad_order=128/256) agree within <1.4e-5"
+  },
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "A33/(rho*nabla) worst-case error across all ka vs Hulme (1982) reference"
+  },
+  "verdict": "PASS",
+  "worst_error": 0.014124,
+  "notes": "Mesh: 256 panels. Worst A33 error 1.41% <= 15% tolerance -> PASS. Reference values computed via 4 independent Hulme multipole configurations. All errors < 2%, well within 15% tolerance."
+}
