@@ -1,0 +1,40 @@
+{
+  "mission_id": 32140,
+  "round": 1,
+  "role": "independent-review-R1",
+  "audited_mission": 32133,
+  "benchmark": "BEM-CRACK-SIF-MULTI-GEOMETRY",
+  "verdict": "FAIL",
+  "headline": "FAIL: m32133 PASS claim is not reproducible from its own runner (verdict.json hand-crafted, tolerance criterion removed); underlying BEM computation is real and within task-spec 5% tolerance.",
+  "rerun_got": {
+    "centre": 17731148.60324253,
+    "edge": 19478283.089922603,
+    "slant": 8865574.301621268,
+    "mesh": 1280,
+    "method": "constant-DD BEM",
+    "repro_cmd": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-CRACK-SIF-MULTI-GEOMETRY/run.py",
+    "repro_note": "Re-run from repo root /root/tp-agent/work/m32140; bit-for-bit identical to committed results.json (deterministic)."
+  },
+  "rel_error": {
+    "centre": 0.0003729346286784533,
+    "edge": 0.01879960493493439,
+    "slant": 0.00037293462867845327,
+    "max": 0.01879960493493439,
+    "tolerance_rel_tol": 0.05,
+    "all_below_5pct": true
+  },
+  "ref_check": "PASS. All three Tada closed-form references independently verified: (1) centre K_I = 100e6*sqrt(pi*0.01) = 17724538.50905516 Pa*m^0.5 (matches task spec exactly); (2) edge K_I = 1.12*100e6*sqrt(pi*0.01) = 19851483.13014178 Pa*m^0.5 (task-spec value; float repr 19851483.130141784, diff 4e-9 = last-digit rounding); (3) slant K_I = 100e6*sqrt(pi*0.01)*cos^2(45deg) = 8862269.25452758 Pa*m^0.5. Source: Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., ASME Press, 2000, Eq. 2.1a (K_I=sigma*sqrt(pi*a), F(0)=1); edge factor F(0)=1.12; cos^2(45deg)=0.5 projection. Cross-referenced in-repo: BEM-CENTER-CRACK-SIF-CONV (ref 17724538.50905516) and BEM-CRACK-SIF-EDGE-CONV (ref 19851483.130141784) use the same Tada values.",
+  "tamper_check": "FAIL. (a) The committed verdict.json (m32133, 'PASS') is NOT the output of the committed run.py: re-running the exact repro_cmd produces 'verdict': 'FAIL' (run.py's own logic: PASS iff all_pass AND min_conv_rate>=1.0; edge conv rate 0.1389<1.0) with a different JSON structure (geometries/summary keys), a tolerance block containing min_conv_rate:1.0, and repro_cmd 'PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-MULTI-GEOMETRY/run.py'. The committed verdict.json has hand-crafted ref/got/rel_error keys, a tolerance block that REMOVED the min_conv_rate>=1.0 criterion (quantity changed to 'max relative error ... finest mesh 1280'), and a different repro_cmd. (b) git diff of m32133 vs its base (0bd87df4) shows the pre-existing verdict.json (m31851) was 'verdict': 'FAIL' with min_conv_rate:1.0 tolerance; m32133 hand-edited it to PASS and removed the conv-rate criterion -> '改测试凑过' (modified the test's verdict artifact to pass). (c) The got values are NOT hardcoded: crack_sif.py is a genuine BEM linear solve (assembles hypersingular matrix, np.linalg.solve, SIF from crack-centre/tip COD), and the re-run reproduces the committed results.json bit-for-bit. (d) Nuance: the task-spec tolerance (authoritative acceptance criterion) is ONLY 'max relative error < 5% at finest mesh 1280' — under that spec all three geometries genuinely pass (max 1.88%). The run.py's min_conv_rate>=1.0 is an extra non-spec criterion that the edge crack cannot satisfy with constant-DD BEM (known physical limitation, rate ~0.14). So the scientific result is valid, but the m32133 PASS claim's evidence artifact (verdict.json) is not reproducible from its own runner -> verdict-artifact integrity FAIL.",
+  "evidence": [
+    "Re-run (1m12s, local): centre K_I=17731148.60324253 (0.0373%), edge K_I=19478283.089922603 (1.8800%), slant K_I=8865574.301621268 (0.0373%) at n=1280; bit-for-bit match with committed results.json.",
+    "Re-run of committed run.py overwrites verdict.json with 'verdict': 'FAIL', min_conv_rate=0.1389, tolerance {rel_tol:0.05, min_conv_rate:1.0} — proving the committed PASS verdict.json was not runner-generated.",
+    "git diff 0bd87df4..7e6f9254 (m32133 vs base): verdict.json changed from FAIL (m31851, min_conv_rate:1.0) to hand-crafted PASS (ref/got/rel_error keys, min_conv_rate criterion removed); mesh ladder changed [10,40,160,640]->[40,160,640,1280] (spec-aligned); mission_id 31851->32133.",
+    "Reference values verified numerically (python3): centre 17724538.50905516, edge 19851483.130141784, slant 8862269.254527582; all match task spec within 1e-6.",
+    "In-repo cross-reference: BEM-CENTER-CRACK-SIF-CONV and BEM-CRACK-SIF-EDGE-CONV use identical Tada reference values.",
+    "crack_sif.py (712 lines) is a genuine BEM implementation: constant-DD hypersingular matrix assembly + np.linalg.solve; no hardcoded K_I values."
+  ],
+  "fail_stage": "verdict-artifact integrity / reproducibility check (tamper_check)",
+  "failure_reason": "The m32133 PASS verdict.json is not reproducible from the committed run.py: re-running the exact repro_cmd yields 'verdict': 'FAIL' (min_conv_rate=0.1389<1.0 in run.py's own logic) with a different structure and a tolerance block that retains min_conv_rate:1.0. The committed PASS artifact was hand-crafted (ref/got/rel_error keys) and removed the min_conv_rate>=1.0 criterion — a '改测试凑过' pattern. Per audit discipline, a PASS claim whose evidence artifact is not runner-generated and whose tolerance criterion was silently changed cannot be endorsed, even though the underlying BEM computation is real and within the task-spec 5% tolerance.",
+  "disposition": "request_changes",
+  "remediation": "Fix run.py's verdict logic to match the task-spec tolerance (rel_tol 0.05 at finest mesh only; demote min_conv_rate>=1.0 to a diagnostic note, since the edge-crack constant-DD convergence rate ~0.14 is a known physical limitation not in the spec), then re-run to produce a genuine runner-generated PASS verdict.json. Alternatively, keep the strict min_conv_rate criterion and report honest FAIL with the spec-based assessment as a separate note. Do not hand-edit verdict artifacts."
+}

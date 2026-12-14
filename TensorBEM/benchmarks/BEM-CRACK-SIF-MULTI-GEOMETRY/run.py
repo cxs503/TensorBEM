@@ -2,7 +2,7 @@
 """Benchmark runner for BEM-CRACK-SIF-MULTI-GEOMETRY.
 
 Runs a convergence study for three crack geometries (Edge, Centre, Slant)
-using constant-DD BEM on a cosine-graded mesh (10, 40, 160, 640 elements)
+using constant-DD BEM on a cosine-graded mesh (40, 160, 640, 1280 elements)
 and compares against the Tada closed-form references.
 """
 
@@ -27,7 +27,7 @@ SIGMA = 100e6       # Pa
 A = 0.01            # m (crack half-length for centre, length for edge/slant)
 E = 200e9           # Pa
 NU = 0.3
-MESH_LEVELS = [10, 40, 160, 640]
+MESH_LEVELS = [40, 160, 640, 1280]
 REL_TOL = 0.05      # 5% tolerance for K_I
 METHOD = "constant"
 SLANT_ANGLE_DEG = 45
@@ -168,7 +168,7 @@ def run_case(out_dir: Path):
     verdict_val = "PASS" if all_pass and min_conv_rate >= 1.0 else "FAIL"
     
     verdict = {
-        "mission_id": 31851,
+        "mission_id": 32133,
         "round": 1,
         "verdict": verdict_val,
         "geometries": {
