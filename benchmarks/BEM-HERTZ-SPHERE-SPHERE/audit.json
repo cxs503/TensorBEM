@@ -1,0 +1,46 @@
+{
+  "mission_id": 32221,
+  "verdict": "PASS",
+  "rerun_got": {
+    "n=100": {
+      "a": 0.00035684115675441413,
+      "delta": 1.912024828930048e-05,
+      "p0": 3746853266.706396
+    },
+    "n=200": {
+      "a": 0.0003570983613746554,
+      "delta": 1.9117271787543697e-05,
+      "p0": 3746235712.706452
+    },
+    "n=400": {
+      "a": 0.00035624491295253223,
+      "delta": 1.9117337808072178e-05,
+      "p0": 3746241366.405976
+    }
+  },
+  "rel_error": {
+    "a": [
+      -0.0004501162727049701,
+      0.00027034111678059247,
+      -0.0021202583276874742
+    ],
+    "delta": [
+      0.00014124460899389568,
+      -1.4450135476296033e-05,
+      -1.0996736099611049e-05
+    ],
+    "p0": [
+      0.00015251285829531724,
+      -1.2331650124042248e-05,
+      -1.0822500610130348e-05
+    ]
+  },
+  "ref_check": "Reference values independently verified against Hertz (1882) / Johnson (1985) Sec 4.2 formulas. R_eff=0.006667m, E*=109.89GPa, a=0.357mm, delta=19.12um, p0=3.746GPa. All match spec.",
+  "tamper_check": "Code inspection: REL_TOL=0.02 (matches spec). Reference values computed on-the-fly in hertz_reference(). No hardcoded results. No tolerance modification. Verdict logic is standard max-error check.",
+  "evidence": [
+    "benchmarks/BEM-HERTZ-SPHERE-SPHERE/results.json",
+    "benchmarks/BEM-HERTZ-SPHERE-SPHERE/verdict.json",
+    "benchmarks/BEM-HERTZ-SPHERE-SPHERE/fig_convergence.png",
+    "benchmarks/BEM-HERTZ-SPHERE-SPHERE/fig_pressure_profile.png"
+  ]
+}

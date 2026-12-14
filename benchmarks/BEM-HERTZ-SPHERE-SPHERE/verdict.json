@@ -1,5 +1,5 @@
 {
-  "mission_id": 32203,
+  "mission_id": 32217,
   "round": 2,
   "verdict": "PASS",
   "ref": {
@@ -12,32 +12,32 @@
     "results": [
       {
         "n_elements": 100,
-        "a": 0.0003568411566585503,
+        "a": 0.00035684115675441413,
         "delta": 1.912024828930048e-05,
         "p0": 3746853266.706396,
         "pass": true
       },
       {
         "n_elements": 200,
-        "a": 0.0003570983613748008,
+        "a": 0.0003570983613746554,
         "delta": 1.9117271787543697e-05,
-        "p0": 3746235712.71063,
+        "p0": 3746235712.706452,
         "pass": true
       },
       {
         "n_elements": 400,
-        "a": 0.00035624491296613485,
+        "a": 0.00035624491295253223,
         "delta": 1.9117337808072178e-05,
-        "p0": 3746241366.45611,
+        "p0": 3746241366.405976,
         "pass": true
       }
     ]
   },
   "rel_error": {
     "a": [
-      -0.0004501165412297281,
-      0.0002703411171880443,
-      -0.002120258289585175
+      -0.0004501162727049701,
+      0.00027034111678059247,
+      -0.0021202583276874742
     ],
     "delta": [
       0.00014124460899389568,
@@ -46,8 +46,8 @@
     ],
     "p0": [
       0.00015251285829531724,
-      -1.2331649008712198e-05,
-      -1.0822487227835076e-05
+      -1.2331650124042248e-05,
+      -1.0822500610130348e-05
     ]
   },
   "tolerance": {
@@ -56,7 +56,9 @@
   },
   "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HERTZ-SPHERE-SPHERE/run.py --R1 0.01 --R2 0.02 --E1 200e9 --E2 200e9 --nu1 0.3 --nu2 0.3 --F 1000 --ladder 100 200 400",
   "artifacts": [
-    "benchmarks/BEM-HERTZ-SPHERE-SPHERE/results.json"
+    "benchmarks/BEM-HERTZ-SPHERE-SPHERE/results.json",
+    "benchmarks/BEM-HERTZ-SPHERE-SPHERE/fig_pressure_profile.png",
+    "benchmarks/BEM-HERTZ-SPHERE-SPHERE/fig_convergence.png"
   ],
-  "notes": "Boussinesq BIE-QP (tensorbem.elastic_contact) with combined parabolic gap; headline a = power-law rim fit, a_rim = shape-free outer edge (diagnostic). Round 1 failed because the runner imported a non-existent module; the solver itself has existed since m17114 and is verified in tests/test_elastic_contact.py."
+  "notes": "R2 re-verification (m32217) on current main: Boussinesq BIE-QP (tensorbem.elastic_contact) with combined parabolic gap; headline a = power-law rim fit, a_rim = shape-free outer edge (diagnostic). Round 1 (m32203) failed because the runner imported a non-existent module; the solver itself has existed since m17114 and is verified in tests/test_elastic_contact.py. Reference values independently re-checked against the Hertz closed form before the run (all 5 refs exact)."
 }

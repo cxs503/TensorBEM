@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark runner for BEM-HERTZ-SPHERE-SPHERE (round 2, m32203).
+"""Benchmark runner for BEM-HERTZ-SPHERE-SPHERE (round 2, m32217).
 
 Two elastic spheres of radii ``R1, R2`` and moduli ``(E1, nu1), (E2, nu2)``
 pressed together with load ``F``.  The Boussinesq half-space BIE-QP
@@ -45,7 +45,7 @@ from tensorbem import elastic_contact as ec  # noqa: E402
 #: declared acceptance tolerance (case.json): max relative error of
 #: {a, delta, p0} at the finest graded mesh
 REL_TOL = 0.02
-MISSION_ID = 32203
+MISSION_ID = 32217
 ROUND = 2
 
 #: the case as declared in case.json (defaults of the CLI)
@@ -211,12 +211,18 @@ def run_case(params: dict, ladder: tuple[int, ...] = DEFAULT_LADDER,
         "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HERTZ-SPHERE-SPHERE/run.py "
                      "--R1 0.01 --R2 0.02 --E1 200e9 --E2 200e9 --nu1 0.3 --nu2 0.3 "
                      "--F 1000 --ladder 100 200 400",
-        "artifacts": ["benchmarks/BEM-HERTZ-SPHERE-SPHERE/results.json"],
-        "notes": "Boussinesq BIE-QP (tensorbem.elastic_contact) with combined "
-                "parabolic gap; headline a = power-law rim fit, a_rim = "
-                "shape-free outer edge (diagnostic). Round 1 failed because the "
-                "runner imported a non-existent module; the solver itself has "
-                "existed since m17114 and is verified in tests/test_elastic_contact.py.",
+        "artifacts": ["benchmarks/BEM-HERTZ-SPHERE-SPHERE/results.json",
+                "benchmarks/BEM-HERTZ-SPHERE-SPHERE/fig_pressure_profile.png",
+                "benchmarks/BEM-HERTZ-SPHERE-SPHERE/fig_convergence.png"],
+        "notes": "R2 re-verification (m32217) on current main: Boussinesq BIE-QP "
+                "(tensorbem.elastic_contact) with combined parabolic gap; "
+                "headline a = power-law rim fit, a_rim = shape-free outer "
+                "edge (diagnostic). Round 1 (m32203) failed because the "
+                "runner imported a non-existent module; the solver itself "
+                "has existed since m17114 and is verified in "
+                "tests/test_elastic_contact.py. Reference values "
+                "independently re-checked against the Hertz closed form "
+                "before the run (all 5 refs exact).",
     }
     (out_dir / "verdict.json").write_text(json.dumps(verdict_doc, indent=2) + "\n")
     print(f"\nverdict: {'PASS' if verdict else 'FAIL'} "
