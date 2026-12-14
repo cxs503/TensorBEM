@@ -1,0 +1,31 @@
+{
+  "mission_id": 32134,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "source": "Hulme (1982) J. Fluid Mech. 121:443-463; in-repo tensorbem.analytic.hulme_hemisphere_radiation (n_terms=144, quad_order=288)",
+    "ka": 3.0,
+    "Fx_norm": -0.6774297008698424,
+    "Fz_norm": -0.18519181321196604,
+    "normalisation": "F/(rho*g*A*a^2), real part"
+  },
+  "got": {
+    "ka": 3.0,
+    "panels": 1024,
+    "Fx_norm": -0.6719859566051946,
+    "Fz_norm": -0.1901182235436335
+  },
+  "rel_error": {
+    "Fx": 0.00803588070859299,
+    "Fz": 0.026601663681692096
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max relative error of F_x and F_z (BEM vs Hulme) at ka=3.0"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HULME-HEMISPHERE-DIFF-HIGHKA/run.py --ka 3.0 --panels 1024",
+  "artifacts": [
+    "/root/tp-agent/work/m32141/benchmarks/BEM-HULME-HEMISPHERE-DIFF-HIGHKA/results.json"
+  ],
+  "notes": "Deep-water Kelvin panel BEM (free_surface_solver3d), head-on waves (wave_angle=0), hemisphere_hull_mesh subdivisions=4 (1024 panels). Reference verified in-repo: multipole Fx=-0.6774297009, Fz=-0.1851918132 match the spec values (-0.6774297009 / -0.1851918132) to 10 decimals."
+}
