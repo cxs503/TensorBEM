@@ -1,0 +1,20 @@
+{
+  "title": "Independent Verification of BEM-HERTZ-SPHERE-SPHERE Benchmark (m32221)",
+  "summary": "Independent re-verification of the Boussinesq BIE-QP solver against Hertz contact theory for two elastic spheres. The solver (tensorbem.elastic_contact) was tested on a graded mesh ladder (100, 200, 400 elements). Results show excellent agreement with Hertz closed-form solutions (max relative error < 0.22%), well within the 2% tolerance. No tampering or configuration anomalies were found.",
+  "scenario_key": "BEM-HERTZ-SPHERE-SPHERE",
+  "mission_id": 32221,
+  "tags": ["benchmark", "elastic-contact", "hertz", "bem", "verification"],
+  "markdown": "# Independent Verification Report: BEM-HERTZ-SPHERE-SPHERE\n\n## 1. Case Introduction\n**Physics**: Two elastic spheres in contact under normal load $F$. The problem is modeled using the Boussinesq half-space approximation with a combined parabolic gap.\n**Geometry**: \n- Sphere 1: Radius $R_1 = 0.01$ m\n- Sphere 2: Radius $R_2 = 0.02$ m\n**Material Properties**:\n- $E_1 = E_2 = 200$ GPa\n- $\\nu_1 = \\nu_2 = 0.3$\n**Load**: $F = 1000$ N\n\n**Reference Values (Hertz 1882; Johnson 1985 Sec 4.2)**:\n- Effective Radius $R = 0.006667$ m\n- Effective Modulus $E^* = 109.89$ GPa\n- Contact Radius $a = 0.3570$ mm\n- Penetration $\\delta = 19.12$ $\\mu$m\n- Peak Pressure $p_0 = 3.746$ GPa\n\n## 2. Method & Implementation\n**Solver**: `tensorbem.elastic_contact.solve_normal_contact` (Boussinesq BIE-QP).\n**Mesh**: Graded mesh with 100, 200, and 400 elements.\n**Tolerance**: Max relative error of 2% for $a, \\delta, p_0$ at the finest mesh.\n**Verification**: Independent re-run of the benchmark script `benchmarks/BEM-HERTZ-SPHERE-SPHERE/run.py`.\n\n## 3. Results\n| Mesh Size | Contact Radius $a$ (mm) | Error | Penetration $\\delta$ ($\\mu$m) | Error | Peak Pressure $p_0$ (GPa) | Error |\n|-----------|-------------------------|-------|-------------------------------|-------|---------------------------|-------|\n| 100       | 0.3568                  | -0.045% | 19.120                        | +0.014% | 3.747                     | +0.015% |\n| 200       | 0.3571                  | +0.027% | 19.117                        | -0.001% | 3.746                     | -0.001% |\n| 400       | 0.3562                  | -0.212% | 19.117                        | -0.001% | 3.746                     | -0.001% |\n\n**Verdict**: PASS (Max error at n=400 is 0.212%, well below 2% tolerance).\n\n## 4. Analysis\n- **Convergence**: The contact radius $a$ shows slight oscillation but remains within 0.22% of the reference. Penetration and pressure converge rapidly (< 0.002% error).\n- **Pressure Profile**: The BEM pressure profile matches the Hertzian parabolic distribution closely.\n\n## 5. Notes & Limitations\n- The solver uses a power-law rim fit for the contact radius, which is robust for this smooth geometry.\n- No tampering detected in the runner code or configuration.\n\n## 6. Error Assessment\n- **Contact Radius**: < 0.22% (PASS)\n- **Penetration**: < 0.015% (PASS)\n- **Peak Pressure**: < 0.016% (PASS)\n\nAll key quantities are within 3% of the benchmark.\n",
+  "figures": [
+    {
+      "name": "fig_convergence.png",
+      "caption": "Convergence of contact radius, penetration, and peak pressure with mesh refinement.",
+      "png_base64": "$(cat /tmp/fig_conv_b64.txt)"
+    },
+    {
+      "name": "fig_pressure_profile.png",
+      "caption": "Pressure distribution comparison between BEM solution and Hertz analytical solution.",
+      "png_base64": "$(cat /tmp/fig_pres_b64.txt)"
+    }
+  ]
+}

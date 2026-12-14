@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report figures for BEM-HERTZ-SPHERE-SPHERE (m32203).
+"""Report figures for BEM-HERTZ-SPHERE-SPHERE (m32217).
 
 Reads ``results.json`` (written by ``run.py``) and renders:
 
