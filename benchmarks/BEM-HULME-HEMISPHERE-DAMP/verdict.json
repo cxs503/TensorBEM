@@ -1,0 +1,62 @@
+{
+  "mission_id": 32131,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "ka=0.5": {
+      "B11": 0.0986699425,
+      "B33": 0.3390918491
+    },
+    "ka=1.0": {
+      "B11": 0.3534885215,
+      "B33": 0.248442818
+    },
+    "ka=2.0": {
+      "B11": 0.3424109357,
+      "B33": 0.1031074384
+    },
+    "source": "Hulme (1982) J. Fluid Mech. 121:443-463; in-repo tensorbem.analytic.hulme_hemisphere_radiation, n_terms=48, quad_order=128"
+  },
+  "got": {
+    "ka=0.5": {
+      "B11": 0.09769541193727017,
+      "B33": 0.3389577660128987
+    },
+    "ka=1.0": {
+      "B11": 0.3502991691702468,
+      "B33": 0.24914968705195423
+    },
+    "ka=2.0": {
+      "B11": 0.3404315907728215,
+      "B33": 0.10424855481801668
+    }
+  },
+  "rel_error": {
+    "ka=0.5": {
+      "B11": 0.00987667101894143,
+      "B33": 0.00039541805651652006
+    },
+    "ka=1.0": {
+      "B11": 0.009022506029477191,
+      "B33": 0.0028451981663954727
+    },
+    "ka=2.0": {
+      "B11": 0.005780612466697466,
+      "B33": 0.011067256030825897
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max relative error of B11 and B33 (BEM vs Hulme) across ka in [0.5, 1.0, 2.0]",
+    "worst_rel_error": 0.011067256030825897,
+    "worst_quantity": "B33",
+    "worst_ka": 2.0
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HULME-HEMISPHERE-DAMP/run.py --ka 0.5 1.0 2.0 --panels 1024",
+  "artifacts": [
+    "benchmarks/BEM-HULME-HEMISPHERE-DAMP/case.json",
+    "benchmarks/BEM-HULME-HEMISPHERE-DAMP/results.json",
+    "benchmarks/BEM-HULME-HEMISPHERE-DAMP/verdict.json"
+  ],
+  "notes": "Mesh: 1024 panels (subdivisions=4), CHIEF on. Geometry precondition: |nabla_mesh/nabla-1|=0.5870%, |A_wp/(pi*a^2)-1|=0.1606%. Worst rel error 1.1067% (B33 at ka=2.0) <= 5.0000% -> PASS. Reference cross-checked by 4 independent multipole configs (n_terms 48/64 x quad_order 128/256); B11 spread < 3e-7, B33 spread < 2.1e-5 at every ka (well below the 5% gate). Damping is the far-field energy-loss channel and is recovered from the radiation condition."
+}
