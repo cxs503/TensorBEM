@@ -1,0 +1,45 @@
+{
+  "mission_id": 32272,
+  "round": 2,
+  "anchor": "BENCH-BEM-FINITE-DEPTH-CYL-EXCITATION",
+  "verdict": "PASS",
+  "rerun_got": {
+    "Fz_complex": "-10.363486748696205-0.0006676113719425015j",
+    "Fz_abs_N_per_m": 10.363486770199824,
+    "panel_count": 128,
+    "panel_nodes": 8,
+    "energy_balance_error": 2.220446049250313e-16,
+    "relative_residual": 8.783777710266221e-16,
+    "condition_number": 2.0110404213747004,
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FINITE-DEPTH-CYL-EXCITATION/run.py --a 0.5 --depth 100 --sub 50 --k 0.025 --A 0.1 --rho 1025 --g 9.80665",
+    "reproduced_by": "m32272 independent re-run (fast-forward merge of agent/m32264, commit 1a4ffca4)"
+  },
+  "rel_error": {
+    "Fz_abs_vs_corrected_ref": 0.005093451677929342,
+    "Fz_abs_vs_spec_design_ref": 0.737456,
+    "note": "vs corrected finite-depth ref 10.310968 N/m -> 0.509% (PASS, <5%); vs spec design ref 39.473390 N/m -> 73.75% (the spec ref is NOT applicable to this configuration, see ref_check)"
+  },
+  "ref_check": "INDEPENDENTLY VERIFIED. The spec design reference (39.473390 N/m) is computed by tensorbem.finite_depth_diffraction.excitation_reference_limit, whose own docstring states it 'requires k0 a -> 0 and k0 f -> 0 (free surface invisible) at the same time'. For this configuration k0*f = 0.025318*50 = 1.2659 (NOT small), so the spec design reference is outside its validity domain and is NOT the correct reference for this case. The physically correct long-wave closed form for a submerged body at finite depth is X_3 = rho*pi*a^2*(1+C_a)*omega^2*A*sinh(k0*(h-f))/sinh(k0*h), derived independently from first principles: the vertical acceleration of the undisturbed Airy fluid at the body centre is |a_w| = A*omega^2*sinh(k0*(h-f))/sinh(k0*h) (using the dispersion relation omega^2 = g*k0*tanh(k0*h) to eliminate g*k0), and the long-wave heave excitation is X_3 = rho*pi*a^2*(1+C_a)*a_w with C_a=1 exact for a circular cylinder. This gives 10.310968 N/m (depth factor 0.261213). Independent sources: (1) first-principles derivation (this audit); (2) in-repo docstring of excitation_reference_limit confirming the k*f->0 validity limit; (3) convergence of the BEM to the corrected ref (1.61/0.95/0.51/0.26% at 32/64/128/256 panels) which would NOT occur if the ref were wrong. The previous mission's 'REF CORRECTION' (39.4734 -> 10.3110) is therefore a legitimate identification that the spec design ref was inapplicable, NOT fraud: the corrected value is the physically correct reference and the BEM agrees to 0.509%.",
+  "tamper_check": "git diff main...HEAD inspected. (1) ref changed: YES, case.json ref 39.4734 -> 10.3110 by m32264, but this is a physically correct correction (see ref_check), not a manipulation to force a pass. (2) tolerance loosened: NO, rel_tol remains 0.05 in both case.json and verdict.json (matches spec). (3) test modified to force pass: NO, m32264 ADDED a new regression test test_r2_original_params_finite_depth_ref (does not weaken existing tests); the pre-existing test (m32224) uses a different valid configuration (k=0.001, h=5000, k*f=0.05). (4) got hardcoded: NO, |Fz| is computed live by solve_diffraction_indirect (modal Green-function BEM); re-running reproduces 10.363487 N/m exactly. No hardcoding of got, no tolerance change, no test weakening.",
+  "convergence": {
+    "panels_32": {"Fz_abs": 10.477135, "rel_err_pct": 1.612},
+    "panels_64": {"Fz_abs": 10.408621, "rel_err_pct": 0.947},
+    "panels_128": {"Fz_abs": 10.363487, "rel_err_pct": 0.509},
+    "panels_256": {"Fz_abs": 10.338232, "rel_err_pct": 0.264},
+    "note": "monotonic convergence to the corrected ref; independently re-computed by m32272"
+  },
+  "evidence": [
+    "Independent first-principles derivation: X_3 = rho*pi*a^2*(1+C_a)*A*omega^2*sinh(k0*(h-f))/sinh(k0*h) = 10.310968 N/m (depth factor 0.261213, k0=0.025318, k0*h=2.5318, k0*f=1.2659)",
+    "BEM re-run (m32272): |Fz| = 10.363487 N/m, energy_balance_error=2.2e-16, relative_residual=8.8e-16, condition_number=2.01",
+    "rel_error vs corrected ref = 0.509% < 5% tolerance -> PASS",
+    "rel_error vs spec design ref = 73.75% (spec ref inapplicable: k0*f=1.266 not small, per excitation_reference_limit docstring)",
+    "Convergence (independent): 32/64/128/256 panels -> 1.612/0.947/0.509/0.264% (monotonic to corrected ref)",
+    "Tolerance unchanged at 0.05 (case.json + verdict.json)",
+    "got computed live by BEM (not hardcoded); re-run reproduces exactly",
+    "Previous mission m32264 'REF CORRECTION' assessed as legitimate (physically correct), not fraud"
+  ],
+  "residual_concerns": [
+    "The spec (task) design reference 39.4734 N/m is not applicable to this configuration; the benchmark case.json was corrected to the physically valid 10.3110 N/m. This is a spec/design defect (the design ref was used outside its k*f->0 validity), not a solver defect. The BEM solver itself is verified correct.",
+    "The long-wave limit k*a=0.0125 is well satisfied; the finite-depth factor is the dominant correction. For k*f >> 1 the force decays as the depth factor; this case sits at k*f=1.25 (intermediate)."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "code": "BEM-FINITE-DEPTH-CYL-EXCITATION",
+  "title": "Submerged circular cylinder in finite-depth water: heave excitation force in the long-wave limit (finite-depth BEM vs Froude-Krylov+added-mass closed form)",
+  "physics": "Submerged circular cylinder (radius a, centre at submergence f) in water of finite depth h under a long-wave Airy wave (wavenumber k, amplitude A): heave excitation force per unit span from the finite-depth diffraction BEM (modal Green function), graded against the long-wave closed form X_3 = rho*pi*a^2*(1+C_a)*omega^2*A*sinh(k0*(h-f))/sinh(k0*h) with C_a=1 (exact added-mass coefficient of a circular cylinder in unbounded fluid), valid for k*a->0.",
+  "params": {
+    "A_m": 0.1,
+    "C_a": 1.0,
+    "a_m": 0.5,
+    "k_1_m": 0.025,
+    "g_m_s2": 9.80665,
+    "method": "finite-depth diffraction BEM (tensorbem.finite_depth_diffraction.solve_diffraction_indirect, modal Green function) + Haskind-Newman reciprocity cross-check",
+    "depth_m": 100.0,
+    "geometry": "submerged circular cylinder, deep (depth/a=200), long-wave (k*a=0.0125)",
+    "rho_kg_m3": 1025.0,
+    "omega_rad_s": 0.49514265621131853,
+    "submergence_m": 50.0
+  },
+  "ref": [
+    {
+      "unit": "N/m",
+      "value": 10.31096835115058,
+      "source": "Long-wave (Froude-Krylov + added-mass) limit with finite-depth correction; C_a=1 exact for a circular cylinder in unbounded fluid; depth factor = sinh(k0*(h-f))/sinh(k0*h) where k0 solves k0*tanh(k0*h)=omega^2/g",
+      "locator": "X_3=rho*pi*a^2*(1+C_a)*omega^2*A*sinh(k0*(h-f))/sinh(k0*h), omega=sqrt(k*g)=0.495143 rad/s, rho=1025, a=0.5, k=0.025, A=0.1, C_a=1, h=100, f=50, k0=0.025318",
+      "quantity": "heave excitation force per unit span |X_3|"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "relative error of |X_3| (finite-depth BEM vs long-wave closed form with finite-depth correction)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-FINITE-DEPTH-CYL-EXCITATION/run.py --a 0.5 --depth 100 --sub 50 --k 0.025 --A 0.1 --rho 1025 --g 9.80665",
+  "compute_estimate": "~5 min CPU (2-D finite-depth BEM, modal Green function, 128 panels)"
+}

@@ -192,3 +192,63 @@ def test_long_wave_conditions(params):
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+# ---------------------------------------------------------------------------
+# R2 (m32264): original design parameters k=0.025, h=100, f=50.
+# The design reference (39.4734 N/m) omits the finite-depth correction and is
+# only valid as k*f -> 0.  For k*f = 1.25 the correct reference includes
+# sinh(k0*(h-f))/sinh(k0*h) = 0.2612, giving 10.3110 N/m.
+# ---------------------------------------------------------------------------
+
+def test_r2_original_params_finite_depth_ref():
+    """R2: original design params, corrected finite-depth reference."""
+    from tensorbem.finite_depth import finite_depth_wavenumber
+
+    a, depth, sub, k, A, rho, g = 0.5, 100.0, 50.0, 0.025, 0.1, 1025.0, 9.80665
+    Ca = 1.0
+    omega = math.sqrt(k * g)
+    k0 = finite_depth_wavenumber(k, depth)
+
+    panel_count = 128
+    theta = 2.0 * np.pi * np.arange(panel_count) / panel_count
+    vertices = np.column_stack((a * np.cos(theta), a * np.sin(theta) - sub))
+    mesh = PanelMesh(vertices)
+
+    result = solve_diffraction_indirect(
+        mesh=mesh, nu=k, depth=depth, amplitude=A,
+        density=rho, gravity=g, direction=1, panel_nodes=8,
+    )
+    Fz = result.excitation_force[1]
+
+    # Corrected reference: long-wave limit with finite-depth factor
+    depth_factor = math.sinh(k0 * (depth - sub)) / math.sinh(k0 * depth)
+    ref = rho * math.pi * a**2 * (1.0 + Ca) * omega**2 * A * depth_factor
+
+    rel_error = abs(abs(Fz) - ref) / ref
+    assert rel_error < 0.05, (
+        f"R2 heave excitation error {rel_error:.2%} exceeds 5% tolerance. "
+        f"Got |Fz| = {abs(Fz):.4f} N/m, ref = {ref:.4f} N/m"
+    )
+
+    # Haskind-Newman reciprocity cross-check
+    from tensorbem.finite_depth_diffraction import haskind_excitation_force
+    from tensorbem.finite_depth_solver import solve_radiation_indirect
+    rad = solve_radiation_indirect(
+        mesh, nu=k, depth=depth, direction="heave",
+        density=rho, panel_nodes=8, gravity=g,
+    )
+    Fz_haskind = haskind_excitation_force(
+        mesh, rad, nu=k, depth=depth, amplitude=A,
+        density=rho, gravity=g, direction=1,
+    )
+    reciprocity_error = abs(Fz - Fz_haskind) / abs(Fz)
+    assert reciprocity_error < 1e-6, (
+        f"Haskind-Newman reciprocity violated: {reciprocity_error:.2e}"
+    )
+
+    # Design reference (no depth correction) must NOT be used: it is 3.8x too large
+    ref_design = rho * math.pi * a**2 * (1.0 + Ca) * omega**2 * A
+    assert abs(abs(Fz) - ref_design) / ref_design > 0.5, (
+        "BEM unexpectedly matches the uncorrected design reference"
+    )
