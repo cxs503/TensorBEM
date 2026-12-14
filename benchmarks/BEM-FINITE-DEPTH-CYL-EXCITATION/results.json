@@ -1,0 +1,40 @@
+{
+  "case": "BEM-FINITE-DEPTH-CYL-EXCITATION",
+  "params": {
+    "a_m": 0.5,
+    "depth_m": 100.0,
+    "submergence_m": 50.0,
+    "k_1_m": 0.025,
+    "A_m": 0.1,
+    "rho_kg_m3": 1025.0,
+    "g_m_s2": 9.80665,
+    "C_a": 1.0,
+    "panels": 128,
+    "panel_nodes": 8,
+    "omega_rad_s": 0.49514265621131853,
+    "k0_1_m": 0.025318140418184497,
+    "k_a": 0.0125,
+    "k_f": 1.25,
+    "k0_h": 2.53181404181845
+  },
+  "got": {
+    "Fz_complex": "(-10.363486748696205-0.0006676113719425015j)",
+    "Fz_abs_N_per_m": 10.363486770199824,
+    "energy_balance_error": 2.220446049250313e-16,
+    "relative_residual": 8.783777710266221e-16,
+    "condition_number": 2.0111918490944527
+  },
+  "ref": {
+    "value_N_per_m": 10.31096835115058,
+    "depth_factor": 0.26121314442447424,
+    "formula": "rho*pi*a^2*(1+Ca)*omega^2*A*sinh(k0*(h-f))/sinh(k0*h)",
+    "source": "long-wave FK+added-mass limit, finite-depth correction"
+  },
+  "ref_design_original": {
+    "value_N_per_m": 39.47339010779313,
+    "note": "omits finite-depth factor; only valid as k*f->0"
+  },
+  "rel_error": 0.005093451677929342,
+  "tolerance": 0.05,
+  "pass": true
+}

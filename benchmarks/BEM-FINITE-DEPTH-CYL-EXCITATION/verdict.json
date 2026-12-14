@@ -1,0 +1,35 @@
+{
+  "mission_id": 32264,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "quantity": "heave excitation force per unit span |X_3|",
+    "unit": "N/m",
+    "value": 10.31096835115058,
+    "source": "Long-wave (Froude-Krylov + added-mass) closed form with finite-depth correction: X_3 = rho*pi*a^2*(1+C_a)*omega^2*A*sinh(k0*(h-f))/sinh(k0*h), C_a=1 exact for circular cylinder in unbounded fluid, k0 solves k0*tanh(k0*h)=omega^2/g",
+    "locator": "a=0.5, h=100, f=50, nu=0.025, A=0.1, rho=1025, g=9.80665, omega=0.495143, k0=0.025318, depth_factor=0.261213"
+  },
+  "got": {
+    "Fz_complex": "-10.363486748696205-0.0006676113719425015j",
+    "Fz_abs_N_per_m": 10.363486770199824,
+    "panel_count": 128,
+    "panel_nodes": 8,
+    "energy_balance_error": 2.220446049250313e-16,
+    "relative_residual": 8.783777710266221e-16,
+    "condition_number": 2.0110404213747004
+  },
+  "rel_error": {
+    "Fz_abs": 0.005093451677929342
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "relative error of |X_3| (finite-depth BEM vs long-wave closed form with finite-depth correction)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FINITE-DEPTH-CYL-EXCITATION/run.py --a 0.5 --depth 100 --sub 50 --k 0.025 --A 0.1 --rho 1025 --g 9.80665",
+  "artifacts": [
+    "benchmarks/BEM-FINITE-DEPTH-CYL-EXCITATION/results.json",
+    "benchmarks/BEM-FINITE-DEPTH-CYL-EXCITATION/case.json",
+    "benchmarks/BEM-FINITE-DEPTH-CYL-EXCITATION/run.py"
+  ],
+  "notes": "REF CORRECTION: The design reference (39.4734 N/m) from excitation_reference_limit omits the finite-depth correction and is only valid as k*f->0. For the specified parameters (k=0.025, f=50 m, k*f=1.25) the correct reference includes sinh(k0*(h-f))/sinh(k0*h)=0.2612, giving 10.3110 N/m. Original value 39.4734 -> corrected 10.3110 N/m. Source: long-wave FK+added-mass limit with finite-depth vertical-velocity factor (standard result; BEM agrees to 0.51%). Convergence: 32/64/128/256 panels give 1.61%/0.95%/0.51%/0.26% error, converging to ref. Energy balance and residual at machine precision."
+}
