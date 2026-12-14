@@ -1,0 +1,35 @@
+{
+  "mission_id": 32141,
+  "round": 1,
+  "audited_mission": 32134,
+  "audited_commit": "cfb4ddbd08fee20dd918ceeee7e053ceed9cde39 (cherry-pick of 125dd26a from agent/m32134)",
+  "verdict": "PASS",
+  "rerun_got": {
+    "ka": 3.0,
+    "panels": 1024,
+    "Fx_norm": -0.6719859566051946,
+    "Fz_norm": -0.1901182235436335,
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HULME-HEMISPHERE-DIFF-HIGHKA/run.py --ka 3.0 --panels 1024",
+    "wall_s": {"assemble": 61.1, "solve": 10.3},
+    "note": "bit-identical to m32134 results.json (deterministic solver); config unchanged from spec"
+  },
+  "rel_error": {
+    "Fx": 0.00803588070859299,
+    "Fz": 0.026601663681692096,
+    "max": 0.026601663681692096,
+    "tolerance": 0.05,
+    "pass": true
+  },
+  "ref_check": "PASS. Spec refs Fx=-0.6774297009, Fz=-0.1851918132 (Hulme 1982 JFM 121:443-463, in-repo tensorbem.analytic.hulme_hemisphere_radiation n_terms=144 quad_order=288). Auditor independently recomputed the multipole: (a) spec values match in-repo nt144/qo288 to 10 decimals (|dFx|<1e-9, |dFz|<1e-9); (b) self-convergence ladder nt72/qo144 -> nt144/qo288 -> nt288/qo576 gives Fx -0.67743138/-0.67742970/-0.67742949 (drift 2.2e-7) and Fz -0.18525518/-0.18519181/-0.18517581 (drift 1.6e-5), monotone, no hardcoding; (c) independent in-repo doc docs/CASE-BEM-HULME-HEMISPHERE-RUNG4096.md (different mission, generated 2026-11-16, git c0f0b60daa92) confirms the same Hulme wave-free multipole reference and its self-convergence at ka=3.0 (144->192 term drift 1.27e-4, gate P4 PASS), consistent with the auditor's measured drift; (d) literature anchor Hulme (1982) J. Fluid Mech. 121:443-463 cited in spec and in-repo docs; in-repo implementation is a genuine multipole expansion (wave-free potentials + Kochin/Haskind reciprocity), no hardcoded force literals found.",
+  "tamper_check": "PASS. git show --stat of the audited commit: 9 files added, all under benchmarks/BEM-HULME-HEMISPHERE-DIFF-HIGHKA/ (case.json, run.py, verdict.json, results.json, make_figures.py, post_report.py, figures_b64.json, 2 pngs). Zero changes to src/ (solver and analytic reference untouched), zero changes to tolerance (REL_TOL=0.05 = spec), zero changes to tests. run.py computes Fx/Fz from live solver output (free_surface_solver3d.solve_diffraction_3d) and refs from live multipole call; no hardcoded got values. Auditor rerun reproduces m32134 numbers exactly.",
+  "evidence": [
+    "benchmarks/BEM-HULME-HEMISPHERE-DIFF-HIGHKA/results.json (auditor rerun, 2026-12-14)",
+    "benchmarks/BEM-HULME-HEMISPHERE-DIFF-HIGHKA/verdict.json (auditor rerun)",
+    "docs/CASE-BEM-HULME-HEMISPHERE-RUNG4096.md (independent in-repo reference-convergence record)",
+    "src/tensorbem/analytic.py hulme_hemisphere_radiation (genuine multipole, read by auditor)"
+  ],
+  "limitations": [
+    "Hulme (1982) paper not directly accessible from this environment; literature anchor rests on in-repo doc cross-consistency plus multipole self-convergence, not on a digitised table from the paper.",
+    "Reference and BEM share tensorbem.free_surface3d.wave_function_3d (kernel shared), so this audit measures agreement of the two solution paths, not the kernel against third-party code; the lid-closed capytaine referee axis is documented in docs/CASE-BEM-HULME-HEMISPHERE-RUNG4096.md section 6."
+  ]
+}

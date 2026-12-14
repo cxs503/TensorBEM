@@ -1,0 +1,40 @@
+{
+  "code": "BEM-HULME-HEMISPHERE-DIFF-HIGHKA",
+  "title": "Floating hemisphere head-on diffraction at ka=3.0: surge/heave excitation forces vs Hulme (1982) multipole",
+  "physics": "Floating hemisphere (a=1 m, flat face flush with the free surface, deep water, rho=1025 kg/m3, g=9.80665 m/s2) in head-on regular waves at ka=3.0 (short-wave regime, lambda/a ~ 2.1): surge F_x/(rho*g*A*a^2) and heave F_z/(rho*g*A*a^2) excitation forces (real parts), computed by panel BEM and graded against the Hulme (1982) wave-free multipole expansion. Extends BEM-HULME-HEMISPHERE-DIFF (ka=0.5-2.0, PASS) to a higher-frequency regime where the BEM needs more azimuthal resolution.",
+  "params": {
+    "ka": 3.0,
+    "panels": 1024,
+    "subdivisions": 4,
+    "radius_m": 1.0,
+    "gravity_m_s2": 9.80665,
+    "density_kg_m3": 1025.0,
+    "wave_amplitude_m": 1.0,
+    "wave_angle_deg": 0.0,
+    "ref_n_terms": 144,
+    "ref_quad_order": 288,
+    "normalisation": "F/(rho*g*A*a^2), real part"
+  },
+  "ref": [
+    {
+      "quantity": "F_x/(rho*g*A*a^2) at ka=3.0",
+      "value": -0.6774297009,
+      "unit": "dimensionless",
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463; in-repo tensorbem.analytic.hulme_hemisphere_radiation (wave-free multipole expansion, n_terms=144, quad_order=288)",
+      "locator": "hulme_hemisphere_radiation(ka=3.0, n_terms=144, quad_order=288).excitation_force_x.real / (rho*g*A*a^2)"
+    },
+    {
+      "quantity": "F_z/(rho*g*A*a^2) at ka=3.0",
+      "value": -0.1851918132,
+      "unit": "dimensionless",
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463; same in-repo reference",
+      "locator": "hulme_hemisphere_radiation(ka=3.0, n_terms=144, quad_order=288).excitation_force_z.real / (rho*g*A*a^2)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max relative error of F_x and F_z (BEM vs Hulme) at ka=3.0"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-HULME-HEMISPHERE-DIFF-HIGHKA/run.py --ka 3.0 --panels 1024",
+  "compute_estimate": "~10 min CPU (single ka x 1024-panel deep-water Kelvin BEM)"
+}
