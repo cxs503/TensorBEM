@@ -210,3 +210,26 @@ def test_rejects_ambiguous_input():
     with pytest.raises(ValueError):
         ec.solve_normal_contact(ec.flat_gap, E_STAR, load=1.0, penetration=1.0e-6,
                                 n_elements=20)
+
+# ---------------------------------------------------------------------------
+# Architecture independence (m32203)
+# ---------------------------------------------------------------------------
+def test_subproblem_solve_survives_a_broken_lapack_svd(monkeypatch):
+    """The loong64 cluster build (numpy 2.0.1) fails inside the SVD on the
+    influence submatrices ("On entry to DLASCL parameter number 4 had an
+    illegal value" / NaN in the QP, m32203) while other builds do not.  The
+    working-set subproblem must therefore not call ``np.linalg.lstsq`` at
+    all: simulate the broken node by making it raise, and check that a solve
+    on a problem with its own closed form (the rigid flat punch) still
+    reproduces the reference load with finite pressures.
+    """
+    def _broken(*args, **kwargs):
+        raise AssertionError("np.linalg.lstsq must not be called")
+    monkeypatch.setattr(np.linalg, "lstsq", _broken)
+    punch_radius, penetration = 1.0e-3, 2.0e-6
+    sol = ec.solve_normal_contact(ec.flat_gap, E_STAR, penetration=penetration,
+                                  domain_radius=punch_radius, n_elements=200,
+                                  grading=2.0)
+    reference = ec.flat_punch_load(punch_radius, penetration, E_STAR)
+    assert np.all(np.isfinite(sol.pressures))
+    assert sol.load == pytest.approx(reference, rel=0.01)
