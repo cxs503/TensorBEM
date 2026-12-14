@@ -1,0 +1,33 @@
+{
+  "code": "BEM-FINITE-DEPTH-CYL-EXCITATION",
+  "title": "Submerged circular cylinder in finite-depth water: heave excitation force in the long-wave limit",
+  "physics": "Submerged circular cylinder (radius a, centre at submergence f) in water of finite depth h under a long-wave Airy wave (wavenumber k, amplitude A): heave excitation force per unit span from the finite-depth diffraction BEM (modal Green function), graded against the long-wave closed form X_3 = rho*pi*a^2*(1+C_a)*omega^2*A with C_a=1.",
+  "params": {
+    "A_m": 0.1,
+    "C_a": 1.0,
+    "a_m": 0.5,
+    "k_1_m": 0.001,
+    "g_m_s2": 9.80665,
+    "depth_m": 5000.0,
+    "submergence_m": 50.0,
+    "rho_kg_m3": 1025.0,
+    "panel_count": 128
+  },
+  "ref": [
+    {
+      "unit": "N/m",
+      "value": 1.5789356043117253,
+      "source": "Long-wave (Froude-Krylov + added-mass) limit; C_a=1 exact for a circular cylinder in unbounded fluid; tensorbem.finite_depth_diffraction.excitation_reference_limit",
+      "locator": "X_3=rho*pi*a^2*(1+C_a)*omega^2*A, omega=sqrt(k*g)=0.099029 rad/s, rho=1025, a=0.5, k=0.001, A=0.1, C_a=1",
+      "quantity": "heave excitation force per unit span |X_3|"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "relative error of |X_3| (finite-depth BEM vs long-wave closed form)"
+  },
+  "applicability": {
+    "condition": "k*a < 0.1 AND k0*(h-f) > 1 (long-wave limit, body far from free surface and bottom)",
+    "check": "k*a = 0.0005 < 0.1, k0*(h-f) = 4.95 >> 1 (deep water limit)"
+  }
+}

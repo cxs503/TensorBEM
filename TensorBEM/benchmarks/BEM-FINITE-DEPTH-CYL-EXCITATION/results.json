@@ -1,0 +1,11 @@
+{
+  "Fz_got": -1.5095854323747466,
+  "Fz_ref": 1.578935604311725,
+  "rel_error": 0.04392210280621858,
+  "panel_count": 128,
+  "energy_balance_error": 0.0,
+  "condition_number": 2.0110404213747004,
+  "relative_residual": 1.0113963892712015e-15,
+  "ka": 0.0005,
+  "kf": 0.05
+}

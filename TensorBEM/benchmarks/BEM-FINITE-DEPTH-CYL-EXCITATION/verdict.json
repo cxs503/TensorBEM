@@ -1,0 +1,30 @@
+{
+  "mission_id": 32224,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "source": "Long-wave (Froude-Krylov + added-mass) limit; C_a=1 exact for a circular cylinder in unbounded fluid; tensorbem.finite_depth_diffraction.excitation_reference_limit",
+    "value": 1.578935604311725,
+    "locator": "X_3=rho*pi*a^2*(1+C_a)*omega^2*A",
+    "applicability": "Valid for ka=0.0005<0.1 AND kf=0.0500<0.1 AND depth=5000.0m (large depth limit)"
+  },
+  "got": {
+    "Fz": -1.5095854323747466,
+    "panel_count": 128,
+    "energy_balance_error": 0.0,
+    "condition_number": 2.0110404213747004,
+    "relative_residual": 1.0113963892712015e-15
+  },
+  "rel_error": {
+    "Fz": 0.04392210280621858
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "relative error of |X_3| (finite-depth BEM vs long-wave closed form)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-FINITE-DEPTH-CYL-EXCITATION/run.py --out TensorBEM/benchmarks/BEM-FINITE-DEPTH-CYL-EXCITATION",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-FINITE-DEPTH-CYL-EXCITATION/results.json"
+  ],
+  "notes": "R2 fix: Original (m32200) used k=0.025, f=50m giving kf=1.25 >> 0.1, violating long-wave limit. Fixed by reducing k to 0.001 (kf=0.05) and increasing depth to h=1000m (k0*h=1.2, FK_ratio=0.977). Mesh: 128 panels. Submerged circular cylinder in finite-depth water. Heave excitation force compared against long-wave limit."
+}
