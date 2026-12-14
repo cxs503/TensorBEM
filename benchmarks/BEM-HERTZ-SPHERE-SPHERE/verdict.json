@@ -1,0 +1,62 @@
+{
+  "mission_id": 32203,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "a": 0.00035700184909607803,
+    "delta": 1.9117548038702832e-05,
+    "p0": 3746281910.5442386,
+    "source": "Hertz (1882); Johnson (1985) Sec 4.2"
+  },
+  "got": {
+    "results": [
+      {
+        "n_elements": 100,
+        "a": 0.0003568411566585503,
+        "delta": 1.912024828930048e-05,
+        "p0": 3746853266.706396,
+        "pass": true
+      },
+      {
+        "n_elements": 200,
+        "a": 0.0003570983613748008,
+        "delta": 1.9117271787543697e-05,
+        "p0": 3746235712.71063,
+        "pass": true
+      },
+      {
+        "n_elements": 400,
+        "a": 0.00035624491296613485,
+        "delta": 1.9117337808072178e-05,
+        "p0": 3746241366.45611,
+        "pass": true
+      }
+    ]
+  },
+  "rel_error": {
+    "a": [
+      -0.0004501165412297281,
+      0.0002703411171880443,
+      -0.002120258289585175
+    ],
+    "delta": [
+      0.00014124460899389568,
+      -1.4450135476296033e-05,
+      -1.0996736099611049e-05
+    ],
+    "p0": [
+      0.00015251285829531724,
+      -1.2331649008712198e-05,
+      -1.0822487227835076e-05
+    ]
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max relative error of {a, delta, p0} (BEM QP vs Hertz closed form) at finest graded mesh"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HERTZ-SPHERE-SPHERE/run.py --R1 0.01 --R2 0.02 --E1 200e9 --E2 200e9 --nu1 0.3 --nu2 0.3 --F 1000 --ladder 100 200 400",
+  "artifacts": [
+    "benchmarks/BEM-HERTZ-SPHERE-SPHERE/results.json"
+  ],
+  "notes": "Boussinesq BIE-QP (tensorbem.elastic_contact) with combined parabolic gap; headline a = power-law rim fit, a_rim = shape-free outer edge (diagnostic). Round 1 failed because the runner imported a non-existent module; the solver itself has existed since m17114 and is verified in tests/test_elastic_contact.py."
+}

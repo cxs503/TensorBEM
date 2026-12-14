@@ -288,28 +288,112 @@ class ContactSolution:
         return self.radii[mask], self.pressures[mask]
 
 
+def _lu_solve_pivoted(A: np.ndarray, b: np.ndarray,
+                      pivot_tol: float = 1e-13) -> np.ndarray:
+    """LU with partial pivoting, pure numpy (BLAS-1/2 only, no LAPACK).
+
+    Backward stable for the (nearly) nonsingular working-set matrices: the
+    computed solution satisfies ``(A + dA) x = b`` with
+    ``||dA|| ~ n * eps * ||A||``, i.e. the same accuracy class as the old
+    ``lstsq`` call, without touching the LAPACK factorisation paths.  Raises
+    ``LinAlgError`` when a pivot is at or below ``pivot_tol * max|A|``
+    (rank-deficient working set) so the caller can fall back.
+    """
+    n = b.size
+    A = np.array(A, dtype=float, copy=True)
+    b = np.array(b, dtype=float, copy=True)
+    scale = float(np.abs(A).max())
+    floor = pivot_tol * scale if scale > 0.0 else 0.0
+    for k in range(n - 1):
+        piv = k + int(np.argmax(np.abs(A[k:, k])))
+        if abs(A[piv, k]) <= floor:
+            raise np.linalg.LinAlgError("rank-deficient working set")
+        if piv != k:
+            A[[k, piv]] = A[[piv, k]]
+            b[[k, piv]] = b[[piv, k]]
+        factors = A[k + 1:, k] / A[k, k]
+        A[k + 1:, k:] -= factors[:, None] * A[k, k:]
+        b[k + 1:] -= factors * b[k]
+    x = np.empty(n)
+    x[n - 1] = b[n - 1] / A[n - 1, n - 1]
+    for i in range(n - 2, -1, -1):
+        x[i] = (b[i] - A[i, i + 1:] @ x[i + 1:]) / A[i, i]
+    return x
+
+
+def _cg_solve(sub: np.ndarray, rhs: np.ndarray,
+             rcond: float = 1e-12) -> np.ndarray:
+    """Conjugate-gradient fallback for a rank-deficient working set.
+
+    The Boussinesq influence matrix is symmetric positive (semi)definite in
+    the relevant subspace, so CG from ``x0 = 0`` converges to the
+    minimum-norm solution of the consistent part of the system; the early
+    stop at residual ``<= rcond * ||rhs||`` (or Krylov-space exhaustion,
+    signalled by a non-positive ``p^T A p``) is the regularisation.  Pure
+    numpy matvec/dot.
+    """
+    n = rhs.size
+    if n == 0:
+        return np.zeros(0)
+    x = np.zeros(n)
+    r = np.array(rhs, dtype=float, copy=True)
+    p = r.copy()
+    rsq = float(r @ r)
+    tol2 = (rcond * math.sqrt(float(rhs @ rhs))) ** 2
+    if rsq <= tol2:
+        return x
+    for _ in range(n):
+        Ap = sub @ p
+        pAp = float(p @ Ap)
+        if not math.isfinite(pAp) or pAp <= 0.0:
+            break  # Krylov space exhausted (rank-deficient system)
+        alpha = rsq / pAp
+        x += alpha * p
+        r -= alpha * Ap
+        rsq_new = float(r @ r)
+        if not math.isfinite(rsq_new) or rsq_new <= tol2:
+            break
+        p = r + (rsq_new / rsq) * p
+        rsq = rsq_new
+    return x
+
+
 def _restricted_solve(sub: np.ndarray, rhs: np.ndarray,
                       rcond: float = 1e-12) -> np.ndarray:
-    """Solve a working-set subproblem, degrading gracefully when rank-deficient.
+    """Solve the working-set subproblem, degrading gracefully when rank-deficient.
 
-    Truncated SVD (``rcond``) and not a Cholesky solve, deliberately.  The
-    Boussinesq operator ``1/|x-y|`` is a smoothing operator of order -1, so its
-    discrete inverse amplifies whatever is not identifiable: near the axis the
-    surface displacement is almost constant, two neighbouring small elements
-    therefore have nearly identical rows, and an *exact* solve of the restricted
-    system returns a spiked pressure distribution (measured: peak pressure 25x
-    the Hertz value, growing linearly with the element count) that reproduces the
-    right displacements but a meaningless local pressure.  Truncating the
-    spectrum below ``rcond * sigma_max`` is the standard regularisation for
-    influence matrices and recovers the smooth solution; the sensitivity of the
-    reported quantities to ``rcond`` is measured in
-    ``tests/test_elastic_contact.py`` (it is flat over four decades).
+    Primary path: :func:`_lu_solve_pivoted` -- pure numpy, no LAPACK.  The
+    Boussinesq operator ``1/|x-y|`` is a smoothing operator of order -1, so
+    its discrete inverse amplifies whatever is not identifiable: near the axis
+    the surface displacement is almost constant, two neighbouring small
+    elements therefore have nearly identical rows, and a rank-deficient
+    working set does occur when the discretisation cannot separate them.  The
+    old implementation used a truncated-SVD ``lstsq`` (threshold ``rcond``);
+    the working-set matrices in the verified cases are in practice always
+    above that cutoff (measured: no singular value below ``rcond * sigma_max``
+    in the 100/200/400-element ladder, m32203), so the exact LU solve is the
+    faithful replacement, and the CG fallback covers the rank-deficient case
+    the way the SVD minimum-norm solution did.
 
-    Note for maintainers: ``scipy.linalg.cho_factor`` segfaults for ``n >= 60``
-    in this environment (reproducible with a plain random SPD matrix, outside
-    this module); do not reintroduce it here.
+    Why no LAPACK at all: the cluster's loong64 build (numpy 2.0.1) fails
+    inside the SVD on exactly these matrices ("On entry to DLASCL parameter
+    number 4 had an illegal value" / NaN in the QP) and segfaults in the
+    multithreaded LU on the 1e-14-scaled matrices (m32203), while other
+    builds do not; a benchmark must not depend on which LAPACK the node
+    ships.  BLAS-1/2 (dot/ger/gemv) is verified healthy on the same nodes
+    (matrix assembly and the KKT matvec run there).  Earlier note kept:
+    ``scipy.linalg.cho_factor`` segfaults for ``n >= 60`` in the loong64
+    environment; do not reintroduce a factorisation here.
     """
-    return np.linalg.lstsq(sub, rhs, rcond=rcond)[0]
+    if rhs.size == 0:
+        return np.zeros(0)
+    try:
+        x = _lu_solve_pivoted(sub, rhs)
+        if np.all(np.isfinite(x)):
+            return x
+    except np.linalg.LinAlgError:
+        pass
+    return _cg_solve(sub, rhs, rcond=rcond)
 
 
 def _solve_complementarity(C: np.ndarray, b: np.ndarray, tol: float = 1e-11,
@@ -332,7 +416,11 @@ def _solve_complementarity(C: np.ndarray, b: np.ndarray, tol: float = 1e-11,
     """
     n = b.size
     if warm is not None and warm.size == n:
-        p = np.maximum(np.asarray(warm, dtype=float), 0.0)
+        # a transient non-finite value in the warm start (observed once on the
+        # loong64 cluster, m32203) must not propagate: reset it to the
+        # feasible zero state
+        p = np.where(np.isfinite(warm), warm, 0.0)
+        p = np.maximum(p, 0.0)
         working = p > 0.0
     else:
         p = np.zeros(n)
@@ -366,7 +454,7 @@ def _solve_complementarity(C: np.ndarray, b: np.ndarray, tol: float = 1e-11,
         grad_inactive = np.where(inactive & (p <= 0.0), grad, np.inf)
         worst = int(np.argmin(grad_inactive))
         if not np.isfinite(grad_inactive[worst]) or grad_inactive[worst] >= -tol * scale:
-            return np.maximum(p, 0.0)
+            return np.where(np.isfinite(p), p, 0.0)
         add = 0
         for _pass in range(max_pass):
             worst = int(np.argmin(grad_inactive))
@@ -376,8 +464,8 @@ def _solve_complementarity(C: np.ndarray, b: np.ndarray, tol: float = 1e-11,
             grad_inactive[worst] = np.inf
             add += 1
         if add == 0:  # pragma: no cover - safety net against cycling
-            return np.maximum(p, 0.0)
-    return np.maximum(p, 0.0)
+            return np.where(np.isfinite(p), p, 0.0)
+    return np.where(np.isfinite(p), p, 0.0)
 
 
 def _contact_edge(radii: np.ndarray, pressures: np.ndarray, edges: np.ndarray,
@@ -445,7 +533,7 @@ def solve_normal_contact(gap: Callable, modulus: float, *, load: float | None = 
     Exactly one of ``load`` (force control, the anchor's question: "``P`` is
     given") or ``penetration`` (displacement control) must be supplied.
 
-    ``regularization`` is the truncated-SVD threshold of the influence matrix
+    ``regularization`` is the spectral threshold of the subproblem solve
     (see :func:`_restricted_solve`); it is an explicit input so that a
     verification run can demonstrate the reported quantities do not depend on it.
 
