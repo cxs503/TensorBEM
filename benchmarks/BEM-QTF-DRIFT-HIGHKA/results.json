@@ -1,0 +1,300 @@
+{
+  "case": "BEM-QTF-DRIFT-HIGHKA",
+  "finest_level": "fine",
+  "gradient": "mls",
+  "levels": [
+    {
+      "depth": 20.0,
+      "diagonal_max_error": 0.025805569870604738,
+      "diagonal_median_error": 0.019687624709403842,
+      "gradient": "mls",
+      "ka": [
+        0.6,
+        0.8
+      ],
+      "level": "coarse",
+      "n_theta": 24,
+      "n_z": 14,
+      "offdiagonal_max_error": 0.007995490844080787,
+      "offdiagonal_median_error": 0.007995490844080787,
+      "pairs": [
+        {
+          "abs_error": 0.025805569870604738,
+          "bem_abs": 4053.371180067813,
+          "bem_imag": 0.0,
+          "bem_real": 4053.371180067813,
+          "diagonal": true,
+          "i": 0,
+          "imag_error": 0.0,
+          "j": 0,
+          "ka_i": 0.6,
+          "ka_j": 0.6,
+          "real_error": 0.025805569870604738,
+          "ref_abs": 4160.741485177074,
+          "ref_imag": 0.0,
+          "ref_real": 4160.741485177074
+        },
+        {
+          "abs_error": 0.007995490844080787,
+          "bem_abs": 5120.602096746171,
+          "bem_imag": 625.4742541038638,
+          "bem_real": 5082.258138923533,
+          "diagonal": false,
+          "i": 0,
+          "imag_error": 0.13340311795398538,
+          "j": 1,
+          "ka_i": 0.6,
+          "ka_j": 0.8,
+          "real_error": 0.015348989217545813,
+          "ref_abs": 5161.873811544677,
+          "ref_imag": -63.1358068412188,
+          "ref_real": 5161.487684399264
+        },
+        {
+          "abs_error": 0.007995490844080787,
+          "bem_abs": 5120.602096746171,
+          "bem_imag": -625.4742541038638,
+          "bem_real": 5082.258138923533,
+          "diagonal": false,
+          "i": 1,
+          "imag_error": 0.13340311795398538,
+          "j": 0,
+          "ka_i": 0.8,
+          "ka_j": 0.6,
+          "real_error": 0.015348989217545813,
+          "ref_abs": 5161.873811544677,
+          "ref_imag": 63.1358068412188,
+          "ref_real": 5161.487684399264
+        },
+        {
+          "abs_error": 0.013569679548202944,
+          "bem_abs": 6025.107808913034,
+          "bem_imag": 0.0,
+          "bem_real": 6025.107808913034,
+          "diagonal": true,
+          "i": 1,
+          "imag_error": 0.0,
+          "j": 1,
+          "ka_i": 0.8,
+          "ka_j": 0.8,
+          "real_error": 0.013569679548202944,
+          "ref_abs": 6107.991293448342,
+          "ref_imag": 0.0,
+          "ref_real": 6107.991293448342
+        }
+      ],
+      "panels": 696,
+      "solve_seconds_total": 184.74418544769287
+    },
+    {
+      "depth": 20.0,
+      "diagonal_max_error": 0.01703475831339208,
+      "diagonal_median_error": 0.009406544716080259,
+      "gradient": "mls",
+      "ka": [
+        0.6,
+        0.8
+      ],
+      "level": "medium",
+      "n_theta": 34,
+      "n_z": 20,
+      "offdiagonal_max_error": 0.009423826716003374,
+      "offdiagonal_median_error": 0.009423826716003374,
+      "pairs": [
+        {
+          "abs_error": 0.0017783311187684358,
+          "bem_abs": 4153.342309116832,
+          "bem_imag": 0.0,
+          "bem_real": 4153.342309116832,
+          "diagonal": true,
+          "i": 0,
+          "imag_error": 0.0,
+          "j": 0,
+          "ka_i": 0.6,
+          "ka_j": 0.6,
+          "real_error": 0.0017783311187684358,
+          "ref_abs": 4160.741485177074,
+          "ref_imag": 0.0,
+          "ref_real": 4160.741485177074
+        },
+        {
+          "abs_error": 0.009423826716003374,
+          "bem_abs": 5210.51841587455,
+          "bem_imag": 190.84404028253175,
+          "bem_real": 5207.022250236354,
+          "diagonal": false,
+          "i": 0,
+          "imag_error": 0.049203032928801446,
+          "j": 1,
+          "ka_i": 0.6,
+          "ka_j": 0.8,
+          "real_error": 0.008821324871454705,
+          "ref_abs": 5161.873811544677,
+          "ref_imag": -63.1358068412188,
+          "ref_real": 5161.487684399264
+        },
+        {
+          "abs_error": 0.009423826716003374,
+          "bem_abs": 5210.51841587455,
+          "bem_imag": -190.84404028253175,
+          "bem_real": 5207.022250236354,
+          "diagonal": false,
+          "i": 1,
+          "imag_error": 0.049203032928801446,
+          "j": 0,
+          "ka_i": 0.8,
+          "ka_j": 0.6,
+          "real_error": 0.008821324871454705,
+          "ref_abs": 5161.873811544677,
+          "ref_imag": 63.1358068412188,
+          "ref_real": 5161.487684399264
+        },
+        {
+          "abs_error": 0.01703475831339208,
+          "bem_abs": 6212.039448912537,
+          "bem_imag": 0.0,
+          "bem_real": 6212.039448912537,
+          "diagonal": true,
+          "i": 1,
+          "imag_error": 0.0,
+          "j": 1,
+          "ka_i": 0.8,
+          "ka_j": 0.8,
+          "real_error": 0.01703475831339208,
+          "ref_abs": 6107.991293448342,
+          "ref_imag": 0.0,
+          "ref_real": 6107.991293448342
+        }
+      ],
+      "panels": 1394,
+      "solve_seconds_total": 564.404944896698
+    },
+    {
+      "depth": 20.0,
+      "diagonal_max_error": 0.006882880970365582,
+      "diagonal_median_error": 0.006865349483612923,
+      "gradient": "mls",
+      "ka": [
+        0.6,
+        0.8
+      ],
+      "level": "fine",
+      "n_theta": 48,
+      "n_z": 28,
+      "offdiagonal_max_error": 0.0004949218176639195,
+      "offdiagonal_median_error": 0.0004949218176639195,
+      "pairs": [
+        {
+          "abs_error": 0.006847817996860264,
+          "bem_abs": 4132.249484754595,
+          "bem_imag": 0.0,
+          "bem_real": 4132.249484754595,
+          "diagonal": true,
+          "i": 0,
+          "imag_error": 0.0,
+          "j": 0,
+          "ka_i": 0.6,
+          "ka_j": 0.6,
+          "real_error": 0.006847817996860264,
+          "ref_abs": 4160.741485177074,
+          "ref_imag": 0.0,
+          "ref_real": 4160.741485177074
+        },
+        {
+          "abs_error": 0.0004949218176639195,
+          "bem_abs": 5159.319087575315,
+          "bem_imag": -58.59231054480961,
+          "bem_real": 5158.986372201811,
+          "diagonal": false,
+          "i": 0,
+          "imag_error": 0.0008802028996229116,
+          "j": 1,
+          "ka_i": 0.6,
+          "ka_j": 0.8,
+          "real_error": 0.0004845744566361132,
+          "ref_abs": 5161.873811544677,
+          "ref_imag": -63.1358068412188,
+          "ref_real": 5161.487684399264
+        },
+        {
+          "abs_error": 0.0004949218176639195,
+          "bem_abs": 5159.319087575315,
+          "bem_imag": 58.59231054480961,
+          "bem_real": 5158.986372201811,
+          "diagonal": false,
+          "i": 1,
+          "imag_error": 0.0008802028996229116,
+          "j": 0,
+          "ka_i": 0.8,
+          "ka_j": 0.6,
+          "real_error": 0.0004845744566361132,
+          "ref_abs": 5161.873811544677,
+          "ref_imag": 63.1358068412188,
+          "ref_real": 5161.487684399264
+        },
+        {
+          "abs_error": 0.006882880970365582,
+          "bem_abs": 6150.031870489176,
+          "bem_imag": 0.0,
+          "bem_real": 6150.031870489176,
+          "diagonal": true,
+          "i": 1,
+          "imag_error": 0.0,
+          "j": 1,
+          "ka_i": 0.8,
+          "ka_j": 0.8,
+          "real_error": 0.006882880970365582,
+          "ref_abs": 6107.991293448342,
+          "ref_imag": 0.0,
+          "ref_real": 6107.991293448342
+        }
+      ],
+      "panels": 2736,
+      "solve_seconds_total": 1635.7859013080597
+    }
+  ],
+  "mission": "m32132",
+  "params": {
+    "closed_form_n_theta": 512,
+    "closed_form_terms": 14,
+    "density_kg_m3": 1025.0,
+    "depth_factor": 12.0,
+    "gravity_m_s2": 9.80665,
+    "ka_primary": 0.6,
+    "ka_secondary": 0.8,
+    "mesh_growth": 1.35,
+    "mesh_levels": [
+      [
+        24,
+        14
+      ],
+      [
+        34,
+        20
+      ],
+      [
+        48,
+        28
+      ]
+    ],
+    "radius_m": 1.0,
+    "wave_amplitude_m": 1.0
+  },
+  "reference": {
+    "diagonal_Txx": 4160.741485177074,
+    "diagonal_identity_error": 0.0,
+    "far_field_error": 2.1858957231855563e-16,
+    "long_wave_coefficient": 3.0842513753404246,
+    "long_wave_error_ka005": 0.001176596415586567,
+    "long_wave_law_ka005": 3.875291011716467,
+    "m_max": 14,
+    "n_theta_ref": 512,
+    "offdiagonal_abs_Txx": 5161.873811544677,
+    "offdiagonal_imag": -63.1358068412188,
+    "offdiagonal_real": 5161.487684399264
+  },
+  "rel_tol": 0.1,
+  "round": 1,
+  "verdict": "PASS",
+  "worst_error_finest": 0.006882880970365582
+}
