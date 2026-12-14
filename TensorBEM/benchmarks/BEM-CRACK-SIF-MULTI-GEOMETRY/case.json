@@ -1,7 +1,7 @@
 {
   "code": "BEM-CRACK-SIF-MULTI-GEOMETRY",
   "title": "Multi-geometry Mode-I SIF convergence study: Edge/Centre/Slant cracks vs Tada closed form (constant-DD, graded mesh)",
-  "physics": "Mode-I stress-intensity factor for three canonical crack geometries in an infinite plate under remote uniform tension sigma=100 MPa, plane strain (E=200 GPa, nu=0.3). Crack length a=10 mm. Geometries: (1) Centre crack: K_I = sigma*sqrt(pi*a); (2) Single-edge crack: K_I = 1.12*sigma*sqrt(pi*a); (3) Slant crack (beta=45 deg): K_I = sigma*sqrt(pi*a)*cos^2(beta). Constant-DD BEM on cosine-graded mesh with n=10/40/160/640 elements.",
+  "physics": "Mode-I stress-intensity factor for three canonical crack geometries in an infinite plate under remote uniform tension sigma=100 MPa, plane strain (E=200 GPa, nu=0.3). Crack length a=10 mm. Geometries: (1) Centre crack: K_I = sigma*sqrt(pi*a); (2) Single-edge crack: K_I = 1.12*sigma*sqrt(pi*a); (3) Slant crack (beta=45 deg): K_I = sigma*sqrt(pi*a)*cos^2(beta). Constant-DD BEM on cosine-graded mesh with n=40/160/640/1280 elements.",
   "params": {
     "nu": 0.3,
     "a_m": 0.01,
@@ -10,10 +10,10 @@
     "method": "constant",
     "sigma_Pa": 100000000.0,
     "mesh_levels": [
-      10,
       40,
       160,
-      640
+      640,
+      1280
     ],
     "slant_angle_deg": 45
   },
@@ -75,5 +75,5 @@
     "quantity": "K_I all geometries (edge/centre/slant) vs Tada closed form, constant-DD"
   },
   "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-CRACK-SIF-MULTI-GEOMETRY/run.py",
-  "compute_estimate": "~10 min CPU (constant-DD convergence ladder 10-640 elements x 3 geometries)"
+  "compute_estimate": "~5 min CPU (constant-DD convergence ladder 40-1280 elements x 3 geometries)"
 }

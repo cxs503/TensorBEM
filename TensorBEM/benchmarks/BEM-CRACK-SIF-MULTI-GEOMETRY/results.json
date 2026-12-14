@@ -2,22 +2,13 @@
   "geometries": {
     "centre": {
       "mesh_levels": [
-        10,
         40,
         160,
-        640
+        640,
+        1280
       ],
       "K_ref": 17724538.50905516,
       "results": [
-        {
-          "n_elements": 10,
-          "K_I_got": 18541610.509087753,
-          "K_I_ref": 17724538.50905516,
-          "rel_error": 0.04609835114269207,
-          "condition_number": 36.691924914449075,
-          "residual_l2": 5.954873920288111e-07,
-          "pass": true
-        },
         {
           "n_elements": 40,
           "K_I_got": 17935084.103168372,
@@ -44,28 +35,28 @@
           "condition_number": 138331.31004656377,
           "residual_l2": 0.008640055838803248,
           "pass": true
+        },
+        {
+          "n_elements": 1280,
+          "K_I_got": 17731148.60324253,
+          "K_I_ref": 17724538.50905516,
+          "rel_error": 0.0003729346286784533,
+          "condition_number": 552982.6565128476,
+          "residual_l2": 0.05316550173157999,
+          "pass": true
         }
       ],
-      "convergence_rate": 0.9921931805965662
+      "convergence_rate": 0.9987086644225104
     },
     "edge": {
       "mesh_levels": [
-        10,
         40,
         160,
-        640
+        640,
+        1280
       ],
       "K_ref": 19851483.130141784,
       "results": [
-        {
-          "n_elements": 10,
-          "K_I_got": 20580845.395235628,
-          "K_I_ref": 19851483.130141784,
-          "rel_error": 0.03674094576774502,
-          "condition_number": 17.85580615415165,
-          "residual_l2": 4.7403495671113926e-07,
-          "pass": true
-        },
         {
           "n_elements": 40,
           "K_I_got": 19242074.16927315,
@@ -92,28 +83,28 @@
           "condition_number": 1367.0792949304307,
           "residual_l2": 0.0010201988668026936,
           "pass": true
+        },
+        {
+          "n_elements": 1280,
+          "K_I_got": 19478283.089922603,
+          "K_I_ref": 19851483.130141784,
+          "rel_error": 0.01879960493493439,
+          "condition_number": 2829.96462398411,
+          "residual_l2": 0.00394051084149027,
+          "pass": true
         }
       ],
-      "convergence_rate": 0.16728593783014073
+      "convergence_rate": 0.1389489098606428
     },
     "slant": {
       "mesh_levels": [
-        10,
         40,
         160,
-        640
+        640,
+        1280
       ],
       "K_ref": 8862269.254527582,
       "results": [
-        {
-          "n_elements": 10,
-          "K_I_got": 9270805.254543874,
-          "K_I_ref": 8862269.254527582,
-          "rel_error": 0.04609835114269164,
-          "condition_number": 36.691924914449075,
-          "residual_l2": 3.6477421715538645e-07,
-          "pass": true
-        },
         {
           "n_elements": 40,
           "K_I_got": 8967542.051584186,
@@ -140,21 +131,30 @@
           "condition_number": 138331.31004656377,
           "residual_l2": 0.003955771427944225,
           "pass": true
+        },
+        {
+          "n_elements": 1280,
+          "K_I_got": 8865574.301621268,
+          "K_I_ref": 8862269.254527582,
+          "rel_error": 0.00037293462867845327,
+          "condition_number": 552982.6565128476,
+          "residual_l2": 0.027508888782016086,
+          "pass": true
         }
       ],
-      "convergence_rate": 0.9921931805966293
+      "convergence_rate": 0.9987086644225348
     }
   },
   "convergence_rates": {
-    "centre": 0.9921931805965662,
-    "edge": 0.16728593783014073,
-    "slant": 0.9921931805966293
+    "centre": 0.9987086644225104,
+    "edge": 0.1389489098606428,
+    "slant": 0.9987086644225348
   },
   "mesh_levels": [
-    10,
     40,
     160,
-    640
+    640,
+    1280
   ],
   "sigma_Pa": 100000000.0,
   "a_m": 0.01,
