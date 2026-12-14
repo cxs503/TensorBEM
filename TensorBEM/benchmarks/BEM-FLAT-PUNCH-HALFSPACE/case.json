@@ -1,0 +1,29 @@
+{
+  "code": "BEM-FLAT-PUNCH-HALFSPACE",
+  "title": "Rigid flat circular punch on elastic half-space: load P vs closed form P=2E*·a·δ",
+  "physics": "Rigid flat circular punch of radius a pressed with penetration δ into a traction-free elastic half-space (E, ν). Total load P from Boussinesq BIE-QP machinery, graded against the flat-punch closed form (DIFFERENT from Hertz).",
+  "params": {
+    "nu": 0.3,
+    "a_m": 0.005,
+    "E_Pa": 200000000000.0,
+    "method": "Boussinesq half-space BIE-QP with flat gap g(r)=δ (r<a); load P = integral p dA",
+    "delta_m": 1e-05,
+    "geometry": "rigid flat circular punch on elastic half-space z>=0",
+    "E_star_Pa": 219780219780.2198
+  },
+  "ref": [
+    {
+      "unit": "N",
+      "value": 21978.02197802198,
+      "source": "Boussinesq (1885) half-space, rigid flat circular punch; Johnson, Contact Mechanics, 1985, Sec 3.3",
+      "locator": "P=2*E*^*a*delta, E*^*=E/(1-nu^2)=2.197802e11 Pa, a=0.005 m, delta=1e-5 m (=4*G*a*delta/(1-nu))",
+      "quantity": "total load P"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of load P (BEM QP vs flat-punch closed form) at finest graded mesh"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-FLAT-PUNCH-HALFSPACE/run.py --a 0.005 --delta 1e-5 --E 200e9 --nu 0.3 --ladder 100 200 400",
+  "compute_estimate": "~1 min CPU (1-D axisymmetric QP, 100-400 ring elements)"
+}
