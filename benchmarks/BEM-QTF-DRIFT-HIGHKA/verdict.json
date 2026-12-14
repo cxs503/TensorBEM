@@ -1,0 +1,49 @@
+{
+  "artifacts": [
+    "case.json",
+    "run.py",
+    "results.json",
+    "verdict.json"
+  ],
+  "got": {
+    "diagonal_bem": [
+      4132.249484754595,
+      6150.031870489176
+    ],
+    "finest_level": "fine",
+    "gradient": "mls",
+    "n_theta": 48,
+    "n_z": 28,
+    "offdiagonal_bem": [
+      5159.319087575315,
+      5159.319087575315
+    ],
+    "panels": 2736
+  },
+  "mission_id": "m32132",
+  "notes": "case.json ref[0] = 5161.873812 N/m^2 is the off-diagonal magnitude |T_xx(ka=0.6,ka=0.8)| = hypot(qtf_surge, qtf_surge_imag)*rho with g=9.80665, rho=1025, a=1.0, m_max=14, n_theta=512 (MacCamy-Fuchs closed form); run.py recomputes it from pair_integrals: off-diagonal |T_xx|=5161.873812 N/m^2 (real part 5161.487684, imag -63.135807), diagonal T_xx(ka=0.6,ka=0.6)=4160.741485 N/m^2. Diagonal identity vs near-field drift 0.00e+00; long-wave coefficient 3.084251375340425 = 5*pi^2/16 (Pinsky 1980). This is the m30220 honest-FAIL outlier pair (ka=0.6,0.8, non-monotone 22.46%->38.12%->26.61% on coarse n_z<14 meshes) re-run on the finer z-ladder (24,14),(34,20),(48,28) with gradient recovery mls.",
+  "ref": {
+    "diagonal_Txx": 4160.741485177074,
+    "long_wave_coefficient": 3.0842513753404246,
+    "offdiagonal_abs_Txx": 5161.873811544677,
+    "source": "tensorbem.cylinder_qtf.closed_form_cylinder_qtf / pair_integrals (MacCamy-Fuchs modes, m_max=14, n_theta=512, machine precision)"
+  },
+  "rel_error": {
+    "diagonal": [
+      0.006847817996860264,
+      0.006882880970365582
+    ],
+    "offdiagonal": [
+      0.0004949218176639195,
+      0.0004949218176639195
+    ],
+    "worst_finest": 0.006882880970365582
+  },
+  "repro_cmd": "PYTHONPATH=src python3 BEM-QTF-DRIFT-HIGHKA/run.py --levels coarse medium fine --gradient mls",
+  "round": 1,
+  "tolerance": {
+    "quantity": "BEM |T_xx(ka=0.6, ka'=0.8)| vs closed form, finest mesh level (n_z>=14)",
+    "rel_tol": 0.1
+  },
+  "verdict": "PASS"
+}

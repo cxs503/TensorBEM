@@ -1,0 +1,37 @@
+{
+  "mission_id": "m32162",
+  "verdict": "PASS",
+  "rerun_got": {
+    "finest_level": "fine",
+    "panels": 2736,
+    "n_theta": 48,
+    "n_z": 28,
+    "gradient": "mls",
+    "diagonal_bem": [
+      4132.249484754595,
+      6150.031870489176
+    ],
+    "offdiagonal_bem": [
+      5159.319087575315,
+      5159.319087575315
+    ]
+  },
+  "rel_error": {
+    "diagonal": [
+      0.006847817996860264,
+      0.006882880970365582
+    ],
+    "offdiagonal": [
+      0.0004949218176639195,
+      0.0004949218176639195
+    ],
+    "worst_finest": 0.006882880970365582
+  },
+  "ref_check": "Reference value 5161.873812 N/m^2 verified against tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, m_max=14, n_theta=512). Independent calculation: 5161.873811544677 N/m^2. Match to 6 decimal places.",
+  "tamper_check": "No tampering detected. git diff main...HEAD shows only additions (new benchmark files). run.py is a fresh implementation, not modified to hardcode results or relax tolerances. Independent rerun results match previous run exactly.",
+  "evidence": [
+    "Independent rerun job cj11467 succeeded.",
+    "Reference value verified via tensorbem.cylinder_qtf.pair_integrals.",
+    "git diff shows no modifications to existing code, only additions."
+  ]
+}

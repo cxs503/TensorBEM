@@ -246,6 +246,7 @@ def quadratic_qtf(
     diffraction_results: Sequence[Diffraction3DResult] | None = None,
     modes: Literal["horizontal", "all"] = "horizontal",
     solver_kwargs: dict | None = None,
+    gradient_method: Literal["mls", "nodal"] = "mls",
 ) -> DriftQTF:
     """Full non-diagonal difference-frequency QTF (quadratic-pressure part).
 
@@ -285,7 +286,8 @@ def quadratic_qtf(
     elevations = []
     for res in results:
         grad = panel_surface_gradient(
-            mesh, np.asarray(res.total_potential, dtype=np.complex128)
+            mesh, np.asarray(res.total_potential, dtype=np.complex128),
+            method=gradient_method,
         )
         # a fixed body has zero normal derivative; strip the numerical residual so
         # it cannot inflate the quadratic product

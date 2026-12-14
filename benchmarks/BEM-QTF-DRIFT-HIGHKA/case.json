@@ -1,0 +1,40 @@
+{
+  "code": "BEM-QTF-DRIFT-HIGHKA",
+  "title": "Second-order difference-frequency QTF of fixed bottom-mounted cylinder at ka=(0.6,0.8) vs machine-precision closed form",
+  "physics": "Fixed bottom-mounted vertical circular cylinder (a=1 m, deep water, rho=1025 kg/m3, g=9.80665 m/s2) in head seas: second-order difference-frequency quadratic transfer function |T_xx(ka=0.6, ka'=0.8)| (slow-drift/mooring design quantity) computed by panel BEM on a finer z-ladder (n_z>=14) and graded against the machine-precision MacCamy-Fuchs closed form. This pair is the m30220 honest-FAIL outlier (non-monotone 22.46%->38.12%->26.61% on coarse meshes, driven by the surface I1 gradient-product term); the refined spec re-runs it on a finer z-ladder to test whether the gradient recovery converges.",
+  "anchor": "BEM-QTF-DRIFT-HIGHKA",
+  "mission": "m32132",
+  "round": 1,
+  "params": {
+    "radius_m": 1.0,
+    "ka_primary": 0.6,
+    "mesh_growth": 1.35,
+    "mesh_levels": [
+      [24, 14],
+      [34, 20],
+      [48, 28]
+    ],
+    "depth_factor": 12.0,
+    "gravity_m_s2": 9.80665,
+    "ka_secondary": 0.8,
+    "density_kg_m3": 1025.0,
+    "wave_amplitude_m": 1.0,
+    "closed_form_terms": 14,
+    "closed_form_n_theta": 512
+  },
+  "ref": [
+    {
+      "unit": "N/m^2 (per unit wave amplitude squared)",
+      "value": 5161.873812,
+      "source": "tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, m_max=14, n_theta=512, machine precision; reference verified to 1.7e-16 in m30220)",
+      "locator": "pair_integrals(ka=0.6, ka=0.8, radius=1.0, gravity=9.80665).qtf_surge * rho = 5.161873812e3 N/m^2 (|T_xx| = hypot(qtf_surge, qtf_surge_imag) * rho; real part alone = 5.161487684e3)",
+      "quantity": "|T_xx(ka=0.6, ka'=0.8)| off-diagonal"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "BEM |T_xx(ka=0.6, ka'=0.8)| vs closed form, finest mesh level (n_z>=14)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-HIGHKA/run.py --ka 0.6 0.8 --levels medium fine ultra",
+  "compute_estimate": "~20 min CPU (3 mesh levels x 1 frequency pair x diffraction solve ~1-2 min each)"
+}
