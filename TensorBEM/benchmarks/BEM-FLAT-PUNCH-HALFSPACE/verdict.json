@@ -1,0 +1,29 @@
+{
+  "mission_id": 32197,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "P": 21978.02197802198,
+    "E_star": 219780219780.2198,
+    "source": "Boussinesq (1885) half-space, rigid flat circular punch; Johnson, Contact Mechanics, 1985, Sec 3.3",
+    "locator": "P = 2*E*\u00b7a\u00b7\u03b4, E* = E/(1-\u03bd\u00b2)"
+  },
+  "got": {
+    "P_finest": 21980.5152649672,
+    "conv_rate": 0.9619586770469534,
+    "all_meshes_pass_tol": true
+  },
+  "rel_error": {
+    "P_finest": 0.00011344455600753097,
+    "conv_rate": 0.9619586770469534
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of load P (BEM QP vs flat-punch closed form)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FLAT-PUNCH-HALFSPACE/run.py --a 0.005 --delta 1e-05 --E 200000000000.0 --nu 0.3 --ladder 100 200 400",
+  "artifacts": [
+    "/root/tp-agent/work/m32208/TensorBEM/benchmarks/BEM-FLAT-PUNCH-HALFSPACE/results.json"
+  ],
+  "notes": "Mesh levels: [100, 200, 400]. Finest P error 0.0113% <= 2.0000%. Convergence rate 0.9620. Verdict: PASS"
+}

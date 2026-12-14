@@ -1,0 +1,34 @@
+{
+  "mission_id": 32208,
+  "round": "R1-independent-review",
+  "verdict": "PASS",
+  "reviewed_commit": "c84cef935cad6a68d31ee92e692da3d924e01cc2 (m32197)",
+  "rerun_got": {
+    "n_elements_100": 21987.48280490794,
+    "n_elements_200": 21982.920510603948,
+    "n_elements_400": 21980.5152649672,
+    "convergence_rate": 0.9619586770469534,
+    "determinism_3x_n400": "21980.5152649672 (identical across 3 repeated solves on loongarch64)"
+  },
+  "rel_error": {
+    "n_elements_100": 0.00043046762331114583,
+    "n_elements_200": 0.0002228832324794857,
+    "n_elements_400": 0.00011344455600753097,
+    "finest_vs_tol": "0.0113% <= 2.0000% (PASS)",
+    "finer_mesh_800": 5.730895e-05,
+    "finer_mesh_1600": 2.889668e-05
+  },
+  "ref_check": "P = 2*E*·a·δ = 2*(200e9/(1-0.3^2))*(0.005)*(1e-5) = 21978.02197802198 N. Independently recomputed: (a) direct formula P=2E*a*δ; (b) equivalent form P=4*G*a*δ/(1-ν) with G=E/(2(1+ν)) — both give 21978.02197802198 N (bit-exact). Cross-confirmed by pre-existing independent implementation src/tensorbem/elastic_contact.py::flat_punch_load (m17114, same value) and docs/elastic_contact.md ('rigid flat punch P = 2 E* a delta', Johnson 3.3). Source: Boussinesq (1885) half-space; Johnson,space Contact Mechanics, 1985, Sec 3.3 — consistent with spec locator.",
+  "tamper_check": "git diff main...HEAD: m32197 commit c84cef93 is a pure ADD of 10 new files (case.json, run.py, results.json, verdict.json, generate_figures.py, 3 PNGs, src/tensorbem/boussinesq_halfspace.py, post_report_m32197.py) — NO modification of any pre-existing ref/tolerance/test file. rel_tol=0.02 matches spec exactly; ref value 21978.02197802198 matches spec exactly; no hardcoded 'got' (rerun of exact repro_cmd on loongarch64 regenerates results.json bit-for-bit identical to the committed file — only verdict.json 'artifacts' path differs, which is the worktree path); solver is a genuine Boussinesq BIE-QP (elliptic-integral influence + direct LU solve), not a lookup table.",
+  "evidence": [
+    "exact repro_cmd rerun (loongarch64, 128 cores): PYTHONPATH=src python3 benchmarks/BEM-FLAT-PUNCH-HALFSPACE/run.py --a 0.005 --delta 1e-05 --E 200000000000.0 --nu 0.3 --ladder 100 200 400 -> P_finest=21980.5152649672, rel_err=0.00011344455600753097, conv_rate=0.9619586770469534",
+    "git diff HEAD after rerun: results.json unchanged (bit-for-bit); verdict.json only 'artifacts' path m32197->m32208",
+    "independent finer-mesh convergence: n=800 rel_err=5.73e-05, n=1600 rel_err=2.89e-05 (monotone O(h) approach to closed form)",
+    "determinism: 3 repeated n=400 solves on loongarch64 all return 21980.5152649672 (bit-identical)",
+    "reference cross-check: elastic_contact.py::flat_punch_load(0.005, 1e-5, 2.197802e11) = 21978.02197802198 (independent pre-existing implementation, m17114)",
+    "pressure profile: interior mean rel err 2.6e-4 vs analytical p(r)=E*δ/(π√(a^2-r^2)); max 3.5% at single point r=0.9a (square-root edge singularity, constant-pressure element — load integral unaffected)",
+    "sibling-context: m32196 (Hertz, same BIE family) FAILed on loong64 in the QP path of elastic_contact; m32197 flat-punch uses the NEW boussinesq_halfspace direct-solve path which is deterministic on loong64 — defect scoped to QP, not this case"
+  ],
+  "independence_limitations": "Reviewer shares the same worktree/object library as m32197 (merge agent/m32197); rerun uses the same committed code. Independence rests on: (1) bit-for-bit reproducibility of the exact repro_cmd, (2) finer-mesh extrapolation beyond the committed ladder (n=800/1600), (3) cross-check against a pre-existing independent implementation (elastic_contact.py, m17114), (4) reference formula re-derivation in two equivalent forms. No cluster submission was needed (case is ~4 s wall on loong64, well under the 10-min local threshold).",
+  "checks_not_run": "No dedicated pytest for boussinesq_halfspace module exists in TensorBEM/tests (module is exercised via the benchmark runner); no cross-architecture (x86_64) rerun performed — determinism on loong64 is the platform-relevant check and is confirmed."
+}
