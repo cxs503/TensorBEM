@@ -1,0 +1,84 @@
+{
+  "mission_id": 32299,
+  "reviewed_mission": 32297,
+  "verdict": "PASS",
+  "independent_ref": {
+    "T": {
+      "value": 1.0,
+      "phase_rad": -0.5663706143591729,
+      "form": "exp(3j*length*k)=exp(12j)"
+    },
+    "R": {
+      "value": 0.0
+    },
+    "omega_rad_s": 6.259508899036769,
+    "derivation": "domain 3L wide (x in [-L,2L]); zero-rigidity/zero-mass plate reduces to free-surface operator rho*g*m -> transparent"
+  },
+  "geometry_check": {
+    "domain_width": 3.0,
+    "expected_3L": 3.0,
+    "port_sep": 3.0,
+    "geo_ok": true
+  },
+  "transparent_operator_check": {
+    "op_max_diff": 5.684341886080802e-14,
+    "transparent_op_ok": true
+  },
+  "rerun_got": {
+    "panels_12": {
+      "panels": 12,
+      "R_abs": 0.026927410318529955,
+      "T_abs": 0.999637391544333,
+      "T_phase": -0.6490311562787672,
+      "T_complex_err": 0.08262282249262941,
+      "R_abs_err": 0.026927410318529955,
+      "T_mod_err": 0.00036260845566704614,
+      "energy_defect": 2.042810365310288e-14,
+      "relative_residual": 1.646123823472142e-13
+    },
+    "panels_24": {
+      "panels": 24,
+      "R_abs": 0.008249590344283386,
+      "T_abs": 0.9999659715506082,
+      "T_phase": -0.5907630524385478,
+      "T_complex_err": 0.024391442088645767,
+      "R_abs_err": 0.008249590344283386,
+      "T_mod_err": 3.4028449391820814e-05,
+      "energy_defect": 2.220446049250313e-16,
+      "relative_residual": 1.1159474833952467e-13
+    }
+  },
+  "rel_error": {
+    "R_abs": 0.008249590344283386,
+    "T_modulus": 3.4028449391820814e-05,
+    "T_complex": 0.024391442088645767,
+    "T_phase_rad": -0.024392438079374856,
+    "metric_max": 0.008249590344283386
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max {|R|, ||T|-1|} of the transparent-plate limit vs open-strip phase"
+  },
+  "convergence": {
+    "R_ratio_24_12": 0.3063640449154694,
+    "T_complex_ratio_24_12": 0.2952143409385666,
+    "conv_ok": true
+  },
+  "energy": {
+    "energy_ok": true,
+    "defects": [
+      2.042810365310288e-14,
+      2.220446049250313e-16
+    ]
+  },
+  "cross_check_committed": {
+    "cross_ok": true,
+    "detail": []
+  },
+  "evidence": [
+    "rerun with exact repro_cmd: PYTHONPATH=src python3 benchmarks/BEM-FLOE-SCATTERING/run.py --k 4.0 --depth 0.9 --length 1.0 --rigidity 0 --mass 0 --panels 12 24",
+    "independent_verify.py (this file) reconstructs ref from first principles",
+    "committed results.json matches rerun to <1e-12 (deterministic)",
+    "anchor test tests/test_marine_experiments.py::test_transparent_plate_matches_open_strip_phase_under_refinement (unmodified by m32297)"
+  ]
+}
