@@ -1,0 +1,54 @@
+{
+  "mission_id": 32287,
+  "round": "R1-independent-recheck",
+  "verdict": "PASS",
+  "rerun_got": {
+    "80": {
+      "p": 9.198215e-11,
+      "sigma_max": 2.395269e-08
+    },
+    "320": {
+      "p": 1.059818e-10,
+      "sigma_max": 2.610249e-08
+    },
+    "1280": {
+      "p": 1.0990920535506843e-10,
+      "sigma_max": 2.6521456194303528e-08
+    },
+    "5120": {
+      "p": 1.109234e-10,
+      "sigma_max": 2.659058e-08
+    }
+  },
+  "rel_error": {
+    "80": {
+      "p": 0.173306,
+      "sigma_max": 0.098254
+    },
+    "320": {
+      "p": 0.047483,
+      "sigma_max": 0.017320
+    },
+    "1280": {
+      "p": 0.012185,
+      "sigma_max": 0.001548
+    },
+    "5120": {
+      "p": 0.003070,
+      "sigma_max": 0.001055
+    }
+  },
+  "ref_check": "Reference values independently re-derived: p=4*pi*eps*E0*a^3 = 1.1126500554478707e-10 C.m (exact match), sigma_max=3*eps*E0 = 2.65625634384e-08 C/m^2 (exact match), phi_max=E0*a = 100 V (exact match). Closed form is the standard l=1 (dipole) exterior solution for a conducting sphere in a uniform field: phi_scat = E0*a^3*cos(theta)/r^2, E_r(a) = 3*E0*cos(theta), sigma = eps*E_r = 3*eps*E0*cos(theta), p = int(sigma*z)dS = 4*pi*eps*E0*a^3. Independent in-repo confirmation: docs/xval_laplace_sphere/REPORT.md (m17363) validates the same exterior-Laplace BIE kernel (solver3d.assemble_surface_matrices) against OSS Capytaine + scikit-fem on the non-trivial l=1 mode (density L_inf error 1.082% at 1280 panels, single-layer matrix A vs Capytaine 0.023% Frobenius); benchmarks/BEM-2D-CYL-DIPOLE cites the same Jackson reference for the analogous 2-D cylinder dipole. NOTE (non-blocking): the case.json locator 'Jackson 3rd ed., Sec 11.1' is a probable mis-locator - the conducting-sphere-in-uniform-field result is standard Jackson Sec 2.5 (Ch.2 boundary-value problems); the cited values/formulas are nevertheless correct standard electrostatics.",
+  "tamper_check": "git diff main...HEAD on the benchmark files: all 4 files (case.json, run.py, results.json, verdict.json) are NEW additions by agent/m32199 (2 commits: 13993697 'add benchmark case' + ac7e0d14 'add PASS verdict'). No modification of pre-existing ref values, no relaxation of tolerance (REL_TOL=0.02 matches case.json rel_tol=0.02), no hardcoding of 'got' (run.py computes p and sigma_max from the solver output; REF_DIPOLE/REF_SIGMA_MAX/REF_PHI_MAX are computed from the standard formulas, not pasted). The only run.py delta between the two m32199 commits is a key rename err_sigma_max->err_sigma (cosmetic, matches results.json schema). Independent re-run of the committed repro_cmd (--panels 1280) reproduces the committed results.json exactly (p=1.0990920535506843e-10, sigma_max=2.6521456194303528e-08, err_p=0.012185, err_sigma=0.001548) - no fabrication of got values. Solver3d is a genuine constant-panel collocation BEM (analytic solid-angle double layer, Duffy quadrature), not a MOCK/STUB.",
+  "evidence": [
+    "Independent re-run: PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-SPHERE-UNIFORM-FIELD/run.py --out /tmp/m32287_rerun --panels 1280 -> p=1.0990920535506843e-10 (err 1.2185%), sigma_max=2.6521456194303528e-08 (err 0.1548%), both < 2% tolerance, matches committed results.json bit-for-bit",
+    "Convergence ladder (independent): 80 panels p-err 17.33%/sigma-err 9.83%; 320 panels p-err 4.75%/sigma-err 1.73%; 1280 panels p-err 1.22%/sigma-err 0.15%; 5120 panels (cluster cj11760, stage_dir) p-err 0.31%/sigma-err 0.11% - monotonic first-order convergence, finest icosphere (5120) well within 2%",
+    "Reference closed form independently re-derived (see ref_check): p=4*pi*eps*E0*a^3, sigma_max=3*eps*E0, phi_max=E0*a all exact to machine precision",
+    "Kernel REAL-ness: src/tensorbem/solver3d.py solve_laplace_surface (exterior Dirichlet S q = (1/2 I - H) u) + geometry3d.icosphere (20*4^n geodesic sphere) are genuine implementations; cross-validated in docs/xval_laplace_sphere/REPORT.md against Capytaine (single-layer A 0.023% Frobenius, double-layer D 0.215%) and scikit-fem on the l=1 mode",
+    "No tamper: git diff main...HEAD shows only new benchmark files; run.py has no hardcoded got; tolerance unchanged at 0.02"
+  ],
+  "checks_not_run": [
+    "5120-panel run on the local machine was intercepted by the compute guard (>10 min local limit); the 5120 result was obtained via cluster submission cj11760 (stage_dir=/tmp/m32287_stage, node n315, rc=0) and read from the job log - the full results.json was not fetched back into the worktree"
+  ],
+  "disposition": "APPROVE - the m32199 PASS verdict is independently confirmed. The benchmark is a genuine exterior 3-D Laplace BEM verification against the l=1 closed form; both p and sigma_max are within 2% at the 1280-panel repro resolution and improve monotonically to 0.31%/0.11% at 5120 panels. Non-blocking note: the 'Sec 11.1' citation locator in case.json is likely a mis-locator (should be Sec 2.5); values are correct."
+}
