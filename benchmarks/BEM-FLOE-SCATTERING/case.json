@@ -1,0 +1,40 @@
+{
+  "code": "BEM-FLOE-SCATTERING",
+  "title": "2-D free-edge elastic floe scattering: transparent-plate limit vs open-strip phase (ice-region correctness)",
+  "mission_id": 32297,
+  "round": 1,
+  "physics": "2-D regular waves (k=4.0, depth=0.9 m, length=1.0 m) scattered by one free-edge, zero-draft elastic plate of finite length: in the transparent-plate limit (zero rigidity, zero mass per area) the floe must transmit the incident wave with the open-strip phase exp(3j*length*k) and zero reflection, i.e. the BEM floe-scattering solution collapses onto the plain open-water strip. Reflection + transmission must conserve energy (|R|^2 + |T|^2 = 1).",
+  "params": {
+    "panels": [12, 24],
+    "depth_m": 0.9,
+    "length_m": 1.0,
+    "k_1_per_m": 4.0,
+    "omega_rad_s": 5.905,
+    "rigidity_Nm": 0.0,
+    "gravity_m_s2": 9.81,
+    "density_kg_m3": 1000.0,
+    "mass_per_area_kg_m2": 0.0
+  },
+  "ref": [
+    {
+      "quantity": "transmission coefficient T of the transparent plate (open-strip phase)",
+      "value": 1.0,
+      "unit": "dimensionless (modulus)",
+      "source": "Open-strip phase exp(3j*length*k) for a transparent (zero-rigidity, zero-mass) plate; tests/test_marine_experiments.py test_transparent_plate_matches_open_strip_phase_under_refinement",
+      "locator": "|T| -> 1 and |R| -> 0 as rigidity->0, mass_per_area->0; phase -> exp(3j*length*k) = exp(12j) under refinement (n=12,24)"
+    },
+    {
+      "quantity": "reflection coefficient R of the transparent plate",
+      "value": 0.0,
+      "unit": "dimensionless (modulus)",
+      "source": "Open-strip limit: a transparent plate reflects nothing; energy conservation |R|^2 + |T|^2 = 1",
+      "locator": "|R| -> 0 as rigidity->0, mass_per_area->0 (tests/test_marine_experiments.py)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max {|R|, ||T|-1|} of the transparent-plate limit vs open-strip phase"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-FLOE-SCATTERING/run.py --k 4.0 --depth 0.9 --length 1.0 --rigidity 0 --mass 0 --panels 12 24",
+  "compute_estimate": "~2 min CPU (2 panel levels x 1 frequency x 2-D floe solve)"
+}

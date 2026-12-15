@@ -1,0 +1,38 @@
+{
+  "mission_id": 32297,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "T_modulus": 1.0,
+    "T_phase_rad": -0.5663706143591729,
+    "R_modulus": 0.0,
+    "source": "open-strip transparent-plate limit; tests/test_marine_experiments.py::test_transparent_plate_matches_open_strip_phase_under_refinement"
+  },
+  "got": {
+    "panels": 24,
+    "R_modulus": 0.008249590344283386,
+    "T_modulus": 0.9999659715506082,
+    "T_phase_rad": -0.5907630524385478,
+    "energy_defect": 2.220446049250313e-16
+  },
+  "rel_error": {
+    "R_abs": 0.008249590344283386,
+    "T_modulus": 3.4028449391820814e-05,
+    "T_complex": 0.024391442088645767,
+    "T_phase_rad": -0.024392438079374745,
+    "metric_max": 0.008249590344283386
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max {|R|, ||T|-1|} of the transparent-plate limit vs open-strip phase"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FLOE-SCATTERING/run.py --k 4.0 --depth 0.9 --length 1.0 --rigidity 0 --mass 0 --panels 12 24",
+  "artifacts": [
+    "benchmarks/BEM-FLOE-SCATTERING/case.json",
+    "benchmarks/BEM-FLOE-SCATTERING/run.py",
+    "benchmarks/BEM-FLOE-SCATTERING/results.json",
+    "benchmarks/BEM-FLOE-SCATTERING/verdict.json",
+    "benchmarks/BEM-FLOE-SCATTERING/convergence.png"
+  ],
+  "notes": "transparent-plate limit (rigidity=0, mass_per_area=0): metric=max{|R|,||T|-1|} at n=24 = 0.0082 vs tol 0.05; energy defect < 1e-9 at all levels: True"
+}
