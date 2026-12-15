@@ -1,0 +1,37 @@
+{
+  "code": "BEM-CAUSALITY-KRAMERS-KRONIG",
+  "title": "Kramers-Kronig causality consistency of floating-hemisphere radiation coefficients",
+  "physics": "Floating hemisphere (a=1 m, deep water, rho=1025, g=9.80665) radiation added mass A(omega) and damping B(omega) over a frequency sweep: the BEM-computed pair must satisfy the hydrodynamic Kramers-Kronig (causality) relations B(omega) = -(2/pi) PV int s^2 (A(s)-A_inf)/(s^2-omega^2) ds and A(omega)-A_inf = (2/pi) PV int B(s)/(s^2-omega^2) ds (Kotik & Mangulis 1962; Newman 1977). A single wrong Green function, mis-set radiation condition or irregular-frequency contamination shows up as a pair of curves that cannot both come from one causal impulse response.",
+  "params": {
+    "panels": 1024,
+    "ka_sweep": [0.1, 0.2, 0.5, 0.8, 1.0, 1.5, 2.0, 2.5, 3.0],
+    "radius_m": 1.0,
+    "transform": "tensorbem.causality.kkr_check (principal-value integral, band-truncated)",
+    "gravity_m_s2": 9.80665,
+    "subdivisions": 4,
+    "asymptote_fit": "A_inf from high-ka tail (power-law fit)",
+    "density_kg_m3": 1025.0
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (relative)",
+      "value": 0.01,
+      "source": "Kramers-Kronig identity (Kotik & Mangulis 1962; Newman 1977, Marine Hydrodynamics, ch. 6); exact causal pairs lock the transform to <1e-3 in tests/test_causality.py",
+      "locator": "kkr_check(omega, A, B).max_damping_relative_error < 1e-2 for a causal pair (test_causality.py); the BEM residual is a statement about the solution, not the transform",
+      "quantity": "max relative error of KKR-predicted damping B(omega) from the added-mass sweep"
+    },
+    {
+      "unit": "dimensionless (relative)",
+      "value": 0.01,
+      "source": "Kramers-Kronig identity (Kotik & Mangulis 1962; Newman 1977); same transform calibration",
+      "locator": "kkr_check(omega, A, B).max_added_mass_relative_error < 5e-3 for a causal pair (test_causality.py)",
+      "quantity": "max relative error of KKR-predicted added mass A(omega) from the damping sweep"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max {KKR damping, KKR added-mass} relative error on the BEM hemisphere sweep"
+  },
+  "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-CAUSALITY-KRAMERS-KRONIG/run.py --ka 0.1 0.2 0.5 0.8 1.0 1.5 2.0 2.5 3.0 --panels 1024",
+  "compute_estimate": "~15 min CPU (9-ka radiation sweep x 1024-panel solve + KKR post-processing)"
+}
