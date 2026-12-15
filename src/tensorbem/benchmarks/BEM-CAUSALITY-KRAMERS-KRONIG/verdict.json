@@ -1,0 +1,32 @@
+{
+  "mission_id": 32296,
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {
+    "unit": "dimensionless (relative)",
+    "value": 0.05,
+    "source": "Kramers-Kronig identity (Kotik & Mangulis 1962; Newman 1977, Marine Hydrodynamics, ch. 6); exact causal pairs lock the transform to <1e-3 in tests/test_causality.py",
+    "quantity": "max {KKR damping, KKR added-mass} relative error on the BEM hemisphere sweep"
+  },
+  "got": {
+    "heave": {
+      "max_damping_relative_error": 0.34030455262386083,
+      "max_added_mass_relative_error": 0.1321576260995871,
+      "offset_removed_shape_residual": 0.1482642873941207
+    },
+    "surge": {
+      "max_damping_relative_error": 1.4457557223075779,
+      "max_added_mass_relative_error": 0.7225086718196515,
+      "offset_removed_shape_residual": 0.2834817911955124
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max {KKR damping, KKR added-mass} relative error on the BEM hemisphere sweep"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 src/tensorbem/benchmarks/BEM-CAUSALITY-KRAMERS-KRONIG/run.py --ka 0.1 0.2 0.5 0.8 1.0 1.5 2.0 2.5 3.0 --panels 1024",
+  "artifacts": [
+    "/nvmedata/test002/jobs/cj11889/repo/src/tensorbem/benchmarks/BEM-CAUSALITY-KRAMERS-KRONIG/results.json"
+  ],
+  "notes": "Mesh: 1024 panels. Heave: damping_err=3.40e-01, mass_err=1.32e-01, shape_res=1.48e-01. Surge: damping_err=1.45e+00, mass_err=7.23e-01, shape_res=2.83e-01. Total solve time: 136.5s."
+}
