@@ -420,12 +420,33 @@ def integrate_single_layer_triangle_self_batch(
     return out
 
 
+def _self_gradient_edge_batch(points: FloatArray) -> FloatArray:
+    """Exact tangential PV for validated flat constant-density panels."""
+    local = points - points[:, :1]
+    offsets = local - local.mean(axis=1, keepdims=True)
+    normal = np.cross(local[:, 1], local[:, 2])
+    normal /= np.linalg.norm(normal, axis=1)[:, None]
+    edge = np.roll(local, -1, axis=1) - local
+    length = np.linalg.norm(edge, axis=2)
+    tangent = edge / length[..., None]
+    outward = np.cross(tangent, normal[:, None, :])
+    along = np.sum(offsets * tangent, axis=2)
+    # Distance from the centroid to each edge is one third of its altitude.
+    height = np.linalg.norm(np.cross(local[:, 1], local[:, 2]), axis=1)[:, None] / (3.0 * length)
+    integral = np.arcsinh((along + length) / height) - np.arcsinh(along / height)
+    return -np.sum(outward * integral[..., None], axis=1) / _FOUR_PI
+
+
 def gradient_single_layer_triangle_self_batch(
     vertices: FloatArray, order: int = 64, *, panel_chunk: int = 32
 ) -> FloatArray:
-    """Vectorised :func:`gradient_single_layer_triangle_self`; returns ``(F, 3)``."""
+    """Exact tangential PV of the self-panel gradient; returns (F, 3).
+
+    The legacy order argument remains validated for API compatibility.
+    The closed-form edge integral does not require angular quadrature.
+    """
     points = _validate_triangle_batch(vertices)
-    order = _validate_order(order)
+    _validate_order(order)
     if isinstance(panel_chunk, (bool, np.bool_)) or not isinstance(
         panel_chunk, (int, np.integer)
     ):
@@ -436,12 +457,7 @@ def gradient_single_layer_triangle_self_batch(
     out = np.empty((points.shape[0], 3), dtype=float)
     for start in range(0, points.shape[0], chunk):
         stop = min(start + chunk, points.shape[0])
-        weights, extent, direction = _polar_sectors_batch(
-            points[start:stop], order, with_direction=True
-        )
-        out[start:stop] = (
-            np.einsum("ij,ijk->ik", weights * extent, direction) / _FOUR_PI
-        )
+        out[start:stop] = _self_gradient_edge_batch(points[start:stop])
     return out
 
 
@@ -460,19 +476,19 @@ def integrate_single_layer_triangle_self(vertices: FloatArray, order: int = 64) 
 def gradient_single_layer_triangle_self(
     vertices: FloatArray, order: int = 64
 ) -> FloatArray:
-    r"""Integrate ``grad_x G`` over a flat triangle at its centroid.
+    r"""Tangential Cauchy principal value at the centroid of a flat panel.
 
-    With the target at the centroid the kernel is
-    ``grad_x G = (y - x) / (4*pi*|y - x|**3)``.  In the polar sectors of
-    :func:`_polar_sectors` the source offset is ``r*u(theta)`` so the kernel
-    becomes ``u(theta) / (4*pi*r**2)``; multiplying by ``dS = r dr dtheta``
-    leaves the radial integral equal to ``R(theta)``.  The result is therefore
-    a smooth one-dimensional quadrature of the in-plane unit direction.
+    The polar radial measure for grad_x G is dr/r, not dr. With a
+    circular exclusion, its divergent constant cancels over the full
+    circle. Equivalently, integration by parts gives
+    -sum_edges(n_out * integral_edge(1/r dl))/(4*pi).
+    Each edge integral is an exact difference of asinh values.
+    The normal component is the PV (zero), not the one-sided jump.
+    The legacy order argument is validated but no quadrature is needed.
     """
-    _, weights, radial_extent, direction = _polar_sectors(vertices, order)
-    return np.sum(
-        (weights * radial_extent)[:, None] * direction, axis=0
-    ) / _FOUR_PI
+    points = _validate_vertices(vertices)
+    _validate_order(order)
+    return _self_gradient_edge_batch(points[None, :, :])[0]
 
 
 def gradient_single_layer_triangle(
