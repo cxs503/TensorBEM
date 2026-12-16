@@ -89,49 +89,69 @@ def test_single_layer_gradient_equals_gradient_of_the_integral():
         assert np.allclose(analytic, reference, rtol=1.0e-5, atol=1.0e-8)
 
 
-def test_single_layer_self_gradient_matches_independent_polar_quadrature():
-    # The polar rule is the only one valid at the centroid, where the Duffy
-    # rule is not a near-singular scheme.  Compare it against a different
-    # angular rule (midpoint) applied to the same exact radial reduction.
-    rng = np.random.default_rng(2718)
-    for _ in range(10):
-        vertices = rng.normal(size=(3, 3))
-        analytic = gradient_single_layer_triangle_self(vertices, order=64)
-        reference = _midpoint_polar_self_gradient(vertices)
-        assert np.allclose(analytic, reference, rtol=1.0e-5, atol=1.0e-8)
+def _edge_pv_reference(vertices, distance=0.0):
+    # Independent numerical line integration, not the production antiderivative.
+    from scipy.integrate import quad
 
-
-def _midpoint_polar_self_gradient(vertices, samples=4000):
     points = np.asarray(vertices, dtype=float)
+    points = points - points[0]
     centroid = points.mean(axis=0)
-    normal = np.cross(points[1] - points[0], points[2] - points[0])
-    normal = normal / np.linalg.norm(normal)
-    total = np.zeros(3)
+    normal = np.cross(points[1], points[2])
+    normal /= np.linalg.norm(normal)
+    result = np.zeros(3)
     for index in range(3):
-        a = points[index] - centroid
-        b = points[(index + 1) % 3] - centroid
-        e1 = a / np.linalg.norm(a)
-        e2 = np.cross(normal, e1)
-        a2 = np.array([np.dot(a, e1), np.dot(a, e2)])
-        b2 = np.array([np.dot(b, e1), np.dot(b, e2)])
-        angle_a = math.atan2(a2[1], a2[0])
-        angle_b = math.atan2(b2[1], b2[0])
-        dtheta = (angle_b - angle_a + math.pi) % (2.0 * math.pi) - math.pi
-        edge = b2 - a2
-        edge_normal = np.array([edge[1], -edge[0]])
-        offset = float(np.dot(edge_normal, a2))
-        if offset < 0.0:
-            edge_normal = -edge_normal
-            offset = -offset
-        theta = angle_a + dtheta * (np.arange(samples) + 0.5) / samples
-        cosine = np.cos(theta) * edge_normal[0] + np.sin(theta) * edge_normal[1]
-        extent = offset / cosine
-        direction = (
-            np.cos(theta)[:, None] * e1[None, :]
-            + np.sin(theta)[:, None] * e2[None, :]
-        )
-        total += (dtheta / samples) * np.sum(extent[:, None] * direction, axis=0)
-    return total / (4.0 * math.pi)
+        edge = points[(index + 1) % 3] - points[index]
+        length = np.linalg.norm(edge)
+        tangent = edge / length
+
+        def integrand(s):
+            r = points[index] + s * edge - centroid
+            return length / np.sqrt(np.dot(r, r) + distance**2)
+
+        value, _ = quad(integrand, 0.0, 1.0, epsabs=1e-12, epsrel=1e-12)
+        result -= np.cross(tangent, normal) * value / (4.0 * math.pi)
+    return result
+
+
+def test_single_layer_self_gradient_matches_independent_edge_quadrature():
+    from tensorbem.kernels3d import gradient_single_layer_triangle_self_batch
+
+    v = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+    rotation = np.array([[1., 0., 0.], [0., .6, -.8], [0., .8, .6]])
+    vertices = np.array([
+        v * .1, v, v * 10, v[::-1], v @ rotation.T + [3., -2., 4.],
+        [[0., 0., 0.], [1., 0., 0.], [.5, np.sqrt(3.) / 2., 0.]],
+        [[0., 0., 0.], [1., 0., 0.], [.3, .001, 0.]],
+    ])
+    rng = np.random.default_rng(2718)
+    vertices = np.concatenate([vertices, rng.normal(size=(100, 3, 3))])
+    reference = np.array([_edge_pv_reference(w) for w in vertices])
+    scalar = np.array([gradient_single_layer_triangle_self(w) for w in vertices])
+    batch = gradient_single_layer_triangle_self_batch(vertices, panel_chunk=7)
+    assert np.max(np.linalg.norm(scalar - reference, axis=1)) <= 1e-10
+    assert np.max(np.abs(batch - scalar)) <= 1e-12
+    assert np.max(np.abs(batch[:3] - batch[1])) <= 1e-12
+    assert np.max(np.abs(batch[3] - batch[1])) <= 1e-12
+    assert np.max(np.abs(batch[4] - rotation @ batch[1])) <= 1e-12
+    assert np.linalg.norm(batch[5]) <= 1e-12
+    assert batch[1, 0] == pytest.approx(-0.01962878467193352, abs=1e-12)
+    assert np.allclose(gradient_single_layer_triangle_self(v, order=2), batch[1],
+                       rtol=0.0, atol=1e-12)
+    with pytest.raises(ValueError):
+        gradient_single_layer_triangle_self(v, order=1)
+    with pytest.raises(ValueError):
+        gradient_single_layer_triangle_self_batch(vertices, panel_chunk=0)
+
+
+def test_single_layer_self_gradient_matches_off_surface_tangential_limit():
+    v = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+    pv = gradient_single_layer_triangle_self(v)
+    errors = [np.linalg.norm(_edge_pv_reference(v, d) - pv)
+              for d in (1e-1, 1e-2, 1e-3, 1e-4)]
+    assert all(fine < coarse for coarse, fine in zip(errors, errors[1:]))
+    assert errors[-1] < 1e-8
+    assert all(1.9 < np.log10(a / b) < 2.1
+               for a, b in zip(errors[1:], errors[2:]))
 
 
 def test_single_layer_self_gradient_is_unchanged_by_the_refactor():
