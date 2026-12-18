@@ -1,0 +1,712 @@
+{
+  "cases": {
+    "2z2-x2-y2": {
+      "checks": {
+        "flux_ratio_decreases": true,
+        "probe_field_rel_l2_error_decreases": true,
+        "surface_potential_rel_l2_error_decreases": true
+      },
+      "results": [
+        {
+          "benchmark": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+          "condition_number": 2.246292607454082,
+          "degree": 2,
+          "double_layer_row_sum_error": 2.220446049250313e-16,
+          "flux_ratio": 0.08512548606304392,
+          "flux_ratio_order": null,
+          "h_max": 0.9270509831248421,
+          "h_mean": 0.6465938371443319,
+          "harmonic": "2z2-x2-y2",
+          "net_flux": -3.040674767116328,
+          "panels": 80,
+          "per_probe": [
+            {
+              "abs_error": 0.11416191398537953,
+              "bem": 0.013838086014620478,
+              "exact": 0.128,
+              "probe": [
+                0.0,
+                0.0,
+                2.5
+              ],
+              "rel_error": 0.8918899530107776
+            },
+            {
+              "abs_error": 0.09460174731285168,
+              "bem": -0.06260174731285167,
+              "exact": 0.031999999999999994,
+              "probe": [
+                1.7677669529663687,
+                0.0,
+                1.7677669529663687
+              ],
+              "rel_error": 2.9563046035266156
+            },
+            {
+              "abs_error": 0.08882180166328296,
+              "bem": -0.15282180166328296,
+              "exact": -0.064,
+              "probe": [
+                2.5,
+                0.0,
+                0.0
+              ],
+              "rel_error": 1.3878406509887962
+            },
+            {
+              "abs_error": 0.06406772805246086,
+              "bem": -0.03281772805246086,
+              "exact": 0.03125,
+              "probe": [
+                0.0,
+                0.0,
+                4.0
+              ],
+              "rel_error": 2.0501672976787475
+            }
+          ],
+          "probe_field_max_abs_error": 0.11416191398537953,
+          "probe_field_rel_l2_error": 1.2293773791432623,
+          "probe_field_rel_l2_error_order": null,
+          "probe_field_rmse": 0.09216346812588691,
+          "relative_residual_l2": 4.93009823446464e-16,
+          "subdivisions": 1,
+          "surface_area": 13.415572349301701,
+          "surface_potential_max_abs_error": 0.5795665812595412,
+          "surface_potential_rel_l2_error": 0.22937900796523816,
+          "surface_potential_rel_l2_error_order": null,
+          "surface_potential_rmse": 0.2601854025135284,
+          "vertices": 42
+        },
+        {
+          "benchmark": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+          "condition_number": 2.1304866002120275,
+          "degree": 2,
+          "double_layer_row_sum_error": 4.440892098500626e-16,
+          "flux_ratio": 0.0025708165206909206,
+          "flux_ratio_order": 5.44337683586993,
+          "h_max": 0.48737954434935943,
+          "h_mean": 0.3323886391941554,
+          "harmonic": "2z2-x2-y2",
+          "net_flux": -0.08916141438876934,
+          "panels": 320,
+          "per_probe": [
+            {
+              "abs_error": 0.0023943643497316147,
+              "bem": 0.1256056356502684,
+              "exact": 0.128,
+              "probe": [
+                0.0,
+                0.0,
+                2.5
+              ],
+              "rel_error": 0.01870597148227824
+            },
+            {
+              "abs_error": 0.0018598121456936748,
+              "bem": 0.03014018785430632,
+              "exact": 0.031999999999999994,
+              "probe": [
+                1.7677669529663687,
+                0.0,
+                1.7677669529663687
+              ],
+              "rel_error": 0.05811912955292735
+            },
+            {
+              "abs_error": 0.0036502535348245796,
+              "bem": -0.06765025353482458,
+              "exact": -0.064,
+              "probe": [
+                2.5,
+                0.0,
+                0.0
+              ],
+              "rel_error": 0.057035211481634054
+            },
+            {
+              "abs_error": 0.0015577112620475016,
+              "bem": 0.0296922887379525,
+              "exact": 0.03125,
+              "probe": [
+                0.0,
+                0.0,
+                4.0
+              ],
+              "rel_error": 0.04984676038552005
+            }
+          ],
+          "probe_field_max_abs_error": 0.0036502535348245796,
+          "probe_field_rel_l2_error": 0.0333095004470755,
+          "probe_field_rel_l2_error_order": 5.612153503002392,
+          "probe_field_rmse": 0.0024971332113517875,
+          "relative_residual_l2": 8.081430351611163e-16,
+          "subdivisions": 2,
+          "surface_area": 14.18069408028465,
+          "surface_potential_max_abs_error": 0.07894323012616145,
+          "surface_potential_rel_l2_error": 0.018804310073192505,
+          "surface_potential_rel_l2_error_order": 3.890239856951663,
+          "surface_potential_rmse": 0.0208619120247781,
+          "vertices": 162
+        },
+        {
+          "benchmark": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+          "condition_number": 2.069493096092421,
+          "degree": 2,
+          "double_layer_row_sum_error": 3.1086244689504383e-15,
+          "flux_ratio": 0.00044900383406402863,
+          "flux_ratio_order": 2.5669549030697634,
+          "h_max": 0.24697074009588044,
+          "h_mean": 0.16737402918993563,
+          "harmonic": "2z2-x2-y2",
+          "net_flux": -0.015207385303945387,
+          "panels": 1280,
+          "per_probe": [
+            {
+              "abs_error": 0.0003178055168536753,
+              "bem": 0.12768219448314633,
+              "exact": 0.128,
+              "probe": [
+                0.0,
+                0.0,
+                2.5
+              ],
+              "rel_error": 0.0024828556004193383
+            },
+            {
+              "abs_error": 0.00022828924715304066,
+              "bem": 0.03177171075284695,
+              "exact": 0.031999999999999994,
+              "probe": [
+                1.7677669529663687,
+                0.0,
+                1.7677669529663687
+              ],
+              "rel_error": 0.0071340389735325225
+            },
+            {
+              "abs_error": 0.0007233093887738101,
+              "bem": -0.06472330938877381,
+              "exact": -0.064,
+              "probe": [
+                2.5,
+                0.0,
+                0.0
+              ],
+              "rel_error": 0.011301709199590783
+            },
+            {
+              "abs_error": 0.00023495367084144098,
+              "bem": 0.03101504632915856,
+              "exact": 0.03125,
+              "probe": [
+                0.0,
+                0.0,
+                4.0
+              ],
+              "rel_error": 0.007518517466926111
+            }
+          ],
+          "probe_field_max_abs_error": 0.0007233093887738101,
+          "probe_field_rel_l2_error": 0.00570430053719051,
+          "probe_field_rel_l2_error_order": 2.5958981866817283,
+          "probe_field_rmse": 0.00042763770479184384,
+          "relative_residual_l2": 1.7517894215314162e-15,
+          "subdivisions": 3,
+          "surface_area": 14.384081166936078,
+          "surface_potential_max_abs_error": 0.024962741081010265,
+          "surface_potential_rel_l2_error": 0.00482719326976374,
+          "surface_potential_rel_l2_error_order": 2.000403519405552,
+          "surface_potential_rmse": 0.005155905435644709,
+          "vertices": 642
+        }
+      ]
+    },
+    "z": {
+      "checks": {
+        "flux_ratio_decreases": false,
+        "probe_field_rel_l2_error_decreases": true,
+        "surface_potential_rel_l2_error_decreases": true
+      },
+      "results": [
+        {
+          "benchmark": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+          "condition_number": 2.246292607454082,
+          "degree": 1,
+          "double_layer_row_sum_error": 2.220446049250313e-16,
+          "flux_ratio": 0.0,
+          "flux_ratio_order": null,
+          "h_max": 0.9270509831248421,
+          "h_mean": 0.6465938371443319,
+          "harmonic": "z",
+          "net_flux": 0.0,
+          "panels": 80,
+          "per_probe": [
+            {
+              "abs_error": 0.0038726819095854237,
+              "bem": 0.16387268190958543,
+              "exact": 0.16,
+              "probe": [
+                0.0,
+                0.0,
+                2.5
+              ],
+              "rel_error": 0.024204261934908898
+            },
+            {
+              "abs_error": 0.006058654275292674,
+              "bem": 0.11919573926514027,
+              "exact": 0.11313708498984759,
+              "probe": [
+                1.7677669529663687,
+                0.0,
+                1.7677669529663687
+              ],
+              "rel_error": 0.05355144403655398
+            },
+            {
+              "abs_error": 1.4010015139816982e-08,
+              "bem": -1.4010015139816982e-08,
+              "exact": 0.0,
+              "probe": [
+                2.5,
+                0.0,
+                0.0
+              ],
+              "rel_error": null
+            },
+            {
+              "abs_error": 0.0021326101641812867,
+              "bem": 0.06463261016418129,
+              "exact": 0.0625,
+              "probe": [
+                0.0,
+                0.0,
+                4.0
+              ],
+              "rel_error": 0.03412176262690059
+            }
+          ],
+          "probe_field_max_abs_error": 0.006058654275292674,
+          "probe_field_rel_l2_error": 0.03646452096383565,
+          "probe_field_rel_l2_error_order": null,
+          "probe_field_rmse": 0.003750099429112447,
+          "relative_residual_l2": 3.1012513688181532e-16,
+          "subdivisions": 1,
+          "surface_area": 13.415572349301701,
+          "surface_potential_max_abs_error": 0.047759983076094914,
+          "surface_potential_rel_l2_error": 0.034129965287447085,
+          "surface_potential_rel_l2_error_order": null,
+          "surface_potential_rmse": 0.023030329314292542,
+          "vertices": 42
+        },
+        {
+          "benchmark": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+          "condition_number": 2.1304866002120275,
+          "degree": 1,
+          "double_layer_row_sum_error": 4.440892098500626e-16,
+          "flux_ratio": 1.0162425224260995e-17,
+          "flux_ratio_order": null,
+          "h_max": 0.48737954434935943,
+          "h_mean": 0.3323886391941554,
+          "harmonic": "z",
+          "net_flux": 1.1102230246251565e-16,
+          "panels": 320,
+          "per_probe": [
+            {
+              "abs_error": 0.002353078987120255,
+              "bem": 0.16235307898712026,
+              "exact": 0.16,
+              "probe": [
+                0.0,
+                0.0,
+                2.5
+              ],
+              "rel_error": 0.014706743669501594
+            },
+            {
+              "abs_error": 0.0022622684094113638,
+              "bem": 0.11539935339925896,
+              "exact": 0.11313708498984759,
+              "probe": [
+                1.7677669529663687,
+                0.0,
+                1.7677669529663687
+              ],
+              "rel_error": 0.019995816664486004
+            },
+            {
+              "abs_error": 3.1320153234164552e-09,
+              "bem": 3.1320153234164552e-09,
+              "exact": 0.0,
+              "probe": [
+                2.5,
+                0.0,
+                0.0
+              ],
+              "rel_error": null
+            },
+            {
+              "abs_error": 0.001024405485894192,
+              "bem": 0.06352440548589419,
+              "exact": 0.0625,
+              "probe": [
+                0.0,
+                0.0,
+                4.0
+              ],
+              "rel_error": 0.016390487774307072
+            }
+          ],
+          "probe_field_max_abs_error": 0.002353078987120255,
+          "probe_field_rel_l2_error": 0.01663295639089372,
+          "probe_field_rel_l2_error_order": 1.2208335299862325,
+          "probe_field_rmse": 0.0017105734181399107,
+          "relative_residual_l2": 8.817458700260305e-16,
+          "subdivisions": 2,
+          "surface_area": 14.18069408028465,
+          "surface_potential_max_abs_error": 0.019200239946146835,
+          "surface_potential_rel_l2_error": 0.013193823317763276,
+          "surface_potential_rel_l2_error_order": 1.4781930257547196,
+          "surface_potential_rmse": 0.008114007005210911,
+          "vertices": 162
+        },
+        {
+          "benchmark": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+          "condition_number": 2.069493096092421,
+          "degree": 1,
+          "double_layer_row_sum_error": 3.1086244689504383e-15,
+          "flux_ratio": 6.211463367895888e-17,
+          "flux_ratio_order": -2.6630708848599736,
+          "h_max": 0.24697074009588044,
+          "h_mean": 0.16737402918993563,
+          "harmonic": "z",
+          "net_flux": -6.661338147750939e-16,
+          "panels": 1280,
+          "per_probe": [
+            {
+              "abs_error": 0.0005981857800437806,
+              "bem": 0.16059818578004378,
+              "exact": 0.16,
+              "probe": [
+                0.0,
+                0.0,
+                2.5
+              ],
+              "rel_error": 0.003738661125273629
+            },
+            {
+              "abs_error": 0.0005768554442972251,
+              "bem": 0.11371394043414482,
+              "exact": 0.11313708498984759,
+              "probe": [
+                1.7677669529663687,
+                0.0,
+                1.7677669529663687
+              ],
+              "rel_error": 0.005098729955336834
+            },
+            {
+              "abs_error": 6.246854895529782e-11,
+              "bem": -6.246854895529782e-11,
+              "exact": 0.0,
+              "probe": [
+                2.5,
+                0.0,
+                0.0
+              ],
+              "rel_error": null
+            },
+            {
+              "abs_error": 0.00026057235885075525,
+              "bem": 0.06276057235885076,
+              "exact": 0.0625,
+              "probe": [
+                0.0,
+                0.0,
+                4.0
+              ],
+              "rel_error": 0.004169157741612084
+            }
+          ],
+          "probe_field_max_abs_error": 0.0005981857800437806,
+          "probe_field_rel_l2_error": 0.004234202547481009,
+          "probe_field_rel_l2_error_order": 2.012716645630476,
+          "probe_field_rmse": 0.00043545561922513586,
+          "relative_residual_l2": 1.884225781429119e-15,
+          "subdivisions": 3,
+          "surface_area": 14.384081166936078,
+          "surface_potential_max_abs_error": 0.005822457633410938,
+          "surface_potential_rel_l2_error": 0.003483122275750203,
+          "surface_potential_rel_l2_error_order": 1.9592115292686514,
+          "surface_potential_rmse": 0.002098581722755376,
+          "vertices": 642
+        }
+      ]
+    },
+    "z(2z2-3x2-3y2)": {
+      "checks": {
+        "flux_ratio_decreases": false,
+        "probe_field_rel_l2_error_decreases": true,
+        "surface_potential_rel_l2_error_decreases": true
+      },
+      "results": [
+        {
+          "benchmark": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+          "condition_number": 2.246292607454082,
+          "degree": 3,
+          "double_layer_row_sum_error": 2.220446049250313e-16,
+          "flux_ratio": 5.673578549561577e-18,
+          "flux_ratio_order": null,
+          "h_max": 0.9270509831248421,
+          "h_mean": 0.6465938371443319,
+          "harmonic": "z(2z2-3x2-3y2)",
+          "net_flux": 2.220446049250313e-16,
+          "panels": 80,
+          "per_probe": [
+            {
+              "abs_error": 0.19763859093630995,
+              "bem": -0.14643859093630995,
+              "exact": 0.0512,
+              "probe": [
+                0.0,
+                0.0,
+                2.5
+              ],
+              "rel_error": 3.8601287292248037
+            },
+            {
+              "abs_error": 0.1238689043490256,
+              "bem": -0.1329198711482134,
+              "exact": -0.009050966799187805,
+              "probe": [
+                1.7677669529663687,
+                0.0,
+                1.7677669529663687
+              ],
+              "rel_error": 13.685709725522479
+            },
+            {
+              "abs_error": 1.2539918788946613e-07,
+              "bem": 1.2539918788946613e-07,
+              "exact": 0.0,
+              "probe": [
+                2.5,
+                0.0,
+                0.0
+              ],
+              "rel_error": null
+            },
+            {
+              "abs_error": 0.07324624407997374,
+              "bem": -0.06543374407997374,
+              "exact": 0.0078125,
+              "probe": [
+                0.0,
+                0.0,
+                4.0
+              ],
+              "rel_error": 9.375519242236638
+            }
+          ],
+          "probe_field_max_abs_error": 0.19763859093630995,
+          "probe_field_rel_l2_error": 4.649859816635717,
+          "probe_field_rel_l2_error_order": null,
+          "probe_field_rmse": 0.12223903873533705,
+          "relative_residual_l2": 4.021470758795975e-16,
+          "subdivisions": 1,
+          "surface_area": 13.415572349301701,
+          "surface_potential_max_abs_error": 1.6638457411983656,
+          "surface_potential_rel_l2_error": 0.7223274895487661,
+          "surface_potential_rel_l2_error_order": null,
+          "surface_potential_rmse": 0.6492593710621348,
+          "vertices": 42
+        },
+        {
+          "benchmark": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+          "condition_number": 2.1304866002120275,
+          "degree": 3,
+          "double_layer_row_sum_error": 4.440892098500626e-16,
+          "flux_ratio": 4.416073474959078e-18,
+          "flux_ratio_order": 0.38970854824486195,
+          "h_max": 0.48737954434935943,
+          "h_mean": 0.3323886391941554,
+          "harmonic": "z(2z2-3x2-3y2)",
+          "net_flux": -1.942890293094024e-16,
+          "panels": 320,
+          "per_probe": [
+            {
+              "abs_error": 0.007763715744634692,
+              "bem": 0.04343628425536531,
+              "exact": 0.0512,
+              "probe": [
+                0.0,
+                0.0,
+                2.5
+              ],
+              "rel_error": 0.15163507313739633
+            },
+            {
+              "abs_error": 0.004310749341044853,
+              "bem": -0.013361716140232658,
+              "exact": -0.009050966799187805,
+              "probe": [
+                1.7677669529663687,
+                0.0,
+                1.7677669529663687
+              ],
+              "rel_error": 0.4762750142262903
+            },
+            {
+              "abs_error": 1.072105750487759e-08,
+              "bem": -1.072105750487759e-08,
+              "exact": 0.0,
+              "probe": [
+                2.5,
+                0.0,
+                0.0
+              ],
+              "rel_error": null
+            },
+            {
+              "abs_error": 0.0027779285000129224,
+              "bem": 0.005034571499987078,
+              "exact": 0.0078125,
+              "probe": [
+                0.0,
+                0.0,
+                4.0
+              ],
+              "rel_error": 0.35557484800165406
+            }
+          ],
+          "probe_field_max_abs_error": 0.007763715744634692,
+          "probe_field_rel_l2_error": 0.17696831191471302,
+          "probe_field_rel_l2_error_order": 5.0836665720156935,
+          "probe_field_rmse": 0.004652277098263447,
+          "relative_residual_l2": 8.736036719120944e-16,
+          "subdivisions": 2,
+          "surface_area": 14.18069408028465,
+          "surface_potential_max_abs_error": 0.2569550179608191,
+          "surface_potential_rel_l2_error": 0.04519384993434553,
+          "surface_potential_rel_l2_error_order": 4.310523783797036,
+          "surface_potential_rmse": 0.049780597154805255,
+          "vertices": 162
+        },
+        {
+          "benchmark": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+          "condition_number": 2.069493096092421,
+          "degree": 3,
+          "double_layer_row_sum_error": 3.1086244689504383e-15,
+          "flux_ratio": 1.5884008344634984e-17,
+          "flux_ratio_order": -1.883071732751216,
+          "h_max": 0.24697074009588044,
+          "h_mean": 0.16737402918993563,
+          "harmonic": "z(2z2-3x2-3y2)",
+          "net_flux": -6.661338147750939e-16,
+          "panels": 1280,
+          "per_probe": [
+            {
+              "abs_error": 0.0011932335052160375,
+              "bem": 0.050006766494783965,
+              "exact": 0.0512,
+              "probe": [
+                0.0,
+                0.0,
+                2.5
+              ],
+              "rel_error": 0.023305341898750734
+            },
+            {
+              "abs_error": 0.0006588835571171951,
+              "bem": -0.009709850356305,
+              "exact": -0.009050966799187805,
+              "probe": [
+                1.7677669529663687,
+                0.0,
+                1.7677669529663687
+              ],
+              "rel_error": 0.07279703613279417
+            },
+            {
+              "abs_error": 3.053930968448747e-11,
+              "bem": 3.053930968448747e-11,
+              "exact": 0.0,
+              "probe": [
+                2.5,
+                0.0,
+                0.0
+              ],
+              "rel_error": null
+            },
+            {
+              "abs_error": 0.0004245857035246438,
+              "bem": 0.007387914296475356,
+              "exact": 0.0078125,
+              "probe": [
+                0.0,
+                0.0,
+                4.0
+              ],
+              "rel_error": 0.05434697005115441
+            }
+          ],
+          "probe_field_max_abs_error": 0.0011932335052160375,
+          "probe_field_rel_l2_error": 0.027153389983669007,
+          "probe_field_rel_l2_error_order": 2.757491033950865,
+          "probe_field_rmse": 0.0007138288939667329,
+          "relative_residual_l2": 1.5493886026045804e-15,
+          "subdivisions": 3,
+          "surface_area": 14.384081166936078,
+          "surface_potential_max_abs_error": 0.07370572539998932,
+          "surface_potential_rel_l2_error": 0.009505347501641502,
+          "surface_potential_rel_l2_error_order": 2.293568270932236,
+          "surface_potential_rmse": 0.010095489765492214,
+          "vertices": 642
+        }
+      ]
+    }
+  },
+  "degrees": [
+    1,
+    2,
+    3
+  ],
+  "levels": [
+    1,
+    2,
+    3
+  ],
+  "probe_count": 4,
+  "probe_points_m": [
+    [
+      0.0,
+      0.0,
+      2.5
+    ],
+    [
+      1.7677669529663687,
+      0.0,
+      1.7677669529663687
+    ],
+    [
+      2.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      4.0
+    ]
+  ],
+  "refinement_comparisons": 2,
+  "schema_version": 1,
+  "scope": "Exterior 3-D Laplace Neumann problems on a flat-faceted ellipsoid (icosphere topology scaled by (1.5,1.0,0.75)), constant triangular panels, centroid collocation. The manufactured data is the exact fluid-domain normal derivative of the Kelvin-transformed solid harmonic psi_l = h_l/r^(2l+1); the errors are discretisation errors of the second-kind exterior BEM. No free-surface, wave or ship-hull physics is included.",
+  "semi_axes_m": [
+    1.5,
+    1.0,
+    0.75
+  ],
+  "study": "tensorbem_exterior_harmonic_ellipsoid"
+}

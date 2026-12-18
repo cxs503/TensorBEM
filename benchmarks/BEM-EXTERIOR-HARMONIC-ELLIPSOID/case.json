@@ -1,0 +1,59 @@
+{
+  "code": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+  "title": "Exterior 3-D Laplace Neumann BEM on an ellipsoid: manufactured Kelvin-transform harmonics (l=1,2,3) and Gauss flux conservation",
+  "physics": "Exterior Neumann problem for Laplace on the ellipsoid (a,b,c)=(1.5,1.0,0.75) m with the exact normal derivative of a decaying homogeneous harmonic psi_l(x)=h_l(x)/r^(2l+1) (Kelvin transform of the in-repo solid harmonic h_l) imposed on the surface: the second-kind exterior BEM must recover the surface potential, reproduce psi_l at exterior probes, and conserve the zero net flux (Gauss law) to discretisation accuracy -- a manufactured-solution test on a non-spherical 3-D body with angular content up to degree 3.",
+  "params": {
+    "mesh": "ellipsoid_mesh subdivisions 1/2/3 -> 80/320/1280 panels",
+    "solver": "tensorbem.solver3d.solve_laplace_surface_neumann + evaluate_surface_field",
+    "harmonics": {
+      "l=1": "z",
+      "l=2": "2z2-x2-y2",
+      "l=3": "z(2z2-3x2-3y2)"
+    },
+    "normal_data": "q_e = -grad(psi_l).n_body (fluid-domain normal derivative)",
+    "semi_axes_m": [1.5, 1.0, 0.75],
+    "exterior_field": "psi_l(x) = solid_harmonic(name, x) / r^(2*l+1), r^2 = x^2+y^2+z^2",
+    "probe_points_m": [
+      [0.0, 0.0, 2.5],
+      [1.7677669529663687, 0.0, 1.7677669529663687],
+      [2.5, 0.0, 0.0],
+      [0.0, 0.0, 4.0]
+    ]
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (unit solid-harmonic amplitude)",
+      "value": 0.128,
+      "source": "Kelvin transform of a homogeneous harmonic polynomial: psi_l(x)=h_l(x)/r^(2l+1) solves Laplace for r>0 and decays as r^-(l+1); evaluated with in-repo tensorbem.analytic.solid_harmonic",
+      "locator": "h_2(0,0,2.5)=12.5, r^5=97.65625 -> psi_2 = 0.12800000",
+      "quantity": "exact exterior potential psi_2 at the first probe (0,0,2.5) for h_2 = 2z^2-x^2-y^2 (l=2)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.032,
+      "source": "psi_2 = (2z^2-x^2-y^2)/r^5 along the ellipsoid pole axis at 45 deg",
+      "locator": "psi_2 probe table: (0.00000,0.00000,2.50000)->0.128, (1.76777,0.00000,1.76777)->0.032, (2.50000,0.00000,0.00000)->-0.064, (0.00000,0.00000,4.00000)->0.03125",
+      "quantity": "exact exterior potential psi_2 at the off-axis probe (2.5/sqrt(2), 0, 2.5/sqrt(2)) (theta=45 deg from z)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.0512,
+      "source": "psi_3 = h_3(x)/r^7 (Kelvin transform, l=3), tensorbem.analytic.solid_harmonic",
+      "locator": "h_3(0,0,2.5)=31.25, r^7=610.35156 -> psi_3 = 0.05120000; full psi_3 probe table: (0.00000,0.00000,2.50000)->0.0512, (1.76777,0.00000,1.76777)->-0.0090509668, (2.50000,0.00000,0.00000)->0, (0.00000,0.00000,4.00000)->0.0078125",
+      "quantity": "exact exterior potential psi_3 at the first probe (0,0,2.5) (l=3, h_3 = z(2z^2-3x^2-3y^2))"
+    },
+    {
+      "unit": "dimensionless (integral of q_e over the closed surface)",
+      "value": 0.0,
+      "source": "Divergence theorem: div(grad psi)=0 identically, so the closed-surface flux of an exterior harmonic field is exactly zero (Gauss law / null total source)",
+      "locator": "sum_j q_e,j * area_j == 0 to quadrature accuracy; graded as |sum(q*area)| / sum(|q|*area)",
+      "quantity": "net exterior flux (Gauss conservation) for any decaying harmonic field"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max relative L2 error of the recovered surface potential for l=1,2,3 at subdivisions=3 (1280 panels), plus exterior probe field error for l=1,2 and |net flux|/sum|q|area <= 1e-3"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-EXTERIOR-HARMONIC-ELLIPSOID/run.py --semi-axes 1.5 1.0 0.75 --degrees 1 2 3 --subdivisions 1 2 3 --json results.json",
+  "compute_estimate": "~1.5 min CPU (ellipsoid 80/320/1280 panels, 3 harmonic degrees; measured 15-23 s per 1280-panel solve)"
+}

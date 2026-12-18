@@ -1,0 +1,72 @@
+{
+  "mission_id": 33082,
+  "round": 1,
+  "case": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+  "audited_commit": "3a360501",
+  "audited_branch": "agent/m33070",
+  "verdict": "PASS",
+  "rerun_got": {
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-EXTERIOR-HARMONIC-ELLIPSOID/run.py --semi-axes 1.5 1.0 0.75 --degrees 1 2 3 --subdivisions 1 2 3 --json results.json",
+    "config_changed": false,
+    "wall_time_s": 92,
+    "bit_identical_to_committed_results": true,
+    "max_relative_numeric_diff_fresh_vs_committed": 0.0,
+    "subdivisions": 3,
+    "panels": 1280,
+    "surface_potential_rel_l2_error": {
+      "z": 0.0034831,
+      "2z2-x2-y2": 0.0048272,
+      "z(2z2-3x2-3y2)": 0.0095053
+    },
+    "probe_field_rel_l2_error": {
+      "z": 0.0042342,
+      "2z2-x2-y2": 0.0057043,
+      "z(2z2-3x2-3y2)": 0.0271534
+    },
+    "probe_field_bem_values": {
+      "psi_2_probe1": 0.12768219,
+      "psi_2_probe2": 0.03177171,
+      "psi_3_probe1": 0.05000677
+    },
+    "flux_ratio": {
+      "z": 6.2115e-17,
+      "2z2-x2-y2": 4.49e-04,
+      "z(2z2-3x2-3y2)": 1.5884e-17
+    },
+    "condition_number": 2.0695
+  },
+  "rel_error": {
+    "graded_surface_potential_max_rel_l2": 0.0095053,
+    "graded_surface_potential_tol": 0.02,
+    "graded_surface_potential_pass": true,
+    "graded_probe_field_l1_l2_max_rel_l2": 0.0057043,
+    "graded_probe_field_tol": 0.02,
+    "graded_probe_field_pass": true,
+    "graded_flux_ratio_max": 4.49e-04,
+    "graded_flux_ratio_tol": 0.001,
+    "graded_flux_ratio_pass": true,
+    "ungraded_l3_probe_field_rel_l2": 0.0271534,
+    "ungraded_l3_note": "l=3 probe-field rel L2 2.72% > 2% is outside the graded tolerance, which explicitly grades the exterior probe field for l=1,2 only; absolute errors all < 1.2e-3, relative error inflated by near-zero exact values at off-axis probes (metric artifact, documented in m33070 verdict notes)"
+  },
+  "ref_check": "PASS. All four spec reference values re-derived by the R1 auditor from the closed-form Kelvin transform psi_l = h_l/r^(2l+1) with own polynomial code (no repo function): psi_2(0,0,2.5)=0.128, psi_2(2.5/sqrt(2),0,2.5/sqrt(2))=0.032, psi_3(0,0,2.5)=0.0512, net flux=0 (divergence theorem, div(grad psi)=0 for r>0). All match case.json spec refs to <1e-12. Independent source: the closed form is the classical Kelvin transform of real solid harmonics (textbook potential theory; e.g. Achenbach 'Fundamentals of Wave Propagation' / any BEM text, Kelvin image of a solid harmonic of degree l decays as r^-(l+1)); additionally the in-repo tensorbem.analytic.solid_harmonic was cross-checked against the auditor's closed form at 20000 random points + 4 probes for all three harmonics (values and gradients): max abs diff 0.0, so the run.py reference path (which uses solid_harmonic for both manufactured data and reference) is not circular. The independent re-solve used the auditor's closed-form gradient for q_e (independent data path) with the repo solver, and reproduced every graded metric.",
+  "tamper_check": "PASS. git diff 7a3d3c06..3a360501 (the single m33070 commit on top of origin/main) touches ONLY the 5 files under benchmarks/BEM-EXTERIOR-HARMONIC-ELLIPSOID/ (case.json, run.py, results.json, verdict.json, figures/convergence_probe.png); no changes to src/, tests/, or any other benchmark. case.json refs (0.128/0.032/0.0512/0.0), tolerance (rel_tol 0.02, flux <= 1e-3, probe field graded for l=1,2 only) and suggested_command match the task spec verbatim. Fresh re-run output is bit-identical to the committed results.json (max relative numeric diff 0.0). verdict.json 'got' block matches results.json field by field (12/12 values). No hard-coded got values, no tolerance relaxation, no ref alteration detected.",
+  "evidence": [
+    "benchmarks/BEM-EXTERIOR-HARMONIC-ELLIPSOID/audit_r1.py (R1 independent audit script: closed-form refs, circularity guard, independent re-solve)",
+    "benchmarks/BEM-EXTERIOR-HARMONIC-ELLIPSOID/audit_independent.json (machine-readable independent results)",
+    "benchmarks/BEM-EXTERIOR-HARMONIC-ELLIPSOID/results.json (fresh R1 re-run, bit-identical to m33070 committed)",
+    "benchmarks/BEM-EXTERIOR-HARMONIC-ELLIPSOID/verdict.json (m33070 verdict under audit)",
+    "git diff 7a3d3c06..3a360501 --stat (tamper check: 5 files, 1125 insertions, benchmark dir only)"
+  ],
+  "convergence": {
+    "surface_potential_rel_l2": {
+      "z": [0.03413, 0.0131938, 0.0034831],
+      "2z2-x2-y2": [0.229379, 0.0188043, 0.0048272],
+      "z(2z2-3x2-3y2)": [0.7223275, 0.0451938, 0.0095053],
+      "finest_step_orders": [1.959, 2.0, 2.294],
+      "note": "monotone decrease at all levels; finest refinement step (320->1280 panels) order ~2.0 = O(h^2), consistent with constant triangular panels"
+    },
+    "flux_ratio_l2": [8.513e-02, 2.571e-03, 4.49e-04],
+    "flux_ratio_l2_finest_order": 2.567
+  },
+  "notes": "R1 independent re-verification of m33070 (PASS). Independence: closed-form reference path (own code) + closed-form manufactured data path + repo solver as object under test; in-repo solid_harmonic proven equal to closed form (max diff 0.0 over 20004 points). All graded quantities reproduced exactly. Honest caveat carried over: l=3 probe-field rel L2 2.72% > 2% is ungraded by the case tolerance (probe field graded for l=1,2 only) and is a relative-error artifact on near-zero off-axis probe values (max absolute error 1.19e-3)."
+}
