@@ -1,0 +1,104 @@
+{
+  "case": "BEM-FD-CYL-DIFF-CONV",
+  "params": {
+    "radius_m": 1.0,
+    "depth_m": 4.0,
+    "submergence_m": 2.0,
+    "nu_1_m": 0.6,
+    "A_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "g_m_s2": 9.80665,
+    "panel_counts": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "panel_nodes": 8,
+    "mfs_source_count": 32,
+    "omega_rad_s": 2.4256937152080846,
+    "k0_1_m": 0.3841239756303322,
+    "k_a": 0.6,
+    "k_f": 1.2,
+    "k0_h": 1.5364959025213287
+  },
+  "ref": {
+    "F_mfs_abs_N": 10820.537680126017,
+    "R_mfs_abs": 0.029425089747606627,
+    "T_mfs_abs": 0.9995669882951176,
+    "energy_balance_error_mfs": -3.973599227435898e-12,
+    "source": "diffraction_reference (MFS, 32 sources)"
+  },
+  "convergence": {
+    "panel_counts": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "errors_vs_mfs": [
+      0.018878151725674204,
+      0.011721923557571913,
+      0.007057309237576481,
+      0.004454990391790751
+    ],
+    "estimated_order": 0.6944077661722873
+  },
+  "results": [
+    {
+      "panels": 32,
+      "Fz_bem_complex": "(-10758.254005723033-2409.6459832880987j)",
+      "Fz_bem_abs_N": 11024.809432204811,
+      "R_bem_abs": 0.029638274577597015,
+      "T_bem_abs": 0.9996297387054123,
+      "energy_balance_error_bem": 0.00013804182418786226,
+      "relative_residual_bem": 5.407135552275075e-16,
+      "condition_number_bem": 2.7194175551706454,
+      "rel_error_vs_mfs": 0.018878151725674204
+    },
+    {
+      "panels": 64,
+      "Fz_bem_complex": "(-10690.213262608006-2358.8904329377906j)",
+      "Fz_bem_abs_N": 10947.37519566428,
+      "R_bem_abs": 0.029499332073073262,
+      "T_bem_abs": 0.9995816354169619,
+      "energy_balance_error_bem": 3.365645560560182e-05,
+      "relative_residual_bem": 7.145269562030141e-16,
+      "condition_number_bem": 2.6816279299528474,
+      "rel_error_vs_mfs": 0.011721923557571913
+    },
+    {
+      "panels": 128,
+      "Fz_bem_complex": "(-10645.598800323756-2326.7337202771664j)",
+      "Fz_bem_abs_N": 10896.901560651515,
+      "R_bem_abs": 0.029447936983899616,
+      "T_bem_abs": 0.9995704528619281,
+      "energy_balance_error_bem": 8.27122720781226e-06,
+      "relative_residual_bem": 1.1388907128372587e-15,
+      "condition_number_bem": 2.6623665471901896,
+      "rel_error_vs_mfs": 0.007057309237576481
+    },
+    {
+      "panels": 256,
+      "Fz_bem_complex": "(-10620.638678041732-2309.027939481549j)",
+      "Fz_bem_abs_N": 10868.743071524988,
+      "R_bem_abs": 0.02942619386917817,
+      "T_bem_abs": 0.9995679801502603,
+      "energy_balance_error_bem": 2.047827297513294e-06,
+      "relative_residual_bem": 1.6113919165369829e-15,
+      "condition_number_bem": 2.652641129052169,
+      "rel_error_vs_mfs": 0.004454990391790751
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.03,
+    "energy_tol": 1e-06,
+    "min_convergence_order": 1.0
+  },
+  "pass": {
+    "force_at_256": true,
+    "energy_tightens": true,
+    "convergence_rate": false,
+    "overall": false
+  }
+}

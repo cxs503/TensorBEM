@@ -1,0 +1,38 @@
+{
+  "code": "BEM-FD-CYL-DIFF-CONV",
+  "title": "Finite-depth 2-D submerged cylinder diffraction: panel mesh convergence of excitation force to MFS",
+  "physics": "Mesh convergence study of the 2-D finite-depth (h=4 m) diffraction excitation force on a submerged circular cylinder (a=1 m, f=2 m, ka=0.6) as panel count grows 32->256; the force must converge to the MFS reference (independent discretisation) with a measurable rate, and the R/T energy balance must tighten with refinement. This is the convergence/stability channel for the finite-depth kernel that the single-mesh BEM-FD-CYL-DIFF case does not cover.",
+  "params": {
+    "ka": 0.6,
+    "g_m_s2": 9.80665,
+    "depth_m": 4.0,
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "panel_counts": [32, 64, 128, 256],
+    "submergence_m": 2.0,
+    "mfs_source_count": 32,
+    "wave_amplitude_m": 1.0
+  },
+  "ref": [
+    {
+      "unit": "N (per unit wave amplitude)",
+      "value": 11297.31,
+      "source": "in-repo tensorbem.finite_depth_diffraction.diffraction_reference (method of fundamental solutions, 32 point sources, no panels)",
+      "locator": "evaluated at run time; design-time probe (64-panel mesh, 32 sources): |F_exc|=1.129731e+04, |R|=0.029425, |T|=0.999567, energy_err=-3.974e-12, cond=2.229e+04",
+      "quantity": "MFS excitation force |X| (convergence target, independent discretisation)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.0,
+      "source": "conservation law (unitary scattering), in-repo tensorbem.finite_depth_diffraction.diffraction_reference.energy_balance_error",
+      "locator": "evaluated at run time; design-time probe: -3.974e-12 at 64 panels",
+      "quantity": "energy balance residual |R|^2+|T|^2-1 (must tighten with refinement)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "relative error of BEM excitation force vs MFS at 256 panels; observed convergence rate over 32->256 must be >= 1.0 (order estimate)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-FD-CYL-DIFF-CONV/run.py --ka 0.6 --depth 4.0 --panels 32 64 128 256",
+  "compute_estimate": "~10 min CPU (4 panel counts x (2-D finite-depth diffraction + radiation + MFS), each < 2 min)"
+}
