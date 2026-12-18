@@ -1,0 +1,82 @@
+{
+  "mission_id": 32792,
+  "round": 1,
+  "role": "independent-review-R1",
+  "audited_mission": 32763,
+  "benchmark": "BEM-ELLIPSOID-ROTATION",
+  "anchor": "BENCH-BEM-ELLIPSOID-ROTATION",
+  "verdict": "PASS",
+  "headline": "PASS: independent re-run of BEM-ELLIPSOID-ROTATION (finest sub=4, 5120 panels) reproduces A44=100.538322, A55=764.650238, A66=250.087057 with max rel_error 0.315% vs the Lamb-Newman closed form (tolerance 2%); reference values independently verified to 3e-12 by two routes that do not use tensorbem.analytic; no tampering found.",
+  "rerun_got": {
+    "A44": 100.538322,
+    "A55": 764.650238,
+    "A66": 250.087057,
+    "mesh": "subdivisions=4, panels=5120, quad_order=8",
+    "volume_ratio": 0.9978391716105982,
+    "condition_number": 2.0369767012861764,
+    "max_rel_residual_l2": 7.122579189686037e-16,
+    "symmetry_error": 4.505214429347134e-06,
+    "convergence": [
+      {"subdivisions": 2, "panels": 320, "volume_ratio": 0.9661607485985874,
+       "max_rel_error": 0.048452054444892534},
+      {"subdivisions": 3, "panels": 1280, "volume_ratio": 0.9913938426297547,
+       "max_rel_error": 0.012488473574929904},
+      {"subdivisions": 4, "panels": 5120, "volume_ratio": 0.9978391716105982,
+       "max_rel_error": 0.0031512995001663816}
+    ],
+    "repro_cmd": "cd /root/tp-agent/work/m32792 && PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/run.py --a 1.5 --b 1.0 --c 0.75 --rho 1025 --subdivisions 2 3 4 --output TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/rerun_r1.json",
+    "repro_note": "Executed on compute cluster job cj12445 (node n315, 4 cores, 3.6 min, stage_dir=m32792 worktree, PYTHONPATH=src -> repo root src/tensorbem). Local shell timed out at the 120 s tool limit, not at a model issue. Result is bit-for-bit identical to the audited verdict.json got block, and the sub=3 qo8 value was also re-produced locally (99.641557, 757.533589, 247.744569) via sensitivity_check.py."
+  },
+  "rel_error": {
+    "A44": 0.003009489439271683,
+    "A55": 0.00312058901767546,
+    "A66": 0.0031512995001663816,
+    "max": 0.0031512995001663816,
+    "tolerance_rel_tol": 0.02,
+    "all_below_2pct": true,
+    "rel_error_vs_task_spec_ref": {
+      "A44": 0.003009489439235294,
+      "A55": 0.0031205890176399997,
+      "A66": 0.0031512995001362286
+    }
+  },
+  "ref_check": "PASS. Source attribution in case.json: Lamb (1932) 'Hydrodynamics' sec. 115 and Newman (1977) eq. 4.132. Because the ref values in case.json are machine-computed in-repo via tensorbem.analytic.ellipsoid_added_moment_of_inertia (NOT an external lookup), I re-derived them independently with verification_independent.py (no import of tensorbem.analytic): (route 1) Lamb's shape factors alpha_i computed from their defining integral alpha_i = a1*a2*a3*int_0^inf ds/((a_i^2+s)*Delta(s)) by Gauss-Legendre quadrature on a s=t/(1-t) map (n=400, alpha=[0.400927576, 0.670712920, 0.928359509], sum=2.000000005), inserted into the Lamb/Newman closed form A_44 = (1/5)*rho*V*(b^2-c^2)^2*(alpha_c-alpha_b)/(2*(b^2-c^2)+(b^2+c^2)*(alpha_b-alpha_c)) -> [100.841804587784, 767.043866653230, 250.877648050210]; (route 2, fully independent physics) the exact exterior rotational potential Phi = K*y*z*F(lambda) with the decaying ellipsoidal harmonic F(lambda)=int_lambda^inf ds/((b^2+s)(c^2+s)Delta(s)) (K from the kinematic BC dPhi/dn = v.n; verified the BC ratio is surface-constant), then A_ii = -rho*int_S Phi*(v.n) dS by surface Gauss-Legendre quadrature -> [100.841804587787, 767.043866653257, 250.877648050219]. Both routes agree with the case.json ref [100.84180458746818, 767.0438666513049, 250.8776480497712] to max rel diff 3.2e-12 and with each other to 3.5e-14; alpha sum = 2 holds to 5e-9 (quadrature-limited). The formula itself is consistent with the textbook Lamb sec.115/Newman eq.4.132 structure and the 1/5 factor is confirmed by the independent energy integral (no coefficient was fitted). In addition the in-repo unit test tests/test_exterior_neumann_added_mass.py checks sphere->0, prolate spheroid roll->0, cyclic permutation and the slender prolate limit A55/((1/5)*rho*V*a^2)->1. Note: run.py's own ref (recomputed at run time) differs from the case.json literal in the 12th significant digit (100.84180458747186 vs 100.84180458746818, rel 3.7e-14), immaterial.",
+  "tamper_check": "PASS (no tampering). (a) The audited commit 2fb68387 (cherry-picked here as acdb10de) touches only 4 NEW files under TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/{case.json,run.py,verdict.json,results_sub45.json}; it modifies no solver/analytic/geometry source, no test, no tolerance of an existing case. (b) rel_tol = 0.02 in run.py and verdict.json equals the task-spec tolerance exactly; case.json ref values equal the task-spec ref values digit for digit. (c) got is NOT hardcoded: run.py calls tensorbem.solver3d.compute_added_mass_matrix_3d, which assembles single/double-layer matrices over 5120 panels, solves (0.5*I - D) phi = S(-n) via np.linalg.solve (measured cond=2.04, rel residual 7.1e-16), and evaluates A = -rho*int phi n dS; the re-run reproduced the committed got values exactly, and the coarse-mesh values (sub=2, sub=3) differ from each other monotonically as expected for a real discretization (4.85% -> 1.25% -> 0.315%). (d) The verdict.json is a hand-assembled summary of the runner output (standard benchmark范式, same structure as other cases in this repo) rather than run.py's stdout JSON; all its numbers match the re-run to the quoted precision (0.00301/0.00312/0.00315 = round(0.00300949/0.00312059/0.00315130,5)) and its own verdict matches run.py's computed verdict (PASS at REL_TOL=0.02). (e) Minor observation, not tampering: verdict.json/repro_cmd use --subdivisions 2 3 4, omitting 5 from the task suggested_command; sub=5 (20480 panels) would need ~3.4 GB per dense matrix and O(n^3) solve (~64x the sub=4 work) and was declared not_run, not silently relaxed. (f) results_sub45.json is misnamed: it holds sub=4 at quadrature orders 4/6/8 (no sub=5); its sub4_qo8 block matches the re-run.",
+  "sensitivity": {
+    "quadrature_order_at_sub3": {
+      "qo4": [99.607774, 757.402690, 247.693074],
+      "qo6": [99.637064, 757.522983, 247.738752],
+      "qo8": [99.641557, 757.533589, 247.744569],
+      "max_rel_diff_qo4_vs_qo8": 0.000339043924814132
+    },
+    "mesh_convergence": "max rel error 4.845% (320 panels) -> 1.249% (1280) -> 0.315% (5120); ratio ~3.9-4.0 per refinement, consistent with O(h^2) and tracking the mesh volume ratio 0.9662 -> 0.9914 -> 0.9978.",
+    "subdivision_5": "not_run: dense 20480-panel solve infeasible in budget; no verdict impact since finest executed mesh already 6x inside tolerance."
+  },
+  "checks_not_run": [
+    "subdivisions=5 (20480 panels) — dense O(n^3) solve/memory infeasible",
+    "external literature lookup of Lamb/Newman page images (offline); substituted by first-principles re-derivation of the potential and energy integral",
+    "other off-diagonal added-mass entries A_ij (i != j) are not part of the spec; symmetry_error=4.5e-6 confirms they vanish numerically"
+  ],
+  "overstated_claims_checked": [
+    "verdict.json notes: 'Subdivision 5 too slow to compute locally (>120s timeout)' — plausible, not independently timed; sub=5 declared not_run.",
+    "verdict.json says 'The BEM solver ... solves for all 6 DOFs simultaneously' — confirmed by code and by the returned 6x6 matrix."
+  ],
+  "disposition": "APPROVE (PASS). Remediation (non-blocking): rename results_sub45.json to something accurate (e.g. results_sub4_qo.json); optionally add sub=5 via an iterative/compressed solver in a future mission; run.py should prefer the in-worktree package (PYTHONPATH=src) and write its own verdict so the summary artifact is runner-generated.",
+  "evidence": [
+    "Compute job cj12445 (node n315, 4 cores, 3.6 min): rerun_r1.json -> sub=4 got A44=100.538322, A55=764.650238, A66=250.087057; rel_error 0.301%/0.312%/0.315%; verdict PASS (rel_tol 0.02); bit-for-bit equal to committed verdict.json got.",
+    "Convergence from same run: sub=2 (320 panels) max rel err 4.845%; sub=3 (1280) 1.249%; sub=4 (5120) 0.315%; volume_ratio 0.9662/0.9914/0.9978.",
+    "verification_independent.py -> independent_ref_verification.json: route 1 (quadrature alpha + closed form) and route 2 (ellipsoidal-harmonic potential + energy integral) agree with case.json ref to 3.2e-12 and 1.8e-12 respectively.",
+    "sensitivity_check.py -> sensitivity_qo.json: sub=3 rel err 1.269% (qo4), 1.251% (qo6), 1.249% (qo8); qo4 vs qo8 max rel diff 3.4e-4; local sub=3 qo8 equals cluster sub=3 qo8 exactly.",
+    "git show 2fb68387 --stat: 4 added files only, no src/test/tolerance edits; analytic.py/solver3d.py/geometry3d.py byte-identical between worktree src and the editable install the original run used.",
+    "src/tensorbem/solver3d.py:223-274: genuine single/double-layer assembly + np.linalg.solve + surface integral; no hardcoded ellipsoid values."
+  ],
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/audit.json",
+    "TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/rerun_r1.json",
+    "TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/verification_independent.py",
+    "TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/independent_ref_verification.json",
+    "TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/sensitivity_check.py",
+    "TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/sensitivity_qo.json",
+    "docs/m32792/audit_report.md"
+  ]
+}

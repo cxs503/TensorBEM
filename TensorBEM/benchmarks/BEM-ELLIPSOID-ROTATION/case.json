@@ -1,0 +1,42 @@
+{
+  "code": "BEM-ELLIPSOID-ROTATION",
+  "title": "Tri-axial ellipsoid ROTATIONAL added moments of inertia (unbounded fluid): A44/A55/A66 vs Lamb-Newman closed form",
+  "physics": "A tri-axial ellipsoid (a,b,c)=(1.5,1.0,0.75) m rotating about each principal axis in an unbounded inviscid fluid (rho=1025). The rotational added moments of inertia (A44 roll, A55 pitch, A66 yaw) are graded against the Lamb (1932) / Newman (1977) closed form.",
+  "params": {
+    "a_m": 1.5,
+    "b_m": 1.0,
+    "c_m": 0.75,
+    "mesh": "ellipsoid_mesh (subdivisions 2-5), 320-5120 triangles",
+    "boundary": "closed ellipsoidal surface, unbounded fluid (Laplace)",
+    "rho_kg_m3": 1025.0,
+    "normalisation": "A_ii dimensional (kg*m^2) and A_ii/(rho*V*a_max^2) dimensionless"
+  },
+  "ref": [
+    {
+      "unit": "kg*m^2",
+      "value": 100.84180458746818,
+      "source": "Lamb (1932) 'Hydrodynamics' sec 115; Newman (1977) 'Lectures on Ship Hydrodynamics' eq 4.132; computed in-repo via tensorbem.analytic.ellipsoid_added_moment_of_inertia",
+      "locator": "A44 = (1/5)*rho*V*(b^2-c^2)^2*(alpha_c-alpha_b)/(2*(b^2-c^2)+(b^2+c^2)*(alpha_b-alpha_c)) with (a,b,c)=(1.5,1.0,0.75), rho=1025, V=pi*a*b*c=4.71239 m^3. Machine-computed, zero hand-copying.",
+      "quantity": "A44 (roll, about x-axis) rotational added moment of inertia"
+    },
+    {
+      "unit": "kg*m^2",
+      "value": 767.0438666513049,
+      "source": "Lamb (1932) sec 115; Newman (1977) eq 4.132; computed in-repo via tensorbem.analytic.ellipsoid_added_moment_of_inertia",
+      "locator": "A55 = (1/5)*rho*V*(a^2-c^2)^2*(alpha_c-alpha_a)/(2*(a^2-c^2)+(a^2+c^2)*(alpha_a-alpha_c)). Machine-computed, zero hand-copying.",
+      "quantity": "A55 (pitch, about y-axis) rotational added moment of inertia"
+    },
+    {
+      "unit": "kg*m^2",
+      "value": 250.8776480497712,
+      "source": "Lamb (1932) sec 115; Newman (1977) eq 4.132; computed in-repo via tensorbem.analytic.ellipsoid_added_moment_of_inertia",
+      "locator": "A66 = (1/5)*rho*V*(a^2-b^2)^2*(alpha_b-alpha_a)/(2*(a^2-b^2)+(a^2+b^2)*(alpha_a-alpha_b)). Machine-computed, zero hand-copying.",
+      "quantity": "A66 (yaw, about z-axis) rotational added moment of inertia"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "A44, A55, A66 (dimensional, kg*m^2) vs Lamb-Newman closed form"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-ELLIPSOID-ROTATION/run.py --a 1.5 --b 1.0 --c 0.75 --rho 1025 --subdivisions 2 3 4 5"
+}
