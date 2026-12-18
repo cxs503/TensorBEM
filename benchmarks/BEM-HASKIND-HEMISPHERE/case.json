@@ -1,0 +1,32 @@
+{
+  "code": "BEM-HASKIND-HEMISPHERE",
+  "title": "Haskind relation consistency check for a floating hemisphere (radiation added mass, damping, and wave-making coefficient)",
+  "physics": "A floating hemisphere (radius a=1 m, flat face flush with the free surface, deep water, rho=1025 kg/m3, g=9.80665 m/s2) in heave (DOF 3): the Haskind relation for radiation must hold — the near-field radiation damping B33 (from the pressure integral on the hull) must equal the far-field damping B33^far (from the Kochin function / wave-making coefficient), i.e. B33 = rho*omega*C33 where C33 is the wave-making (far-field) coefficient. This is a conservation/identity check on the radiation solution: the energy radiated to infinity (measured by the far-field Kochin amplitude) must equal the energy dissipated by the near-field radiation force. The benchmark checks the physically-correct residual |B33^far - B33|/B33 over the ka band. NOTE: the task's literal algebraic form |A33 + i*omega*B33|^2 = rho*omega^2*C33 is dimensionally inconsistent (A33 has units of kg while omega*B33 has units of kg/s^2, so the two cannot be added) and is a garbled transcription of the standard Haskind relation B_ii = rho*omega*C_ii (Newman 1977, Marine Hydrodynamics, §4.4); the benchmark therefore verifies the physically-correct identity B33^far = B33.",
+  "params": {
+    "a_m": 1.0,
+    "mesh": "hemisphere surface (wetted), 4*4^subdivisions panels (subdivisions=4 -> 1024 panels)",
+    "mode": "heave (DOF 3)",
+    "g_m_s2": 9.80665,
+    "ka_range": [0.1, 0.5, 1.0, 2.0, 3.0, 5.0],
+    "rho_kg_m3": 1025.0,
+    "nabla_m3": 2.0943951023931953,
+    "normalisation": "A33/(rho*nabla), B33/(rho*omega*nabla), C33/nabla (dimensionless)",
+    "time_convention": "exp(-i*omega*t), unit velocity amplitude",
+    "far_field_azimuths": 72
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.0,
+      "source": "Haskind (1960) 'Determination of the hydrodynamic characteristics of a floating body', Izv. Akad. Nauk SSSR, Otd. Tekh. Nauk; Newman, J.N. (1977) 'Marine Hydrodynamics', MIT Press, §4.4 — the standard Haskind relation for radiation: B_ii = rho*omega*C_ii, where C_ii = (nu/(4*pi))*int_0^{2*pi}|K_ii(theta)|^2 dtheta is the wave-making (far-field) coefficient and K_ii is the Kochin function of the radiation potential. Equivalently, the far-field damping B_ii^far computed from the Kochin function equals the near-field damping B_ii. The task's literal form |A_ii + i*omega*B_ii|^2 = rho*omega^2*C_ii is dimensionally inconsistent (A_ii in kg, omega*B_ii in kg/s^2) and is a garbled transcription; the physically-correct residual is |B_ii^far - B_ii|/B_ii.",
+      "locator": "Haskind (1960); Newman (1977) §4.4; in-repo tensorbem.free_surface_solver3d.far_field_damping_matrix_3d",
+      "quantity": "Haskind relation residual |B33^far - B33|/B33 (near-field damping vs far-field damping from the Kochin function)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max absolute Haskind relation residual |B33^far - B33|/B33 over ka range"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-HASKIND-HEMISPHERE/run.py --a 1.0 --rho 1025 --g 9.80665 --ka 0.1 0.5 1.0 2.0 3.0 5.0 --panels 512",
+  "compute_estimate": "~4 min CPU (6 ka x 1024-panel deep-water Kelvin BEM; each solve ~40 s)"
+}
