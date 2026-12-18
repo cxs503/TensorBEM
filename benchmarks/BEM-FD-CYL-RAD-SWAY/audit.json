@@ -1,0 +1,78 @@
+{
+  "mission_id": 32857,
+  "role": "independent_review_R1",
+  "reviewed_mission": 32852,
+  "anchor": "BENCH-BEM-FD-CYL-RAD-SWAY",
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FD-CYL-RAD-SWAY/run.py --ka 0.6 --depths 4.0 8.0 20.0 --panels 128",
+    "config_unchanged": true,
+    "cluster_job": "cj12556",
+    "node": "m22",
+    "wall_min": 3.5,
+    "rc": 0,
+    "determinism": "fresh rerun matches reviewed results.json to 1e-15 (max |delta| = 0.0) on all A/B values"
+  },
+  "rerun_got": {
+    "A_bem_h4_kg_per_m": 2590.7154469209413,
+    "B_bem_h4_kg_per_ms": 3015.5679915040205,
+    "A_bem_h8_kg_per_m": 2566.562365035883,
+    "B_bem_h8_kg_per_ms": 2754.281560457938,
+    "A_bem_h20_kg_per_m": 2566.839668643189,
+    "B_bem_h20_kg_per_ms": 2754.464678245266,
+    "A_mfs_h4_kg_per_m": 2568.5496678110767,
+    "B_mfs_h4_kg_per_ms": 2973.2999003578366,
+    "A_mfs_h8_kg_per_m": 2544.4133791222084,
+    "B_mfs_h8_kg_per_ms": 2715.5833757055248,
+    "A_mfs_h20_kg_per_m": 2544.588849717582,
+    "B_mfs_h20_kg_per_ms": 2715.571059701283,
+    "A_ursell_deep_water_kg_per_m": 2545.1672478137025,
+    "B_ursell_deep_water_kg_per_ms": 2718.153951572776
+  },
+  "rel_error": {
+    "A_h4_bem_vs_mfs": 0.008629686779136468,
+    "B_h4_bem_vs_mfs": 0.014215885569127064,
+    "A_h8_bem_vs_mfs": 0.008704947904854864,
+    "B_h8_bem_vs_mfs": 0.01425041304149221,
+    "A_h20_bem_vs_mfs": 0.008744367062708933,
+    "B_h20_bem_vs_mfs": 0.014322445514742412,
+    "A_h20_vs_ursell_collapse": 0.00851512640204799,
+    "B_h20_vs_ursell_collapse": 0.013358598269049393,
+    "worst": 0.014322445514742412,
+    "worst_pct": 1.4322,
+    "tolerance": 0.05,
+    "all_within_tol": true
+  },
+  "ref_check": "PASS — Ursell (1949) deep-water closed form independently verified against in-repo provenance docs. (1) .baseline/docs/ursell_provenance_audit.md documents A_ref=2545.167247814 kg/m = mu*rho*pi*a^2 with mu=0.790392094605163 and B_ref=2718.153951573 kg/(m*s) = nu*rho*pi*a^2*omega with nu=0.347988065467065; independent recomputation via tensorbem.analytic.ursell_cylinder_added_mass(terms=40) gives A=2545.1672478137, B=2718.1539515728, matching the doc to 2e-16 (mu) / 1e-16 (nu). (2) .baseline/docs/ursell_convergence_study.md also lists A_ref=2545.167, B_ref=2718.154. (3) The multipole formulation (Ursell 1949; Evans et al. 1979 closed-form matrix with exponential integral) is a standard published analytical result for a submerged circular cylinder. Finite-depth MFS reference is an independent method-of-fundamental-solutions discretisation (24 point sources inside the body) sharing only the Green-function kernel with the panel BEM; the h=20 deep-water collapse onto the Ursell closed form (0.85%/1.34%) provides the independent analytic anchor.",
+  "tamper_check": "PASS — git diff HEAD^..HEAD (m32852 commit 154552b3 vs parent 7a3d3c06) adds ONLY 8 files under benchmarks/BEM-FD-CYL-RAD-SWAY/ (case.json, run.py, results.json, verdict.json, make_figures.py, publish_report.py, 2 PNGs); no changes to src/, tests/, tolerance, or reference values. run.py computes all got values from scratch (solve_radiation + radiation_reference + ursell_cylinder_added_mass), no hardcoded results; rel_error fields in results.json match independent recomputation from raw A/B values to 0.0e+00; tolerance is 0.05 in both case.json and run.py (--rel-tol default); rerun is bit-for-bit deterministic (cj12556 vs cj12552).",
+  "evidence": [
+    "benchmarks/BEM-FD-CYL-RAD-SWAY/case.json (spec, refs, tolerance 0.05)",
+    "benchmarks/BEM-FD-CYL-RAD-SWAY/run.py (one-click repro, computes from scratch)",
+    "benchmarks/BEM-FD-CYL-RAD-SWAY/results.json (reviewed run, cj12552)",
+    "benchmarks/BEM-FD-CYL-RAD-SWAY/verdict.json (reviewed verdict, PASS)",
+    "runs/cj12556/cj12556/repo/benchmarks/BEM-FD-CYL-RAD-SWAY/results.json (independent rerun, cj12556, node m22)",
+    ".baseline/docs/ursell_provenance_audit.md (independent reference provenance: mu=0.790392094605163, nu=0.347988065467065)",
+    ".baseline/docs/ursell_convergence_study.md (independent reference: A_ref=2545.167, B_ref=2718.154)",
+    "git diff HEAD^..HEAD (tamper scope: 8 benchmark files only)"
+  ],
+  "checks_run": [
+    "independent rel_error recomputation from raw A_bem/A_mfs/B_bem/B_mfs at h=4/8/20 (all 8 <= 5%)",
+    "deep-water collapse |A(h=20)/A_Ursell-1|=0.85%, |B(h=20)/B_Ursell-1|=1.34%",
+    "reference provenance vs in-repo docs (Ursell values match to 1e-16)",
+    "tamper scope: commit adds only benchmark files, no source/tolerance/ref edits",
+    "determinism: fresh rerun == reviewed results to 1e-15",
+    "convergence: 64/128/256 panels -> A err 1.73%/0.86%/0.43% (O(N^-1), ratio 2.01)",
+    "energy identity far/near = 1.0053 at all depths (0.53% deviation)",
+    "heave-sway split A_heave/A_sway = 1.341 (h=4), 1.044 (h=8), 1.005 (h=20) -> vanishes only in deep water"
+  ],
+  "checks_not_run": [
+    "external literature beyond in-repo provenance docs (Ursell 1949 multipole closed form is standard published result; no external copy available in this environment)",
+    "knowledge_base / negative_knowledge_ledger / oss_solutions lookup (all local knowledge DBs empty in this environment)"
+  ],
+  "non_blocking_observations": [
+    "case.json ref[2] (value 2611.613) is labelled 'MFS cross-check' but is actually the design-time 64-panel BEM probe value (reproduced exactly by the convergence probe at 2611.6134593); it is not a pass/fail check criterion and does not affect the verdict",
+    "MFS and panel BEM share the same finite-depth Green-function kernel, so the BEM-vs-MFS comparison catches assembly/discretisation errors but not kernel errors; the h=20 Ursell collapse and the energy identity (far/near=1.0053) provide the independent kernel-level anchors"
+  ],
+  "disposition": "approve",
+  "summary": "Independent review R1 of m32852 (BEM-FD-CYL-RAD-SWAY): rerun on cluster cj12556 (node m22, 3.5 min, rc=0) reproduces the reviewed results bit-for-bit; all 8 checks pass with worst rel_error 1.43% vs 5% tolerance; Ursell reference values verified against in-repo provenance docs to 1e-16; no tampering found (commit adds only benchmark files, no source/tolerance/ref edits, no hardcoded got). Verdict: PASS."
+}

@@ -1,0 +1,105 @@
+{
+  "case": "BEM-FD-CYL-RAD-SWAY",
+  "params": {
+    "ka": 0.6,
+    "g_m_s2": 9.80665,
+    "panels": 128,
+    "panel_nodes": 8,
+    "depths_m": [
+      4.0,
+      8.0,
+      20.0
+    ],
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "submergence_m": 2.0,
+    "mfs_source_count": 24,
+    "nu_1_m": 0.6,
+    "omega_rad_s": 2.4256937152080846
+  },
+  "ref": {
+    "A_ursell_deep_water_kg_per_m": 2545.1672478137025,
+    "B_ursell_deep_water_kg_per_ms": 2718.153951572776,
+    "source": "tensorbem.analytic.ursell_cylinder_added_mass (terms=40)"
+  },
+  "per_depth": {
+    "h=4": {
+      "A_bem_kg_per_m": 2590.7154469209413,
+      "B_bem_kg_per_ms": 3015.5679915040205,
+      "A_mfs_kg_per_m": 2568.5496678110767,
+      "B_mfs_kg_per_ms": 2973.2999003578366,
+      "rel_error_A": 0.008629686779136468,
+      "rel_error_B": 0.014215885569127064,
+      "far_field_damping": 3031.7003198896346,
+      "energy_identity_far_over_near": 1.0053496815296703,
+      "A_heave_kg_per_m": 3475.2921155572913,
+      "heave_sway_split_A": 1.3414410755483266,
+      "relative_residual": 3.128802226333004e-16,
+      "condition_number": 2.6623665471901874,
+      "solve_time_s": 11.904860973358154
+    },
+    "h=8": {
+      "A_bem_kg_per_m": 2566.562365035883,
+      "B_bem_kg_per_ms": 2754.281560457938,
+      "A_mfs_kg_per_m": 2544.4133791222084,
+      "B_mfs_kg_per_ms": 2715.5833757055248,
+      "rel_error_A": 0.008704947904854864,
+      "rel_error_B": 0.01425041304149221,
+      "far_field_damping": 2769.033037678291,
+      "energy_identity_far_over_near": 1.0053558348689304,
+      "A_heave_kg_per_m": 2678.795640669513,
+      "heave_sway_split_A": 1.0437290272633062,
+      "relative_residual": 3.182219534346449e-16,
+      "condition_number": 2.4496516130239336,
+      "solve_time_s": 11.557600498199463
+    },
+    "h=20": {
+      "A_bem_kg_per_m": 2566.839668643189,
+      "B_bem_kg_per_ms": 2754.464678245266,
+      "A_mfs_kg_per_m": 2544.588849717582,
+      "B_mfs_kg_per_ms": 2715.571059701283,
+      "rel_error_A": 0.008744367062708933,
+      "rel_error_B": 0.014322445514742412,
+      "far_field_damping": 2769.108149279649,
+      "energy_identity_far_over_near": 1.0053162674947465,
+      "A_heave_kg_per_m": 2579.0262426508607,
+      "heave_sway_split_A": 1.0047476958364578,
+      "relative_residual": 2.80402857172602e-16,
+      "condition_number": 2.433183231428638,
+      "solve_time_s": 13.498052835464478,
+      "A_ursell_kg_per_m": 2545.1672478137025,
+      "B_ursell_kg_per_ms": 2718.153951572776,
+      "collapse_error_A": 0.00851512640204799,
+      "collapse_error_B": 0.013358598269049393
+    }
+  },
+  "convergence_probe_h4": {
+    "panels=64": {
+      "A_bem": 2611.613459300205,
+      "A_mfs": 2567.0836441284337,
+      "rel_error_A": 0.017346460554030652
+    },
+    "panels=128": {
+      "A_bem": 2590.7154469209413,
+      "A_mfs": 2568.5496678110767,
+      "rel_error_A": 0.008629686779136468
+    },
+    "panels=256": {
+      "A_bem": 2579.9775105204076,
+      "A_mfs": 2568.9210077838766,
+      "rel_error_A": 0.0043039481179178345
+    }
+  },
+  "checks": {
+    "A_h4": 0.008629686779136468,
+    "B_h4": 0.014215885569127064,
+    "A_h8": 0.008704947904854864,
+    "B_h8": 0.01425041304149221,
+    "A_h20": 0.008744367062708933,
+    "B_h20": 0.014322445514742412,
+    "A_collapse_h20": 0.00851512640204799,
+    "B_collapse_h20": 0.013358598269049393
+  },
+  "tolerance": 0.05,
+  "pass": true
+}
