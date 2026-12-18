@@ -1,0 +1,180 @@
+{
+  "mission_id": 33079,
+  "round": 1,
+  "audited": {
+    "mission_id": 33066,
+    "case": "BEM-ACOUSTIC-TRANSLATING-SPHERE",
+    "commit": "8fb23c552aefa47304a48c6ab656a4cf140c04ca"
+  },
+  "verdict": "PASS",
+  "rerun": {
+    "job": "cj12792",
+    "node": "n330",
+    "rc": 0,
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/run.py --json benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/results.json",
+    "config_changed": false,
+    "reproducibility_vs_m33066": "all graded quantities identical to ~1e-13 (last-ulp LAPACK noise); worst L2 0.007752493103406088 vs 0.0077524931034065854"
+  },
+  "rerun_got": {
+    "surface_l2_rel_error": {
+      "0.5": 0.007752493103406088,
+      "1.0": 0.0065029823870917415,
+      "2.0": 0.005270515665112279
+    },
+    "worst_probe_rel_error": {
+      "0.5": 0.007281453023373702,
+      "1.0": 0.0061897080706678435,
+      "2.0": 0.00458257516522345
+    },
+    "pole_values": {
+      "0.5": {
+        "phi_pole_over_U": 0.05519787156840551,
+        "p_pole_over_rho_c_U": 0.27598935784202755
+      },
+      "1.0": {
+        "phi_pole_over_U": 0.06294612060337645,
+        "p_pole_over_rho_c_U": 0.6294612060337645
+      },
+      "2.0": {
+        "phi_pole_over_U": 0.04985550671376341,
+        "p_pole_over_rho_c_U": 0.9971101342752682
+      }
+    }
+  },
+  "rel_error": {
+    "surface_l2": {
+      "0.5": 0.007752493103406088,
+      "1.0": 0.0065029823870917415,
+      "2.0": 0.005270515665112279
+    },
+    "worst_surface_l2": 0.007752493103406088,
+    "probes": {
+      "0.5": 0.007281453023373702,
+      "1.0": 0.0061897080706678435,
+      "2.0": 0.00458257516522345
+    },
+    "worst_probe": 0.007281453023373702,
+    "tolerance": 0.02
+  },
+  "independent_regrade": {
+    "0.5": {
+      "pole_rel_error_indep": 0.004924125060893103,
+      "pole_rel_error_stored": 0.004924125060893102,
+      "worst_probe_indep": 0.0072814530233736565,
+      "worst_probe_stored": 0.007281453023373702,
+      "surface_l2_stored": 0.007752493103406088,
+      "l2_local_vs_stored_rel": 7.462506209571288e-14,
+      "probe_local_vs_stored_rel": 6.396707522586843e-14,
+      "pole_local_vs_stored_rel": null
+    },
+    "1.0": {
+      "pole_rel_error_indep": 0.0050721285346588575,
+      "pole_rel_error_stored": 0.005072128534658823,
+      "worst_probe_indep": 0.0061897080706678235,
+      "worst_probe_stored": 0.0061897080706678435,
+      "surface_l2_stored": 0.0065029823870917415
+    },
+    "2.0": {
+      "pole_rel_error_indep": 0.0034735967203626417,
+      "pole_rel_error_stored": 0.0034735967203625073,
+      "worst_probe_indep": 0.004582575165223251,
+      "worst_probe_stored": 0.00458257516522345,
+      "surface_l2_stored": 0.005270515665112279,
+      "l2_local_vs_stored_rel": 2.1393926724263018e-14,
+      "probe_local_vs_stored_rel": 1.0107224680148218e-13,
+      "pole_local_vs_stored_rel": null
+    }
+  },
+  "local_independent_bem": {
+    "0.5": {
+      "ka": 0.5,
+      "panels": 1280,
+      "wall_s": 20.157420080155134,
+      "surface_l2_indep": 0.007752493103406666,
+      "pole_bem": {
+        "re": -0.05511416922872071,
+        "im": -0.0030386470525792645
+      },
+      "worst_probe_indep": 0.007281453023374167,
+      "boundary_residual": 2.0452528509746153e-07,
+      "solve_path": "lstsq"
+    },
+    "2.0": {
+      "ka": 2.0,
+      "panels": 1280,
+      "wall_s": 20.82785358093679,
+      "surface_l2_indep": 0.005270515665112167,
+      "pole_bem": {
+        "re": -0.029990229474118408,
+        "im": -0.03982659520691902
+      },
+      "worst_probe_indep": 0.0045825751652229865,
+      "boundary_residual": 6.988025575022093e-07,
+      "solve_path": "lstsq"
+    }
+  },
+  "ref_check": {
+    "rows": [
+      {
+        "ka": 0.5,
+        "quantity": "phi_pole_over_U",
+        "closed_form": 0.05547001962252292,
+        "spec_value": 0.05547002,
+        "rel_diff": 6.805064867695195e-09
+      },
+      {
+        "ka": 0.5,
+        "quantity": "p_pole_over_rho_c_U",
+        "closed_form": 0.2773500981126146,
+        "spec_value": 0.2773501,
+        "rel_diff": 6.805064842676658e-09
+      },
+      {
+        "ka": 1.0,
+        "quantity": "phi_pole_over_U",
+        "closed_form": 0.06324555320336758,
+        "spec_value": null,
+        "rel_diff": null
+      },
+      {
+        "ka": 1.0,
+        "quantity": "p_pole_over_rho_c_U",
+        "closed_form": 0.6324555320336759,
+        "spec_value": 0.63245553,
+        "rel_diff": 3.2155239347071284e-09
+      },
+      {
+        "ka": 2.0,
+        "quantity": "phi_pole_over_U",
+        "closed_form": 0.049999999999999996,
+        "spec_value": null,
+        "rel_diff": null
+      },
+      {
+        "ka": 2.0,
+        "quantity": "p_pole_over_rho_c_U",
+        "closed_form": 0.9999999999999999,
+        "spec_value": 1.0,
+        "rel_diff": 1.1102230246251565e-16
+      },
+      {
+        "ka": 1.0,
+        "quantity": "phi_equator_node",
+        "closed_form": 0.0,
+        "spec_value": 0.0,
+        "rel_diff": 0.0
+      }
+    ],
+    "max_spec_rel_diff": 6.805064867695195e-09,
+    "closed_form_vs_scipy_max_rel_diff": 1.4895204919483638e-16,
+    "consistent": true
+  },
+  "tamper_check": "git diff origin/main(7a3d3c06)..HEAD(8fb23c55): 11 files, ALL new, all under benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/; zero changes to src/, tests/, tools/; no ref edits, no tolerance loosening (REL_TOL=0.02 unchanged), no hardcoded got in solver; solver src/tensorbem/acoustic3d.py is a real Helmholtz BEM (layer assembly + CHIEF, 1389 lines)",
+  "evidence": [
+    "benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/results.json (re-run, cj12792)",
+    "benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/verdict.json (re-run)",
+    "cluster job cj12792 (node n330, rc=0, 1.6 min)",
+    "closed-form h_1^(1)/h_1^(1)' reference derivation (this script, no scipy primary path)",
+    "local independent BEM re-solve ka=0.5/2.0 sub=3 (this script)"
+  ]
+}

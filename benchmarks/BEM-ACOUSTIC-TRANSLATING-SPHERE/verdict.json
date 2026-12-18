@@ -1,0 +1,74 @@
+{
+  "mission_id": 33066,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "surface_l2": "exact phi = A h_1^(1)(kr) cos(theta), A = U/(k h_1'(ka)); L2 over 1280 panel centroids",
+    "probes": "exact phi at r=3a,5a,10a x theta=0,45,90,135,180 deg; node rule |phi|<=2% of peak",
+    "pole_values": {
+      "0.5": {
+        "phi_pole_over_U": 0.05547002,
+        "p_pole_over_rho_c_U": 0.2773501
+      },
+      "1.0": {
+        "p_pole_over_rho_c_U": 0.63245553
+      },
+      "2.0": {
+        "p_pole_over_rho_c_U": 1.0
+      }
+    },
+    "source": "Exact exterior Helmholtz dipole (spherical Hankel l=1), scipy spherical_jn/spherical_yn; spec refs recomputed independently, max diff 6.81e-09"
+  },
+  "got": {
+    "surface_l2_rel_error": {
+      "0.5": 0.007752493103406088,
+      "1.0": 0.0065029823870917415,
+      "2.0": 0.005270515665112279
+    },
+    "worst_probe_rel_error": {
+      "0.5": 0.007281453023373702,
+      "1.0": 0.0061897080706678435,
+      "2.0": 0.00458257516522345
+    },
+    "pole_values": {
+      "0.5": {
+        "phi_pole_over_U": 0.05519787156840551,
+        "p_pole_over_rho_c_U": 0.27598935784202755
+      },
+      "1.0": {
+        "phi_pole_over_U": 0.06294612060337645,
+        "p_pole_over_rho_c_U": 0.6294612060337645
+      },
+      "2.0": {
+        "phi_pole_over_U": 0.04985550671376341,
+        "p_pole_over_rho_c_U": 0.9971101342752682
+      }
+    },
+    "method": "tensorbem.acoustic3d.solve_exterior_neumann (CHIEF auto, q=U*(n.zhat)) + field_potential at probes; icosphere sub=3 (1280 panels) for grading"
+  },
+  "rel_error": {
+    "surface_l2": {
+      "0.5": 0.007752493103406088,
+      "1.0": 0.0065029823870917415,
+      "2.0": 0.005270515665112279
+    },
+    "worst_surface_l2": 0.007752493103406088,
+    "probes": {
+      "0.5": 0.007281453023373702,
+      "1.0": 0.0061897080706678435,
+      "2.0": 0.00458257516522345
+    },
+    "worst_probe": 0.007281453023373702
+  },
+  "tolerance": {
+    "rel_tol": 0.02
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/run.py --json benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/results.json",
+  "artifacts": [
+    "benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/case.json",
+    "benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/run.py",
+    "benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/results.json",
+    "benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/verdict.json"
+  ],
+  "notes": "PASS: worst surface L2 rel error 0.775% and worst probe rel error 0.728% vs 2% tolerance (1280 panels, ka=0.5/1.0/2.0). Spec reference values verified independently (max diff 6.81e-09, no correction needed). Equatorial node graded by predeclared rule |phi| <= 2% of peak amplitude (exact value is 0). Mesh convergence sub2->sub3: ka=0.5: 3.08% -> 0.78%, ka=1.0: 2.59% -> 0.65%, ka=2.0: 2.09% -> 0.53%. Neumann data q = U*(n_panel.zhat) (exact rigid-body normal velocity on the faceted surface)."
+}

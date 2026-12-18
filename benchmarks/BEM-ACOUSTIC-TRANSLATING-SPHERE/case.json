@@ -1,0 +1,60 @@
+{
+  "code": "BEM-ACOUSTIC-TRANSLATING-SPHERE",
+  "title": "Acoustic dipole radiation from a translating sphere: surface pressure and directivity vs exact spherical-Hankel solution",
+  "physics": "A rigid sphere of radius a=0.1 m in unbounded seawater (rho=1025 kg/m3, c=1500 m/s) oscillates harmonically with velocity U along z, imposing the Neumann data dphi/dr = U cos(theta) on r=a. The exterior 3-D Helmholtz BEM (single+double layer with CHIEF) must reproduce the exact dipole solution phi=A h_1^(1)(k r) cos(theta) on the surface and at exterior probes; the monopole (pulsating) sphere is already covered, this case exercises the l=1 multipole channel and the equatorial node.",
+  "params": {
+    "ka": [0.5, 1.0, 2.0],
+    "mesh": "icosphere subdivisions 2 (320 panels) and 3 (1280 panels)",
+    "c_m_s": 1500.0,
+    "motion": "translation along z, q(theta)=U cos(theta) on the sphere",
+    "probes": "r = 3a, 5a, 10a at theta = 0, 45, 90, 135, 180 deg",
+    "library": "tensorbem.acoustic3d.solve_exterior_neumann / field_potential",
+    "radius_m": 0.1,
+    "rho_kg_m3": 1025.0,
+    "time_convention": "exp(-i*omega*t), outgoing h_n^(1)(k r)",
+    "velocity_amplitude_m_s": 1.0
+  },
+  "ref": [
+    {
+      "unit": "m (per unit velocity amplitude, |phi|/U)",
+      "value": 0.05547002,
+      "source": "Exact exterior Helmholtz dipole solution phi(r,theta)=A h_1^(1)(k r) cos(theta), A=U/(k h_1^(1)'(k a)), Neumann BC dphi/dr=U cos(theta) on r=a, outgoing radiation condition (e^{-i omega t})",
+      "locator": "scipy spherical_jn/spherical_yn evaluation: |h_1(0.5)/h_1'(0.5)|/k, k=5 rad/m -> 0.05547002 m",
+      "quantity": "surface potential amplitude at the pole theta=0, phi(a,0)/U, at ka=0.5"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.2773501,
+      "source": "p = i*omega*rho*phi, omega = k c; exact spherical-Hankel dipole solution",
+      "locator": "|h_1(ka)/h_1'(ka)| = 0.27735010 at ka=0.5",
+      "quantity": "surface pressure amplitude at theta=0, |p(a,0)|/(rho c U), at ka=0.5"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.63245553,
+      "source": "p = i*omega*rho*phi; exact spherical-Hankel dipole solution",
+      "locator": "|h_1(ka)/h_1'(ka)| = 0.63245553 at ka=1.0 (phi(a,0)/U = -0.060000 -0.020000 i m)",
+      "quantity": "surface pressure amplitude at theta=0, |p(a,0)|/(rho c U), at ka=1.0"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "p = i*omega*rho*phi; exact spherical-Hankel dipole solution",
+      "locator": "|h_1(ka)/h_1'(ka)| = 1.00000000 at ka=2.0 (phi(a,0)/U = -0.030000 -0.040000 i m)",
+      "quantity": "surface pressure amplitude at theta=0, |p(a,0)|/(rho c U), at ka=2.0"
+    },
+    {
+      "unit": "m (|phi(r,90 deg)|/U)",
+      "value": 0.0,
+      "source": "The l=1 spherical multipole is odd about the equator: cos(90 deg)=0, so the translating sphere radiates a pure dipole pattern",
+      "locator": "phi(r,theta)=A h_1^(1)(k r) cos(theta) -> 0 at theta=90 deg for every r",
+      "quantity": "far-field directivity node at theta=90 deg (equatorial plane), ka=1.0"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max over ka=0.5,1.0,2.0 of the relative L2 error of the complex surface potential phi(a,theta) (BEM vs exact) at 1280 panels; far-field probe error at r=3a,5a,10a must also be < 2%"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-ACOUSTIC-TRANSLATING-SPHERE/run.py --a 0.1 --ka 0.5 1.0 2.0 --subdivisions 2 3 --json results.json",
+  "compute_estimate": "~2 min CPU (3 ka values x 1280-panel 3-D Helmholtz BEM, measured 23-40 s each; 320-panel level ~2 s)"
+}
