@@ -1,0 +1,75 @@
+{
+  "mission_id": "m33002",
+  "round": 2,
+  "verdict": "PASS",
+  "case": "BEM-MACCAMY-FUCHS-FINITE-DEPTH",
+  "params": {
+    "a_m": 1.0,
+    "h_over_a": 1.0,
+    "ka": 1.0,
+    "rho_kg_m3": 1025.0,
+    "g_m_s2": 9.80665,
+    "panels": 512,
+    "wave_direction": "beam (theta = 0)"
+  },
+  "ref": {
+    "Fx_norm": 3.2817535578562733,
+    "Fz_norm": 0.0,
+    "source": "MacCamy & Fuchs (1955) closed-form modal solution, finite depth: F_x = (4 rho g A / k^2) tanh(k h) / H_1^(1) '(k a)"
+  },
+  "got": {
+    "Fx_norm": 3.281764211781504,
+    "Fz_norm": 0.0,
+    "Fx_complex": [
+      11554.813837816026,
+      -30897.799657000887
+    ],
+    "solver": "tensorbem.helmholtz.solve_vertical_cylinder_diffraction (2-D exterior Helmholtz BEM + Schenck CHIEF, exact vertical mode integration tanh(k h)/k)"
+  },
+  "rel_error": {
+    "Fx_norm": 8.228446985482844e-06,
+    "Fz_norm": 0.0
+  },
+  "tolerance": {
+    "rel_tol": 0.05
+  },
+  "repro_cmd": "python benchmarks/BEM-MACCAMY-FUCHS-FINITE-DEPTH/run.py --a 1.0 --h_over_a 1.0 --ka 1.0 --rho 1025.0 --g 9.80665 --panels 512",
+  "artifacts": [
+    "benchmarks/BEM-MACCAMY-FUCHS-FINITE-DEPTH/results.json"
+  ],
+  "notes": "Bottom-mounted uniform cylinder: finite-depth diffraction separates exactly into the 2-D exterior Helmholtz problem (MacCamy-Fuchs 1955 reduction); F_z = 0 exactly because the wetted normal is horizontal.",
+  "convergence": [
+    {
+      "panels": 64,
+      "h_max": 0.09813534865483661,
+      "Fx_magnitude": 32994.69898674041,
+      "Fx_relative_error": 0.0005305062248790455,
+      "condition_number": 2.5090526757498224,
+      "boundary_relative_residual": 3.723950363548749e-06
+    },
+    {
+      "panels": 128,
+      "h_max": 0.04908245704582535,
+      "Fx_magnitude": 32989.32515861528,
+      "Fx_relative_error": 0.00013207074898630183,
+      "condition_number": 2.4342272971021335,
+      "boundary_relative_residual": 4.92281083136142e-07
+    },
+    {
+      "panels": 256,
+      "h_max": 0.02454307657144068,
+      "Fx_magnitude": 32988.0144342883,
+      "Fx_relative_error": 3.2948417169990965e-05,
+      "condition_number": 2.3974841894376375,
+      "boundary_relative_residual": 6.339370627636445e-08
+    },
+    {
+      "panels": 512,
+      "h_max": 0.012271769298309598,
+      "Fx_magnitude": 32987.69083265376,
+      "Fx_relative_error": 8.228446985482844e-06,
+      "condition_number": 2.3792593625789173,
+      "boundary_relative_residual": 8.046871483304884e-09
+    }
+  ]
+}
