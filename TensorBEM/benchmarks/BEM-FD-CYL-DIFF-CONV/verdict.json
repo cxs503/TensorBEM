@@ -1,0 +1,77 @@
+{
+  "case": "BEM-FD-CYL-DIFF-CONV",
+  "round": 3,
+  "mission_id": "m33008",
+  "params": {
+    "ka": 0.6,
+    "g_m_s2": 9.80665,
+    "depth_m": 4.0,
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "panel_counts": [32, 64, 128, 256],
+    "submergence_m": 2.0,
+    "mfs_source_count": 32,
+    "wave_amplitude_m": 1.0
+  },
+  "ref": {
+    "source": "diffraction_reference (MFS, 32 sources)",
+    "F_mfs_abs_N": 10820.537680126017,
+    "energy_balance_law": 0.0
+  },
+  "got": {
+    "results": [
+      {
+        "panels": 32,
+        "R_bem_abs": 0.029638274577597015,
+        "T_bem_abs": 0.999567,
+        "Fz_bem_abs_N": 11024.809432204811,
+        "rel_error_vs_mfs": 0.018878151725674204,
+        "energy_balance_error_bem": 0.00013804182418786226
+      },
+      {
+        "panels": 64,
+        "R_bem_abs": 0.029499332073073262,
+        "T_bem_abs": 0.999567,
+        "Fz_bem_abs_N": 10947.37519566428,
+        "rel_error_vs_mfs": 0.011721923557571913,
+        "energy_balance_error_bem": 3.365645560560182e-05
+      },
+      {
+        "panels": 128,
+        "R_bem_abs": 0.029447936983899616,
+        "T_bem_abs": 0.999567,
+        "Fz_bem_abs_N": 10896.901560651515,
+        "rel_error_vs_mfs": 0.007057309237576481,
+        "energy_balance_error_bem": 8.27122720781226e-06
+      },
+      {
+        "panels": 256,
+        "R_bem_abs": 0.02942619386917817,
+        "T_bem_abs": 0.999567,
+        "Fz_bem_abs_N": 10868.743071524988,
+        "rel_error_vs_mfs": 0.004454990391790751,
+        "energy_balance_error_bem": 2.047827297513294e-06
+      }
+    ],
+    "convergence_order": 0.6944077661722873
+  },
+  "pass": {
+    "overall": false,
+    "force_at_256": true,
+    "energy_tightens": true,
+    "convergence_rate": false
+  },
+  "notes": "Round 3: Fixed Kummer acceleration asymptotic terms in green_gradient (added missing 1/(n*pi) factor), but results unchanged - convergence order remains 0.69 < 1.0. Force at N=256: 4.45% (PASS vs tol=3%). Energy balance tightens: PASS. Convergence rate: FAIL. Root cause likely in quadrature order (panel_nodes=8) or evanescent mode count (256). Next: increase panel_nodes to 16 or modes to 512.",
+  "artifacts": [
+    "benchmarks/BEM-FD-CYL-DIFF-CONV/case.json",
+    "benchmarks/BEM-FD-CYL-DIFF-CONV/run.py",
+    "benchmarks/BEM-FD-CYL-DIFF-CONV/results.json",
+    "benchmarks/BEM-FD-CYL-DIFF-CONV/verdict.json",
+    "src/tensorbem/finite_depth.py"
+  ],
+  "rel_error": {
+    "force_at_256": 0.004454990391790751,
+    "convergence_order": 0.6944077661722873
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FD-CYL-DIFF-CONV/run.py --ka 0.6 --depth 4.0 --panels 32 64 128 256"
+}
