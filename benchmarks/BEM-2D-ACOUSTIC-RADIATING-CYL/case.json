@@ -1,0 +1,53 @@
+{
+  "code": "BEM-2D-ACOUSTIC-RADIATING-CYL",
+  "title": "2-D acoustic dipole radiation from a translating circular cylinder: surface potential and field vs exact Hankel H_1 solution",
+  "physics": "A circular cylinder of radius a=0.1 m in a 2-D unbounded acoustic medium (rho=1025 kg/m3, c=1500 m/s) translates harmonically with velocity U along x, imposing dphi/dn = U cos(theta) on the circle at ka=1.0. The 2-D exterior Helmholtz BEM (double layer + CHIEF) must recover the exact dipole field phi=A H_1^(1)(k r) cos(theta), A=U/(k H_1^(1)'(ka)); existing 2-D acoustic coverage is plane-wave scattering (rigid cylinder) only, so this adds the radiation boundary condition and the n=1 Hankel channel.",
+  "params": {
+    "ka": 1.0,
+    "mesh": "regular_polygon, 128/256/512/1024 panels",
+    "c_m_s": 1500.0,
+    "probes": "r = 3a, 5a at theta = 0, 45, 90, 180 deg",
+    "k_rad_m": 10.0,
+    "library": "tensorbem.helmholtz.assemble_helmholtz_double_layer / single_layer",
+    "radius_m": 0.1,
+    "rho_kg_m3": 1025.0,
+    "chief_points": "default_chief_points(mesh, count=5)",
+    "boundary_data": "q(theta) = U cos(theta) on the circle (translation along x)",
+    "time_convention": "exp(-i*omega*t), outgoing H_n^(1)(k r)",
+    "velocity_amplitude_m_s": 1.0
+  },
+  "ref": [
+    {
+      "unit": "m (|phi| per unit velocity amplitude)",
+      "value": 0.096590329,
+      "source": "Exact exterior 2-D Helmholtz solution phi(r,theta)=A H_1^(1)(k r) cos(theta), A=U/(k H_1^(1)'(ka)), Neumann BC dphi/dr=U cos(theta) at r=a and outgoing radiation condition",
+      "locator": "phi(a,0) = -0.0622212837 - 0.0738796559 i m, |phi|=0.09659033 m (scipy hankel1/h1vp at ka=1.0, k=10 rad/m)",
+      "quantity": "surface potential at theta=0, phi(a,0) (complex), at ka=1.0"
+    },
+    {
+      "unit": "deg",
+      "value": -130.10401,
+      "source": "Same exact Hankel solution; the complex phase is a stricter check than the modulus alone",
+      "locator": "arg(-0.0622212837 -0.0738796559 i) = -130.104010 deg",
+      "quantity": "surface potential phase at theta=0, atan2(Im, Re) in degrees"
+    },
+    {
+      "unit": "m (|phi(r,90 deg)|/U)",
+      "value": 0.0,
+      "source": "l=1 cylindrical multipole is odd about the axis normal to motion: cos(90 deg)=0",
+      "locator": "phi(r,theta)=A H_1^(1)(k r) cos(theta) -> 0 at theta=90 deg for every r",
+      "quantity": "far-field directivity node at theta=90 deg (equatorial, normal to motion), ka=1.0"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative L2 error of the complex surface potential phi(theta) (BEM vs exact) at 512 panels, and field probe error at r=3a,5a"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/run.py --a 0.1 --ka 1.0 --panels 128 256 512 1024 --json results.json",
+  "compute_estimate": "~30 s CPU (2-D Helmholtz BEM, 128/256/512/1024 panels; measured 1/5/18 s for 128/256/512)",
+  "reference_check": {
+    "checked": true,
+    "method": "independent re-computation with scipy.special (jv/yv, H_n'=(H_{n-1}-H_{n+1})/2): H_1^(1)(1)=0.4400505857-0.7812128213i, H_1^(1)'(1)=0.3251471008+0.8694697855i, A=U/(k H_1^(1)'(ka))=0.0377332860-0.1009018748i, phi(a,0)=A H_1^(1)(ka)=-0.0622212837-0.0738796559i, |phi|=0.0965903292, phase=-130.104010 deg; all three spec reference values reproduced to the printed digits",
+    "correction": "none"
+  }
+}

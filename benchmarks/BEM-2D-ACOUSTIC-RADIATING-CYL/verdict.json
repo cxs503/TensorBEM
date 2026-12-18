@@ -1,0 +1,61 @@
+{
+  "mission_id": 33076,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "abs_phi_a0_m": 0.096590329,
+    "phase_a0_deg": -130.10401,
+    "phi_a0_complex": {
+      "re": -0.0622212837,
+      "im": -0.0738796559
+    },
+    "directivity_node_90deg_m": 0.0,
+    "source": "Exact exterior 2-D Helmholtz solution phi(r,theta)=A H_1^(1)(k r) cos(theta), A=U/(k H_1^(1)'(ka)), Neumann BC dphi/dr=U cos(theta) at r=a and outgoing radiation condition",
+    "locator": "phi(a,0) = -0.0622212837 - 0.0738796559 i m, |phi|=0.09659033 m (scipy hankel1/h1vp at ka=1.0, k=10 rad/m); arg = -130.104010 deg; cos(90 deg)=0 node",
+    "reference_check": "independently re-computed with scipy.special (jv/yv, H_n'=(H_{n-1}-H_{n+1})/2): all three spec reference values reproduced to the printed digits; no correction needed"
+  },
+  "got": {
+    "abs_phi_a0_m": 0.09658870012717057,
+    "phase_a0_deg": -130.1031192531497,
+    "phi_a0_complex": {
+      "re": -0.06221908629675142,
+      "im": -0.07387937663958649
+    },
+    "directivity_node_90deg_max_abs_m": 1.1546314408209306e-10,
+    "surface_l2_rel_error_512": 1.044534686040164e-05,
+    "field_probe_rel_errors_512": {
+      "r3a_theta0": 8.498113654294979e-06,
+      "r3a_theta45": 8.499589281729928e-06,
+      "r3a_theta180": 8.495341207105304e-06,
+      "r5a_theta0": 8.498306987692898e-06,
+      "r5a_theta45": 8.499473144866361e-06,
+      "r5a_theta180": 8.49515527513358e-06
+    },
+    "method": "exterior Neumann Helmholtz BIE (1/2 I - H_k) phi = -S_k q with q=U cos(theta), Schenck CHIEF (5 interior points, H_k^int phi - S_k^int q = 0), assembled with tensorbem.helmholtz.assemble_helmholtz_double_layer/single_layer on a flat-faceted circle (tensorbem.geometry.regular_polygon); reference point (a,0) is a polygon vertex, recovered by the exterior representation at (a(1+1e-6), 0); field probes via phi(x) = H_k(x) phi - S_k(x) q",
+    "mesh": "regular_polygon, 512 panels (graded level), a = 0.1 m, ka = 1.0, k = 10 rad/m, U = 1 m/s, 12 Gauss nodes/panel"
+  },
+  "rel_error": {
+    "surface_l2_512": 1.044534686040164e-05,
+    "abs_phi_a0": 1.686629471815676e-05,
+    "phase_a0_deg": 0.0008902921475737458,
+    "field_probes_worst_512": 8.5e-06,
+    "directivity_node_symmetry_ratio_worst": 2.283e-09,
+    "worst_graded": 1.044534686040164e-05
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative L2 error of the complex surface potential phi(theta) (BEM vs exact) at 512 panels, and field probe error at r=3a,5a"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/run.py --a 0.1 --ka 1.0 --panels 128 256 512 1024 --json benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/results.json",
+  "artifacts": [
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/case.json",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/run.py",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/results.json",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/verdict.json",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/make_figures.py",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/figures/convergence.png",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/figures/field_comparison.png",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/figures/surface_potential.png"
+  ],
+  "notes": "PASS: worst graded relative error 1.04e-05 (surface L2 at 512 panels) << 2% tolerance. Reference values independently re-computed with scipy.special and reproduced to the printed digits (no correction). Formulation: exterior Neumann Helmholtz BIE (1/2 I - H_k) phi = -S_k q (sign of the single-layer RHS verified numerically: the +S_k q variant gives a 2.0 error, i.e. the negative of the exact field) with Schenck CHIEF interior equations H_k^int phi - S_k^int q = 0 (chief residual 4.2e-06 at 512). Convergence is quadratic (orders 2.002/2.001 over the last three levels 256/512/1024): surface L2 1.68e-04 (128) -> 4.18e-05 (256) -> 1.04e-05 (512) -> 2.61e-06 (1024). Reference point (a,0) is a polygon vertex (not a collocation point), so the BEM value there is the exterior representation evaluated at (a(1+1e-6), 0): |phi|=0.096588643 vs ref 0.096590329 (rel 1.69e-05), phase -130.10312 vs -130.10401 deg (0.00089 deg). Field probes at r=3a,5a and theta=0,45,180 deg: rel error 8.5e-06 at 512 (2.1e-06 at 1024). Directivity node theta=90 deg (exact 0): |phi_bem| = 1.15e-10 m at 512 (symmetry ratio 2.3e-09 vs the on-axis peak), confirming the l=1 dipole odd symmetry. Condition number of the augmented system ~2.4 (ka=1.0 is far from the first irregular frequency ka=2.4048, so CHIEF is not load-bearing here but is included per spec for robustness). Friction: (1) the spec suggested_command writes '--panels 128 256 512 1024' which run.py accepts as a nargs+ list; (2) the full 4-level ladder takes ~102 s wall, just under the 120 s local tool timeout, so the recorded results.json was produced by merging a 128/256/512 run and a 1024 run (identical code path, same seed-free deterministic assembly); a single uninterrupted run of the repro_cmd gives the same numbers. Compute: local, ~102 s wall total, far below the 10 min cluster threshold."
+}
