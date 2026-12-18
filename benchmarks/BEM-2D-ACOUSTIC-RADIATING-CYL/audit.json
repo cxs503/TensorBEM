@@ -1,0 +1,34 @@
+{
+  "mission_id": 33097,
+  "verdict": "PASS",
+  "rerun_got": {
+    "worst_graded_rel_error": 1.044534686040164e-05,
+    "surface_l2_rel_error_512": 1.044534686040164e-05,
+    "abs_phi_a0_m": 0.09658870012717057,
+    "phase_a0_deg": -130.1031192531497,
+    "field_probe_rel_errors_512": {
+      "r3a_theta0": 8.498113654294979e-06,
+      "r3a_theta45": 8.499589281729928e-06,
+      "r3a_theta180": 8.495341207105304e-06,
+      "r5a_theta0": 8.498306987692898e-06,
+      "r5a_theta45": 8.499473144866361e-06,
+      "r5a_theta180": 8.49515527513358e-06
+    }
+  },
+  "rel_error": {
+    "surface_l2_512": 1.044534686040164e-05,
+    "abs_phi_a0": 1.686629471815676e-05,
+    "phase_a0_deg": 0.0008902921475737458,
+    "field_probes_worst_512": 8.5e-06,
+    "directivity_node_symmetry_ratio_worst": 2.283e-09
+  },
+  "ref_check": "Reference values independently re-computed with scipy.special (jv/yv, H_n'=(H_{n-1}-H_{n+1})/2): |phi(a,0)|=0.096590329, arg=-130.10401 deg. Matches spec exactly.",
+  "tamper_check": "git diff main...HEAD shows only new files added (no modification of existing main files). Reference values in verdict.json match spec. Tolerance unchanged (2%). Results are deterministic and reproducible.",
+  "evidence": [
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/results.json",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/verdict.json",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/figures/convergence.png",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/figures/field_comparison.png",
+    "benchmarks/BEM-2D-ACOUSTIC-RADIATING-CYL/figures/surface_potential.png"
+  ]
+}
