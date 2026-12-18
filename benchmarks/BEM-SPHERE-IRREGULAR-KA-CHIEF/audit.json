@@ -1,0 +1,46 @@
+{
+  "mission_id": "m33087",
+  "round": "R1-independent-review",
+  "verdict": "PASS",
+  "reviewed_mission": "m33080",
+  "benchmark": "BEM-SPHERE-IRREGULAR-KA-CHIEF",
+  "rerun_got": {
+    "320_panels": {
+      "control_sigma_m2": 3.0399133122372457,
+      "control_rel_error": 0.0886465797749898,
+      "chief_sigma_m2": 3.293948326023686,
+      "chief_rel_error": 0.012487934809948253
+    },
+    "1280_panels": {
+      "control_sigma_m2": 3.0650216555238554,
+      "control_rel_error": 0.0811192024519849,
+      "chief_sigma_m2": 3.3245509458878324,
+      "chief_rel_error": 0.0033133961253204447
+    }
+  },
+  "rel_error": {
+    "320_panels_control": 0.0886465797749898,
+    "320_panels_chief": 0.012487934809948253,
+    "1280_panels_chief_required_floor": 0.02,
+    "1280_panels_control": 0.0811192024519849,
+    "1280_panels_control_required_floor": 0.05
+  },
+  "tolerance_check": {
+    "chief_1280_rel_error_le_0.02": true,
+    "control_1280_rel_error_gt_0.05": true,
+    "chief_320_rel_error_le_0.02": true,
+    "control_320_rel_error_gt_0.05": true
+  },
+  "ref_check": "Independent Mie-series recomputation (scipy spherical_jn/spherical_yn, n_terms=19, ka=pi, a=1.0) gives sigma=3.3356031203423817 m^2, sigma/(pi a^2)=1.0617554495904806 -- matches the in-repo reference 3.33560312 to 1e-10 (rel 1.03e-10). Irregular wavenumber ka=pi confirmed as j_0(pi)=3.898e-17~0 (first interior Dirichlet eigenvalue); sphere_mode_wavenumbers(1.0,5)=[3.14159265,4.49340946,5.7634592,6.28318531,7.72525184] matches the spec list. Independent in-repo source: docs/acoustic3d_helmholtz.md documents the Mie series (4*pi/k^2) sum (2n+1)|A_n|^2 with A_n=-j_n'(ka)/h_n^(1)'(ka) and the irregular frequencies ka=pi,4.4934,5.7635 (Schenck 1968 / Jones 1974). All reference values verified against an independent computation and an independent in-repo document.",
+  "tamper_check": "git diff origin/main..HEAD (base 7a3d3c06, the m33080 branch point) shows ONLY 8 new files under benchmarks/BEM-SPHERE-IRREGULAR-KA-CHIEF/ (case.json, run.py, results.json, verdict.json, gen_figures.py, 3 png figures); no modification to src/tensorbem/acoustic3d.py, geometry3d.py, any test, any reference value, or any tolerance. No hardcoded 'got': run.py computes sigma from the live BEM solver (solve_rigid_scattering + scattering_cross_section) and the Mie reference from rigid_sphere_scattering_cross_section; the independent rerun reproduced the recorded results bit-for-bit (all 8 sigma/rel_error fields match to <1e-12), confirming results.json is a genuine run artifact, not hand-edited.",
+  "evidence": [
+    "Independent Mie recomputation: sigma=3.3356031203423817 m^2 (rel to ref 1.03e-10)",
+    "j_0(pi)=3.8981718325193755e-17 (irregular frequency ka=pi confirmed)",
+    "sphere_mode_wavenumbers(1.0,5) matches spec [3.14159265,4.49340946,5.7634592,6.28318531,7.72525184]",
+    "Rerun (PYTHONPATH=src python3 benchmarks/BEM-SPHERE-IRREGULAR-KA-CHIEF/run.py --a 1.0 --ka 3.141592653589793 --subdivisions 2 3 --n-chief 5 --json /tmp/rerun_results_m33087.json) -> PASS; all values bit-identical to m33080 results.json",
+    "CHIEF 1280-panel rel_error=0.003313 <= 0.02; control 1280-panel rel_error=0.081119 > 0.05",
+    "Control error mesh-independent (8.86% at 320, 8.11% at 1280) -- signature of non-uniqueness at the irregular frequency, not a discretisation error",
+    "CHIEF error converges 1.25% -> 0.33% (4x) with 4x panels (h->h/2, second-order) -- consistent with panel discretisation"
+  ],
+  "notes": "Independent review of m33080 (BENCH-BEM-SPHERE-IRREGULAR-KA-CHIEF). The m33080 PASS claim is reproduced and confirmed: CHIEF-augmented BEM recovers the Mie-series rigid-sphere scattering cross-section at the first irregular wavenumber ka=pi to 0.33% (1280 panels, within the 2% tolerance), while the unaugmented control fails by 8.11% (exceeding the 5% failure floor), demonstrating the test sits on the irregular frequency. No tampering found; reference values verified against independent computation and in-repo documentation."
+}

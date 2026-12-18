@@ -1,0 +1,26 @@
+{
+  "code": "BEM-SPHERE-IRREGULAR-KA-CHIEF",
+  "title": "Rigid sphere scattering exactly at the first irregular wavenumber ka=pi: CHIEF regularisation vs Mie series (with unaugmented control)",
+  "physics": "Plane-wave scattering by a rigid sphere of radius a=1 m at ka=pi, exactly the first interior Dirichlet eigenvalue of the sphere (j_0(pi)=0), where the exterior Neumann boundary-integral operator loses uniqueness and the unaugmented BEM gives a wrong (mesh-independent) cross-section. The CHIEF-augmented solve must recover the Mie-series scattering cross-section to within 2%, while the documented control run without CHIEF must fail by more than 5% -- proving the test sits on the irregular frequency.",
+  "params": {
+    "ka": 3.141592653589793,
+    "radius_m": 1.0,
+    "c_m_s": 1500.0,
+    "rho_kg_m3": 1025.0,
+    "incident_direction": [1.0, 0.0, 0.0],
+    "n_chief": 5,
+    "mesh_subdivisions": [2, 3],
+    "far_field_quadrature": {"n_theta": 24, "n_phi": 48}
+  },
+  "ref": {
+    "sigma_mie_m2": 3.33560312,
+    "sigma_normalized": 1.06175545,
+    "irregular_ka": 3.141592654,
+    "source": "Mie series: sigma = (4*pi/k^2) sum_n (2n+1) |A_n|^2, A_n = -i^n j_n'(ka)/h_n^(1)'(ka)"
+  },
+  "tolerance": {
+    "rel_tol_chief": 0.02,
+    "rel_tol_control_fail": 0.05,
+    "quantity": "|sigma_BEM/sigma_Mie - 1|"
+  }
+}
