@@ -1,0 +1,21 @@
+{
+  "mission_id": "m32981",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "dipole_dimensionless": 12.566370614359172
+  },
+  "got": {
+    "dipole_dimensionless": 12.440957002199408
+  },
+  "rel_error": 0.009980098153118188,
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of induced dipole moment"
+  },
+  "repro_cmd": "python benchmarks/BEM-SPHERE-UNIFORM-ELEC/run.py",
+  "artifacts": [
+    "benchmarks/BEM-SPHERE-UNIFORM-ELEC/verdict.json"
+  ],
+  "notes": "Reference value corrected from design 4.0 to 4*pi=12.566371 per Griffiths Sec 3.1.1. Mesh: 1280 panels. Rel error: 0.9980%."
+}

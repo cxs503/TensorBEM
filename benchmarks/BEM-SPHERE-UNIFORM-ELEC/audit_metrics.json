@@ -1,0 +1,35 @@
+{
+  "ref_dimensionless": 12.566370614359172,
+  "far_field": {
+    "p_vector_dimensionless": [
+      -2.0703251748340865e-09,
+      -2.079483252259706e-09,
+      12.44095698412133
+    ],
+    "p_z_dimensionless": 12.44095698412133,
+    "rel_error": 0.009980099591725902
+  },
+  "sigma_shape": {
+    "density_vs_minus_3cos_theta_rel_l2": 0.00458244189790444
+  },
+  "convergence": [
+    {
+      "subdivisions": 2,
+      "panels": 320,
+      "p_dimless": 12.076452129896854,
+      "rel_error": 0.03898647425713396
+    },
+    {
+      "subdivisions": 3,
+      "panels": 1280,
+      "p_dimless": 12.440957002199408,
+      "rel_error": 0.009980098153118188
+    },
+    {
+      "subdivisions": 4,
+      "panels": 5120,
+      "p_dimless": 12.534786178837539,
+      "rel_error": 0.002513409519017607
+    }
+  ]
+}

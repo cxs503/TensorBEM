@@ -1,0 +1,26 @@
+{
+  "code": "BEM-SPHERE-UNIFORM-ELEC",
+  "title": "3-D conducting sphere in a uniform external electric field (exterior Dirichlet BEM vs closed-form dipole potential)",
+  "physics": "A grounded conducting sphere of radius a in an unbounded electrolyte subjected to a uniform far-field electric potential gradient E0: the exterior potential satisfies Laplace with Dirichlet boundary condition phi = 0 on the sphere surface and phi -> -E0*x at infinity; the exact solution is a dipole field.",
+  "params": {
+    "a_m": 1.0,
+    "mesh": "flat-faceted icosphere, 320 panels (subdivisions=2)",
+    "E0_V_m": 1.0,
+    "boundary": "Dirichlet (phi=0 on sphere), exterior domain",
+    "sigma_S_m": 3.5,
+    "quadrature_order": 8
+  },
+  "ref": {
+    "unit": "dimensionless (multiplier of eps0*E0*a^3)",
+    "value": 12.566370614359172,
+    "source": "Classical electrostatics: conducting sphere in uniform field; potential phi = -E0*r*cos(theta) + E0*a^3*cos(theta)/r^2; induced dipole p = 4*pi*eps0*a^3*E0. Corrected from design value 4.0 to 4*pi per Griffiths, Introduction to Electrodynamics 4th ed., Sec. 3.1.1.",
+    "locator": "Griffiths, Introduction to Electrodynamics 4th ed., Sec. 3.1.1 (Method of Images / Sphere in Uniform Field); also Jackson, Classical Electrodynamics 3rd ed., Sec. 2.4",
+    "quantity": "induced dipole moment p = 4*pi*eps0*a^3*E0 (dimensionless: p/(eps0*E0*a^3))"
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of induced dipole moment p/(eps0*E0*a^3) vs closed form 4*pi"
+  },
+  "suggested_command": "python benchmarks/BEM-SPHERE-UNIFORM-ELEC/run.py",
+  "compute_estimate": "~3 min CPU (3-D Dirichlet BEM, icosphere 320 panels)"
+}

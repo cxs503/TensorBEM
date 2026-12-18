@@ -1,0 +1,62 @@
+{
+  "mission_id": 32986,
+  "round": 1,
+  "role": "independent_audit",
+  "audited_mission": 32981,
+  "code": "BEM-SPHERE-UNIFORM-ELEC",
+  "verdict": "PASS",
+  "rerun_cmd": "python benchmarks/BEM-SPHERE-UNIFORM-ELEC/run.py",
+  "rerun_got": {
+    "dipole_dimensionless": 12.440957002199408,
+    "solve_residual_l2": 2.19e-14,
+    "panels": 1280,
+    "matches_reported_verdict": true
+  },
+  "rel_error": {
+    "dipole_dimensionless_vs_4pi": 0.009980098153118188,
+    "tolerance_rel_tol": 0.02,
+    "within_tolerance": true,
+    "independent_far_field_dipole": 12.44095698412133,
+    "far_field_rel_error": 0.009980099591725902,
+    "far_field_vs_rerun_rel_diff": 1.4e-09
+  },
+  "independent_checks": {
+    "far_field_fit": {
+      "method": "exterior potential from BEM density evaluated on probe sphere r=20a, 4-direction least-squares dipole vector",
+      "p_vector_dimensionless": [-2.07e-09, -2.08e-09, 12.44095698412133],
+      "off_axis_components_below_1e-8": true
+    },
+    "surface_charge_shape": {
+      "method": "BEM density q = -sigma/eps0 vs closed-form 3*cos(theta)",
+      "rel_l2_error": 0.00458244189790444
+    },
+    "convergence": [
+      {"subdivisions": 2, "panels": 320, "rel_error": 0.03898647425713396},
+      {"subdivisions": 3, "panels": 1280, "rel_error": 0.009980098153118188},
+      {"subdivisions": 4, "panels": 5120, "rel_error": 0.002513409519017607}
+    ],
+    "convergence_ratio": "error ~ O(h^2): 3.90% -> 1.00% -> 0.25% for 4x panel refinement per level",
+    "sensitivity": "reference-invariance: p_dimless scales linearly with E0 and a^3 (dimensionless construction); quadrature order fixed at 8, self-panel integrals exact"
+  },
+  "ref_check": "PASS-with-correction: closed form for grounded conducting sphere in uniform field E0 zhat is sigma = 3*eps0*E0*cos(theta), so p = integral sigma*z dS = 3*eps0*E0*a^3*(4*pi/3) = 4*pi*eps0*E0*a^3; dimensionless p/(eps0*E0*a^3) = 4*pi = 12.566370614359172. The design spec value 4.0 is internally inconsistent with its own stated formula p = 4*pi*eps0*a^3*E0 and unit (multiplier of eps0*E0*a^3). The correction 4.0 -> 4*pi in case.json/run.py is physically correct and NOT a tolerance/ref hack. In-repo corroboration: tests/test_laplace_sphere_xval.py::test_exterior_potential_dipole_sign (pure l=1 mode, exact exterior (a/r)^2 mu, density q=2mu/a) and docs/xval_laplace_sphere/REPORT.md. Literature locator (Griffiths Sec 3.1.1 / Jackson Sec 2.4) is approximate section-level citation; formula verified by first-principles derivation.",
+  "tamper_check": "No tampering. git diff origin/main...HEAD touches only new files benchmarks/BEM-SPHERE-UNIFORM-ELEC/{case.json,run.py,verdict.json} plus reporting helpers (post_report.py, submit_report.py, report.json, report_final.json); no changes to src/, tests/, or any existing reference values. Tolerance rel_tol=0.02 unchanged from spec. run.py computes got from a fresh BEM solve (dense 1280x1280 S-matrix solve, residual 2.19e-14); only the analytic constant 4*math.pi is written in source. Config notes (non-tamper, minor): (a) case.json params.mesh says '320 panels (subdivisions=2)' while run.py uses subdivisions=3 (1280 panels) - more panels, stricter; (b) spec suggested --panels 512 CLI args are not parsed by run.py (hardcoded subdivisions=3); (c) sigma_S_m=3.5 in spec is inert for this electrostatics Dirichlet problem (solution independent of conductivity).",
+  "not_checked": [
+    "external literature full text (offline sandbox): Griffiths/Jackson locator verified only at textbook-result level via first-principles derivation and in-repo l=1 regression test",
+    "floating sphere (nonzero net charge / insulating case): out of scope for this benchmark",
+    "quadrature_convergence_orders sweep: only order 8 used"
+  ],
+  "evidence": [
+    "benchmarks/BEM-SPHERE-UNIFORM-ELEC/verdict.json",
+    "benchmarks/BEM-SPHERE-UNIFORM-ELEC/audit_metrics.json",
+    "benchmarks/BEM-SPHERE-UNIFORM-ELEC/audit_check.py",
+    "docs/xval_laplace_sphere/REPORT.md",
+    "tests/test_laplace_sphere_xval.py::test_exterior_potential_dipole_sign",
+    "git diff origin/main...HEAD"
+  ],
+  "artifacts": [
+    "benchmarks/BEM-SPHERE-UNIFORM-ELEC/audit.json",
+    "benchmarks/BEM-SPHERE-UNIFORM-ELEC/audit_metrics.json",
+    "benchmarks/BEM-SPHERE-UNIFORM-ELEC/audit_check.py"
+  ],
+  "disposition": "approve"
+}
