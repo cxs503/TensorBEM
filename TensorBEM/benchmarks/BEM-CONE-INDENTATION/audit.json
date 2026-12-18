@@ -1,0 +1,42 @@
+{
+  "mission_id": 33072,
+  "round": "R1",
+  "anchor": "BENCH-BEM-CONE-INDENTATION",
+  "verdict": "PASS",
+  "reviewed_commit": "6b15f27460c3c7e2beb2a0a590f441a4e7a4e89e",
+  "rerun_got": {
+    "P_n200": 807.9942377950953,
+    "P_n400": 807.9009894793711,
+    "P_n800": 807.8544400002745,
+    "a_all_meshes": 3.675525969478613e-05,
+    "P_2delta_n400": 3231.603959,
+    "ratio_P2d_Pd": 4.000000,
+    "bit_identical_to_committed_results_json": true,
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CONE-INDENTATION/run.py --delta 0.0001 --E 200000000000.0 --nu 0.3 --alpha-deg 30.0 --ladder 200 400 800"
+  },
+  "rel_error": {
+    "P_n200": 0.00023066426304962337,
+    "P_n400": 0.0001152304883822256,
+    "P_n800": 5.7606047241475336e-05,
+    "P_2delta_n400": 1.152304883822256e-04,
+    "ratio_dev_from_4": 0.0,
+    "convergence_rate": 1.0007511654647094,
+    "all_within_1pct": true
+  },
+  "ref_check": "PASS. (1) High-precision (mpmath 50 dps) recomputation: E*=219780219780.2198 Pa, a=(2/pi)*delta*tan(30deg)=3.675525969478613e-05 m, P=(2/pi)*E*delta^2*tan(30deg)=807.8079053799149837 N, P(2delta)=4P=3231.2316215196608 N - all match case.json refs to full printed precision. (2) Independent solver (scipy ellipk kernel + full 16-pt Gauss-Legendre quadrature over each ring element, no narrow-ring approximation, cosine-graded mesh re-implemented from scratch) converges to P_ref: n=200/400/800/1600 give rel err 4e-6/2e-6/1e-6/4e-7. (3) Kernel cross-check: direct 2D theta-quadrature of K(r,xi)=int dtheta/sqrt(r^2+xi^2-2rxi cos theta) vs elliptic formula 4K(k)/(r+xi) agree to 1e-15 at 4 (r,xi) pairs. (4) Source: Sneddon (1965) Int. J. Engng Sci. 3(1):47-57 (cited); consistent with Johnson (1985) Contact Mechanics sec.4.1 cone results P=(2/pi)E*delta^2 tan(alpha), a=(2/pi)delta tan(alpha).",
+  "tamper_check": "PASS. Commit 6b15f274 is purely additive to TensorBEM/src/tensorbem/boussinesq_halfspace.py (0 deleted lines; only solve_cone_punch added, 80 lines). run.py computes got via solve_cone_punch (no hardcoded got values; no ref constants embedded in run.py). case.json refs (807.8079054 / 3.675525969e-05 / 3231.231622) and rel_tol=0.01 match the task spec exactly. report.json delta is a base64 figure + trailing newline only. Rerun of the exact repro_cmd reproduces committed results.json bit-for-bit (all fields, all 3 meshes).",
+  "caveats": [
+    "a_got is circular: solve_cone_punch takes the closed-form contact radius a=(2/pi)delta*tan(alpha) as mesh-domain input, so a_got==a_ref by construction. The solver verifies the BEM kernel + linear solve, not contact-region detection. The spec's 'contact radius a' check is therefore not an independent solver output.",
+    "Spec tolerance says 'at n_elements=400' but run.py verdict logic checks the finest mesh (800). Both pass (0.0115% at 400, 0.0058% at 800), so the verdict is unaffected.",
+    "case.json lists grading=2.5 but the mesh is cosine-graded (r=a*sin(pi*t/2)); the 2.5 parameter is unused (cosmetic doc inconsistency).",
+    "Spec suggested_command uses --n-elements but run.py's flag is --ladder; the verdict.json repro_cmd (used here) is correct."
+  ],
+  "evidence": [
+    "TensorBEM/runs/m33072/cone_quad_check.json",
+    "TensorBEM/runs/m33072/cone_independent_solver.json",
+    "TensorBEM/runs/m33072/cone_control_case.json",
+    "TensorBEM/runs/m33072/cone_independent_check.py",
+    "TensorBEM/runs/m33072/cone_independent_solver.py",
+    "rerun: /tmp/cone_rerun/results.json (bit-identical to committed)"
+  ]
+}

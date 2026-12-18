@@ -1,0 +1,54 @@
+{
+ "code": "BEM-CONE-INDENTATION",
+ "title": "Rigid conical indenter on an elastic half-space: load and contact radius vs Sneddon (1965) closed form",
+ "physics": "Axisymmetric frictionless normal contact of a rigid sharp cone (half-angle alpha from the indentation axis) pressed into an isotropic elastic half-space (E, nu) to penetration delta: the Boussinesq boundary-integral complementarity solver must recover the conical-indenter load law P=(2/pi)E*delta^2 tan(alpha) and contact radius a=(2/pi)delta tan(alpha), whose pressure has a logarithmic singularity at the apex -- a different singularity class from the Hertz (sqrt at the rim) and flat-punch (1/sqrt at the rim) cases already graded.",
+ "params": {
+  "nu": 0.3,
+  "E_Pa": 200000000000.0,
+  "grading": 2.5,
+  "library": "tensorbem.elastic_contact.solve_normal_contact(gap, E_star, penetration=delta)",
+  "E_star_Pa": 219780219780.2198,
+  "n_elements": [
+   200,
+   400,
+   800
+  ],
+  "gap_profile": "g(r) = r / tan(alpha) (rigid cone, apex at r=0)",
+  "control_case": {
+   "expected": "P(2*delta) = 4*P(delta)",
+   "penetration_m": 0.0002
+  },
+  "penetration_m": 0.0001,
+  "domain_radius_m": 0.002,
+  "cone_half_angle_from_axis_deg": 30.0
+ },
+ "ref": [
+  {
+   "unit": "N",
+   "value": 807.8079054,
+   "source": "Sneddon, I.N. (1965) 'The relation between load and penetration in the axisymmetric Boussinesq problem for a punch of arbitrary profile', Int. J. Engng Sci. 3(1):47-57, conical punch: P = (2/pi) E* delta^2 tan(alpha)",
+   "locator": "P = 2/pi * 219780219780.2198 Pa * (1e-4 m)^2 * tan(30 deg) = 807.8079054 N",
+   "quantity": "indentation load P at delta=1e-4 m (cone half-angle 30 deg, E*=219.78 GPa)"
+  },
+  {
+   "unit": "m",
+   "value": 3.675525969e-05,
+   "source": "Sneddon (1965) cone punch: a = (2/pi) delta tan(alpha)",
+   "locator": "a = 2/pi * 1e-4 m * tan(30 deg) = 3.675525969e-05 m",
+   "quantity": "contact radius a at delta=1e-4 m"
+  },
+  {
+   "unit": "N",
+   "value": 3231.231622,
+   "source": "Sneddon (1965) cone punch load law P proportional to delta^2",
+   "locator": "P(2*delta) = 4 * P(delta) = 3231.231622 N",
+   "quantity": "load at double penetration delta=2e-4 m (sqrt-free quadratic scaling check)"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.01,
+  "quantity": "max relative error of load P and contact radius a vs Sneddon closed form at n_elements=400 (P(2*delta)/P(delta) must match 4 within 1%)"
+ },
+ "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-CONE-INDENTATION/run.py --E 200e9 --nu 0.3 --alpha-deg 30 --delta 1e-4 --n-elements 200 400 800 --json results.json",
+ "compute_estimate": "~30 s CPU (axisymmetric BIE-QP, 3 mesh levels 200/400/800 elements; measured 2 s / 6 s at 200/400)"
+}

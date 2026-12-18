@@ -1,0 +1,31 @@
+{
+  "mission_id": 33065,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "P": 807.8079053799152,
+    "a": 3.675525969478613e-05,
+    "E_star": 219780219780.2198,
+    "source": "Sneddon, I.N. (1965) 'The relation between load and penetration in the axisymmetric Boussinesq problem for a punch of arbitrary profile', Int. J. Engng Sci. 3(1):47-57",
+    "locator": "P = (2/\u03c0) E* \u03b4\u00b2 tan(\u03b1), a = (2/\u03c0) \u03b4 tan(\u03b1)"
+  },
+  "got": {
+    "P_finest": 807.8544400002745,
+    "a_finest": 3.675525969478613e-05,
+    "conv_rate": 1.0007511654647094,
+    "all_meshes_pass_tol": true
+  },
+  "rel_error": {
+    "P_finest": 5.7606047241475336e-05,
+    "conv_rate": 1.0007511654647094
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "relative error of load P (BEM QP vs Sneddon closed form)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CONE-INDENTATION/run.py --delta 0.0001 --E 200000000000.0 --nu 0.3 --alpha-deg 30.0 --ladder 200 400 800",
+  "artifacts": [
+    "/root/tp-agent/work/m33065/TensorBEM/benchmarks/BEM-CONE-INDENTATION/results.json"
+  ],
+  "notes": "Mesh levels: [200, 400, 800]. Finest P error 0.0058% <= 1.0000%. Convergence rate 1.0008. Verdict: PASS"
+}
