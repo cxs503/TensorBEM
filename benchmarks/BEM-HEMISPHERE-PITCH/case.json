@@ -1,0 +1,53 @@
+{
+  "code": "BEM-HEMISPHERE-PITCH",
+  "title": "Floating hemisphere PITCH radiation (ka sweep): added mass and damping vs Hulme (1982) long-wave limit",
+  "physics": "A floating hemisphere (radius a=1 m, flat face flush with the free surface, deep water, rho=1025 kg/m3, g=9.80665 m/s2) oscillating in PITCH (mode 4) about the horizontal axis through the sphere centre at the free surface. The radiation problem: compute the pitch added mass A55 and wave-making damping B55 by panel BEM and grade against the Hulme (1982) long-wave (potential-flow) limits: A55/(rho*I_55) -> 1 and B55 -> 0 as ka -> 0. This is the PITCH twin of the passed BEM-HULME-HEMISPHERE / BEM-HULME-HEMISPHERE-DAMP (heave+surge) cases.",
+  "params": {
+    "a_m": 1.0,
+    "g_m_s2": 9.80665,
+    "rho_kg_m3": 1025.0,
+    "ka_values": [
+      0.1,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "panels": [
+      128,
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "gate_panels": 1024,
+    "mode": "pitch (index 4 of surge,sway,heave,roll,pitch,yaw)",
+    "boundary": "wetted hemispherical surface (flat face at z=0), deep water",
+    "mesh": "inscribed regular polygon (4*4^subdiv panels) on hemisphere surface, CHIEF on (chief_points=auto)",
+    "normalisation": "A55/(rho*I_55), B55/(rho*I_55*omega); I_55 = (4/15)*pi*rho*a^5 = (2/5)*M*a^2, M=rho*(2/3)*pi*a^3 (solid-hemisphere moment of inertia about a diameter through the centre). NOTE: the design spec listed I_55=(2/15)*pi*a^5 which is half the correct value; the corrected (4/15) form is used and the correction is recorded in verdict.notes.",
+    "time_convention": "exp(-i*omega*t), unit velocity amplitude"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463; long-wave (potential-flow) limit of the pitch added mass; cf. passed BEM-RIGID-LID-HEMISPHERE (heave ka->0 displaced-moment gate)",
+      "locator": "Long-wave limit: the pitch added mass equals the displaced-water moment of inertia about the pitch axis, so A55/(rho*I_55) -> 1 as ka -> 0.",
+      "quantity": "A55/(rho*I_55) in the long-wave limit ka->0"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.0,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463",
+      "locator": "Long-wave limit: wave-making damping vanishes as ka -> 0. B55 -> 0. EXACT.",
+      "quantity": "B55/(rho*I_55*omega) in the long-wave limit ka->0"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "A55/(rho*I_55) at ka=0.1 (near long-wave) vs the long-wave limit 1.0; B55/(rho*I_55*omega) at ka=0.1 vs 0.0 (long-wave limit) graded with a predeclared absolute bound because the relative error is undefined at ref=0",
+    "B55_abs_bound": 0.3,
+    "B55_abs_bound_rationale": "At ka=0.1 (near long-wave) the pitch wave-making damping must be small on the O(1) dimensionless scale. Predeclared absolute bound 0.30, anchored to the passed BEM-HULME-HEMISPHERE-DAMP heave damping B33/(rho*nabla*omega)=0.339 at ka=0.5: the pitch damping at the nearer-to-long-wave ka=0.1 should not exceed that known heave scale. Predeclared before inspecting results."
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-HEMISPHERE-PITCH/run.py --a 1.0 --ka 0.1 0.5 1.0 2.0 --panels 128 256 512 1024 2048",
+  "compute_estimate": "~12 min CPU (3-D free-surface radiation, 128-2048 panels, 4 ka values, pitch mode)"
+}
