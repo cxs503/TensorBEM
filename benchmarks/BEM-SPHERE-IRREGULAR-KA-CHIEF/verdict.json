@@ -1,0 +1,46 @@
+{
+  "mission_id": "m33080",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "sigma_mie_m2": 3.33560312,
+    "sigma_normalized": 1.06175545,
+    "irregular_ka": 3.141592654,
+    "source": "Mie series: sigma = (4*pi/k^2) sum_n (2n+1) |A_n|^2, A_n = -i^n j_n'(ka)/h_n^(1)'(ka); evaluated by tensorbem.acoustic3d.rigid_sphere_scattering_cross_section(k=pi, radius=1.0)"
+  },
+  "got": {
+    "320_panels": {
+      "control_sigma_m2": 3.03991331,
+      "control_rel_error": 0.08864658,
+      "chief_sigma_m2": 3.29394833,
+      "chief_rel_error": 0.01248793
+    },
+    "1280_panels": {
+      "control_sigma_m2": 3.06502166,
+      "control_rel_error": 0.08111920,
+      "chief_sigma_m2": 3.32455095,
+      "chief_rel_error": 0.00331340
+    }
+  },
+  "rel_error": {
+    "320_panels_control": 0.08864658,
+    "320_panels_chief": 0.01248793,
+    "1280_panels_control": 0.08111920,
+    "1280_panels_chief": 0.00331340
+  },
+  "tolerance": {
+    "rel_tol_chief": 0.02,
+    "rel_tol_control_fail": 0.05,
+    "chief_320_pass": true,
+    "chief_1280_pass": true,
+    "control_320_fail": true,
+    "control_1280_fail": true
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m33080 && PYTHONPATH=src python3 benchmarks/BEM-SPHERE-IRREGULAR-KA-CHIEF/run.py --a 1.0 --ka 3.141592653589793 --subdivisions 2 3 --n-chief 5 --json results.json",
+  "artifacts": [
+    "benchmarks/BEM-SPHERE-IRREGULAR-KA-CHIEF/case.json",
+    "benchmarks/BEM-SPHERE-IRREGULAR-KA-CHIEF/run.py",
+    "benchmarks/BEM-SPHERE-IRREGULAR-KA-CHIEF/results.json"
+  ],
+  "notes": "PASS. CHIEF-augmented BEM recovers Mie-series scattering cross-section at ka=pi (first irregular frequency) to within 2% on both 320-panel (1.25%) and 1280-panel (0.33%) meshes. Unaugmented control fails by >8% on both meshes (8.86% and 8.11%), confirming the test sits on the irregular frequency where the exterior Neumann operator loses uniqueness. Convergence: chief error drops from 1.25% to 0.33% (4x improvement) with 4x more panels, consistent with second-order panel discretization. Control error is mesh-independent (~8.1-8.9%), confirming the non-uniqueness error is not resolved by mesh refinement alone."
+}

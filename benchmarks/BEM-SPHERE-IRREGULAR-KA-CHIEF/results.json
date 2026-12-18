@@ -1,0 +1,69 @@
+{
+  "benchmark": "BEM-SPHERE-IRREGULAR-KA-CHIEF",
+  "params": {
+    "radius_m": 1.0,
+    "ka": 3.141592653589793,
+    "wavenumber_rad_m": 3.141592653589793,
+    "incident_direction": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "n_chief": 5,
+    "far_field_quadrature": {
+      "n_theta": 24,
+      "n_phi": 48
+    }
+  },
+  "reference": {
+    "sigma_mie_m2": 3.3356031203423817,
+    "sigma_normalized": 1.0617554495904806
+  },
+  "runs": [
+    {
+      "subdivisions": 2,
+      "panels": 320,
+      "control": {
+        "sigma_m2": 3.0399133122372457,
+        "rel_error": 0.0886465797749898,
+        "time_s": 0.6572811603546143,
+        "chief_used": 0
+      },
+      "chief": {
+        "sigma_m2": 3.293948326023686,
+        "rel_error": 0.012487934809948253,
+        "time_s": 4.104651927947998,
+        "chief_used": 5,
+        "boundary_residual": 0.004015157554276802,
+        "chief_residual": 0.0032079354972383224,
+        "solve_path": "lstsq"
+      }
+    },
+    {
+      "subdivisions": 3,
+      "panels": 1280,
+      "control": {
+        "sigma_m2": 3.0650216555238554,
+        "rel_error": 0.0811192024519849,
+        "time_s": 6.6402647495269775,
+        "chief_used": 0
+      },
+      "chief": {
+        "sigma_m2": 3.3245509458878324,
+        "rel_error": 0.0033133961253204447,
+        "time_s": 65.74696564674377,
+        "chief_used": 5,
+        "boundary_residual": 0.001048395498822033,
+        "chief_residual": 0.0008762450256953688,
+        "solve_path": "lstsq"
+      }
+    }
+  ],
+  "verdict": {
+    "result": "PASS",
+    "chief_pass": true,
+    "control_fail": true,
+    "tolerance_chief": 0.02,
+    "tolerance_control_fail": 0.05
+  }
+}
