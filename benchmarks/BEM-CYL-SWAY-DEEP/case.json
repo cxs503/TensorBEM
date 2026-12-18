@@ -1,0 +1,37 @@
+{
+  "code": "BEM-CYL-SWAY-DEEP",
+  "title": "Deep-water vertical cylinder SWAY radiation: added mass and damping vs MacCamy-Fuchs closed form (ka sweep)",
+  "physics": "A bottom-mounted vertical circular cylinder (radius a, draft h) in deep water oscillating in SWAY (lateral, y-direction). The radiation problem: compute the added mass (A22) and wave-making damping (B22) for sway and grade against the MacCamy-Fuchs / Newman closed-form modal series. This is the SWAY twin of the heave/surge radiation (BEM-MACCAMY-FUCHS-RAD) and exercises the m=1 azimuthal mode in the transverse direction.",
+  "params": {
+    "a_m": 1.0,
+    "mesh": "elliptic_cylinder_hull_mesh (circular, a=1, draft=3), 64-512 panels",
+    "g_m_s2": 9.80665,
+    "boundary": "wetted surface only (no waterplane face), deep water",
+    "h_over_a": 3.0,
+    "ka_values": [0.1, 0.5, 1.0, 2.0, 3.0],
+    "rho_kg_m3": 1025.0,
+    "normalisation": "A22/(rho*V), B22/(rho*V*omega) with V=pi*a^2*h"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "Newman (1977) sec 7.5; Faltinsen (1990); MacCamy & Fuchs (1954)",
+      "locator": "Long-wave limit: A22/(rho*V) -> 1 as ka -> 0 (displaced-mass argument, same as heave/surge). EXACT.",
+      "quantity": "A22/(rho*V) in the long-wave limit ka->0"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.0,
+      "source": "Newman (1977) sec 7.5; Faltinsen (1990)",
+      "locator": "Long-wave limit: B22 -> 0 as ka -> 0 (no wave radiation). EXACT.",
+      "quantity": "B22/(rho*V*omega) in the long-wave limit ka->0"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "A22/(rho*V), B22/(rho*V*omega) at ka=0.1 (near long-wave) vs closed-form"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-CYL-SWAY-DEEP/run.py --a 1.0 --h_over_a 3.0 --ka 0.1 0.5 1.0 2.0 3.0 --panels 64 128 256 512",
+  "compute_estimate": "~8 min CPU (3-D free-surface radiation, 64-512 panels, 5 ka values, sway mode only)"
+}
