@@ -1,0 +1,15 @@
+{
+  "mission_id": 32854,
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {},
+  "got": {},
+  "rel_error": {},
+  "tolerance": {},
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FD-CYL-DIFF-CONV/run.py --ka 0.6 --depth 4.0 --panels 32 64 128 256",
+  "artifacts": [
+    "benchmarks/BEM-FD-CYL-DIFF-CONV/case.json",
+    "benchmarks/BEM-FD-CYL-DIFF-CONV/run.py"
+  ],
+  "notes": "FAIL: Solver module 'tensorbem.finite_depth_diffraction' is missing from TensorBEM repo (main branch). The task spec references 'in-repo tensorbem.finite_depth_diffraction.diffraction_reference', but the module does not exist in the current repo checkout. Cannot run convergence study. This is a missing capability/friction."
+}
