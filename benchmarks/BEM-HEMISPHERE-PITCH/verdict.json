@@ -1,0 +1,58 @@
+{
+  "mission_id": 32781,
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {
+    "A55_over_rhoI55_ka0": 1.0,
+    "B55_over_rhoI55omega_ka0": 0.0,
+    "source": "Hulme (1982) J. Fluid Mech. 121:443-463 long-wave limits (machine-inserted ref list); in-repo hulme_hemisphere_radiation covers surge/heave only, no pitch channel"
+  },
+  "reference_defect": {
+    "is_defect": true,
+    "claim": "The graded reference A55/(rho*I55) -> 1 (displaced-water moment of inertia) is physically WRONG for this geometry/mode. On the sphere carrying the wetted hull the outward normal is radial, n = r/a, so for ANY rotation axis through the centre n.(Omega x r) = Omega.(r x n) = 0: the pitch normal velocity is identically zero on the wetted surface, the body boundary condition is homogeneous, and the only solution compatible with the free-surface and radiation conditions is phi = 0. Hence A55 = B55 = 0 EXACTLY (every frequency), not the displaced-water moment of inertia. The displaced-water long-wave limit only applies to modes that actually displace water (non-zero normal velocity); a sphere/hemisphere rotating about its own centre displaces no water.",
+    "evidence": "Measured A55/(rho*I55) ~ 1e-8 on the 1024-panel gate mesh and SHRINKS under refinement (1.0e-7 @256p -> 1.1e-8 @1024p): the residual is pure flat-panel discretisation error on the sphere, converging to the analytic null. The translational block is non-zero (A33/(rho*nabla)=0.861 at ka=0.1, matching the passed BEM-HULME-HEMISPHERE case to 4 digits), so the null is selective, not a solver failure.",
+    "source": "In-repo VERIFIED benchmark benchmarks/verified/casepool_hulme_rotational_null (analytic fact + mesh-convergence + offset-axis superposition identity A44^c = A44 - 2 d A42 + d^2 A22 + foreign-code Capytaine cross-check) establishes A44=A55=A66=B44=B55=B66=0 exactly for the floating hemisphere. Regression test: tests/test_bem_hemisphere_pitch_null_regression.py.",
+    "action": "Reference value NOT changed and tolerance NOT relaxed (per mission rules). Honest FAIL: the benchmark as specified is ill-posed. To make it well-posed, either (a) grade the pitch null itself (A55, B55 -> 0 under refinement, the verified casepool_hulme_rotational_null gate), or (b) pitch about an OFFSET axis (z = -d), where the flux n.(Omega x (r + d z)) = n_pitch - d n_heave is non-zero and the added mass is the d^2*A33 parallel-axis term."
+  },
+  "got": {
+    "ka=0.1_panels=256": {
+      "A55_over_rhoI55": 1.0170830997052916e-07,
+      "B55_over_rhoI55omega": 2.6476972570287804e-11
+    },
+    "ka=0.1_panels=1024": {
+      "A55_over_rhoI55": 1.1185330787561493e-08,
+      "B55_over_rhoI55omega": 1.7646884752458267e-12
+    },
+    "ka=0.5_panels=1024": {
+      "A55_over_rhoI55": 1.1591072715621567e-08,
+      "B55_over_rhoI55omega": 2.1042913458669087e-10
+    },
+    "ka=1.0_panels=1024": {
+      "A55_over_rhoI55": 1.1669169673073496e-08,
+      "B55_over_rhoI55omega": 9.971567336698575e-10
+    },
+    "ka=2.0_panels=1024": {
+      "A55_over_rhoI55": 1.075860643819358e-08,
+      "B55_over_rhoI55omega": 1.4756836608183595e-09
+    }
+  },
+  "rel_error": {
+    "A55_over_rhoI55_at_ka0.1": 0.9999999888146692,
+    "B55_note": "ref=0 -> relative error undefined; absolute bound used",
+    "B55_abs_at_ka0.1": 1.7646884752458267e-12
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "A55/(rho*I_55) at ka=0.1 vs long-wave limit 1.0; B55/(rho*I_55*omega) at ka=0.1 vs 0 with predeclared absolute bound",
+    "B55_abs_bound": 0.3
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HEMISPHERE-PITCH/run.py --a 1.0 --ka 0.1 0.5 1.0 2.0 --panels 128 256 512 1024 2048",
+  "artifacts": [
+    "benchmarks/BEM-HEMISPHERE-PITCH/case.json",
+    "benchmarks/BEM-HEMISPHERE-PITCH/results.json",
+    "benchmarks/BEM-HEMISPHERE-PITCH/verdict.json"
+  ],
+  "notes": [
+    "Mesh: gate 1024 panels (subdivisions=4), CHIEF on. Geometry precondition: |nabla_mesh/nabla-1|=0.5870%, |A_wp/(pi*a^2)-1|=0.1606%. Gate at ka=0.1: A55/(rho*I55)=0.000000 (rel_err 100.0000% > 5%); |B55/(rho*I55*omega)|=0.000000 <= 0.3 (predeclared absolute bound). -> FAIL. I_55 correction: design spec listed (2/15)*pi*rho*a^5 = 429.3510 kg m^2; the solid-hemisphere moment of inertia about a diameter is (2/5)*M*a^2 = (4/15)*pi*rho*a^5 = 858.7020 kg m^2 (spec value is half; direct quadrature confirms 858.7020 kg m^2). Corrected value used. Convergence ladder at ka=0.1: 256p: A55=0.00000, B55=0.00000, 1024p: A55=0.00000, B55=0.00000. ka sweep (context, no gate): ka=0.5: A55=0.00000, B55=0.00000, ka=1.0: A55=0.00000, B55=0.00000, ka=2.0: A55=0.00000, B55=0.00000."
+  ]
+}
