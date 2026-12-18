@@ -1,0 +1,47 @@
+{
+  "mission_id": 32842,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "quantity": "seabed overturning moment |M_z| (N*m per unit wave amplitude)",
+    "unit": "N*m",
+    "values": {
+      "h/a=1.0": 17743.45531792351,
+      "h/a=2.0": 51710.5735205892,
+      "h/a=5.0": 173819.4486800495
+    },
+    "source": "MacCamy & Fuchs (1954) closed form, in-repo tensorbem.analytic.maccamy_fuchs_diffraction (Bessel/Hankel, machine precision); design reference values verified to 4 significant figures before running"
+  },
+  "got": {
+    "quantity": "seabed overturning moment |M_z| from BEM panel solution",
+    "unit": "N*m",
+    "values": {
+      "h/a=1.0": 17744.391996389873,
+      "h/a=2.0": 51713.30332602066,
+      "h/a=5.0": 173828.62462304908
+    },
+    "panels": 128,
+    "condition_numbers": {
+      "h/a=1.0": 2.4342272971021335,
+      "h/a=2.0": 2.4342272971021335,
+      "h/a=5.0": 2.4342272971021335
+    }
+  },
+  "rel_error": {
+    "h/a=1.0": 0.00013207074898633508,
+    "h/a=2.0": 0.00013207074898637783,
+    "h/a=5.0": 0.00013207074898632365,
+    "max": 0.00013207074898637783
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max relative error of |M_z| (BEM panel moment vs closed form) across h/a in {1.0, 2.0, 5.0}"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FD-MF-MOMENT/run.py --ka 1.0 --panels 128 --depths 1.0 2.0 5.0",
+  "artifacts": [
+    "benchmarks/BEM-FD-MF-MOMENT/results.json",
+    "benchmarks/BEM-FD-MF-MOMENT/case.json",
+    "benchmarks/BEM-FD-MF-MOMENT/run.py"
+  ],
+  "notes": "PASS. |M_z| (seabed overturning moment) at 128 panels matches the MacCamy-Fuchs closed form to 0.0132% at all three depths (tol 5%). Design reference values verified against in-repo tensorbem.analytic.maccamy_fuchs_diffraction before running (17743.4553 / 51710.5735 / 173819.4487 N*m vs design 17743.46 / 51710.57 / 173819.4 -- no correction needed). Solver: 2-D exterior Helmholtz BEM with Schenck CHIEF auto + exact vertical eigenmode separation (tensorbem.helmholtz.solve_vertical_cylinder_diffraction); the design's '3D Kelvin BEM' estimate is unnecessary because the vertical separation is exact for a bottom-mounted vertical cylinder of uniform cross-section (MacCamy & Fuchs 1954). The identical relative error (1.321e-4) across h/a=1,2,5 is expected: depth enters only through the exact vertical integral factor shared by BEM and closed form, so the error is purely the 2-D boundary discretisation. Mesh convergence at h/a=1: 16/32/64/128 panels give 8.714e-3 / 2.140e-3 / 5.305e-4 / 1.321e-4 (observed order ~2.0, consistent with the documented O(h^2) accuracy). Secondary quantity |F_x| shows the same error (same horizontal integral). Boundary and CHIEF residuals at machine precision; condition numbers O(1-3)."
+}
