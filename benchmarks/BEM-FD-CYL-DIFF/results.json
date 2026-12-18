@@ -1,0 +1,59 @@
+{
+  "case": "BEM-FD-CYL-DIFF",
+  "params": {
+    "radius_m": 1.0,
+    "depth_m": 4.0,
+    "submergence_m": 2.0,
+    "nu_1_m": 0.6,
+    "A_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "g_m_s2": 9.80665,
+    "panels": 128,
+    "panel_nodes": 8,
+    "mfs_source_count": 32,
+    "omega_rad_s": 2.4256937152080846,
+    "k0_1_m": 0.6092424739762368,
+    "k_a": 0.6,
+    "k_f": 1.2,
+    "k0_h": 2.436969895904947
+  },
+  "got": {
+    "Fz_bem_complex": "(-10645.598800323756-2326.7337202771664j)",
+    "Fz_bem_abs_N": 10896.901560651515,
+    "Fx_bem_complex": "(2750.7574694661125-11019.197697407042j)",
+    "Fx_bem_abs_N": 11357.349362873552,
+    "R_bem_complex": "(0.013069297678066007-0.026391137543112023j)",
+    "T_bem_complex": "(0.8957469818580507+0.44358769799170045j)",
+    "energy_balance_error_bem": 4.440892098500626e-16,
+    "relative_residual_bem": 1.1388907128372587e-15,
+    "condition_number_bem": 2.6623665471901896
+  },
+  "ref": {
+    "F_haskind_complex": "(-10645.590197220512-2326.7864147048526j)",
+    "F_haskind_abs_N": 10896.90440752843,
+    "energy_balance_law": 0.0,
+    "source": "haskind_excitation_force (radiation only) + unitary scattering"
+  },
+  "crosscheck_mfs": {
+    "Fz_mfs_complex": "(-10589.879861880265-2287.5939862779337j)",
+    "Fz_mfs_abs_N": 10834.142408844004,
+    "R_mfs_abs": 0.02940995296188549,
+    "T_mfs_abs": 0.9995674337178219,
+    "energy_balance_error_mfs": -1.1754741624514509e-10,
+    "relative_residual_mfs": 1.9607209250568706e-05,
+    "condition_number_mfs": 22149.818587090114
+  },
+  "rel_error": {
+    "force_vs_haskind": 4.899749110631624e-06,
+    "force_vs_mfs": 0.0062849449259853776
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "energy_tol": 1e-06
+  },
+  "pass": {
+    "force": true,
+    "energy": true,
+    "overall": true
+  }
+}
