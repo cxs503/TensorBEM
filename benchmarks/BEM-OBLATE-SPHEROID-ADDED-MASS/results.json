@@ -1,0 +1,518 @@
+{
+  "code": "BEM-OBLATE-SPHEROID-ADDED-MASS",
+  "full_reports": {
+    "1": {
+      "added_mass_method": "boundary_energy_integral_using_computed_flux",
+      "aspect_ratios": [
+        1.0,
+        10.0
+      ],
+      "axes": [
+        {
+          "added_mass": 30.120705296727685,
+          "added_mass_relative_error": 0.062162778854783524,
+          "benchmark": "three_dimensional_translating_ellipsoid_x",
+          "boundary_trace_scale": 0.07480406468751286,
+          "double_layer_condition": 8.370768485309636,
+          "double_layer_row_sum_error": 6.661338147750939e-16,
+          "exact_added_mass": 32.117199677729296,
+          "motion_axis": "x",
+          "near_singular_ratio": 0.02375,
+          "normal_derivative_max_abs_error": 0.2813264356686399,
+          "normal_derivative_relative_l2_error": 0.2100788696322751,
+          "normal_derivative_rmse": 0.07520498175329351,
+          "panels": 80,
+          "relative_residual_l2": 3.169448035285894e-16,
+          "residual_l2": 1.1141713828895443e-16,
+          "semi_axes": [
+            1.0,
+            1.0,
+            0.1
+          ],
+          "shape_factor": 0.1391957234721871,
+          "single_layer_condition": 67.25302628506121,
+          "single_layer_condition_number": 67.25302628506121,
+          "subdivisions": 1,
+          "vertices": 42
+        },
+        {
+          "added_mass": 30.616703776322016,
+          "added_mass_relative_error": 0.04671938763228333,
+          "benchmark": "three_dimensional_translating_ellipsoid_y",
+          "boundary_trace_scale": 0.07480406468751286,
+          "double_layer_condition": 8.370768485309636,
+          "double_layer_row_sum_error": 6.661338147750939e-16,
+          "exact_added_mass": 32.117199677729296,
+          "motion_axis": "y",
+          "near_singular_ratio": 0.02375,
+          "normal_derivative_max_abs_error": 0.205012688990169,
+          "normal_derivative_relative_l2_error": 0.16318121195180277,
+          "normal_derivative_rmse": 0.04795741264588614,
+          "panels": 80,
+          "relative_residual_l2": 3.456527890994657e-16,
+          "residual_l2": 1.2234146784517434e-16,
+          "semi_axes": [
+            1.0,
+            1.0,
+            0.1
+          ],
+          "shape_factor": 0.1391957234721871,
+          "single_layer_condition": 67.25302628506121,
+          "single_layer_condition_number": 67.25302628506121,
+          "subdivisions": 1,
+          "vertices": 42
+        },
+        {
+          "added_mass": 2284.3816636651463,
+          "added_mass_relative_error": 0.1396450386314274,
+          "benchmark": "three_dimensional_translating_ellipsoid_z",
+          "boundary_trace_scale": 6.184128758065068,
+          "double_layer_condition": 8.370768485309636,
+          "double_layer_row_sum_error": 6.661338147750939e-16,
+          "exact_added_mass": 2655.16184160938,
+          "motion_axis": "z",
+          "near_singular_ratio": 0.02375,
+          "normal_derivative_max_abs_error": 0.9120728091535311,
+          "normal_derivative_relative_l2_error": 0.36325335677157855,
+          "normal_derivative_rmse": 0.4695623017867577,
+          "panels": 80,
+          "relative_residual_l2": 5.093076840773313e-16,
+          "residual_l2": 2.0475275001474866e-16,
+          "semi_axes": [
+            1.0,
+            1.0,
+            0.1
+          ],
+          "shape_factor": 1.7216085530545713,
+          "single_layer_condition": 67.25302628506121,
+          "single_layer_condition_number": 67.25302628506121,
+          "subdivisions": 1,
+          "vertices": 42
+        }
+      ],
+      "benchmark": "three_dimensional_translating_ellipsoid",
+      "exact_volume": 0.41887902047863906,
+      "fluid_density": 1025.0,
+      "h_max": 0.6180339887498949,
+      "h_mean": 0.45735772988979934,
+      "max_aspect_ratio": 8.689121551303868,
+      "mesh_quality": {
+        "area_ratio": 11.09985696907342,
+        "max_angle_deg": 132.93380824651288,
+        "max_area": 0.1546211685358189,
+        "max_aspect_ratio": 8.674675786448736,
+        "mean_aspect_ratio": 2.4542936445645194,
+        "mean_min_angle_deg": 33.62430485359185,
+        "mesh_panels": 80,
+        "min_angle_deg": 6.608610360312055,
+        "min_area": 0.013930014500783803,
+        "min_aspect_ratio": 1.0509076342189996,
+        "panels_above_5_aspect": 8,
+        "panels_below_30_deg": 32
+      },
+      "min_angle_degrees": 6.608610360312,
+      "note": "Flat triangular panels approximate the ellipsoid, so the reference is the true ellipsoid: assess refinement trends, not a single value. The Dirichlet trace is the exact linear surface potential of the translating ellipsoid and the flux is the exterior fluid-normal derivative; the added mass uses the computed flux. No free-surface, wave, viscosity or ship-hull physics is included.",
+      "panels": 80,
+      "semi_axes": [
+        1.0,
+        1.0,
+        0.1
+      ],
+      "shape_factor_sum": 1.9999999999989455,
+      "shape_factors": [
+        0.1391957234721871,
+        0.1391957234721871,
+        1.7216085530545713
+      ],
+      "speed": 1.0,
+      "subdivisions": 1,
+      "surface_area": 6.016648485385574,
+      "vertices": 42,
+      "volume": 0.36587122085121604,
+      "volume_ratio": 0.8734532000030635
+    },
+    "2": {
+      "added_mass_method": "boundary_energy_integral_using_computed_flux",
+      "aspect_ratios": [
+        1.0,
+        10.0
+      ],
+      "axes": [
+        {
+          "added_mass": 31.601072503900916,
+          "added_mass_relative_error": 0.01607011753849365,
+          "benchmark": "three_dimensional_translating_ellipsoid_x",
+          "boundary_trace_scale": 0.07480406468751286,
+          "double_layer_condition": 7.504054566255597,
+          "double_layer_row_sum_error": 2.3869795029440866e-15,
+          "exact_added_mass": 32.117199677729296,
+          "motion_axis": "x",
+          "near_singular_ratio": 0.00390625,
+          "normal_derivative_max_abs_error": 0.19808713634111075,
+          "normal_derivative_relative_l2_error": 0.10771216603232649,
+          "normal_derivative_rmse": 0.03508632928496708,
+          "panels": 320,
+          "relative_residual_l2": 3.196168692392642e-16,
+          "residual_l2": 2.2835096088325213e-16,
+          "semi_axes": [
+            1.0,
+            1.0,
+            0.1
+          ],
+          "shape_factor": 0.1391957234721871,
+          "single_layer_condition": 152.95984977625776,
+          "single_layer_condition_number": 152.95984977625776,
+          "subdivisions": 2,
+          "vertices": 162
+        },
+        {
+          "added_mass": 31.677567583325434,
+          "added_mass_relative_error": 0.013688369434920309,
+          "benchmark": "three_dimensional_translating_ellipsoid_y",
+          "boundary_trace_scale": 0.07480406468751286,
+          "double_layer_condition": 7.504054566255597,
+          "double_layer_row_sum_error": 2.3869795029440866e-15,
+          "exact_added_mass": 32.117199677729296,
+          "motion_axis": "y",
+          "near_singular_ratio": 0.00390625,
+          "normal_derivative_max_abs_error": 0.17376064421248727,
+          "normal_derivative_relative_l2_error": 0.09480803694383981,
+          "normal_derivative_rmse": 0.029516613606788426,
+          "panels": 320,
+          "relative_residual_l2": 3.4586960474914776e-16,
+          "residual_l2": 2.4731452435029686e-16,
+          "semi_axes": [
+            1.0,
+            1.0,
+            0.1
+          ],
+          "shape_factor": 0.1391957234721871,
+          "single_layer_condition": 152.95984977625776,
+          "single_layer_condition_number": 152.95984977625776,
+          "subdivisions": 2,
+          "vertices": 162
+        },
+        {
+          "added_mass": 2539.5522737124493,
+          "added_mass_relative_error": 0.043541439201633066,
+          "benchmark": "three_dimensional_translating_ellipsoid_z",
+          "boundary_trace_scale": 6.184128758065068,
+          "double_layer_condition": 7.504054566255597,
+          "double_layer_row_sum_error": 2.3869795029440866e-15,
+          "exact_added_mass": 2655.16184160938,
+          "motion_axis": "z",
+          "near_singular_ratio": 0.00390625,
+          "normal_derivative_max_abs_error": 1.1598909763459333,
+          "normal_derivative_relative_l2_error": 0.2237838331371189,
+          "normal_derivative_rmse": 0.36041082465174323,
+          "panels": 320,
+          "relative_residual_l2": 6.411654927942443e-16,
+          "residual_l2": 5.51922838601561e-16,
+          "semi_axes": [
+            1.0,
+            1.0,
+            0.1
+          ],
+          "shape_factor": 1.7216085530545713,
+          "single_layer_condition": 152.95984977625776,
+          "single_layer_condition_number": 152.95984977625776,
+          "subdivisions": 2,
+          "vertices": 162
+        }
+      ],
+      "benchmark": "three_dimensional_translating_ellipsoid",
+      "exact_volume": 0.41887902047863906,
+      "fluid_density": 1025.0,
+      "h_max": 0.32491969623290634,
+      "h_mean": 0.23531054365693366,
+      "max_aspect_ratio": 8.689121551303867,
+      "mesh_quality": {
+        "area_ratio": 11.860534749932418,
+        "max_angle_deg": 148.66980301447452,
+        "max_area": 0.042736239907255176,
+        "max_aspect_ratio": 8.674675786448736,
+        "mean_aspect_ratio": 2.3172288761360877,
+        "mean_min_angle_deg": 33.41451032838923,
+        "mesh_panels": 320,
+        "min_angle_deg": 6.608610360311779,
+        "min_area": 0.003603230445195457,
+        "min_aspect_ratio": 1.0311755640386504,
+        "panels_above_5_aspect": 24,
+        "panels_below_30_deg": 140
+      },
+      "min_angle_degrees": 6.608610360311779,
+      "note": "Flat triangular panels approximate the ellipsoid, so the reference is the true ellipsoid: assess refinement trends, not a single value. The Dirichlet trace is the exact linear surface potential of the translating ellipsoid and the flux is the exterior fluid-normal derivative; the added mass uses the computed flux. No free-surface, wave, viscosity or ship-hull physics is included.",
+      "panels": 320,
+      "semi_axes": [
+        1.0,
+        1.0,
+        0.1
+      ],
+      "shape_factor_sum": 1.9999999999989455,
+      "shape_factors": [
+        0.1391957234721871,
+        0.1391957234721871,
+        1.7216085530545713
+      ],
+      "speed": 1.0,
+      "subdivisions": 2,
+      "surface_area": 6.352245420150542,
+      "vertices": 162,
+      "volume": 0.4047044679978849,
+      "volume_ratio": 0.9661607485985872
+    },
+    "3": {
+      "added_mass_method": "boundary_energy_integral_using_computed_flux",
+      "aspect_ratios": [
+        1.0,
+        10.0
+      ],
+      "axes": [
+        {
+          "added_mass": 31.990762754733755,
+          "added_mass_relative_error": 0.003936735589162065,
+          "benchmark": "three_dimensional_translating_ellipsoid_x",
+          "boundary_trace_scale": 0.07480406468751286,
+          "double_layer_condition": 7.276886327222587,
+          "double_layer_row_sum_error": 4.3298697960381105e-15,
+          "exact_added_mass": 32.117199677729296,
+          "motion_axis": "x",
+          "near_singular_ratio": 0.00090087890625,
+          "normal_derivative_max_abs_error": 0.10336544040534429,
+          "normal_derivative_relative_l2_error": 0.04676347397124506,
+          "normal_derivative_rmse": 0.014729146040968092,
+          "panels": 1280,
+          "relative_residual_l2": 5.953296781613422e-16,
+          "residual_l2": 8.545303039644432e-16,
+          "semi_axes": [
+            1.0,
+            1.0,
+            0.1
+          ],
+          "shape_factor": 0.1391957234721871,
+          "single_layer_condition": 350.1285297978689,
+          "single_layer_condition_number": 350.129101106204,
+          "subdivisions": 3,
+          "vertices": 642
+        },
+        {
+          "added_mass": 32.00131322975061,
+          "added_mass_relative_error": 0.003608236369967413,
+          "benchmark": "three_dimensional_translating_ellipsoid_y",
+          "boundary_trace_scale": 0.07480406468751286,
+          "double_layer_condition": 7.276886327222587,
+          "double_layer_row_sum_error": 4.3298697960381105e-15,
+          "exact_added_mass": 32.117199677729296,
+          "motion_axis": "y",
+          "near_singular_ratio": 0.00090087890625,
+          "normal_derivative_max_abs_error": 0.10175733720169156,
+          "normal_derivative_relative_l2_error": 0.05413970663123656,
+          "normal_derivative_rmse": 0.016798562428693643,
+          "panels": 1280,
+          "relative_residual_l2": 6.5021199831756805e-16,
+          "residual_l2": 9.33382406854367e-16,
+          "semi_axes": [
+            1.0,
+            1.0,
+            0.1
+          ],
+          "shape_factor": 0.1391957234721871,
+          "single_layer_condition": 350.1285297978689,
+          "single_layer_condition_number": 350.129101106204,
+          "subdivisions": 3,
+          "vertices": 642
+        },
+        {
+          "added_mass": 2623.7814738703573,
+          "added_mass_relative_error": 0.011818627116154319,
+          "benchmark": "three_dimensional_translating_ellipsoid_z",
+          "boundary_trace_scale": 6.184128758065068,
+          "double_layer_condition": 7.276886327222587,
+          "double_layer_row_sum_error": 4.3298697960381105e-15,
+          "exact_added_mass": 2655.16184160938,
+          "motion_axis": "z",
+          "near_singular_ratio": 0.00090087890625,
+          "normal_derivative_max_abs_error": 1.0507760402737882,
+          "normal_derivative_relative_l2_error": 0.09425883787872213,
+          "normal_derivative_rmse": 0.17414784971448077,
+          "panels": 1280,
+          "relative_residual_l2": 1.0172611898686934e-15,
+          "residual_l2": 1.7922008532219383e-15,
+          "semi_axes": [
+            1.0,
+            1.0,
+            0.1
+          ],
+          "shape_factor": 1.7216085530545713,
+          "single_layer_condition": 350.1285297978689,
+          "single_layer_condition_number": 350.129101106204,
+          "subdivisions": 3,
+          "vertices": 642
+        }
+      ],
+      "benchmark": "three_dimensional_translating_ellipsoid",
+      "exact_volume": 0.41887902047863906,
+      "fluid_density": 1025.0,
+      "h_max": 0.16464716006392033,
+      "h_mean": 0.11851123888210045,
+      "max_aspect_ratio": 10.19802230882147,
+      "mesh_quality": {
+        "area_ratio": 12.081782441126883,
+        "max_angle_deg": 155.13794253806435,
+        "max_area": 0.010973690818002533,
+        "max_aspect_ratio": 8.674675786448738,
+        "mean_aspect_ratio": 2.292481415698274,
+        "mean_min_angle_deg": 33.37276930407868,
+        "mesh_panels": 1280,
+        "min_angle_deg": 6.608610360311779,
+        "min_area": 0.0009082840939634569,
+        "min_aspect_ratio": 1.019525841400845,
+        "panels_above_5_aspect": 104,
+        "panels_below_30_deg": 560
+      },
+      "min_angle_degrees": 6.608610360311779,
+      "note": "Flat triangular panels approximate the ellipsoid, so the reference is the true ellipsoid: assess refinement trends, not a single value. The Dirichlet trace is the exact linear surface potential of the translating ellipsoid and the flux is the exterior fluid-normal derivative; the added mass uses the computed flux. No free-surface, wave, viscosity or ship-hull physics is included.",
+      "panels": 1280,
+      "semi_axes": [
+        1.0,
+        1.0,
+        0.1
+      ],
+      "shape_factor_sum": 1.9999999999989455,
+      "shape_factors": [
+        0.1391957234721871,
+        0.1391957234721871,
+        1.7216085530545713
+      ],
+      "speed": 1.0,
+      "subdivisions": 3,
+      "surface_area": 6.441530827924874,
+      "vertices": 642,
+      "volume": 0.41527408170930585,
+      "volume_ratio": 0.991393842629755
+    }
+  },
+  "mission_id": 33067,
+  "round": 1,
+  "summary": {
+    "code": "BEM-OBLATE-SPHEROID-ADDED-MASS",
+    "ref": {
+      "A_disk": 2733.333333,
+      "A_xx": 32.11719968,
+      "A_yy": 32.11719968,
+      "A_zz": 2655.161842,
+      "V": 0.41887902047863906
+    },
+    "rho_kg_m3": 1025.0,
+    "rows": [
+      {
+        "axes": {
+          "x": {
+            "added_mass": 30.120705296727685,
+            "added_mass_relative_error": 0.062162778854783524,
+            "exact_added_mass": 32.117199677729296,
+            "normal_derivative_relative_l2_error": 0.2100788696322751,
+            "single_layer_condition_number": 67.25302628506121
+          },
+          "y": {
+            "added_mass": 30.616703776322016,
+            "added_mass_relative_error": 0.04671938763228333,
+            "exact_added_mass": 32.117199677729296,
+            "normal_derivative_relative_l2_error": 0.16318121195180277,
+            "single_layer_condition_number": 67.25302628506121
+          },
+          "z": {
+            "added_mass": 2284.3816636651463,
+            "added_mass_relative_error": 0.1396450386314274,
+            "exact_added_mass": 2655.16184160938,
+            "normal_derivative_relative_l2_error": 0.36325335677157855,
+            "single_layer_condition_number": 67.25302628506121
+          }
+        },
+        "max_aspect_ratio": 8.689121551303868,
+        "min_angle_degrees": 6.608610360312,
+        "panels": 80,
+        "subdivisions": 1,
+        "vertices": 42,
+        "volume_ratio": 0.8734532000030635
+      },
+      {
+        "axes": {
+          "x": {
+            "added_mass": 31.601072503900916,
+            "added_mass_relative_error": 0.01607011753849365,
+            "exact_added_mass": 32.117199677729296,
+            "normal_derivative_relative_l2_error": 0.10771216603232649,
+            "single_layer_condition_number": 152.95984977625776
+          },
+          "y": {
+            "added_mass": 31.677567583325434,
+            "added_mass_relative_error": 0.013688369434920309,
+            "exact_added_mass": 32.117199677729296,
+            "normal_derivative_relative_l2_error": 0.09480803694383981,
+            "single_layer_condition_number": 152.95984977625776
+          },
+          "z": {
+            "added_mass": 2539.5522737124493,
+            "added_mass_relative_error": 0.043541439201633066,
+            "exact_added_mass": 2655.16184160938,
+            "normal_derivative_relative_l2_error": 0.2237838331371189,
+            "single_layer_condition_number": 152.95984977625776
+          }
+        },
+        "max_aspect_ratio": 8.689121551303867,
+        "min_angle_degrees": 6.608610360311779,
+        "panels": 320,
+        "subdivisions": 2,
+        "vertices": 162,
+        "volume_ratio": 0.9661607485985872
+      },
+      {
+        "axes": {
+          "x": {
+            "added_mass": 31.990762754733755,
+            "added_mass_relative_error": 0.003936735589162065,
+            "exact_added_mass": 32.117199677729296,
+            "normal_derivative_relative_l2_error": 0.04676347397124506,
+            "single_layer_condition_number": 350.129101106204
+          },
+          "y": {
+            "added_mass": 32.00131322975061,
+            "added_mass_relative_error": 0.003608236369967413,
+            "exact_added_mass": 32.117199677729296,
+            "normal_derivative_relative_l2_error": 0.05413970663123656,
+            "single_layer_condition_number": 350.129101106204
+          },
+          "z": {
+            "added_mass": 2623.7814738703573,
+            "added_mass_relative_error": 0.011818627116154319,
+            "exact_added_mass": 2655.16184160938,
+            "normal_derivative_relative_l2_error": 0.09425883787872213,
+            "single_layer_condition_number": 350.129101106204
+          }
+        },
+        "max_aspect_ratio": 10.19802230882147,
+        "min_angle_degrees": 6.608610360311779,
+        "panels": 1280,
+        "subdivisions": 3,
+        "vertices": 642,
+        "volume_ratio": 0.991393842629755
+      }
+    ],
+    "semi_axes": [
+      1.0,
+      1.0,
+      0.1
+    ],
+    "speed_m_s": 1.0,
+    "subdivisions": [
+      1,
+      2,
+      3
+    ],
+    "tolerance": {
+      "rel_tol": 0.02
+    },
+    "wall_time_s": 36.58977293968201
+  }
+}

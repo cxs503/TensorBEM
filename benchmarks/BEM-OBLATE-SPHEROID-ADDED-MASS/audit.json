@@ -1,0 +1,22 @@
+{
+  "mission_id": "m33086",
+  "verdict": "PASS",
+  "rerun_got": {
+    "A_xx_kg": 31.990762754733755,
+    "A_yy_kg": 32.00131322975061,
+    "A_zz_kg": 2623.7814738703573
+  },
+  "rel_error": {
+    "A_xx": 0.003936735589162065,
+    "A_yy": 0.003608236369967413,
+    "A_zz": 0.011818627116154319
+  },
+  "ref_check": "Reference values from Lamb, Hydrodynamics 6th ed., Sec. 105 (ellipsoid added mass) and Sec. 102 (thin-disk limit). In-repo tensorbem.analytic.ellipsoid_added_mass uses 600-node log-scale Gauss-Legendre quadrature. Independently verified by scipy.integrate.quad log-scale quadrature. Values match spec: A_xx=32.11719968, A_zz=2655.161842.",
+  "tamper_check": "git diff main...HEAD shows only new benchmark files added (run.py, case.json, verdict.json, results.json, figures). No modifications to existing solver code, reference values, or tolerances. Tolerance remains 2% as specified.",
+  "evidence": [
+    "benchmarks/BEM-OBLATE-SPHEROID-ADDED-MASS/results.json",
+    "benchmarks/BEM-OBLATE-SPHEROID-ADDED-MASS/verdict.json",
+    "benchmarks/BEM-OBLATE-SPHEROID-ADDED-MASS/fig_axial_compare.png",
+    "benchmarks/BEM-OBLATE-SPHEROID-ADDED-MASS/fig_convergence.png"
+  ]
+}

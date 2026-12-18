@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    "benchmarks/BEM-OBLATE-SPHEROID-ADDED-MASS/case.json",
+    "benchmarks/BEM-OBLATE-SPHEROID-ADDED-MASS/results.json",
+    "benchmarks/BEM-OBLATE-SPHEROID-ADDED-MASS/verdict.json"
+  ],
+  "got": {
+    "A_x_kg_sub3": 31.990762754733755,
+    "A_y_kg_sub3": 32.00131322975061,
+    "A_z_kg_sub3": 2623.7814738703573
+  },
+  "mission_id": 33067,
+  "notes": "Reference values verified two ways before the solve: (1) in-repo tensorbem.analytic.ellipsoid_shape_factors (600-node log-scale Gauss-Legendre, alpha sum = 2 to 1e-12) and (2) an independent scipy.integrate.quad log-scale quadrature of the same Lamb integral (alpha = [0.139195723472, 0.139195723472, 1.721608553056], A_xx = 32.117200 kg, A_zz = 2655.161842 kg, A_zz/A_disk = 0.971401). The BEM added mass is the boundary energy integral with the computed flux on the flat-faceted icosphere mesh scaled by (1,1,0.1); the Dirichlet trace is the exact linear surface potential of the translating ellipsoid. No free-surface/wave/viscosity physics.",
+  "ref": {
+    "A_disk_kg": 2733.333333,
+    "A_xx_kg": 32.11719968,
+    "A_yy_kg": 32.11719968,
+    "A_zz_kg": 2655.161842,
+    "V_m3": 0.41887902047863906,
+    "source": "Lamb, Hydrodynamics 6th ed., Sec. 105 (ellipsoid added mass, m_A = rho*V*alpha_i/(2-alpha_i)) and Sec. 102 (thin-disk limit (8/3) rho a^3); in-repo tensorbem.analytic.ellipsoid_added_mass / ellipsoid_volume; independently re-verified by scipy.quad log-scale quadrature of the Lamb integral"
+  },
+  "rel_error": {
+    "A_x_sub3": 0.003936735589162065,
+    "A_y_sub3": 0.003608236369967413,
+    "A_z_sub3": 0.011818627116154319
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-OBLATE-SPHEROID-ADDED-MASS/run.py --semi-axes 1.0 1.0 0.1 --rho 1025 --subdivisions 1 2 3",
+  "round": 1,
+  "tolerance": {
+    "quantity": "max relative error over the three principal axes of the added mass (x, y, z) at subdivisions=3 (1280 panels)",
+    "rel_tol": 0.02,
+    "worst_axis": "z",
+    "worst_rel_error": 0.011818627116154319,
+    "worst_subdivisions": 3
+  },
+  "verdict": "PASS"
+}

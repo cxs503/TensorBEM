@@ -1,0 +1,51 @@
+{
+  "code": "BEM-OBLATE-SPHEROID-ADDED-MASS",
+  "title": "Near-disk oblate spheroid (a=b=1 m, c=0.1 m) added mass along all three principal axes vs Lamb closed form",
+  "physics": "A very flat oblate spheroid (aspect ratio c/a=0.1, approaching the thin circular disk limit where the rim curvature is singular) translates along x, y and z in unbounded inviscid fluid (rho=1025 kg/m3). The exterior Laplace BEM must recover the Lamb shape-factor added masses, including the axial value A_zz/(rho*V)=6.1841 that is 97.14% of the thin-disk asymptote (8/3)rho a^3=2733.3 kg; this is the high-aspect-ratio regime the existing ellipsoid (1.5,1.0,0.75) and 2-D ellipse cases do not reach.",
+  "params": {
+    "mesh": "ellipsoid_mesh(icosphere scaled by (1,1,0.1)), subdivisions 1/2/3 -> 80/320/1280 panels",
+    "library": "tensorbem.benchmarks.ellipsoid_added_mass.run(subdivisions, semi_axes=(1,1,0.1), density=1025)",
+    "rho_kg_m3": 1025.0,
+    "speed_m_s": 1.0,
+    "volume_m3": 0.41887902047863906,
+    "semi_axes_m": [1.0, 1.0, 0.1],
+    "shape_factors": [0.1391957234721867, 0.1391957234721867, 1.7216085530545648],
+    "aspect_ratio_c_over_a": 0.1
+  },
+  "ref": [
+    {
+      "unit": "kg",
+      "value": 32.11719968,
+      "source": "Lamb, Hydrodynamics 6th ed., Ch. IX Sec. 105 (ellipsoid added mass in terms of shape factors alpha_i): m_A = rho*V*alpha_i/(2 - alpha_i); in-repo closed form tensorbem.analytic.ellipsoid_added_mass",
+      "locator": "ellipsoid_added_mass((1.0,1.0,0.1), 1025.0)[0] with alpha_x=0.1391957235, V=0.4188790205 m^3 -> 32.11719968 kg",
+      "quantity": "added mass A_xx = A_yy (translation along the equatorial axes)"
+    },
+    {
+      "unit": "kg",
+      "value": 2655.161842,
+      "source": "Lamb, Hydrodynamics 6th ed., Sec. 105, same closed form (alpha_z=1.72160855)",
+      "locator": "ellipsoid_added_mass((1.0,1.0,0.1), 1025.0)[2] -> 2655.161842 kg = 0.97140 * (8/3)rho a^3 (alpha_z=1.72160855)",
+      "quantity": "added mass A_zz (translation normal to the flat faces, near-disk direction)"
+    },
+    {
+      "unit": "kg",
+      "value": 2733.333333,
+      "source": "Lamb, Hydrodynamics 6th ed., Sec. 102 (impulsive motion of a thin circular disk: added mass normal to the disk = (8/3) rho a^3)",
+      "locator": "(8/3)*1025.0*1.0**3 = 2733.333333 kg; A_zz/A_disk = 0.97140 at c/a=0.1",
+      "quantity": "thin circular disk limit A_disk = (8/3) rho a^3 (c/a -> 0 asymptote, c=0.1 correction only 2.9%)"
+    },
+    {
+      "unit": "m^3",
+      "value": 0.4188790205,
+      "source": "Geometry of a tri-axial ellipsoid; in-repo tensorbem.analytic.ellipsoid_volume",
+      "locator": "ellipsoid_volume((1.0,1.0,0.1)) = 0.4188790205 m^3 (4*pi/3*1*1*0.1)",
+      "quantity": "spheroid volume V = (4/3) pi a b c"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max relative error over the three principal axes of the added mass (x, y, z) at subdivisions=3 (1280 panels)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-OBLATE-SPHEROID-ADDED-MASS/run.py --semi-axes 1.0 1.0 0.1 --rho 1025 --subdivisions 1 2 3 --json results.json",
+  "compute_estimate": "~2.5 min CPU (80/320/1280 panels x 3 translation axes; measured 116 s at subdivisions=3)"
+}
