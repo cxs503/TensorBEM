@@ -1,0 +1,36 @@
+{
+  "code": "BEM-MACCAMY-FUCHS-FINITE-DEPTH",
+  "title": "MacCamy-Fuchs finite-depth cylinder wave diffraction (h/a = 1.0, ka = 1.0) vs closed-form modal solution",
+  "physics": "A fixed vertical circular cylinder (radius a) in water of finite depth h, subjected to monochromatic beam waves: the diffraction potential and the resulting wave forces are computed by finite-depth BEM and graded against the MacCamy-Fuchs (1955) closed-form modal solution for finite depth.",
+  "params": {
+    "ka": 1.0,
+    "a_m": 1.0,
+    "mesh": "cylinder wetted surface, 512 panels",
+    "g_m_s2": 9.80665,
+    "h_over_a": 1.0,
+    "rho_kg_m3": 1025.0,
+    "wave_direction": "beam (theta = 0)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (multiplier of rho*g*A*a)",
+      "value": 3.281754,
+      "source": "MacCamy & Fuchs (1955) closed-form modal solution for finite-depth cylinder diffraction; the force is a sum over depth modes with Bessel-function coefficients",
+      "locator": "MacCamy, R.C. & Fuchs, R.A. (1955) 'Calculations of the theory of wave forces on vertical cylinders', Schol. Eng. Rep. 483, MIT; finite-depth version of the deep-water solution already validated in BEM-MACCAMY-FUCHS-DIFF",
+      "quantity": "horizontal (surge) diffraction force amplitude |F_x| / (rho*g*A*a)"
+    },
+    {
+      "unit": "dimensionless (multiplier of rho*g*A*a)",
+      "value": 0.0,
+      "source": "MacCamy & Fuchs (1955) closed-form modal solution for finite-depth cylinder diffraction",
+      "locator": "MacCamy, R.C. & Fuchs, R.A. (1955) 'Calculations of the theory of wave forces on vertical cylinders', Schol. Eng. Rep. 483, MIT",
+      "quantity": "heave diffraction force amplitude |F_z| / (rho*g*A*a)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max relative error of |F_x| and |F_z| vs MacCamy-Fuchs finite-depth closed form"
+  },
+  "suggested_command": "python benchmarks/BEM-MACCAMY-FUCHS-FINITE-DEPTH/run.py --a 1.0 --h_over_a 1.0 --ka 1.0 --rho 1025 --g 9.80665 --panels 512",
+  "compute_estimate": "~5 min CPU (3-D finite-depth BEM, 512 panels)"
+}
