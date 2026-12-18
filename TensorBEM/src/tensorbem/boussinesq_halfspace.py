@@ -72,6 +72,7 @@ __all__ = [
     "analytical_pressure",
     "BoussinesqHalfSpaceResult",
     "solve_flat_punch",
+    "solve_cone_punch",
     "convergence_study",
     "ring_element_influence",
 ]
@@ -320,6 +321,85 @@ def solve_flat_punch(
         pressure_r=centers.copy(),
         pressure_got=p.copy(),
         pressure_ref=pressure_ref,
+        element_edges=edges.copy(),
+        element_centers=centers.copy(),
+        condition_number=cond,
+        residual_l2=residual,
+    )
+
+
+def solve_cone_punch(
+    E: float,
+    nu: float,
+    alpha_deg: float,
+    delta: float,
+    n_elements: int = 100,
+) -> BoussinesqHalfSpaceResult:
+    """Solve the rigid conical indenter on elastic half-space (Sneddon 1965).
+
+    Parameters
+    ----------
+    E : float
+        Young's modulus (Pa).
+    nu : float
+        Poisson's ratio.
+    alpha_deg : float
+        Cone half-angle from the indentation axis (degrees).
+    delta : float
+        Penetration (m).
+    n_elements : int
+        Number of ring elements.
+
+    Returns
+    -------
+    BoussinesqHalfSpaceResult
+    """
+    E_star = E / (1.0 - nu ** 2)
+    alpha_rad = math.radians(alpha_deg)
+    cot_alpha = 1.0 / math.tan(alpha_rad)
+
+    # Sneddon (1965) contact radius
+    a = (2.0 / math.pi) * delta * math.tan(alpha_rad)
+
+    # Generate mesh
+    edges, centers, widths = _make_ring_mesh(n_elements, a)
+
+    # Assemble influence matrix A[i,j] = w_ij / p_j
+    prefactor = (1.0 - nu ** 2) / (math.pi * E)
+    A = np.zeros((n_elements, n_elements), dtype=float)
+    for i in range(n_elements):
+        for j in range(n_elements):
+            A[i, j] = prefactor * ring_element_influence(centers[i], centers[j], widths[j])
+
+    # RHS: b[i] = w(r_i) = δ - r_i * cot(α)
+    b = delta - centers * cot_alpha
+
+    # Solve A p = b
+    p = np.linalg.solve(A, b)
+
+    # Total load: P = Σ_j p_j * 2π ξ_j * Δξ_j
+    load = np.sum(p * 2.0 * math.pi * centers * widths)
+
+    # Reference load: P = (2/π) E* δ² tan(α)
+    load_ref = (2.0 / math.pi) * E_star * delta ** 2 * math.tan(alpha_rad)
+
+    # Residual
+    residual = float(np.linalg.norm(A @ p - b))
+    cond = float(np.linalg.cond(A))
+
+    return BoussinesqHalfSpaceResult(
+        n_elements=n_elements,
+        radius=a,
+        penetration=delta,
+        young_modulus=E,
+        poisson_ratio=nu,
+        e_star=E_star,
+        load_got=float(load),
+        load_ref=float(load_ref),
+        error_pct=float(abs(load - load_ref) / load_ref * 100.0),
+        pressure_r=centers.copy(),
+        pressure_got=p.copy(),
+        pressure_ref=np.zeros_like(centers),  # Not applicable for cone
         element_edges=edges.copy(),
         element_centers=centers.copy(),
         condition_number=cond,
