@@ -1,0 +1,45 @@
+{
+  "code": "BEM-FD-MF-MOMENT",
+  "title": "Finite-depth MacCamy-Fuchs bottom-mounted cylinder: seabed overturning moment vs closed form",
+  "physics": "Seabed overturning moment M_z about (0,0,-h) on a fixed bottom-mounted vertical circular cylinder (a=1 m) in finite-depth monochromatic beam waves; the moment is the mooring/foundation design quantity that the existing deep-water force_x case does not exercise, and finite depth (h/a=1,2,5) is a new regime vs the existing h/a=3 force case.",
+  "params": {
+    "ka": 1.0,
+    "g_m_s2": 9.80665,
+    "panels": 128,
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "depth_over_a": [1.0, 2.0, 5.0],
+    "time_convention": "exp(-i*omega*t), eta_I = Re(A exp(i(k x - omega t)))",
+    "wave_amplitude_m": 1.0,
+    "method": "2-D exterior Helmholtz BEM (tensorbem.helmholtz.solve_vertical_cylinder_diffraction, Schenck CHIEF auto) with exact vertical eigenmode separation cosh(k(z+h))/cosh(kh) -- exact for a bottom-mounted vertical cylinder of uniform cross-section (MacCamy & Fuchs 1954); the design's '3D Kelvin BEM' estimate is not needed because the vertical separation is exact for this geometry"
+  },
+  "ref": [
+    {
+      "unit": "N*m (per unit wave amplitude)",
+      "value": 17743.46,
+      "source": "MacCamy & Fuchs (1954) closed form, in-repo tensorbem.analytic.maccamy_fuchs_diffraction (Bessel/Hankel, machine precision)",
+      "locator": "maccamy_fuchs_diffraction(ka=1.0, radius=1.0, depth=1.0, amplitude=1.0, density=1025.0)['moment_about_seabed'] -> abs = 1.774346e+04",
+      "quantity": "seabed overturning moment |M_z| at h/a=1.0"
+    },
+    {
+      "unit": "N*m (per unit wave amplitude)",
+      "value": 51710.57,
+      "source": "MacCamy & Fuchs (1954) closed form, in-repo tensorbem.analytic.maccamy_fuchs_diffraction",
+      "locator": "maccamy_fuchs_diffraction(ka=1.0, radius=1.0, depth=2.0, amplitude=1.0, density=1025.0)['moment_about_seabed'] -> abs = 5.171057e+04",
+      "quantity": "seabed overturning moment |M_z| at h/a=2.0"
+    },
+    {
+      "unit": "N*m (per unit wave amplitude)",
+      "value": 173819.4,
+      "source": "MacCamy & Fuchs (1954) closed form, in-repo tensorbem.analytic.maccamy_fuchs_diffraction",
+      "locator": "maccamy_fuchs_diffraction(ka=1.0, radius=1.0, depth=5.0, amplitude=1.0, density=1025.0)['moment_about_seabed'] -> abs = 1.738194e+05",
+      "quantity": "seabed overturning moment |M_z| at h/a=5.0"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max relative error of |M_z| (BEM panel moment vs closed form) across h/a in {1.0, 2.0, 5.0}"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-FD-MF-MOMENT/run.py --ka 1.0 --panels 128 --depths 1.0 2.0 5.0",
+  "compute_estimate": "~1 min CPU (3 depths x 128-panel 2-D Helmholtz BEM with exact vertical separation, ~2 s each; design estimate of ~5 min assumed a full 3-D Kelvin solve which is unnecessary for this geometry)"
+}

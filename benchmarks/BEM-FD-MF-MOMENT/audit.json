@@ -1,0 +1,42 @@
+{
+  "mission_id": 32848,
+  "round": "R1-independent-review",
+  "subject_mission": 32842,
+  "subject_commit": "7ad6c02a64d7c241e900e3bd729786c0d44cfe97",
+  "verdict": "PASS",
+  "rerun_got": {
+    "quantity": "seabed overturning moment |M_z| (N*m per unit wave amplitude) from BEM panel solution, independent rerun",
+    "unit": "N*m",
+    "values": {
+      "h/a=1.0": 17744.391996389873,
+      "h/a=2.0": 51713.30332602066,
+      "h/a=5.0": 173828.62462304908
+    },
+    "panels": 128,
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FD-MF-MOMENT/run.py --ka 1.0 --panels 128 --depths 1.0 2.0 5.0",
+    "wall_time_s": 4.7,
+    "deterministic": "rerun results.json byte-identical to committed m32842 results.json (git diff empty)"
+  },
+  "rel_error": {
+    "h/a=1.0": 0.00013207074898633508,
+    "h/a=2.0": 0.00013207074898637783,
+    "h/a=5.0": 0.00013207074898632365,
+    "max": 0.00013207074898637783,
+    "vs_tol": "max 0.0132% << 5% rel_tol (PASS margin ~380x)"
+  },
+  "ref_check": "Independent verification of the MacCamy-Fuchs (1954) closed form M_z = (4*rho*g*A*(kh*tanh(kh)+sech(kh)-1)/k**3)/H_1^{(1)'}(ka), H_1^{(1)'}=J_1'+i*Y_1', J_1'=J_0-J_1/x, Y_1'=Y_0-Y_1/x, computed with scipy.special (jv/yv) AND mpmath (30 dps) reproduces the case.json reference values to 12+ digits: h/a=1 -> 17743.455317923508, h/a=2 -> 51710.573520589176, h/a=5 -> 173819.44868004942 (case.json: 17743.46/51710.57/173819.4, 4 sig figs). The in-repo tensorbem.analytic.maccamy_fuchs_diffraction is a genuine Miller-recurrence/Neumann-series/Hankel-asymptotic Bessel implementation (not hardcoded). Cross-check: docs/audit_m17226_maccamy_fuchs.md (L4-confirmed board audit of the same solver at h/a=3, force rel_err 1.3207e-04) is consistent with this case's 1.321e-04. Reference source CONFIRMED.",
+  "tamper_check": "git diff origin/main...HEAD (subject commit 7ad6c02a, parent 7a3d3c06=origin/main) adds ONLY 8 files under benchmarks/BEM-FD-MF-MOMENT/ (case.json, run.py, results.json, verdict.json, make_figures.py, post_report.py, fig_convergence.png, fig_mz_ref_vs_got.png); 0 modifications to src/tensorbem/analytic.py or src/tensorbem/helmholtz.py; no change to reference values, no loosening of tolerance (rel_tol=0.05 unchanged), no hardcoded 'got'. run.py computes 'got' from a live BEM solve (solve_vertical_cylinder_diffraction -> solve_helmholtz_diffraction, real 0.5*I-H double-layer linear system + CHIEF) and 'ref' from maccamy_fuchs_diffraction (real Bessel/Hankel). The BEM moment formula is algebraically identical to the closed form given the same horizontal_integral (verified by hand: M_y = (kh*tanh+sech-1)/(k*k) * (-rho*g*A*H_x) == 4*rho*g*A*(kh*tanh+sech-1)/(k^3*H_1'), so the identical 1.321e-4 error across all three depths is the expected pure 2-D boundary-discretisation error, not a sign of ref/got coupling). NO TAMPERING FOUND.",
+  "evidence": [
+    "Independent scipy.special + mpmath recomputation of the MacCamy-Fuchs seabed moment closed form (see ref_check) matches case.json ref values to 12+ digits",
+    "Rerun of repro_cmd (PYTHONPATH=src python3 benchmarks/BEM-FD-MF-MOMENT/run.py --ka 1.0 --panels 128 --depths 1.0 2.0 5.0) completed in 4.7 s wall, produced |M_z| = 17744.3920 / 51713.3033 / 173828.6246 N*m at h/a=1/2/5, rel_err = 1.321e-04 each, VERDICT=PASS",
+    "Rerun results.json is byte-identical to the committed m32842 results.json (git diff empty) -> deterministic, no cherry-picked run",
+    "Mesh convergence (h/a=1): 16/32/64/128 panels -> 8.714e-3 / 2.140e-3 / 5.305e-4 / 1.321e-4, observed order ~2.0 (O(h^2)); independent 256/512-panel sensitivity check -> 1.306e-5 / 3.246e-6, monotonic decrease, 128-panel result not a fluke",
+    "docs/audit_m17226_maccamy_fuchs.md: same solver (tensorbem.helmholtz.solve_vertical_cylinder_diffraction) previously L4-audited at h/a=3 with force rel_err 1.3207e-04, consistent with this case",
+    "git diff origin/main...HEAD shows subject commit adds only benchmark case files, no source/ref/tolerance changes (tamper check clean)"
+  ],
+  "checks_not_run": [
+    "Full 3-D Kelvin BEM solve (design's original estimate) - not run because the vertical eigenmode separation is exact for a bottom-mounted uniform cylinder (MacCamy & Fuchs 1954); the 2-D Helmholtz BEM + exact vertical integral is the correct and sufficient method for this geometry",
+    "External literature copy of MacCamy & Fuchs (1954) TM-69 - not directly accessible; the closed form is standard (Newman 1977 sec 7.5) and independently reproduced here via scipy/mpmath"
+  ],
+  "disposition": "APPROVE. The m32842 PASS verdict is independently confirmed: reference values are genuine MacCamy-Fuchs closed form (verified via two independent Bessel implementations), the BEM solver is a real 2-D Helmholtz BEM (not hardcoded), the rerun reproduces the reported got values deterministically at 0.0132% max relative error (tolerance 5%), and the commit is free of tampering (no ref/tolerance/test changes, no hardcoded got)."
+}

@@ -1,0 +1,101 @@
+{
+  "case": "BEM-FD-MF-MOMENT",
+  "params": {
+    "ka": 1.0,
+    "radius_m": 1.0,
+    "amplitude_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "g_m_s2": 9.80665,
+    "panels": 128,
+    "depths_m": [
+      1.0,
+      2.0,
+      5.0
+    ],
+    "time_convention": "exp(-i*omega*t), eta_I = Re(A exp(i(k x - omega t)))",
+    "solver": "tensorbem.helmholtz.solve_vertical_cylinder_diffraction (2-D Helmholtz BEM + CHIEF auto + exact vertical separation)"
+  },
+  "rows": [
+    {
+      "depth_over_a": 1.0,
+      "depth_m": 1.0,
+      "panels": 128,
+      "M_z_complex": "6.2173303452e+03-1.6619514154e+04j",
+      "M_z_abs_Nm": 17744.391996389873,
+      "M_z_ref_abs_Nm": 17743.45531792351,
+      "M_z_rel_error": 0.00013207074898633508,
+      "F_x_complex": "1.1558893222e+04-3.0898018737e+04j",
+      "F_x_abs_N": 32989.32515861528,
+      "F_x_ref_abs_N": 32987.583741355,
+      "F_x_rel_error": 0.00013207074898630183,
+      "condition_number": 2.4342272971021335,
+      "boundary_relative_residual": 4.92281083136142e-07,
+      "chief_relative_residual": 2.224782086882699e-05
+    },
+    {
+      "depth_over_a": 2.0,
+      "depth_m": 2.0,
+      "panels": 128,
+      "M_z_complex": "1.8119453746e+04-4.8435019736e+04j",
+      "M_z_abs_Nm": 51713.30332602066,
+      "M_z_ref_abs_Nm": 51710.5735205892,
+      "M_z_rel_error": 0.00013207074898637783,
+      "F_x_complex": "1.4631272803e+04-3.9110780984e+04j",
+      "F_x_abs_N": 41757.9613135074,
+      "F_x_ref_abs_N": 41755.75702365801,
+      "F_x_rel_error": 0.00013207074898635474,
+      "condition_number": 2.4342272971021335,
+      "boundary_relative_residual": 4.92281083136142e-07,
+      "chief_relative_residual": 2.224782086882699e-05
+    },
+    {
+      "depth_over_a": 5.0,
+      "depth_m": 5.0,
+      "panels": 128,
+      "M_z_complex": "6.0906566027e+04-1.6280903216e+05j",
+      "M_z_abs_Nm": 173828.62462304908,
+      "M_z_ref_abs_Nm": 173819.4486800495,
+      "M_z_rel_error": 0.00013207074898632365,
+      "F_x_complex": "1.5175856634e+04-4.0566505254e+04j",
+      "F_x_abs_N": 43312.215056475485,
+      "F_x_ref_abs_N": 43309.92872177425,
+      "F_x_rel_error": 0.0001320707489862831,
+      "condition_number": 2.4342272971021335,
+      "boundary_relative_residual": 4.92281083136142e-07,
+      "chief_relative_residual": 2.224782086882699e-05
+    }
+  ],
+  "convergence": [
+    {
+      "panels": 16,
+      "M_z_abs_Nm": 17812.547694004694,
+      "M_z_rel_error": 0.008713799390524114,
+      "F_x_rel_error": 0.008713799390524118,
+      "condition_number": 3.0150568005685647
+    },
+    {
+      "panels": 32,
+      "M_z_abs_Nm": 17759.41169308936,
+      "M_z_rel_error": 0.002140081342575329,
+      "F_x_rel_error": 0.002140081342575307,
+      "condition_number": 2.66536643744393
+    },
+    {
+      "panels": 64,
+      "M_z_abs_Nm": 17747.282486338212,
+      "M_z_rel_error": 0.0005305062248790366,
+      "F_x_rel_error": 0.0005305062248790455,
+      "condition_number": 2.5090526757498224
+    },
+    {
+      "panels": 128,
+      "M_z_abs_Nm": 17744.391996389873,
+      "M_z_rel_error": 0.00013207074898633508,
+      "F_x_rel_error": 0.00013207074898630183,
+      "condition_number": 2.4342272971021335
+    }
+  ],
+  "max_M_z_rel_error": 0.00013207074898637783,
+  "tolerance": 0.05,
+  "verdict": "PASS"
+}
