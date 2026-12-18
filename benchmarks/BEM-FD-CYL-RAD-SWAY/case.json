@@ -1,0 +1,48 @@
+{
+  "code": "BEM-FD-CYL-RAD-SWAY",
+  "title": "Finite-depth 2-D submerged cylinder sway radiation: heave-sway split that vanishes only in deep water",
+  "physics": "Sway added mass A and damping B of a fully submerged circular cylinder (a=1 m, axis at f=2 m) in finite-depth water (h=4,8,20 m); in deep water heave and sway coefficients are identical (Ursell 1949), but in finite depth they split (design-time probe: A_heave=3.508e3 vs A_sway=2.612e3 at h=4 m), so this case exercises the finite-depth mode coupling that the deep-water heave case cannot.",
+  "params": {
+    "ka": 0.6,
+    "g_m_s2": 9.80665,
+    "panels": 128,
+    "depths_m": [
+     4.0,
+     8.0,
+     20.0
+    ],
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "submergence_m": 2.0,
+    "mfs_source_count": 24
+   },
+  "ref": [
+  {
+   "unit": "kg/m (per unit span)",
+   "value": 2545.167,
+   "source": "Ursell (1949) multipole closed form, in-repo tensorbem.analytic.ursell_cylinder_added_mass (terms=40); heave=sway in infinite depth",
+   "locator": "ursell_cylinder_added_mass(radius=1.0, submergence=2.0, omega=sqrt(9.80665*0.6/1.0), density=1025.0) -> A = 2.545167e+03",
+   "quantity": "Ursell deep-water sway added mass A (collapse target; equals heave in deep water)"
+  },
+  {
+   "unit": "kg/(m*s) (per unit span)",
+   "value": 2718.154,
+   "source": "Ursell (1949) multipole closed form, in-repo tensorbem.analytic.ursell_cylinder_added_mass (terms=40)",
+   "locator": "ursell_cylinder_added_mass(radius=1.0, submergence=2.0, omega=sqrt(9.80665*0.6/1.0), density=1025.0) -> B = 2.718154e+03",
+   "quantity": "Ursell deep-water sway damping B (collapse target; equals heave in deep water)"
+  },
+  {
+   "unit": "kg/m (per unit span)",
+   "value": 2611.613,
+   "source": "in-repo tensorbem.finite_depth_solver.solve_radiation (panel BEM, direction='sway') cross-checked against tensorbem.finite_depth_solver.radiation_reference (MFS)",
+   "locator": "evaluated at run time; design-time probe (64 panels): A=2.611613e+03, B=3.051403e+03, far-field damping 3.083640e+03 (energy identity far/near=1.011)",
+   "quantity": "finite-depth sway added mass A at h=4 m (MFS cross-check)"
+  }
+ ],
+  "tolerance": {
+   "rel_tol": 0.05,
+   "quantity": "relative error of BEM sway A and B vs MFS reference at each depth; deep-water collapse: |A(h=20)/A_Ursell - 1| and |B(h=20)/B_Ursell - 1|"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-FD-CYL-RAD-SWAY/run.py --ka 0.6 --depths 4.0 8.0 20.0 --panels 128",
+  "compute_estimate": "~12 min CPU (3 depths x (128-panel radiation solve + MFS reference), each < 2 min)"
+ }
