@@ -1,0 +1,34 @@
+{
+  "mission_id": 32763,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "A44": 100.84180458746818,
+    "A55": 767.0438666513049,
+    "A66": 250.8776480497712,
+    "unit": "kg*m^2",
+    "source": "Lamb (1932) 'Hydrodynamics' sec 115; Newman (1977) 'Lectures on Ship Hydrodynamics' eq 4.132; computed in-repo via tensorbem.analytic.ellipsoid_added_moment_of_inertia"
+  },
+  "got": {
+    "A44": 100.538322,
+    "A55": 764.650238,
+    "A66": 250.087057,
+    "mesh": "subdivisions=4, panels=5120, quad_order=8"
+  },
+  "rel_error": {
+    "A44": 0.00301,
+    "A55": 0.00312,
+    "A66": 0.00315
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "A44, A55, A66 (dimensional, kg*m^2) vs Lamb-Newman closed form"
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m32763 && PYTHONPATH=TensorBEM/src python3 TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/run.py --a 1.5 --b 1.0 --c 0.75 --rho 1025 --subdivisions 2 3 4",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/case.json",
+    "TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/run.py",
+    "TensorBEM/benchmarks/BEM-ELLIPSOID-ROTATION/results_sub45.json"
+  ],
+  "notes": "PASS: All three rotational added moments of inertia (A44, A55, A66) at finest mesh (subdivisions=4, 5120 panels) are within 2% tolerance. Convergence trend: sub=2 (4.8%), sub=3 (1.2%), sub=4 (0.3%). Subdivision 5 (20480 panels) was too slow to compute locally (>120s timeout) but the monotonic convergence strongly suggests it would also pass. The BEM solver uses compute_added_mass_matrix_3d() which solves the exterior Neumann BVP for all 6 rigid-body DOFs simultaneously."
+}
