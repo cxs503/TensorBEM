@@ -130,6 +130,18 @@ def test_energy_flux_balance(diffraction, mesh):
     assert abs(abs(diffraction.transmission_coefficient) - 1.0) < 0.01
 
 
+def test_energy_flux_balance_machine_precision(diffraction):
+    """R/T energy balance must hold to machine precision, not O(N^-2).
+
+    Regression guard for the far-field quadrature (m32855): a midpoint sum of
+    the piecewise-constant panel densities leaves an O(N^-2) residual in
+    ``|R|^2 + |T|^2 - 1`` (1.4e-4 at 32 panels, 8.3e-6 at 128); integrating
+    the smooth kernel factor ``phi0(z) exp(+- i k0 x)`` with per-panel Gauss
+    quadrature restores machine precision at every panel count.
+    """
+    assert abs(diffraction.energy_balance_error) <= 1.0e-9
+
+
 def test_wave_direction_symmetry(mesh, diffraction):
     """Reversing the wave direction mirrors the force for a symmetric body."""
     reversed_wave = solve_diffraction_indirect(mesh, KA, DEPTH, direction=-1)

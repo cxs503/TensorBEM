@@ -1,0 +1,38 @@
+{
+  "code": "BEM-FD-CYL-DIFF",
+  "title": "Finite-depth 2-D submerged cylinder diffraction: Haskind reciprocity force + R/T energy balance",
+  "physics": "Excitation force on a fully submerged circular cylinder (a=1 m, axis at f=2 m) in finite-depth (h=4 m) monochromatic waves; the Haskind reciprocity force (built only from the radiation solution + incident wave, no diffraction solve) and the reflection/transmission energy balance |R|^2+|T|^2=1 are two independent correctness channels absent from the deep-water Dean case.",
+  "params": {
+    "ka": 0.6,
+    "g_m_s2": 9.80665,
+    "panels": 128,
+    "depth_m": 4.0,
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "submergence_m": 2.0,
+    "mfs_source_count": 32,
+    "wave_amplitude_m": 1.0
+  },
+  "ref": [
+    {
+      "unit": "N (per unit wave amplitude)",
+      "value": 0.0,
+      "source": "Haskind (1970) reciprocity, in-repo tensorbem.finite_depth_diffraction.haskind_excitation_force; cross-checked against the MFS reference tensorbem.finite_depth_diffraction.diffraction_reference (method of fundamental solutions, independent discretisation)",
+      "locator": "evaluated at run time (not hand-typed): haskind_excitation_force(radiation, mesh, nu=0.6, depth=4.0, amplitude=1.0, density=1025.0); design-time MFS probe gave |F_exc|=1.129731e+04, |R|=0.029425, |T|=0.999567, energy_err=-3.97e-12",
+      "quantity": "Haskind reciprocity excitation force |X| (independent of the diffraction solve)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.0,
+      "source": "conservation law (unitary scattering), in-repo tensorbem.finite_depth_diffraction.diffraction_reference.energy_balance_error",
+      "locator": "evaluated at run time; design-time MFS probe: -3.974e-12 (machine precision)",
+      "quantity": "energy balance residual |R|^2+|T|^2-1"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "relative error of BEM excitation force vs Haskind reciprocity force; energy balance residual must be < 1e-6"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-FD-CYL-DIFF/run.py --ka 0.6 --depth 4.0 --panels 128",
+  "compute_estimate": "~8 min CPU (128-panel 2-D finite-depth diffraction + radiation solve + MFS reference, each < 1 min)"
+}

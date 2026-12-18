@@ -220,16 +220,38 @@ def _propagating_amplitudes(
     depth: float,
     *,
     gravity: float,
+    nodes: int = 8,
 ) -> tuple[complex, complex]:
-    """Panel-density wrapper of :func:`_mode_amplitudes`."""
-    return _mode_amplitudes(
-        mesh.centers[:, 0],
-        mesh.centers[:, 1],
-        sources * mesh.lengths,
-        nu,
-        depth,
-        gravity=gravity,
-    )
+    """Elevation amplitudes of the ``+x`` and ``-x`` travelling waves for a panel density.
+
+    Same far-field identity as :func:`_mode_amplitudes`, but the smooth kernel
+    factor ``phi0(z) exp(+- i k0 x)`` is integrated with ``nodes``-point Gauss
+    quadrature on each straight panel; the density is piecewise constant, so
+    only the analytic factor needs quadrature.  A midpoint sum of the panel
+    densities (the old implementation) is second order and leaves an O(N^-2)
+    residual in the R/T energy balance ``|R|^2 + |T|^2 - 1``; the Gauss form
+    is exact to rounding for the smooth factor and restores machine precision.
+    """
+    if isinstance(nodes, (bool, np.bool_)) or int(nodes) < 2:
+        raise ValueError("nodes must be an integer >= 2")
+    k0 = finite_depth_wavenumber(nu, depth)
+    norm = propagating_mode_norm(k0, depth)
+    omega = math.sqrt(nu * gravity)
+    scale = 1.0j * omega / gravity * math.cosh(k0 * depth) * (-1.0j / (2.0 * k0 * norm))
+
+    t, w = np.polynomial.legendre.leggauss(int(nodes))
+    v0 = mesh.vertices
+    v1 = np.roll(v0, -1, axis=0)
+    mid = 0.5 * (v0 + v1)
+    half = 0.5 * (v1 - v0)
+    x = mid[:, 0][:, None] + t[None, :] * half[:, 0][:, None]
+    z = mid[:, 1][:, None] + t[None, :] * half[:, 1][:, None]
+    phi0 = np.cosh(k0 * (z + depth))
+    ds = 0.5 * mesh.lengths[:, None] * w[None, :]
+    density = sources[:, None] * ds * phi0
+    plus = scale * complex(np.sum(density * np.exp(-1.0j * k0 * x)))
+    minus = scale * complex(np.sum(density * np.exp(1.0j * k0 * x)))
+    return plus, minus
 
 
 def solve_diffraction_indirect(
@@ -242,6 +264,7 @@ def solve_diffraction_indirect(
     gravity: float = _GRAVITY,
     direction: int = 1,
     panel_nodes: int = 8,
+    far_field_nodes: int = 8,
     modes: int | None = None,
 ) -> FiniteDepthDiffractionResult:
     """Solve the finite-depth diffraction problem for a submerged closed body.
@@ -253,6 +276,9 @@ def solve_diffraction_indirect(
     amplitude, and ``|R|^2 + |T|^2 = 1`` for a body that neither absorbs nor
     transmits energy is the corresponding energy check (the group velocity is
     the same in both directions, so the flux ratio is the elevation ratio).
+    The far-field mode amplitudes are read from the density with per-panel
+    Gauss quadrature (``far_field_nodes``); a midpoint panel sum would leave
+    an O(N^-2) energy-balance residual.
     """
     nu, depth = _validate_depth_inputs(mesh, nu, depth)
     amp = _validate_positive_scalar("amplitude", amplitude)
@@ -261,6 +287,8 @@ def solve_diffraction_indirect(
     sign = _validate_wave_direction(direction)
     if panel_nodes < 2:
         raise ValueError("panel_nodes must be at least 2")
+    if isinstance(far_field_nodes, (bool, np.bool_)) or int(far_field_nodes) < 2:
+        raise ValueError("far_field_nodes must be an integer >= 2")
 
     matrix = assemble_indirect_matrix(mesh, nu, depth, panel_nodes=panel_nodes, modes=modes)
     system = matrix + 0.5 * np.eye(mesh.panel_count)
@@ -275,7 +303,7 @@ def solve_diffraction_indirect(
     omega = math.sqrt(nu * g)
     excitation_force = -1.0j * omega * rho * ((phi_total * mesh.lengths) @ mesh.normals)
 
-    plus, minus = _propagating_amplitudes(mesh, sources, nu, depth, gravity=g)
+    plus, minus = _propagating_amplitudes(mesh, sources, nu, depth, gravity=g, nodes=far_field_nodes)
     scattered_plus = plus / amp
     scattered_minus = minus / amp
     if sign == 1:

@@ -1,0 +1,38 @@
+{
+  "case": "BEM-FD-CYL-DIFF",
+  "note": "energy-balance residual vs panel count; midpoint=pre-fix far-field sum, gauss8/post-fix per-panel Gauss (same solve)",
+  "rows": [
+    {
+      "panels": 32,
+      "eerr_midpoint": 0.00013804182418786226,
+      "eerr_gauss8": 8.881784197001252e-16,
+      "eerr_module": 8.881784197001252e-16,
+      "R_abs": 0.02967094167498595,
+      "T_abs": 0.9995597206871235
+    },
+    {
+      "panels": 64,
+      "eerr_midpoint": 3.365645560560182e-05,
+      "eerr_gauss8": 1.4432899320127035e-15,
+      "eerr_module": 1.4432899320127035e-15,
+      "R_abs": 0.02950739216189932,
+      "T_abs": 0.9995645621008192
+    },
+    {
+      "panels": 128,
+      "eerr_midpoint": 8.27122720781226e-06,
+      "eerr_gauss8": 4.440892098500626e-16,
+      "eerr_module": 4.440892098500626e-16,
+      "R_abs": 0.029449935188678403,
+      "T_abs": 0.9995662565920196
+    },
+    {
+      "panels": 256,
+      "eerr_midpoint": 2.047827297513294e-06,
+      "eerr_gauss8": 1.1102230246251565e-15,
+      "eerr_module": 1.1102230246251565e-15,
+      "R_abs": 0.02942669110599968,
+      "T_abs": 0.9995669411552951
+    }
+  ]
+}
