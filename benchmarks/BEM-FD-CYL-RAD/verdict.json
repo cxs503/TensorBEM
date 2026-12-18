@@ -1,0 +1,62 @@
+{
+  "mission_id": 32851,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "mfs_added_mass": {
+      "h4": 3439.0230834866074,
+      "h8": 2655.1962777211347,
+      "h20": 2556.9173403107957
+    },
+    "mfs_damping": {
+      "h4": 2728.9752263551736,
+      "h8": 2816.5297425161425,
+      "h20": 2727.5995989052594
+    },
+    "ursell_added_mass": 2545.167247813704,
+    "ursell_damping": 2718.1539515727764,
+    "source": "MFS: tensorbem.finite_depth_solver.radiation_reference (24 point sources, independent discretisation); Ursell: tensorbem.analytic.ursell_cylinder_added_mass (terms=40)"
+  },
+  "got": {
+    "bem_added_mass": {
+      "h4": 3475.292115557291,
+      "h8": 2678.7956406695116,
+      "h20": 2579.0262426508607
+    },
+    "bem_damping": {
+      "h4": 2775.9927216052474,
+      "h8": 2857.7262196396687,
+      "h20": 2766.753162397921
+    },
+    "far_over_near": {
+      "h4": 1.0053435291114947,
+      "h8": 1.0053395840755612,
+      "h20": 1.0054322202096855
+    },
+    "panels": 128
+  },
+  "rel_error": {
+    "A_h4_vs_mfs": 0.010546318297437096,
+    "B_h4_vs_mfs": 0.01722899306523588,
+    "A_h8_vs_mfs": 0.008887991877056798,
+    "B_h8_vs_mfs": 0.01462667924348754,
+    "A_h20_vs_mfs": 0.00864670202337384,
+    "B_h20_vs_mfs": 0.014354586174736316,
+    "A_collapse_h20_vs_ursell": 0.013303249468671119,
+    "B_collapse_h20_vs_ursell": 0.017879491629612998
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "relative error of BEM heave A and B vs MFS reference at each depth; deep-water collapse: |A(h=20)/A_Ursell - 1| and |B(h=20)/B_Ursell - 1|"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FD-CYL-RAD/run.py --ka 0.6 --depths 4.0 8.0 20.0 --panels 128",
+  "artifacts": [
+    "benchmarks/BEM-FD-CYL-RAD/results.json",
+    "benchmarks/BEM-FD-CYL-RAD/case.json",
+    "benchmarks/BEM-FD-CYL-RAD/run.py",
+    "benchmarks/BEM-FD-CYL-RAD/figures/depth_sweep.png",
+    "benchmarks/BEM-FD-CYL-RAD/figures/convergence.png",
+    "benchmarks/BEM-FD-CYL-RAD/figures/field_h4.png"
+  ],
+  "notes": ""
+}

@@ -1,0 +1,82 @@
+{
+  "mission_id": 32861,
+  "case": "BEM-FD-CYL-RAD",
+  "anchor": "BENCH-BEM-FD-CYL-RAD",
+  "role": "independent re-audit of m32851 (round 1 PASS)",
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-FD-CYL-RAD/run.py --ka 0.6 --depths 4.0 8.0 20.0 --panels 128",
+    "config_changed": false,
+    "cluster_job": "cj12560 (node m22, rc=0, 178.7 s CPU)",
+    "reproducible": true,
+    "note": "all 8 rel_error + 6 got + Ursell ref + MFS ref bit-identical to the m32851 artifacts (rel_diff=0.0)"
+  },
+  "rerun_got": {
+    "bem_added_mass": {
+      "h4": 3475.292115557291,
+      "h8": 2678.7956406695116,
+      "h20": 2579.0262426508607
+    },
+    "bem_damping": {
+      "h4": 2775.9927216052474,
+      "h8": 2857.7262196396687,
+      "h20": 2766.753162397921
+    },
+    "far_over_near": {
+      "h4": 1.0053435291114947,
+      "h8": 1.0053395840755612,
+      "h20": 1.0054322202096855
+    },
+    "panels": 128
+  },
+  "ref": {
+    "ursell_added_mass": 2545.167247813704,
+    "ursell_damping": 2718.1539515727764,
+    "mfs_added_mass": {
+      "h4": 3439.0230834866074,
+      "h8": 2655.1962777211347,
+      "h20": 2556.9173403107957
+    },
+    "mfs_damping": {
+      "h4": 2728.9752263551736,
+      "h8": 2816.5297425161425,
+      "h20": 2727.5995989052594
+    }
+  },
+  "rel_error": {
+    "A_h4_vs_mfs": 0.010546318297437096,
+    "B_h4_vs_mfs": 0.01722899306523588,
+    "A_h8_vs_mfs": 0.008887991877056798,
+    "B_h8_vs_mfs": 0.01462667924348754,
+    "A_h20_vs_mfs": 0.00864670202337384,
+    "B_h20_vs_mfs": 0.014354586174736316,
+    "A_collapse_h20_vs_ursell": 0.013303249468671119,
+    "B_collapse_h20_vs_ursell": 0.017879491629612998
+  },
+  "rel_error_independent_recompute": {
+    "method": "recomputed |got-ref|/|ref| from raw got & ref in results.json, not trusting run.py's own arithmetic",
+    "max_abs_diff_vs_script": 0.0,
+    "all_match": true
+  },
+  "gate": {
+    "rel_tol": 0.05,
+    "max_rel_error": 0.017879491629612998,
+    "pass": true
+  },
+  "ref_check": "Ursell deep-water A=2545.167247813704 / B=2718.1539515727764 VERIFIED against an INDEPENDENT implementation (mpmath 50-digit, different special-function library, zero in-repo imports): A rel-diff 2.2e-16, B rel-diff 0.0, stable across terms=20/40/60. Corroborated by in-repo docs (finite_depth_radiation.md 2545.17/2718.15; ursell_provenance_audit.md 2545.167247814/2718.153951573 pinned by literature damping zeros + Richardson A0=2545.21/B0=2718.37) and prior case BEM-URSELL-CYL-RAD (m17179, passed). MFS finite-depth ref is an independent discretisation (point sources inside body, no panels, no shared matrix entries - confirmed in finite_depth_solver.radiation_reference). Design probe h4 (3508.215/2816.279) matches m2388 doc (3508.21/2816.28). All reference sources agree -> ref_check PASS.",
+  "tamper_check": "m32851 commit 5f5bf63e ONLY adds benchmarks/BEM-FD-CYL-RAD/ (7 new files); git diff shows zero changes to src/, tests/, or any reference value. run.py computes every gate quantity at runtime (Ursell closed form, panel BEM, MFS); the only hardcoded numbers are the design_probe (explicitly 'recorded for the record', NOT used in the gate). No tolerance relaxation (rel_tol=0.05 as specified), no test modification, no hardcoded got/ref in the gate path -> tamper_check CLEAN. MINOR PROVENANCE NOTE (non-gate): the committed verdict.json carries a hand-added 'notes' paragraph and lists 2 figures in 'artifacts', whereas the committed run.py hardcodes notes='' and (per the exact repro_cmd, no --no-field) regenerates 3 figures + empty notes. The hand-edited notes are descriptive only and the artifacts-list delta is one figure (field_h4.png, which does exist in the tree); neither touches any gate quantity (ref/got/rel_error/verdict all bit-identical on re-run). Recorded for provenance completeness; does not change the PASS verdict.",
+  "evidence": [
+    "cluster job cj12560 (node m22, rc=0): re-run of exact repro_cmd, 178.7 s CPU",
+    "re-run results.json bit-identical to m32851 artifacts (8 rel_error + 6 got + refs, rel_diff=0.0)",
+    "independent rel_error recompute from raw got/ref: all 8 match script to <1e-12; max=1.79%<=5%",
+    "independent Ursell implementation (mpmath 50-digit): A rel-diff 2.2e-16, B rel-diff 0.0, terms-stable",
+    "git show 5f5bf63e --stat: 7 files, all under benchmarks/BEM-FD-CYL-RAD/, no src/test/ref edits",
+    "docs/finite_depth_radiation.md + docs/ursell_provenance_audit.md: Ursell values corroborated",
+    "finite_depth_solver.radiation_reference: MFS independent discretisation confirmed in code",
+    "verdict.json provenance: committed notes hand-added (run.py emits notes=''); artifacts list 2 vs 3 figures on re-run; no gate quantity affected"
+  ],
+  "residual_caveats": [
+    "MFS shares the finite-depth kernel with the BEM (independent discretisation, not independent physics); the truly independent physics anchor is the Ursell deep-water collapse, which passes at 1.33%/1.79%.",
+    "No experimental/literature finite-depth table available locally (documented limitation in finite_depth_radiation.md); finite-depth magnitudes rest on cross-discretisation + deep-water collapse, not measured data."
+  ]
+}

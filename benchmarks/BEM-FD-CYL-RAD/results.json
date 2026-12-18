@@ -1,0 +1,177 @@
+{
+  "case": "BEM-FD-CYL-RAD",
+  "params": {
+    "ka": 0.6,
+    "nu_1_m": 0.6,
+    "omega_rad_s": 2.4256937152080846,
+    "radius_m": 1.0,
+    "submergence_m": 2.0,
+    "rho_kg_m3": 1025.0,
+    "g_m_s2": 9.80665,
+    "panels": 128,
+    "depths_m": [
+      4.0,
+      8.0,
+      20.0
+    ],
+    "mfs_source_count": 24
+  },
+  "ref": {
+    "ursell_added_mass": 2545.167247813704,
+    "ursell_damping": 2718.1539515727764,
+    "ursell_source": "tensorbem.analytic.ursell_cylinder_added_mass (terms=40), verified against design values 2545.167 / 2718.154",
+    "mfs": {
+      "h4": {
+        "added_mass": 3439.0230834866074,
+        "damping": 2728.9752263551736
+      },
+      "h8": {
+        "added_mass": 2655.1962777211347,
+        "damping": 2816.5297425161425
+      },
+      "h20": {
+        "added_mass": 2556.9173403107957,
+        "damping": 2727.5995989052594
+      }
+    },
+    "design_probe_h4_bem64": {
+      "added_mass": 3508.215,
+      "damping": 2816.279,
+      "far_field_damping": 2846.025,
+      "note": "design-time probe from the m2388 depth sweep (docs/finite_depth_radiation.md), recorded for the record"
+    }
+  },
+  "got": {
+    "h4": {
+      "added_mass": 3475.292115557291,
+      "damping": 2775.9927216052474,
+      "far_field_damping": 2790.8263195264426,
+      "far_over_near": 1.0053435291114947,
+      "condition_number": 2.6623665471901896,
+      "relative_residual": 1.0712392092950003e-15
+    },
+    "h8": {
+      "added_mass": 2678.7956406695116,
+      "damping": 2857.7262196396687,
+      "far_field_damping": 2872.9852890543707,
+      "far_over_near": 1.0053395840755612,
+      "condition_number": 2.449651613023933,
+      "relative_residual": 9.753094357462007e-16
+    },
+    "h20": {
+      "added_mass": 2579.0262426508607,
+      "damping": 2766.753162397921,
+      "far_field_damping": 2781.7827748419104,
+      "far_over_near": 1.0054322202096855,
+      "condition_number": 2.4331832314286386,
+      "relative_residual": 1.076354542323424e-15
+    }
+  },
+  "rel_error": {
+    "A_h4_vs_mfs": 0.010546318297437096,
+    "B_h4_vs_mfs": 0.01722899306523588,
+    "A_h8_vs_mfs": 0.008887991877056798,
+    "B_h8_vs_mfs": 0.01462667924348754,
+    "A_h20_vs_mfs": 0.00864670202337384,
+    "B_h20_vs_mfs": 0.014354586174736316,
+    "A_collapse_h20_vs_ursell": 0.013303249468671119,
+    "B_collapse_h20_vs_ursell": 0.017879491629612998
+  },
+  "tolerance": {
+    "rel_tol": 0.05
+  },
+  "verdict": "PASS",
+  "refinement": [
+    {
+      "depth_m": 4.0,
+      "panels": 32,
+      "bem_added_mass": 3567.983145891145,
+      "bem_damping": 2884.5288454432807,
+      "bem_far_field_damping": 2943.986922698768,
+      "far_over_near": 1.0206127518362016,
+      "mfs_added_mass": 3418.9234387504134,
+      "mfs_damping": 2686.848004906992,
+      "mfs_sources": 24,
+      "condition_number": 2.7194175551706454,
+      "relative_residual": 4.525368871408235e-16,
+      "mfs_condition_number": 2041.4160205673795,
+      "mfs_relative_residual": 9.226272824990924e-06
+    },
+    {
+      "depth_m": 4.0,
+      "panels": 64,
+      "bem_added_mass": 3508.2149461129757,
+      "bem_damping": 2816.278892408633,
+      "bem_far_field_damping": 2846.0251397756365,
+      "far_over_near": 1.0105622520011017,
+      "mfs_added_mass": 3435.0074554461817,
+      "mfs_damping": 2720.4997679393377,
+      "mfs_sources": 24,
+      "condition_number": 2.6816279299528474,
+      "relative_residual": 6.350115878628841e-16,
+      "mfs_condition_number": 2038.7047416748262,
+      "mfs_relative_residual": 7.413785030004398e-06
+    },
+    {
+      "depth_m": 4.0,
+      "panels": 128,
+      "bem_added_mass": 3475.292115557291,
+      "bem_damping": 2775.9927216052474,
+      "bem_far_field_damping": 2790.8263195264426,
+      "far_over_near": 1.0053435291114947,
+      "mfs_added_mass": 3439.0230834866074,
+      "mfs_damping": 2728.9752263551736,
+      "mfs_sources": 24,
+      "condition_number": 2.6623665471901896,
+      "relative_residual": 1.0712392092950003e-15,
+      "mfs_condition_number": 2044.3815720992577,
+      "mfs_relative_residual": 1.2533313742358741e-05
+    },
+    {
+      "depth_m": 20.0,
+      "panels": 32,
+      "bem_added_mass": 2639.9600982313873,
+      "bem_damping": 2854.789430888357,
+      "bem_far_field_damping": 2914.0161545184196,
+      "far_over_near": 1.0207464420980543,
+      "mfs_added_mass": 2549.499462551415,
+      "mfs_damping": 2691.2916140482835,
+      "mfs_sources": 24,
+      "condition_number": 2.4759797405176456,
+      "relative_residual": 6.580437226426967e-16,
+      "mfs_condition_number": 1932.5147428371,
+      "mfs_relative_residual": 3.470802617334718e-05
+    },
+    {
+      "depth_m": 20.0,
+      "panels": 64,
+      "bem_added_mass": 2600.0799357512446,
+      "bem_damping": 2799.7533180742016,
+      "bem_far_field_damping": 2829.579133779522,
+      "far_over_near": 1.0106530155756137,
+      "mfs_added_mass": 2555.6269058120192,
+      "mfs_damping": 2720.377052650969,
+      "mfs_sources": 24,
+      "condition_number": 2.4481308869574363,
+      "relative_residual": 5.891844087142551e-16,
+      "mfs_condition_number": 2014.090542357414,
+      "mfs_relative_residual": 0.0002550180734446994
+    },
+    {
+      "depth_m": 20.0,
+      "panels": 128,
+      "bem_added_mass": 2579.0262426508607,
+      "bem_damping": 2766.753162397921,
+      "bem_far_field_damping": 2781.7827748419104,
+      "far_over_near": 1.0054322202096855,
+      "mfs_added_mass": 2556.9173403107957,
+      "mfs_damping": 2727.5995989052594,
+      "mfs_sources": 24,
+      "condition_number": 2.4331832314286386,
+      "relative_residual": 1.076354542323424e-15,
+      "mfs_condition_number": 2023.5927826209627,
+      "mfs_relative_residual": 0.00015158852723269354
+    }
+  ],
+  "elapsed_seconds": 178.7
+}
