@@ -1,0 +1,53 @@
+{
+  "mission_id": "m33412",
+  "round": "R1-independent-review",
+  "verdict": "PASS",
+  "reviewed_commit": "7beea24f9c4275fcdc966d22c97b49f40af8f452 (agent/m33407, fast-forward merged into agent/m33412)",
+  "rerun_got": {
+    "K_II_MPa": 8.862269254527579,
+    "method": "Chebyshev DD collocation",
+    "n_terms": 10,
+    "condition_number": 9.492470609190542,
+    "residual_l2": 0.0
+  },
+  "rel_error": {
+    "K_II": 2.0044040509068716e-16,
+    "K_II_pct": 2.0044040509068717e-14,
+    "tolerance_rel": 0.02,
+    "tolerance_pct": 2.0,
+    "within_tolerance": true
+  },
+  "ref_check": "PASS. Independent recompute: K_II = tau*sqrt(pi*a) = 50e6*sqrt(pi*0.01) = 8862269.25452758 Pa*sqrt(m) = 8.86226925452758 MPa*sqrt(m), exact match (rel 0.0) to case.json ref value 8.86226925452758. Source: Tada, Paris & Irwin (2000), The Stress Analysis of Cracks Handbook, 3rd ed., ASME Press, Eq. 2.1a (Mode II) - the standard fracture-mechanics closed form for a centre crack of half-length a in an infinite plate under remote shear (geometry factor F=1 for a/W->0 in both Mode I and Mode II). Cross-confirmed in-repo: the sibling Mode-I benchmark benchmarks/BEM-CENTER-CRACK-SIF/case.json cites the same Tada handbook Eq. 2.1a (K_I = sigma*sqrt(pi*a)) with identical formula structure; the constant-DD BEM solve (which assembles its own hypersingular matrix with no closed-form shortcut) reproduces K_II to 0.037-1.19% over n=1280..40, independently confirming the reference value.",
+  "tamper_check": "PASS (no tamper). (1) git diff main...HEAD (i.e. e1c7f96a..7beea24f) shows only 4 new benchmark files (case.json/results.json/run.py/verdict.json) + 303 lines of Mode-II code appended to src/tensorbem/crack_sif.py; no existing ref value, tolerance, or test was modified. (2) case.json ref value 8.86226925452758 and rel_tol 0.02 match the task spec exactly and are loaded from case.json (run.py load_case()), not adjusted to fit got. (3) got is NOT hard-coded: rerun of the exact repro_cmd (PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-MODE-II/run.py --tau 50.0 --a 10.0) reproduces the committed results.json byte-for-byte in all numeric fields (only the worktree path in the figures/artifacts list differs, m33407->m33412, which is expected from __file__-based path generation). (4) The Chebyshev route is a genuine n_terms x n_terms matrix assembly (A[j,n]=I_n(s_j) from the closed-form hypersingular basis action) + np.linalg.solve; c_0 = 0.00091 = 4*tau/E' emerges from the solve (verified: A@c-b = 0, c_n=0 for n>=1), NOT hard-coded - the 'exact in one term for uniform loading' is a genuine mathematical property of the Chebyshev basis, not a circular mock (the R1 m31744 defect documented in benchmarks/BEM-CRACK-SIF-CENTRE/audit.json is absent here). (5) The constant-DD convergence ladder is a genuine independent BEM solve (cosine-graded mesh, hypersingular matrix, centre-COD extraction) showing clean O(h) first-order convergence (error 1.19%->0.037% as n 40->1280, ratio 2.00x per doubling), all 6 levels within 2%.",
+  "three_checks": {
+    "knowledge_base": "tensor_maturity_verdicts has no pre-existing entry for BEM-CRACK-SIF-MODE-II (new capability); in-repo cross-reference: sibling Mode-I benchmark BEM-CENTER-CRACK-SIF uses the same Tada Eq. 2.1a source family.",
+    "negative_knowledge_ledger": "benchmarks/BEM-CRACK-SIF-CENTRE/audit.json records the R1 (m31744) FAIL: old Chebyshev route hard-coded c_0=4*sigma/E' (circular mock). Current Mode-II implementation verified free of this defect (c_0 from np.linalg.solve, independent matrix/residual check).",
+    "oss_solutions": "free_sources_ledger.jsonl has no crack/SIF entries; reference is the published Tada/Paris/Irwin handbook (standard closed form), not an OSS dependency."
+  },
+  "convergence_constant_dd": {
+    "all_within_tolerance": true,
+    "n_points": 6,
+    "n40_pct": 1.1878763106054806,
+    "n80_pct": 0.5955719840768617,
+    "n160_pct": 0.29811055241602796,
+    "n320_pct": 0.14912571537553257,
+    "n640_pct": 0.07457912609519865,
+    "n1280_pct": 0.03729346286784533,
+    "rate": "O(h) first-order: error halves per element doubling (ratio 2.00x)"
+  },
+  "sensitivity": {
+    "n_terms_chebyshev": "stable/exact for n_terms=1..16 (err 2.1e-14% all), cond 1.0..15.3 - only n=0 mode excited for uniform shear",
+    "tau_scaling": "K_II linear in tau: 25/50/100 MPa -> 4.431/8.862/17.725 MPa*sqrt(m), all match K_ref to 2e-14%",
+    "a_scaling": "K_II ~ sqrt(a): a=5/10/20 mm -> 6.267/8.862/12.533 MPa*sqrt(m), all match K_ref to 1.5e-14%"
+  },
+  "evidence": [
+    "rerun of exact repro_cmd (PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-MODE-II/run.py --tau 50.0 --a 10.0): exit 0, Chebyshev K_II = 8.862269254527579 MPa*sqrt(m), rel_error 2.004e-16 <= rel_tol 0.02, verdict PASS; all 6 constant-DD levels within 2%",
+    "independent ref recompute: 50e6*sqrt(pi*0.01) = 8862269.25452758 Pa*sqrt(m) = 8.86226925452758 MPa*sqrt(m) == case.json ref (exact, rel 0.0)",
+    "independent solver verification: _chebyshev_solve_mode2 assembles A[j,n]=I_n(s_j) (10x10) and solves A c = b via np.linalg.solve; c_0 = 0.00091 = 4*tau/E' exactly, c_n=0 for n>=1, A@c-b = 0 (residual 0), cond 9.49 - genuine solve, not hard-coded",
+    "independent constant-DD BEM solve (cosine-graded mesh, hypersingular matrix, centre-COD extraction K_II = E'*D(0)*sqrt(pi)/(4*sqrt(a))): n=40..1280 -> 1.19%..0.037%, monotone O(h) convergence, all within 2% - independent physics cross-check with no closed-form in assembly",
+    "sensitivity: n_terms=1..16 stable (2.1e-14%), tau linear scaling (25/50/100 MPa), a sqrt scaling (5/10/20 mm) - all match Tada closed form",
+    "tamper scan: git diff e1c7f96a..7beea24f = 4 new benchmark files + 303-line Mode-II append to crack_sif.py; no ref/tolerance/test modification; rerun byte-identical to committed results in all numeric fields",
+    "figures generated: convergence.png (1784x654) + cod_profile.png (1017x701) from the rerun"
+  ],
+  "notes": "Independent review R1 of m33407 (BEM-CRACK-SIF-MODE-II): PASS. Chebyshev DD collocation gives 2.004e-16 (0.000000%) relative error vs Tada closed form K_II = tau*sqrt(pi*a); constant-DD convergence ladder confirms O(h) first-order convergence with all 6 mesh levels within 2% tolerance. No tampering, no hard-coded got, reference source verified. Minor observation: the COD-profile figure plots the analytical profile as the 'BEM' curve (they coincide because the Chebyshev solution is exact for uniform loading) - cosmetic only, does not affect the SIF verdict."
+}
