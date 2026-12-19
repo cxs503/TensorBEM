@@ -1,0 +1,31 @@
+{
+  "mission_id": "m33284",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "kappa_m": 16.5271740437828,
+    "current_A": -57.845109153239804,
+    "spreading_resistance_ohm": 0.01728754625306108
+  },
+  "got": {
+    "kappa_m": 16.5271740437828,
+    "current_A": -57.65315461244191,
+    "spreading_resistance_ohm": 0.01734510464730396
+  },
+  "rel_error": {
+    "current": 0.0033184230025287,
+    "spreading_resistance": 0.003329471597664639
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of BEM total current vs Smythe closed form at finest mesh (subdivisions=3)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-PROLATE-SPHEROID-SPREADING/run.py --semi-axes 2.0 1.0 1.0 --sigma 3.5 --potential -1.0 --subdivisions 1 2 3",
+  "artifacts": [
+    "benchmarks/BEM-PROLATE-SPHEROID-SPREADING/case.json",
+    "benchmarks/BEM-PROLATE-SPHEROID-SPREADING/run.py",
+    "benchmarks/BEM-PROLATE-SPHEROID-SPREADING/results.json",
+    "benchmarks/BEM-PROLATE-SPHEROID-SPREADING/verdict.json"
+  ],
+  "notes": "Reference values verified three ways before running: independent recomputation of the Smythe formula, in-repo tensorbem.analytic.spheroid_geometric_capacitance / spheroid_spreading_current, and the design spec (all agree to 1e-12; design R 0.017287 ohm is the 5-dp rounding of 0.01728754625306108). BEM: exterior single-layer Dirichlet solve on ellipsoid_mesh (icosphere scaled by (2,1,1)), all panels at phi=-1 V, sigma=3.5 S/m, Duffy quadrature order 8. Finest level (1280 panels): I=-57.653155 A, rel_err=0.3318% vs tol 2%; observed orders ['0.96', '0.99']."
+}

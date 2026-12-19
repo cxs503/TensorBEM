@@ -1,0 +1,39 @@
+{
+  "mission_id": "m33289",
+  "parent_mission": "m33284",
+  "audit_type": "independent_reverification",
+  "verdict": "PASS",
+  "rerun_got": {
+    "kappa_m": 16.527174043783,
+    "current_A": -57.653155,
+    "spreading_resistance_ohm": 0.01734510
+  },
+  "rel_error": {
+    "current": 0.003318,
+    "spreading_resistance": 0.003329
+  },
+  "ref_check": "Smythe, Static and Dynamic Electricity, 3rd ed., Sec. 5.10: kappa = 4*pi*a*e/arctanh(e). Independent recomputation: e=sqrt(1-(1/2)^2)=0.8660254, kappa=4*pi*2*0.8660254/atanh(0.8660254)=16.527174 m. I_ref=sigma*kappa*phi=3.5*16.527174*(-1)=-57.845109 A. R_ref=1/(sigma*|kappa|)=0.0172875 ohm. Cross-checked against in-repo tensorbem.analytic.spheroid_geometric_capacitance and spheroid_spreading_current (all agree to 1e-12).",
+  "tamper_check": "git diff main...HEAD shows all files are NEW (no modifications to existing files). case.json ref values match spec exactly. tolerance.rel_tol=0.02 matches spec. run.py computes I_ref from Smythe formula at runtime (not hardcoded). results.json written by run.py (zero hand-copy). No evidence of tampering.",
+  "evidence": [
+    "benchmarks/BEM-PROLATE-SPHEROID-SPREADING/results.json (rerun output)",
+    "benchmarks/BEM-PROLATE-SPHEROID-SPREADING/verdict.json (rerun verdict)",
+    "benchmarks/BEM-PROLATE-SPHEROID-SPREADING/case.json (spec)",
+    "git diff main...HEAD (no tampering)"
+  ],
+  "independence_limitations": "Reproduction used same TensorBEM source tree and same run.py script. No independent implementation of the BEM solver was performed; only re-execution of the existing solver.",
+  "checks_performed": [
+    "Independent Smythe formula recomputation",
+    "In-repo analytic function cross-check",
+    "Full benchmark rerun (subdivisions 1,2,3)",
+    "git diff main...HEAD for tampering detection",
+    "Comparison of rerun results vs parent verdict"
+  ],
+  "checks_not_run": [
+    "Independent BEM solver implementation",
+    "Panel mesh quality analysis",
+    "Quadrature order sensitivity study"
+  ],
+  "overstated_claims": "None detected. Parent verdict rel_err=0.3318% matches rerun rel_err=0.3318%.",
+  "disposition": "approve",
+  "notes": "Rerun results match parent verdict exactly (I=-57.653155 A, rel_err=0.3318%). Convergence orders [0.96, 0.99] indicate sublinear convergence, consistent with single-layer potential on curved geometry. No tampering detected."
+}
