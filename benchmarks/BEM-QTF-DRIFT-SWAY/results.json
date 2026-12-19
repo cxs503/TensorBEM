@@ -1,0 +1,434 @@
+{
+  "case": "BEM-QTF-DRIFT-SWAY",
+  "command": "PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-SWAY/run.py --ka 0.5 0.55 --levels coarse medium fine ultra",
+  "environment": {
+    "machine": "loongarch64",
+    "matplotlib": "3.11.2",
+    "numpy": "2.0.1",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "python": "3.11.6",
+    "scipy": "1.17.1"
+  },
+  "figures": [
+    "fig_symmetry_convergence.png",
+    "fig_sway_field.png"
+  ],
+  "finest_level": "ultra",
+  "finished_at_utc": "2026-12-19T13:38:09.505815+00:00",
+  "levels": [
+    {
+      "cache_hits": [
+        false,
+        false
+      ],
+      "depth_m": 24.0,
+      "diffraction": [
+        {
+          "condition_number": 2.838959286319684,
+          "ka": 0.5,
+          "relative_residual": 8.541194686932473e-16,
+          "solve_method": "solve"
+        },
+        {
+          "condition_number": 2.855251713535021,
+          "ka": 0.55,
+          "relative_residual": 7.786370350879619e-16,
+          "solve_method": "solve"
+        }
+      ],
+      "kH_primary": 12.0,
+      "ka": [
+        0.5,
+        0.55
+      ],
+      "level": "coarse",
+      "max_sway_to_surge_ratio": 8.811098684690588e-06,
+      "n_theta": 16,
+      "n_z": 10,
+      "pairs": [
+        {
+          "Txx_imag": 0.0,
+          "Txx_real": 2829.858083252087,
+          "Tyy_imag": 0.0,
+          "Tyy_real": -0.02493415883520349,
+          "abs_Txx": 2829.858083252087,
+          "abs_Tyy": 0.02493415883520349,
+          "i": 0,
+          "j": 0,
+          "ka_i": 0.5,
+          "ka_j": 0.5,
+          "sway_to_surge_ratio": 8.811098684690588e-06,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": 418.17848962606274,
+          "Txx_real": 3127.594803747099,
+          "Tyy_imag": 0.002389903515906933,
+          "Tyy_real": -0.025136772879454195,
+          "abs_Txx": 3155.427467968768,
+          "abs_Tyy": 0.025250128506774144,
+          "i": 0,
+          "j": 1,
+          "ka_i": 0.5,
+          "ka_j": 0.55,
+          "sway_to_surge_ratio": 8.002126102752195e-06,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": -418.17848962606274,
+          "Txx_real": 3127.594803747099,
+          "Tyy_imag": -0.002389903515906933,
+          "Tyy_real": -0.025136772879454195,
+          "abs_Txx": 3155.427467968768,
+          "abs_Tyy": 0.025250128506774144,
+          "i": 1,
+          "j": 0,
+          "ka_i": 0.55,
+          "ka_j": 0.5,
+          "sway_to_surge_ratio": 8.002126102752195e-06,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": 0.0,
+          "Txx_real": 3422.3298779756406,
+          "Tyy_imag": 0.0,
+          "Tyy_real": -0.02523601711324385,
+          "abs_Txx": 3422.3298779756406,
+          "abs_Tyy": 0.02523601711324385,
+          "i": 1,
+          "j": 1,
+          "ka_i": 0.55,
+          "ka_j": 0.55,
+          "sway_to_surge_ratio": 7.373928876830346e-06,
+          "within_tolerance": true
+        }
+      ],
+      "panels": 336,
+      "primary_sway_to_surge_ratio": 8.002126102752195e-06,
+      "solve_seconds_total": 70.60135247302242
+    },
+    {
+      "cache_hits": [
+        false,
+        false
+      ],
+      "depth_m": 24.0,
+      "diffraction": [
+        {
+          "condition_number": 2.952151133469738,
+          "ka": 0.5,
+          "relative_residual": 1.158846261642511e-15,
+          "solve_method": "solve"
+        },
+        {
+          "condition_number": 2.974267983193712,
+          "ka": 0.55,
+          "relative_residual": 1.1008133834595878e-15,
+          "solve_method": "solve"
+        }
+      ],
+      "kH_primary": 12.0,
+      "ka": [
+        0.5,
+        0.55
+      ],
+      "level": "medium",
+      "max_sway_to_surge_ratio": 6.793920916300913e-06,
+      "n_theta": 24,
+      "n_z": 14,
+      "pairs": [
+        {
+          "Txx_imag": 0.0,
+          "Txx_real": 2832.352319700487,
+          "Tyy_imag": 0.0,
+          "Tyy_real": -0.01924277766714655,
+          "abs_Txx": 2832.352319700487,
+          "abs_Tyy": 0.01924277766714655,
+          "i": 0,
+          "j": 0,
+          "ka_i": 0.5,
+          "ka_j": 0.5,
+          "sway_to_surge_ratio": 6.793920916300913e-06,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": 311.2617795280853,
+          "Txx_real": 3151.0676779717337,
+          "Tyy_imag": 0.0020566637453917165,
+          "Tyy_real": -0.019237686576317928,
+          "abs_Txx": 3166.4035444891047,
+          "abs_Tyy": 0.01934731119743133,
+          "i": 0,
+          "j": 1,
+          "ka_i": 0.5,
+          "ka_j": 0.55,
+          "sway_to_surge_ratio": 6.110184922924281e-06,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": -311.2617795280853,
+          "Txx_real": 3151.0676779717337,
+          "Tyy_imag": -0.0020566637453917165,
+          "Tyy_real": -0.019237686576317928,
+          "abs_Txx": 3166.4035444891047,
+          "abs_Tyy": 0.01934731119743133,
+          "i": 1,
+          "j": 0,
+          "ka_i": 0.55,
+          "ka_j": 0.5,
+          "sway_to_surge_ratio": 6.110184922924281e-06,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": 0.0,
+          "Txx_real": 3472.1358263511775,
+          "Tyy_imag": 0.0,
+          "Tyy_real": -0.01916427608489,
+          "abs_Txx": 3472.1358263511775,
+          "abs_Tyy": 0.01916427608489,
+          "i": 1,
+          "j": 1,
+          "ka_i": 0.55,
+          "ka_j": 0.55,
+          "sway_to_surge_ratio": 5.519448847434488e-06,
+          "within_tolerance": true
+        }
+      ],
+      "panels": 696,
+      "primary_sway_to_surge_ratio": 6.110184922924281e-06,
+      "solve_seconds_total": 241.64503779099323
+    },
+    {
+      "cache_hits": [
+        false,
+        false
+      ],
+      "depth_m": 24.0,
+      "diffraction": [
+        {
+          "condition_number": 3.2217044130920494,
+          "ka": 0.5,
+          "relative_residual": 1.4473257867363116e-15,
+          "solve_method": "solve"
+        },
+        {
+          "condition_number": 3.261794313590854,
+          "ka": 0.55,
+          "relative_residual": 1.3576288372006675e-15,
+          "solve_method": "solve"
+        }
+      ],
+      "kH_primary": 12.0,
+      "ka": [
+        0.5,
+        0.55
+      ],
+      "level": "fine",
+      "max_sway_to_surge_ratio": 7.484310588815414e-06,
+      "n_theta": 34,
+      "n_z": 20,
+      "pairs": [
+        {
+          "Txx_imag": 0.0,
+          "Txx_real": 2876.3116766559883,
+          "Tyy_imag": 0.0,
+          "Tyy_real": -0.021527209938329833,
+          "abs_Txx": 2876.3116766559883,
+          "abs_Tyy": 0.021527209938329833,
+          "i": 0,
+          "j": 0,
+          "ka_i": 0.5,
+          "ka_j": 0.5,
+          "sway_to_surge_ratio": 7.484310588815414e-06,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": 184.73465232736413,
+          "Txx_real": 3204.2219024792057,
+          "Tyy_imag": 0.00018148885678259327,
+          "Tyy_real": -0.02251941306922797,
+          "abs_Txx": 3209.5427855222574,
+          "abs_Tyy": 0.02252014438647434,
+          "i": 0,
+          "j": 1,
+          "ka_i": 0.5,
+          "ka_j": 0.55,
+          "sway_to_surge_ratio": 7.016620712476297e-06,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": -184.73465232736413,
+          "Txx_real": 3204.2219024792057,
+          "Tyy_imag": -0.00018148885678259327,
+          "Tyy_real": -0.02251941306922797,
+          "abs_Txx": 3209.5427855222574,
+          "abs_Tyy": 0.02252014438647434,
+          "i": 1,
+          "j": 0,
+          "ka_i": 0.55,
+          "ka_j": 0.5,
+          "sway_to_surge_ratio": 7.016620712476297e-06,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": 0.0,
+          "Txx_real": 3538.5277421313194,
+          "Tyy_imag": 0.0,
+          "Tyy_real": -0.023599533497178932,
+          "abs_Txx": 3538.5277421313194,
+          "abs_Tyy": 0.023599533497178932,
+          "i": 1,
+          "j": 1,
+          "ka_i": 0.55,
+          "ka_j": 0.55,
+          "sway_to_surge_ratio": 6.669308598655922e-06,
+          "within_tolerance": true
+        }
+      ],
+      "panels": 1394,
+      "primary_sway_to_surge_ratio": 7.016620712476297e-06,
+      "solve_seconds_total": 613.376369161997
+    },
+    {
+      "cache_hits": [
+        false,
+        false
+      ],
+      "depth_m": 24.0,
+      "diffraction": [
+        {
+          "condition_number": 3.6672845725481236,
+          "ka": 0.5,
+          "relative_residual": 1.7530274283923033e-15,
+          "solve_method": "solve"
+        },
+        {
+          "condition_number": 3.7402363845708484,
+          "ka": 0.55,
+          "relative_residual": 1.7393814672251062e-15,
+          "solve_method": "solve"
+        }
+      ],
+      "kH_primary": 12.0,
+      "ka": [
+        0.5,
+        0.55
+      ],
+      "level": "ultra",
+      "max_sway_to_surge_ratio": 2.3626868606871143e-05,
+      "n_theta": 48,
+      "n_z": 28,
+      "pairs": [
+        {
+          "Txx_imag": 0.0,
+          "Txx_real": 2850.6986473038432,
+          "Tyy_imag": 0.0,
+          "Tyy_real": -0.015998033049323,
+          "abs_Txx": 2850.6986473038432,
+          "abs_Tyy": 0.015998033049323,
+          "i": 0,
+          "j": 0,
+          "ka_i": 0.5,
+          "ka_j": 0.5,
+          "sway_to_surge_ratio": 5.611969214793625e-06,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": 112.88569799655056,
+          "Txx_real": 3172.918174761677,
+          "Tyy_imag": 0.005142409693871355,
+          "Tyy_real": -0.0748370797447423,
+          "abs_Txx": 3174.9256565382975,
+          "abs_Tyy": 0.07501355132361445,
+          "i": 0,
+          "j": 1,
+          "ka_i": 0.5,
+          "ka_j": 0.55,
+          "sway_to_surge_ratio": 2.3626868606871143e-05,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": -112.88569799655056,
+          "Txx_real": 3172.918174761677,
+          "Tyy_imag": -0.005142409693871355,
+          "Tyy_real": -0.0748370797447423,
+          "abs_Txx": 3174.9256565382975,
+          "abs_Tyy": 0.07501355132361445,
+          "i": 1,
+          "j": 0,
+          "ka_i": 0.55,
+          "ka_j": 0.5,
+          "sway_to_surge_ratio": 2.3626868606871143e-05,
+          "within_tolerance": true
+        },
+        {
+          "Txx_imag": 0.0,
+          "Txx_real": 3502.8656277072987,
+          "Tyy_imag": 0.0,
+          "Tyy_real": -0.07737638308029082,
+          "abs_Txx": 3502.8656277072987,
+          "abs_Tyy": 0.07737638308029082,
+          "i": 1,
+          "j": 1,
+          "ka_i": 0.55,
+          "ka_j": 0.55,
+          "sway_to_surge_ratio": 2.2089452266810284e-05,
+          "within_tolerance": true
+        }
+      ],
+      "panels": 2736,
+      "primary_sway_to_surge_ratio": 2.3626868606871143e-05,
+      "solve_seconds_total": 1628.2223858200014
+    }
+  ],
+  "mission_id": 33408,
+  "params": {
+    "closed_form_n_theta": 512,
+    "closed_form_terms": 14,
+    "density_kg_m3": 1025.0,
+    "depth_factor": 12.0,
+    "gravity_m_s2": 9.80665,
+    "ka_primary": 0.5,
+    "ka_secondary": 0.55,
+    "mesh_growth": 1.35,
+    "mesh_levels": [
+      [
+        16,
+        10
+      ],
+      [
+        24,
+        14
+      ],
+      [
+        34,
+        20
+      ],
+      [
+        48,
+        28
+      ]
+    ],
+    "radius_m": 1.0,
+    "wave_angle_deg": 0.0
+  },
+  "primary_pair": {
+    "i": 0,
+    "j": 1
+  },
+  "primary_sway_to_surge_ratio": 2.3626868606871143e-05,
+  "reference": {
+    "abs_Tyy": 0.0,
+    "metric_definition": "rel_error := |T_yy|/|T_xx| because the exact reference is zero",
+    "source": "Exact mirror-symmetry result: the bottom-mounted vertical cylinder in head seas (beta=0) is symmetric about the x-z plane, so the transverse second-order force T_yy vanishes identically (Newman, Marine Hydrodynamics, 1977, Sec. 6.16 symmetry of the second-order force).",
+    "sway_to_surge_ratio": 0.0
+  },
+  "round": 1,
+  "started_at_utc": "2026-12-19T12:55:33.888152+00:00",
+  "tolerance": {
+    "quantity": "|T_yy|/|T_xx| (sway-to-surge ratio) at the finest mesh level",
+    "rel_tol": 0.001
+  },
+  "verdict": "PASS",
+  "wall_seconds": 2555.617646940984
+}

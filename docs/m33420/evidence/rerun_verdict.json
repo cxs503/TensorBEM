@@ -1,0 +1,56 @@
+{
+  "artifacts": [
+    "case.json",
+    "run.py",
+    "results.json",
+    "verdict.json",
+    "REPORT.md",
+    "fig_symmetry_convergence.png",
+    "fig_sway_field.png"
+  ],
+  "fail_stage": null,
+  "failure_reason": null,
+  "got": {
+    "Txx_imag": 112.87183790013091,
+    "Txx_real": 3173.089790484696,
+    "Tyy_imag": 0.000437540935870372,
+    "Tyy_real": -0.0165813916803566,
+    "abs_Txx": 3175.096671011635,
+    "abs_Tyy": 0.01658716347444497,
+    "finest_level": "ultra",
+    "n_theta": 48,
+    "n_z": 28,
+    "pair": {
+      "i": 0,
+      "j": 1,
+      "ka_i": 0.5,
+      "ka_j": 0.55
+    },
+    "panels": 2736
+  },
+  "headline": "PASS sway-to-surge QTF ratio 5.224144e-06 <= 0.001 at ultra mesh",
+  "mission_id": 33408,
+  "notes": "Reference confirmed unchanged at exact zero by head-sea mirror symmetry. The graded rel_error is the predeclared normalized residual |T_yy|/|T_xx|, not a division by zero. Verdict uses only the specified off-diagonal pair (0,1) at the finest computed mesh; all other pairs are diagnostics. Scope is the implemented quadratic-pressure plus waterline QTF.",
+  "ref": {
+    "abs_Tyy": 0.0,
+    "source": "Exact mirror-symmetry result: the bottom-mounted vertical cylinder in head seas (beta=0) is symmetric about the x-z plane, so the transverse second-order force T_yy vanishes identically (Newman, Marine Hydrodynamics, 1977, Sec. 6.16 symmetry of the second-order force).",
+    "sway_to_surge_ratio": 0.0
+  },
+  "rel_error": {
+    "all_pairs_finest": {
+      "00": 5.611969213559251e-06,
+      "01": 5.224144394054006e-06,
+      "10": 5.224144394054894e-06,
+      "11": 4.8841683552105955e-06
+    },
+    "definition": "|T_yy|/|T_xx|; ordinary division by the zero reference is undefined",
+    "primary_sway_to_surge_ratio": 5.224144394054006e-06
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-SWAY/run.py --ka 0.5 0.55 --levels coarse medium fine ultra",
+  "round": 1,
+  "tolerance": {
+    "quantity": "|T_yy|/|T_xx| (sway-to-surge ratio) at the finest mesh level",
+    "rel_tol": 0.001
+  },
+  "verdict": "PASS"
+}
