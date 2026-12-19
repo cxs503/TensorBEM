@@ -1,0 +1,67 @@
+{
+  "case": "BEM-PROLATE-SPHEROID-SPREADING",
+  "semi_axes_m": [
+    2.0,
+    1.0,
+    1.0
+  ],
+  "eccentricity": 0.8660254037844386,
+  "sigma_S_m": 3.5,
+  "potential_V": -1.0,
+  "quadrature_order": 8,
+  "ref": {
+    "kappa_m": 16.5271740437828,
+    "current_A": -57.845109153239804,
+    "spreading_resistance_ohm": 0.01728754625306108
+  },
+  "levels": [
+    {
+      "subdivisions": 1,
+      "n_panels": 80,
+      "current_A": -54.99907644436096,
+      "current_rel_error": 0.04920092209246775,
+      "spreading_resistance_ohm": 0.01818212349459424,
+      "resistance_rel_error": 0.051746918182489735,
+      "relative_residual": 2.220446049250313e-16,
+      "condition_number": 22.356650093576572,
+      "wall_time_s": 0.07113194465637207
+    },
+    {
+      "subdivisions": 2,
+      "n_panels": 320,
+      "current_A": -57.09244430963381,
+      "current_rel_error": 0.013011728296891564,
+      "spreading_resistance_ohm": 0.017515452562805397,
+      "resistance_rel_error": 0.013183265363872095,
+      "relative_residual": 4.1079189588794176e-16,
+      "condition_number": 46.433114379960095,
+      "wall_time_s": 1.1263673305511475
+    },
+    {
+      "subdivisions": 3,
+      "n_panels": 1280,
+      "current_A": -57.65315461244191,
+      "current_rel_error": 0.0033184230025287,
+      "spreading_resistance_ohm": 0.01734510464730396,
+      "resistance_rel_error": 0.003329471597664639,
+      "relative_residual": 7.579483116356079e-16,
+      "condition_number": 96.1963199163141,
+      "wall_time_s": 15.836424112319946
+    }
+  ],
+  "finest": {
+    "current_A": -57.65315461244191,
+    "current_rel_error": 0.0033184230025287,
+    "spreading_resistance_ohm": 0.01734510464730396,
+    "resistance_rel_error": 0.003329471597664639
+  },
+  "observed_orders": [
+    0.9594363757898277,
+    0.985621448739612
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of BEM total current vs Smythe closed form at finest mesh"
+  },
+  "verdict": "PASS"
+}
