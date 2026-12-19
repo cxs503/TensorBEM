@@ -1,0 +1,76 @@
+{
+  "case_code": "BEM-CRACK-SIF-MODE-II",
+  "params": {
+    "tau_MPa": 50.0,
+    "a_mm": 10.0,
+    "E_GPa": 200.0,
+    "nu": 0.3,
+    "plane": "strain"
+  },
+  "reference": {
+    "K_II_MPa": 8.86226925452758,
+    "formula": "K_II = tau * sqrt(pi * a)",
+    "source": "Tada, Paris & Irwin (2000), Eq. 2.1a"
+  },
+  "chebyshev": {
+    "K_II_MPa": 8.862269254527579,
+    "error_pct": 2.1017699820837242e-14,
+    "n_terms": 10,
+    "residual": 0.0,
+    "condition_number": 9.492470609190542
+  },
+  "constant_dd_convergence": [
+    {
+      "n_elements": 40,
+      "K_II_MPa": 8.967542051584186,
+      "error_pct": 1.1878763106054806,
+      "sif_near_tip_MPa": 8.6910483103059,
+      "condition_number": 550.6647895657512,
+      "residual": 5.1637200096265344e-06
+    },
+    {
+      "n_elements": 80,
+      "K_II_MPa": 8.915050447361004,
+      "error_pct": 0.5955719840768617,
+      "sif_near_tip_MPa": 9.000698178934142,
+      "condition_number": 2180.418398061714,
+      "residual": 1.0623430664225945e-05
+    },
+    {
+      "n_elements": 160,
+      "K_II_MPa": 8.888688614358848,
+      "error_pct": 0.29811055241602796,
+      "sif_near_tip_MPa": 9.157203906140703,
+      "condition_number": 8678.044806551778,
+      "residual": 8.17238804148144e-05
+    },
+    {
+      "n_elements": 320,
+      "K_II_MPa": 8.8754851769519,
+      "error_pct": 0.14912571537553257,
+      "sif_near_tip_MPa": 9.235238904315317,
+      "condition_number": 34625.78705320913,
+      "residual": 0.000551437137912044
+    },
+    {
+      "n_elements": 640,
+      "K_II_MPa": 8.86887865748981,
+      "error_pct": 0.07457912609519865,
+      "sif_near_tip_MPa": 9.274093601911192,
+      "condition_number": 138331.31004656377,
+      "residual": 0.004320027919401624
+    },
+    {
+      "n_elements": 1280,
+      "K_II_MPa": 8.865574301621265,
+      "error_pct": 0.03729346286784533,
+      "sif_near_tip_MPa": 9.293459680731115,
+      "condition_number": 552982.6565128476,
+      "residual": 0.026582750865789994
+    }
+  ],
+  "figures": [
+    "/root/tp-agent/work/m33412/benchmarks/BEM-CRACK-SIF-MODE-II/figures/convergence.png",
+    "/root/tp-agent/work/m33412/benchmarks/BEM-CRACK-SIF-MODE-II/figures/cod_profile.png"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "code": "BEM-CRACK-SIF-MODE-II",
+  "title": "Centre-crack Mode-II SIF under remote shear, infinite plate, plane strain",
+  "physics": "Mode-II stress intensity factor of a through-thickness centre crack of half-length a=10 mm in an infinite plate under remote shear tau=50 MPa (plane strain), solved by the shear displacement-discontinuity (DD) BEM and graded against the closed form K_II = tau*sqrt(pi*a) (Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., Eq. 2.1a, Mode II).",
+  "params": {
+    "nu": 0.3,
+    "a_mm": 10.0,
+    "mode": "II (in-plane shear)",
+    "E_GPa": 200.0,
+    "plane": "strain",
+    "route": "Chebyshev DD collocation (primary) + constant-DD cosine-graded mesh (convergence)",
+    "tau_MPa": 50.0
+  },
+  "ref": {
+    "unit": "MPa*sqrt(m)",
+    "value": 8.86226925452758,
+    "source": "Tada, Paris & Irwin (2000), The Stress Analysis of Cracks Handbook, 3rd ed., ASME Press, Eq. 2.1a (Mode II): K_II = tau*sqrt(pi*a)",
+    "locator": "Eq. 2.1a with tau=50 MPa, a=10 mm: K_II = 50e6*sqrt(pi*0.01) Pa*sqrt(m) = 8.86226925452758 MPa*sqrt(m)",
+    "quantity": "K_II (Mode-II SIF, infinite-plate centre crack under remote shear, a/W->0)"
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "K_II (Mode-II SIF, Chebyshev DD route)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-MODE-II/run.py --tau 50 --a 10",
+  "compute_estimate": "~1 min CPU (single Chebyshev solve + constant-DD convergence ladder)"
+}

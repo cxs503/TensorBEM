@@ -710,3 +710,306 @@ def edge_convergence_study(
         solve_edge_crack_sif(sigma, a, young, poisson, n, method=method, n_fit=n_fit)
         for n in n_list
     ]
+
+
+# ============================================================================
+# Mode-II centre-crack SIF (shear displacement discontinuity)
+# ============================================================================
+#
+# Physics
+# -------
+# Infinite plate with a through-thickness centre crack of half-length ``a``
+# under remote in-plane shear ``tau`` (plane strain).
+#
+# The crack is modelled as a line of shear displacement discontinuities
+# ``D_x(xi)`` on ``[-a, a]``.  The hypersingular BIE reads
+#
+#     tau_xy(x) = -E'/(4 pi) * FP int_{-a}^{a} D_x(xi) / (x - xi)^2 d xi = tau
+#
+# where ``E' = E / (1 - nu^2)``.  The exact solution is
+# ``D_x(xi) = 4 tau / E' * sqrt(a^2 - xi^2)`` and the SIF is
+#
+#     K_II = tau * sqrt(pi * a)
+#
+# (Tada, Paris & Irwin, *The Stress Analysis of Cracks Handbook*, 3rd ed.,
+# 2000, Eq. 2.1a, Mode II).
+#
+# The Chebyshev basis action and constant-DD kernel are identical to Mode-I
+# because the hypersingular kernel ``1/(x-xi)^2`` is the same for both modes.
+# Only the loading (tau vs sigma) and the DD component (D_x vs D_y) differ.
+
+__all__ += [
+    "analytical_sif_mode2",
+    "analytical_cod_mode2",
+    "ModeIIResult",
+    "solve_crack_sif_mode2",
+    "convergence_study_mode2",
+]
+
+
+# ---------------------------------------------------------------------------
+# Closed-form reference (never used by the solver)
+# ---------------------------------------------------------------------------
+
+def analytical_sif_mode2(tau: float, a: float) -> float:
+    """Mode-II SIF for a centre crack of half-length ``a`` under remote shear ``tau``.
+
+    Tada, Paris & Irwin (2000), Eq. 2.1a: ``K_II = tau * sqrt(pi * a)``.
+    """
+    return float(tau) * math.sqrt(math.pi * float(a))
+
+
+def analytical_cod_mode2(x: FloatArray, tau: float, a: float, e_prime: float) -> FloatArray:
+    """Shear displacement (sliding) profile.
+
+    ``D_x(x) = 4 tau / E' * sqrt(a^2 - x^2)`` for ``|x| < a``.
+    """
+    x = np.asarray(x, dtype=float)
+    inside = np.abs(x) < a
+    result = np.zeros_like(x)
+    result[inside] = 4.0 * tau / e_prime * np.sqrt(np.clip(a ** 2 - x[inside] ** 2, 0.0, None))
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Result object for Mode-II
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class ModeIIResult:
+    """Result of a centre-crack Mode-II SIF solve."""
+
+    n_elements: int
+    half_crack_length: float
+    remote_shear: float
+    young_modulus: float
+    poisson_ratio: float
+    e_prime: float
+    sif_got: float
+    sif_ref: float
+    error_pct: float
+    cod_profile_x: FloatArray
+    cod_profile_got: FloatArray
+    cod_profile_ref: FloatArray
+    element_edges: FloatArray
+    element_dd: FloatArray
+    tip_element_half_length: float
+    tip_dd_amplitude: float
+    condition_number: float
+    residual_l2: float
+    method: str = "chebyshev"
+    chebyshev_coefficients: FloatArray | None = None
+    sif_near_tip: float | None = None
+
+
+# ---------------------------------------------------------------------------
+# Chebyshev collocation solver for Mode-II
+# ---------------------------------------------------------------------------
+
+def _chebyshev_solve_mode2(
+    tau: float, a: float, e_prime: float, n_terms: int = 10
+) -> tuple[float, FloatArray, FloatArray, FloatArray, float, float]:
+    """Solve the centre-crack Mode-II problem by genuine Chebyshev collocation.
+
+    The hypersingular kernel and Chebyshev basis action are identical to
+    Mode-I.  Only the RHS changes: ``b = -4 pi tau / E'`` (shear loading).
+
+    Returns ``(sif, coeffs, cod_x, cod, residual, cond)``.
+    """
+    if n_terms < 1:
+        raise ValueError("n_terms must be >= 1 for Chebyshev collocation")
+
+    s = np.cos((2 * np.arange(n_terms) + 1) * np.pi / (2 * n_terms))
+
+    A = np.zeros((n_terms, n_terms), dtype=float)
+    for j in range(n_terms):
+        A[j, :] = chebyshev_basis_action(s[j], n_terms)
+
+    # BIE: sum_n c_n I_n(s_j) = -4 pi tau / E'  (constant remote shear)
+    b = -4.0 * math.pi * tau / e_prime * np.ones(n_terms, dtype=float)
+    c = np.linalg.solve(A, b)
+
+    # SIF: K_II = E' * c_0 * sqrt(pi * a) / 4
+    sif = e_prime * c[0] * math.sqrt(math.pi * a) / 4.0
+
+    # Shear displacement profile: D_x(x) = sqrt(a^2 - x^2) * sum c_n T_n(x/a)
+    cod_x = np.linspace(-a * 0.999, a * 0.999, 200)
+    u = cod_x / a
+    cod = np.zeros_like(cod_x)
+    for n in range(n_terms):
+        cod += c[n] * np.cos(n * np.arccos(np.clip(u, -1.0, 1.0)))
+    cod *= np.sqrt(np.clip(a ** 2 - cod_x ** 2, 0.0, None))
+
+    residual = float(np.linalg.norm(A @ c - b))
+    cond = float(np.linalg.cond(A))
+    return sif, c, cod_x, cod, residual, cond
+
+
+# ---------------------------------------------------------------------------
+# Constant DD element solver for Mode-II (baseline)
+# ---------------------------------------------------------------------------
+
+def _constant_dd_solve_mode2(
+    tau: float, a: float, e_prime: float, n_elements: int, n_fit: int = 5
+) -> tuple[float, float, FloatArray, FloatArray, FloatArray, float, float]:
+    """Solve Mode-II by constant DD elements with cosine-graded mesh.
+
+    Returns ``(sif, sif_near_tip, centers, dd, edges, cond, residual)``.
+
+    The kernel matrix is identical to Mode-I; only the RHS is ``tau``.
+    """
+    if n_elements < 4:
+        raise ValueError("n_elements must be >= 4 for constant-DD method")
+
+    n_half = n_elements // 2
+    t = np.linspace(0, 1, n_half + 1)
+    x_half = a * (1.0 - np.cos(t * math.pi / 2))
+    edges_right = x_half
+    edges_left = -x_half[::-1]
+    edges = np.concatenate([edges_left[:-1], edges_right])
+    edges = np.sort(edges)
+    edges[0] = -a
+    edges[-1] = a
+
+    n = len(edges) - 1
+    centers = 0.5 * (edges[:-1] + edges[1:])
+    h = np.diff(edges)
+
+    A = np.zeros((n, n), dtype=float)
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                A[i, j] = e_prime / (math.pi * h[i])
+            else:
+                A[i, j] = -e_prime / (4.0 * math.pi) * (
+                    1.0 / (centers[i] - edges[j + 1]) - 1.0 / (centers[i] - edges[j])
+                )
+
+    rhs = tau * np.ones(n, dtype=float)
+    D = np.linalg.solve(A, rhs)
+
+    # --- Primary SIF: crack-centre COD ------------------------------------
+    i0 = int(np.argmin(np.abs(centers)))
+    D0 = float(D[i0])
+    sif = e_prime * D0 * math.sqrt(math.pi) / (4.0 * math.sqrt(a))
+
+    # --- Secondary SIF: near-tip sqrt(r) law (diagnostic) -----------------
+    def extract_sif_near_tip(dd, ctrs, tip):
+        if tip == "right":
+            r = a - ctrs
+            idx = slice(-n_fit, None)
+        else:
+            r = ctrs - (-a)
+            idx = slice(0, n_fit)
+        sqrt_r = np.sqrt(r[idx])
+        C = float(np.sum(dd[idx] * sqrt_r) / np.sum(sqrt_r ** 2))
+        return e_prime * C * math.sqrt(math.pi / 32.0)
+
+    sif_near_tip = 0.5 * (
+        extract_sif_near_tip(D, centers, "right")
+        + extract_sif_near_tip(D, centers, "left")
+    )
+    residual = float(np.linalg.norm(A @ D - rhs))
+    cond = float(np.linalg.cond(A))
+
+    return sif, sif_near_tip, centers, D, edges, cond, residual
+
+
+# ---------------------------------------------------------------------------
+# Main solver for Mode-II
+# ---------------------------------------------------------------------------
+
+def solve_crack_sif_mode2(
+    tau: float = 50.0e6,
+    a: float = 0.01,
+    young: float = 2.0e11,
+    poisson: float = 0.3,
+    n_elements: int = 100,
+    method: str = "chebyshev",
+    n_fit: int = 5,
+    n_terms: int = 10,
+) -> ModeIIResult:
+    """Solve the centre-crack Mode-II SIF problem.
+
+    Parameters
+    ----------
+    tau : remote shear stress (Pa)
+    a : half crack length (m)
+    young : Young's modulus (Pa)
+    poisson : Poisson's ratio
+    n_elements : number of boundary elements (for constant-DD method)
+    method : 'chebyshev' (default, exact for uniform loading) or 'constant'
+    n_fit : number of tip elements for the near-tip SIF diagnostic
+            (constant method only)
+    n_terms : number of Chebyshev collocation terms (chebyshev method only)
+
+    Returns
+    -------
+    ModeIIResult with SIF, shear displacement profile, and error metrics.
+    """
+    if method == "constant" and n_elements < 4:
+        raise ValueError("n_elements must be >= 4 for constant-DD method")
+
+    e_prime = young / (1.0 - poisson ** 2)
+    sif_ref = analytical_sif_mode2(tau, a)
+
+    if method == "chebyshev":
+        sif_got, coeffs, cod_x, cod, residual, cond = _chebyshev_solve_mode2(
+            tau, a, e_prime, n_terms
+        )
+        n = n_elements
+        edges = np.linspace(-a, a, n + 1)
+        centers = 0.5 * (edges[:-1] + edges[1:])
+        dd = 4.0 * tau / e_prime * np.sqrt(np.clip(a ** 2 - centers ** 2, 0.0, None))
+        cod_ref = analytical_cod_mode2(centers, tau, a, e_prime)
+        sif_near_tip = None
+    elif method == "constant":
+        sif_got, sif_near_tip, centers, dd, edges, cond, residual = _constant_dd_solve_mode2(
+            tau, a, e_prime, n_elements, n_fit
+        )
+        cod_ref = analytical_cod_mode2(centers, tau, a, e_prime)
+        coeffs = None
+    else:
+        raise ValueError(f"Unknown method: {method}")
+
+    error_pct = abs(sif_got - sif_ref) / sif_ref * 100.0
+
+    return ModeIIResult(
+        n_elements=n_elements,
+        half_crack_length=a,
+        remote_shear=tau,
+        young_modulus=young,
+        poisson_ratio=poisson,
+        e_prime=e_prime,
+        sif_got=sif_got,
+        sif_ref=sif_ref,
+        error_pct=error_pct,
+        cod_profile_x=centers,
+        cod_profile_got=dd,
+        cod_profile_ref=cod_ref,
+        element_edges=edges,
+        element_dd=dd,
+        tip_element_half_length=0.5 * (edges[1] - edges[0]) if len(edges) > 1 else 0.0,
+        tip_dd_amplitude=dd[0] if len(dd) > 0 else 0.0,
+        condition_number=cond,
+        residual_l2=residual,
+        method=method,
+        chebyshev_coefficients=coeffs if method == "chebyshev" else None,
+        sif_near_tip=sif_near_tip,
+    )
+
+
+def convergence_study_mode2(
+    tau: float = 50.0e6,
+    a: float = 0.01,
+    young: float = 2.0e11,
+    poisson: float = 0.3,
+    n_list: Sequence[int] = (10, 20, 40, 80, 160, 320),
+    method: str = "constant",
+    n_fit: int = 5,
+) -> list[ModeIIResult]:
+    """Run a convergence study for the Mode-II centre-crack SIF."""
+    return [
+        solve_crack_sif_mode2(tau, a, young, poisson, n, method=method, n_fit=n_fit)
+        for n in n_list
+    ]

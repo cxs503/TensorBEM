@@ -1,0 +1,35 @@
+{
+  "mission_id": "m33407",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "K_II_MPa": 8.86226925452758,
+    "formula": "K_II = tau * sqrt(pi * a)",
+    "source": "Tada, Paris & Irwin (2000), Eq. 2.1a"
+  },
+  "got": {
+    "K_II_MPa": 8.862269254527579,
+    "method": "Chebyshev DD collocation",
+    "n_terms": 10
+  },
+  "rel_error": {
+    "K_II": 2.0044040509068716e-16,
+    "K_II_pct": 2.0044040509068717e-14
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "rel_tol_pct": 2.0
+  },
+  "convergence_constant_dd": {
+    "all_within_tolerance": true,
+    "n_points": 6
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-MODE-II/run.py --tau 50.0 --a 10.0",
+  "artifacts": [
+    "/root/tp-agent/work/m33412/benchmarks/BEM-CRACK-SIF-MODE-II/results.json",
+    "/root/tp-agent/work/m33412/benchmarks/BEM-CRACK-SIF-MODE-II/verdict.json",
+    "/root/tp-agent/work/m33412/benchmarks/BEM-CRACK-SIF-MODE-II/figures/convergence.png",
+    "/root/tp-agent/work/m33412/benchmarks/BEM-CRACK-SIF-MODE-II/figures/cod_profile.png"
+  ],
+  "notes": "Mode-II SIF benchmark: Chebyshev DD collocation gives 0.000000% error vs Tada closed form. PASS at 2% tolerance."
+}
