@@ -1,0 +1,76 @@
+{
+  "code": "BEM-OBLATE-SPHEROID-SPREADING",
+  "params": {
+    "semi_axes_m": [
+      1.0,
+      1.0,
+      0.3
+    ],
+    "sigma_S_m": 3.5,
+    "potential_V": -1.0,
+    "quadrature_order": 8,
+    "subdivisions": [
+      1,
+      2,
+      3
+    ]
+  },
+  "ref": {
+    "kappa_m": 9.468066325291261,
+    "current_A": -33.13823213851941,
+    "resistance_ohm": 0.030176624867010154
+  },
+  "levels": [
+    {
+      "subdivisions": 1,
+      "panels": 80,
+      "solve_seconds": 0.06999860890209675,
+      "current_A_surface": -31.509625118293872,
+      "current_A_farfield": -31.50947088315953,
+      "route_agreement_rel": 4.894857801811254e-06,
+      "kappa_m": 9.002750033798248,
+      "resistance_ohm": 0.03173633441355732,
+      "condition_number": 29.658735433825882,
+      "relative_residual": 2.3876248941963676e-16,
+      "rel_error_current": 0.049145863105125365,
+      "rel_error_kappa": 0.04914586310512545,
+      "rel_error_resistance": 0.05168601702214479
+    },
+    {
+      "subdivisions": 2,
+      "panels": 320,
+      "solve_seconds": 1.0461405497044325,
+      "current_A_surface": -32.70748713612001,
+      "current_A_farfield": -32.70731747421012,
+      "route_agreement_rel": 5.187249915606604e-06,
+      "kappa_m": 9.344996324605717,
+      "resistance_ohm": 0.030574039388543105,
+      "condition_number": 62.660926997277805,
+      "relative_residual": 4.049841898938982e-16,
+      "rel_error_current": 0.012998430350746234,
+      "rel_error_kappa": 0.012998430350746234,
+      "rel_error_resistance": 0.01316961466977755
+    },
+    {
+      "subdivisions": 3,
+      "panels": 1280,
+      "solve_seconds": 16.858807489275932,
+      "current_A_surface": -33.02837879006741,
+      "current_A_farfield": -33.02820493833185,
+      "route_agreement_rel": 5.263707815195165e-06,
+      "kappa_m": 9.436679654304973,
+      "resistance_ohm": 0.03027699319897376,
+      "condition_number": 133.7587165407704,
+      "relative_residual": 7.803217357074378e-16,
+      "rel_error_current": 0.003315003286621139,
+      "rel_error_kappa": 0.0033150032866212198,
+      "rel_error_resistance": 0.00332602908396595
+    }
+  ],
+  "convergence_order_finest_pair": 0.9856276063482851,
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of BEM total current vs Smythe closed form at finest mesh (subdivisions=3)"
+  },
+  "verdict": "PASS"
+}

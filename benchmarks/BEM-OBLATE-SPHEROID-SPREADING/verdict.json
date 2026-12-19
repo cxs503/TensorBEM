@@ -1,0 +1,35 @@
+{
+  "mission_id": 33283,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "kappa_m": 9.468066325291261,
+    "current_A": -33.13823213851941,
+    "resistance_ohm": 0.030176624867010154
+  },
+  "got": {
+    "subdivisions": 3,
+    "panels": 1280,
+    "current_A_surface": -33.02837879006741,
+    "current_A_farfield": -33.02820493833185,
+    "kappa_m": 9.436679654304973,
+    "resistance_ohm": 0.03027699319897376
+  },
+  "rel_error": {
+    "current_A": 0.003315003286621139,
+    "kappa_m": 0.0033150032866212198,
+    "resistance_ohm": 0.00332602908396595,
+    "route_agreement_rel": 5.263707815195165e-06
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of BEM total current vs Smythe closed form at finest mesh (subdivisions=3)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-OBLATE-SPHEROID-SPREADING/run.py --semi-axes 1.0 1.0 0.3 --sigma 3.5 --potential -1.0 --subdivisions 1 2 3",
+  "artifacts": [
+    "benchmarks/BEM-OBLATE-SPHEROID-SPREADING/case.json",
+    "benchmarks/BEM-OBLATE-SPHEROID-SPREADING/run.py",
+    "benchmarks/BEM-OBLATE-SPHEROID-SPREADING/results.json"
+  ],
+  "notes": "PASS: finest mesh (subdivisions=3, 1280 panels) total current -33.028379 A vs Smythe closed form -33.138232 A, rel error 0.3315% <= 2% tolerance. Reference values verified before running: kappa=9.468066325291261 m and I=-33.13823213851941 A match the design spec exactly (in-repo tensorbem.analytic.spheroid_geometric_capacitance / spheroid_spreading_current, cross-checked against an independent closed-form evaluation). The design-doc R=0.030166 ohm is a rounded value; the exact R=1/(sigma*|kappa|)=0.030176624867010154 ohm (0.035% higher) is used as the reference. Two independent current routes agree to ~5.3e-6 relative at every level (surface panel integral vs far-field Gauss-law monopole recovery = discrete charge conservation). Convergence of the total current is first-order (observed order 0.986 on the finest pair), slower than the ~2.0 of the BEM-CATHODIC-SPHERE anchor: the flat-faceting geometric error of the elongated (1:0.3) spheroid dominates over the BEM discretisation error. No solver change was made; this is a verification-only benchmark."
+}

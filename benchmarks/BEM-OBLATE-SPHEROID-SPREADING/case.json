@@ -1,0 +1,44 @@
+{
+  "code": "BEM-OBLATE-SPHEROID-SPREADING",
+  "title": "Oblate spheroid (a=b=1 m, c=0.3 m) spreading current vs Smythe closed form",
+  "physics": "An oblate spheroid conductor held at potential phi=-1 V in an unbounded medium of conductivity sigma=3.5 S/m. The exterior Laplace BEM must recover the Smythe spreading current I = sigma*kappa*phi = -33.138 A; this is the DNV-RP-B401 spreading resistance for a non-spherical geometry where the existing BEM-CATHODIC-SPHERE case does not reach.",
+  "params": {
+    "mesh": "ellipsoid_mesh(icosphere scaled by (1,1,0.3)), subdivisions 1/2/3 -> 80/320/1280 panels",
+    "kappa_m": 9.468066325291261,
+    "library": "tensorbem.cathodic_protection.solve_cathodic_protection (exterior Laplace, Dirichlet BC = -1 V on all panels)",
+    "sigma_S_m": 3.5,
+    "potential_V": -1.0,
+    "semi_axes_m": [1.0, 1.0, 0.3],
+    "eccentricity": 0.9539392014169455,
+    "quadrature_order": 8
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 9.468066325291261,
+      "source": "Smythe, Static and Dynamic Electricity, 3rd ed., Sec. 5.10: kappa = 4*pi*b*e/arctan(e*b/a) for oblate spheroid; in-repo tensorbem.analytic.spheroid_geometric_capacitance",
+      "locator": "spheroid_geometric_capacitance((1.0,1.0,0.3)) = 4*pi*1*0.9539392/atan(0.9539392*1/0.3) = 9.468066 m",
+      "quantity": "geometric capacitance kappa (oblate spheroid, a=b=1 m, c=0.3 m)"
+    },
+    {
+      "unit": "A",
+      "value": -33.13823213851941,
+      "source": "I = sigma*kappa*phi; in-repo tensorbem.analytic.spheroid_spreading_current",
+      "locator": "spheroid_spreading_current((1.0,1.0,0.3), -1.0, 3.5) = 3.5*9.468066*(-1.0) = -33.138232 A",
+      "quantity": "total current at phi=-1 V, sigma=3.5 S/m"
+    },
+    {
+      "unit": "ohm",
+      "value": 0.030176624867010154,
+      "source": "DNV-RP-B401 spreading resistance formula; R = 1/(sigma*|kappa|)",
+      "locator": "1/(3.5*9.468066325291261) = 0.0301766 ohm (design doc rounded to 0.030166; exact value used here)",
+      "quantity": "spreading resistance R = 1/(sigma*|kappa|)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of BEM total current vs Smythe closed form at finest mesh (subdivisions=3)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-OBLATE-SPHEROID-SPREADING/run.py --semi-axes 1.0 1.0 0.3 --sigma 3.5 --potential -1.0 --subdivisions 1 2 3",
+  "compute_estimate": "~10 min CPU"
+}

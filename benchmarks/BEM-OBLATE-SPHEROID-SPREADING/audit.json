@@ -1,0 +1,54 @@
+{
+  "mission_id": 33288,
+  "round": 1,
+  "role": "independent_reverifier",
+  "case": "BEM-OBLATE-SPHEROID-SPREADING",
+  "verdict": "PASS",
+  "relied_on_prior_report": false,
+  "rerun": {
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-OBLATE-SPHEROID-SPREADING/run.py --semi-axes 1.0 1.0 0.3 --sigma 3.5 --potential -1.0 --subdivisions 1 2 3",
+    "config_changed": false,
+    "reproduced": true,
+    "note": "Exact repro_cmd from the prior verdict.json re-run locally (total wall ~20 s, finest level 16.9 s). All per-level got values reproduced to full double precision against the prior results.json; no configuration change was needed or made."
+  },
+  "rerun_got": {
+    "subdivisions": 3,
+    "panels": 1280,
+    "current_A_surface": -33.02837879006741,
+    "current_A_farfield": -33.02820493833185,
+    "kappa_m": 9.436679654304973,
+    "resistance_ohm": 0.03027699319897376,
+    "route_agreement_rel": 5.263707815195165e-06,
+    "convergence_order_finest_pair": 0.9856276063482851
+  },
+  "ref": {
+    "kappa_m": 9.468066325291261,
+    "current_A": -33.13823213851941,
+    "resistance_ohm": 0.030176624867010154
+  },
+  "rel_error": {
+    "current_A": 0.003315003286621139,
+    "kappa_m": 0.0033150032866212198,
+    "resistance_ohm": 0.00332602908396595,
+    "independent_recomputation": "recomputed |got-ref|/|ref| from the re-run results.json; matches stored rel_error to all reported digits",
+    "tolerance_rel_tol": 0.02,
+    "within_tolerance": true
+  },
+  "ref_check": "PASS. Reference kappa=9.468066325291261 m independently verified by two checks that do NOT call the in-repo tensorbem.analytic code: (A) own closed-form evaluation of the Smythe oblate formula kappa=4*pi*b*e/arctan(e*b/a), e=sqrt(1-a^2/b^2) with b=1.0 (equatorial), a=0.3 (polar) reproduces 9.468066325291 to 12 digits (rel 0.0); (B) physical-limit checks confirm the formula is the correct Smythe form: sphere limit a->b gives 4*pi*b=12.566371 (got 12.566366) and the thin-disc limit a->0 gives 8*b=8 (got 8.000005) -- the thin-disc limit is the discriminating test, since the wrong argument arctan(e) would give 16*b (factor 2 too large). Literature anchor: Smythe, Static and Dynamic Electricity, 3rd ed., Sec. 5.10 (cited in the in-repo docstring); Landau & Lifshitz, Electrodynamics of Continuous Media, Sec. 3. NOTE: the task-spec locator text reads 'atan(0.9539392*1/1)' which is a typo; that variant yields kappa=15.735224 and does NOT match the reference. The correct argument is arctan(e*b/a)=arctan(0.9539392*1/0.3), as used in case.json and the in-repo code. The spec's R=0.030166 ohm is a rounded value; case.json correctly uses the exact R=1/(sigma*|kappa|)=0.030176624867010154 ohm (0.035% higher), which is documented in the case.json locator and is the more accurate reference.",
+  "tamper_check": "CLEAN. The prior mission's benchmark commit 95f5df86 is additions-only (697 insertions, 0 deletions) and is confined entirely to the 8 new files under benchmarks/BEM-OBLATE-SPHEROID-SPREADING/; it touches no source (src/tensorbem/analytic.py, cathodic_protection.py), no tests, no reference values, and no tolerance. case.json ref kappa and current match the task spec exactly; tolerance rel_tol=0.02 is unchanged (not loosened). run.py computes all got values from the solver (solve_cathodic_protection) and the in-repo closed forms -- no hardcoded got literals (checked for 33.028/9.436/0.03027/33.138/9.468, none present). The re-run reproduced the prior results.json to full double precision, confirming the got values are solver-computed, not pinned.",
+  "evidence": [
+    "benchmarks/BEM-OBLATE-SPHEROID-SPREADING/results.json (re-run output, reproduced to full precision)",
+    "benchmarks/BEM-OBLATE-SPHEROID-SPREADING/verdict.json (prior PASS, not relied upon)",
+    "docs/m33288/verify_ref.py (independent reference verification: own closed form + physical limits)",
+    "git show 95f5df86 (additions-only, benchmark-dir-confined commit)"
+  ],
+  "convergence": {
+    "rel_error_by_level": {
+      "subdivisions_1_80_panels": 0.049145863105125365,
+      "subdivisions_2_320_panels": 0.012998430350746234,
+      "subdivisions_3_1280_panels": 0.003315003286621139
+    },
+    "order_finest_pair": 0.9856276063482851,
+    "note": "Monotone convergence, first-order (observed ~0.99 on the finest pair): the flat-faceting geometric error of the elongated (1:0.3) spheroid dominates over the BEM discretisation error, so convergence is slower than the ~2.0 of the spherical BEM-CATHODIC-SPHERE anchor. Two independent current routes (surface panel integral vs far-field Gauss-law monopole recovery) agree to ~5.3e-6 relative at every level (discrete charge conservation)."
+  }
+}
