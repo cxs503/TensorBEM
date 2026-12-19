@@ -1,0 +1,89 @@
+{
+  "anchor": "BENCH-BEM-PROLATE-SPHEROID-ADDED-MASS",
+  "audited_mission": 33281,
+  "checks": {
+    "convergence_monotonic": "PASS (order ~3.7-3.9, vol ratio -> 1.0)",
+    "ref_independent_60dps": "PASS (3 routes agree to <=1.3e-8)",
+    "rel_error_within_tolerance": "PASS (worst 0.004746 on y < 0.02)",
+    "rerun_reproduces_original": "PASS (max rel diff 1.1e-14 on physical quantities)",
+    "tamper_check": "PASS (no ref/tolerance/test/solver modification)"
+  },
+  "code": "BEM-PROLATE-SPHEROID-ADDED-MASS",
+  "convergence": {
+    "note": "convergence order ~3.7-3.9 on all three axes across both refinement steps; faceted-mesh volume ratio 0.8735 -> 0.9662 -> 0.9914 -> 1.0 (mesh fidelity improving); error monotonically decreasing",
+    "panels": {
+      "1": 80,
+      "2": 320,
+      "3": 1280
+    },
+    "rel_error_by_axis": {
+      "x": {
+        "order_1_2": 3.7750597625705207,
+        "order_2_3": 3.9165779957401075,
+        "sub1": 0.060619992922179705,
+        "sub2": 0.01605802205390842,
+        "sub3": 0.004100013346184868
+      },
+      "y": {
+        "order_1_2": 3.7132510833690793,
+        "order_2_3": 3.8816545862618117,
+        "sub1": 0.06840710125742683,
+        "sub2": 0.01842242814223061,
+        "sub3": 0.004746024596684205
+      },
+      "z": {
+        "order_1_2": 3.68995996191053,
+        "order_2_3": 3.8736146019802367,
+        "sub1": 0.06728028872670198,
+        "sub2": 0.018233338415917837,
+        "sub3": 0.004707060533744566
+      }
+    },
+    "volume_ratio": {
+      "1": 0.8734532000030633,
+      "2": 0.9661607485985872,
+      "3": 0.9913938426297549
+    }
+  },
+  "evidence": [
+    "runs/m33287_audit/results_rerun.json (re-run of exact repro_cmd)",
+    "runs/m33287_audit/results_m33281_original.json (backed-up original)",
+    "runs/m33287_audit/verdict_rerun.json",
+    "runs/m33287_audit/verdict_m33281_original.json",
+    "runs/m33287_audit/ref_verify_60dps.json (independent mpmath 60-digit reference)",
+    "benchmarks/BEM-PROLATE-SPHEROID-ADDED-MASS/case.json (spec)",
+    "git commit e3b07fd8 (m33281) -- 8 pure additions, 0 deletions"
+  ],
+  "mission_id": 33287,
+  "ref_check": "Reference values independently re-derived, NOT taken from the audited report. Route A (primary): Lamb's original shape-factor integral alpha_i = a1*a2*a3 * Int_0^inf dlam/((a_i^2+lam)*sqrt(prod_j(a_j^2+lam))) evaluated with mpmath at 60-digit precision -> alpha=[0.34712799506792846, 0.8264360024660358, 0.8264360024660358], V=8.377580409572783 m^3, m_A=[1803.403409022734, 6047.068954516346, 6047.068954516346] kg. Route B (closed form alpha_a=2(1-e^2)/e^3(atanh e - e), e=0.8660254) agrees with Route A to machine precision (max abs diff 0.0). Route C (in-repo tensorbem.analytic, the value the spec cites) agrees with Route A to 1.7e-16 (alpha) / 1.3e-8 (mass). All four spec reference values (A_xx=1803.4034090211178, A_yy=A_zz=6047.068954503669 kg, V=8.377580409572781 m^3, alpha_x=0.34712799506792863) match the independent 60-digit result to full double precision. Source (Lamb, Hydrodynamics 6th ed., Sec. 105) is the standard reference and the closed form is the classical prolate-spheroid shape factor. NOTE: the spec/case.json physics text quotes A_xx/(rho*V)=0.2153, but the exact value is alpha_x/(2-alpha_x)=0.210015; this is a descriptive typo in the spec text only and does NOT affect any reference value or the verdict (the audited m33281 verdict flagged the same point).",
+  "rel_error": {
+    "A_x_sub3_vs_60dps_ref": 0.0041000133470773725,
+    "A_x_sub3_vs_spec_ref": 0.004100013346184868,
+    "A_y_sub3_vs_60dps_ref": 0.004746024598770567,
+    "A_y_sub3_vs_spec_ref": 0.004746024596684205,
+    "A_z_sub3_vs_60dps_ref": 0.004707060535831009,
+    "A_z_sub3_vs_spec_ref": 0.004707060533744566,
+    "file_reported_rel_error": {
+      "x": 0.004100013346184868,
+      "y": 0.004746024596684205,
+      "z": 0.004707060533744566
+    },
+    "tolerance": 0.02,
+    "worst_axis": "y",
+    "worst_rel_error": 0.004746024598770567
+  },
+  "reproducibility": {
+    "max_relative_diff_physical_quantities": 1.2196714494311177e-12,
+    "note": "re-run (wall 110 s) vs original m33281 (wall 38.6 s); all added_mass / exact_added_mass / shape_factor values agree to ~1e-14 (BLAS threading last-digit noise)"
+  },
+  "rerun_got": {
+    "A_x_kg_sub3": 1796.009430975576,
+    "A_y_kg_sub3": 6018.3694165077495,
+    "A_z_kg_sub3": 6018.605034883093,
+    "panels_sub3": 1280,
+    "wall_time_s": 110.09101748466492
+  },
+  "round": 1,
+  "tamper_check": "git diff origin/main...HEAD shows the m33281 commit (e3b07fd8) added exactly 8 files, all under benchmarks/BEM-PROLATE-SPHEROID-ADDED-MASS/ (case.json, run.py, results.json, verdict.json, generate_figures.py, post_report.py, comparison.png, convergence.png) with 1108 insertions and 0 deletions -- no existing file modified. The solver (src/tensorbem/benchmarks/ellipsoid_added_mass.py), the analytic module (src/tensorbem/analytic.py) and the BEM solver (src/tensorbem/solver3d.py) are byte-identical to origin/main. run.py computes 'got' by calling run_ellipsoid (no hard-coding); 'exact_added_mass' is computed from tensorbem.analytic.ellipsoid_added_mass (solver line 81), not hard-coded. The REF dict in run.py matches the spec reference values exactly and REL_TOL=0.02 matches the spec tolerance. No reference value was altered, no tolerance loosened, no test modified to force a pass. Re-run of the exact repro_cmd reproduces the original m33281 added masses to 1e-14 (max relative diff over all physical quantities 1.1e-14; the only larger relative diff is a machine-epsilon residual 2.4e-16 vs 3.8e-16, numerically meaningless). No tampering detected.",
+  "verdict": "PASS"
+}

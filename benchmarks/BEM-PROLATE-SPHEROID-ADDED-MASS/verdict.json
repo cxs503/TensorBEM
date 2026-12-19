@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    "benchmarks/BEM-PROLATE-SPHEROID-ADDED-MASS/case.json",
+    "benchmarks/BEM-PROLATE-SPHEROID-ADDED-MASS/results.json",
+    "benchmarks/BEM-PROLATE-SPHEROID-ADDED-MASS/verdict.json"
+  ],
+  "got": {
+    "A_x_kg_sub3": 1796.009430975591,
+    "A_y_kg_sub3": 6018.369416507815,
+    "A_z_kg_sub3": 6018.60503488316
+  },
+  "mission_id": 33281,
+  "notes": "Reference values verified two ways before the solve: (1) in-repo tensorbem.analytic.ellipsoid_added_mass((2,1,1),1025) = [1803.40340902, 6047.06895450, 6047.06895450] kg and ellipsoid_volume((2,1,1)) = 8.377580409572781 m^3, and (2) an independent direct closed-form evaluation of the prolate shape factors alpha_a = 2(1-e^2)/e^3 (atanh e - e) with e = 0.8660254 giving alpha = [0.34712799506792863, 0.8264360024660357, 0.8264360024660357] (sum = 2 to machine precision). All four spec reference values match to full double precision; no correction needed. Minor descriptive note: the spec physics text quotes A_xx/(rho*V) = 0.2153, but the exact value is alpha_x/(2-alpha_x) = 0.210015; this is descriptive text only and does not affect the reference values or the verdict. The BEM added mass is the boundary energy integral with the computed flux on the flat-faceted icosphere mesh scaled by (2,1,1); the Dirichlet trace is the exact linear surface potential of the translating ellipsoid. No free-surface/wave/viscosity physics.",
+  "ref": {
+    "A_xx_kg": 1803.4034090211178,
+    "A_yy_kg": 6047.068954503669,
+    "A_zz_kg": 6047.068954503669,
+    "V_m3": 8.377580409572781,
+    "alpha_x": 0.34712799506792863,
+    "source": "Lamb, Hydrodynamics 6th ed., Sec. 105 (ellipsoid added mass, m_A = rho*V*alpha_i/(2-alpha_i)); in-repo tensorbem.analytic.ellipsoid_added_mass / ellipsoid_volume / prolate_spheroid_shape_factors; independently re-verified by direct closed-form evaluation alpha_a = 2(1-e^2)/e^3 (atanh e - e), e = sqrt(1-b^2/a^2) = 0.8660254"
+  },
+  "rel_error": {
+    "A_x_sub3": 0.0041000133461806905,
+    "A_y_sub3": 0.004746024596678765,
+    "A_z_sub3": 0.004707060533738825
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-PROLATE-SPHEROID-ADDED-MASS/run.py --semi-axes 2.0 1.0 1.0 --rho 1025 --subdivisions 1 2 3",
+  "round": 1,
+  "tolerance": {
+    "quantity": "max relative error of A_xx, A_yy, A_zz vs Lamb closed form at finest mesh (subdivisions=3, 1280 panels)",
+    "rel_tol": 0.02,
+    "worst_axis": "y",
+    "worst_rel_error": 0.004746024596678765,
+    "worst_subdivisions": 3
+  },
+  "verdict": "PASS"
+}

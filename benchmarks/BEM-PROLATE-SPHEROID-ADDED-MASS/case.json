@@ -1,0 +1,59 @@
+{
+  "code": "BEM-PROLATE-SPHEROID-ADDED-MASS",
+  "title": "Prolate spheroid (a=2 m, b=c=1 m) added mass along all three principal axes vs Lamb closed form",
+  "physics": "A prolate spheroid (aspect ratio b/a=0.5, 'cigar' shape) translates along x, y and z in unbounded inviscid fluid (rho=1025 kg/m3). The exterior Laplace BEM must recover the Lamb shape-factor added masses, including the axial value A_xx/(rho*V)=0.2153 that approaches the thin-rod asymptote; this is the high-aspect-ratio prolate regime the existing triaxial ellipsoid (1.5,1.0,0.75) and oblate spheroid (1,1,0.1) cases do not reach.",
+  "params": {
+    "mesh": "ellipsoid_mesh(icosphere scaled by (2,1,1)), subdivisions 1/2/3 -> 80/320/1280 panels",
+    "library": "tensorbem.benchmarks.ellipsoid_added_mass.run(subdivisions, semi_axes=(2.0,1.0,1.0), density=1025)",
+    "rho_kg_m3": 1025.0,
+    "speed_m_s": 1.0,
+    "volume_m3": 8.377580409572781,
+    "semi_axes_m": [
+     2.0,
+     1.0,
+     1.0
+    ],
+    "shape_factors": [
+     0.34712799506792863,
+     0.8264360024660357,
+     0.8264360024660357
+    ],
+    "aspect_ratio_b_over_a": 0.5
+  },
+  "ref": [
+   {
+    "unit": "kg",
+    "value": 1803.4034090211178,
+    "source": "Lamb, Hydrodynamics 6th ed., Ch. IX Sec. 105 (ellipsoid added mass in terms of shape factors alpha_i): m_A = rho*V*alpha_i/(2 - alpha_i); in-repo closed form tensorbem.analytic.ellipsoid_added_mass",
+    "locator": "ellipsoid_added_mass((2.0,1.0,1.0), 1025.0)[0] with alpha_x=0.3471279951, V=8.3775804096 m^3 -> 1803.403409 kg",
+    "quantity": "added mass A_xx (translation along the long axis of revolution)"
+   },
+   {
+    "unit": "kg",
+    "value": 6047.068954503669,
+    "source": "Lamb, Hydrodynamics 6th ed., Sec. 105, same closed form (alpha_y=alpha_z=0.8264360025)",
+    "locator": "ellipsoid_added_mass((2.0,1.0,1.0), 1025.0)[1] -> 6047.068955 kg",
+    "quantity": "added mass A_yy = A_zz (translation along the transverse axes)"
+   },
+   {
+    "unit": "m^3",
+    "value": 8.377580409572781,
+    "source": "Geometry of a spheroid of revolution; in-repo tensorbem.analytic.ellipsoid_volume",
+    "locator": "ellipsoid_volume((2.0,1.0,1.0)) = (4/3)*pi*2*1*1 = 8.3775804096 m^3",
+    "quantity": "spheroid volume"
+   },
+   {
+    "unit": "dimensionless",
+    "value": 0.34712799506792863,
+    "source": "Lamb, Hydrodynamics 6th ed., Sec. 105: alpha_a = 2*(1-e^2)/e^3*(atanh(e)-e); in-repo tensorbem.analytic.prolate_spheroid_shape_factors",
+    "locator": "prolate_spheroid_shape_factors(2.0, 1.0)[0] = 0.3471279951",
+    "quantity": "axial shape factor alpha_x (prolate, e=sqrt(1-b^2/a^2)=0.8660254)"
+   }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max relative error of A_xx, A_yy, A_zz vs Lamb closed form at finest mesh (subdivisions=3)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-PROLATE-SPHEROID-ADDED-MASS/run.py --semi-axes 2.0 1.0 1.0 --rho 1025 --subdivisions 1 2 3",
+  "compute_estimate": "~10 min CPU"
+}
