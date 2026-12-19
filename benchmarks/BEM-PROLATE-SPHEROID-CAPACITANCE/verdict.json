@@ -1,0 +1,32 @@
+{
+  "mission_id": "m33282",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "kappa_m": 16.5271740437828,
+    "current_A": 57.845109153239804,
+    "resistance_ohm": 0.01728754625306108
+  },
+  "got": {
+    "kappa_m": 16.472329889269115,
+    "current_A": 57.65315461244191,
+    "resistance_ohm": 0.01734510464730396
+  },
+  "rel_error": {
+    "kappa_m": 0.003318423002528731,
+    "current_A": 0.0033184230025287,
+    "resistance_ohm": 0.003329471597664639
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of BEM total current vs Smythe closed form at finest mesh (subdivisions=3)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-PROLATE-SPHEROID-CAPACITANCE/run.py --semi-axes 2.0 1.0 1.0 --sigma 3.5 --potential 1.0 --subdivisions 1 2 3",
+  "artifacts": [
+    "benchmarks/BEM-PROLATE-SPHEROID-CAPACITANCE/case.json",
+    "benchmarks/BEM-PROLATE-SPHEROID-CAPACITANCE/run.py",
+    "benchmarks/BEM-PROLATE-SPHEROID-CAPACITANCE/results.json",
+    "benchmarks/BEM-PROLATE-SPHEROID-CAPACITANCE/verdict.json"
+  ],
+  "notes": "Reference verified two ways: independent closed-form re-derivation kappa=4*pi*a*e/atanh(e) with a=2, e=sqrt(1-(b/a)^2)=0.8660254037844386 gives 16.5271740437828 m, identical to the in-repo tensorbem.analytic.spheroid_geometric_capacitance((2,1,1)) and to the design value (no correction needed). BEM route: solve_cathodic_protection with all panels Dirichlet at phi=1 V (same all-Dirichlet reduction as the in-repo verify_conducting_sphere anchor); total current = sigma * sum(q_i * A_i) over all panels. Convergence ladder 80/320/1280 panels, observed order ~2. Grading quantity: finest-mesh current rel error 3.3184e-03 <= rel_tol 2.00e-02 -> PASS."
+}
