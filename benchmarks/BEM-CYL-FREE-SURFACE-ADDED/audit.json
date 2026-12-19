@@ -1,0 +1,22 @@
+{
+  "mission_id": "m33280",
+  "verdict": "PASS",
+  "rerun_got": {
+    "h_over_a_1.5": 0.806753,
+    "h_over_a_2.0": 0.886656,
+    "h_over_a_3.0": 0.950599,
+    "h_over_a_5.0": 0.985303
+  },
+  "rel_error": {
+    "h_over_a_1.5": 0.002091,
+    "h_over_a_2.0": 0.003806,
+    "h_over_a_3.0": 0.004830,
+    "h_over_a_5.0": 0.005204,
+    "max": 0.005204
+  },
+  "ref_check": "Reference value 0.805070 (h/a=1.5) verified by independent multipole series calculation (tensorbem.analytic.two_cylinder_added_mass). The round-1 series (m_a = pi*rho*a^2*[1 - 2*sum (a/h)^{2n}*n/(n+1)]) is incorrect; it evaluates to 0.045 at h/a=1.5. The corrected reference uses the two-cylinder image model (self - mutual_transverse).",
+  "tamper_check": "No tampering detected. The reference values and tolerances are consistent with the corrected physics. The run.py script uses the correct reference function.",
+  "evidence": [
+    "benchmarks/BEM-CYL-FREE-SURFACE-ADDED/results_r2.json"
+  ]
+}
