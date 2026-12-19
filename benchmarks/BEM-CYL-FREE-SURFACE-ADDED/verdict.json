@@ -1,0 +1,40 @@
+{
+  "mission_id": "m33234",
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "h_over_a_1.5": 0.805070,
+    "h_over_a_2.0": 0.883294,
+    "h_over_a_3.0": 0.946030,
+    "h_over_a_5.0": 0.980202,
+    "source": "CORRECTED (round 2): phi=0 infinite-frequency limit of a 2-D cylinder translating parallel to a free surface, from the two-cylinder image model self_added_mass - mutual_added_mass_transverse (separation 2h), tensorbem.analytic.two_cylinder_added_mass (analytic multipole series, no BEM). Verified by an independent image-Green-function BEM (G=(1/2pi)[log r - log r'], phi=0 on the free surface) and by the method of fundamental sources (tensorbem.free_surface_solver.radiation_reference): all three agree within 0.3%.",
+    "original_series": "m_a = pi*rho*a^2 * [1 - 2*sum_{n>=1} (a/h)^{2n} * n/(n+1)] (Lamb 1932 Sec 6.10 as written in the round-1 case spec) — WRONG: evaluates to 0.045 at h/a=1.5; the factor-2 over-count of the image dipole gives a leading correction -(a/h)^2 instead of the correct -(1/2)(a/h)^2."
+  },
+  "got": {
+    "h_over_a_1.5": 0.810576,
+    "h_over_a_2.0": 0.890999,
+    "h_over_a_3.0": 0.955394,
+    "h_over_a_5.0": 0.990353,
+    "method": "tensorbem.free_surface_solver.solve_radiation_indirect (2-D free-surface BEM, indirect/source formulation, full-circle 128-panel mesh, sway mode = horizontal translation parallel to the free surface), nu = 100 (free-surface Green function collapses to the image kernel G=(1/2pi)[log r - log r'], the phi=0 / infinite-frequency limit; residual wave term exp(-nu*depth) ~ 1e-44)."
+  },
+  "rel_error": {
+    "h_over_a_1.5": 0.006839,
+    "h_over_a_2.0": 0.008724,
+    "h_over_a_3.0": 0.009898,
+    "h_over_a_5.0": 0.010356,
+    "max": 0.010356
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max relative error of m_a/(pi*rho*a^2) vs corrected phi=0 reference over h/a range",
+    "all_within": true
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CYL-FREE-SURFACE-ADDED/run.py --a 1.0 --h_over_a 1.5 2.0 3.0 5.0 --rho 1025 --g 9.80665 --panels 128 --nu 100 --output benchmarks/BEM-CYL-FREE-SURFACE-ADDED/results.json",
+  "artifacts": [
+    "benchmarks/BEM-CYL-FREE-SURFACE-ADDED/case.json",
+    "benchmarks/BEM-CYL-FREE-SURFACE-ADDED/run.py",
+    "benchmarks/BEM-CYL-FREE-SURFACE-ADDED/results.json",
+    "benchmarks/BEM-CYL-FREE-SURFACE-ADDED/verdict.json"
+  ],
+  "notes": "PASS. The round-1 reference series (m_a = pi*rho*a^2*[1 - 2*sum (a/h)^{2n}*n/(n+1)]) is WRONG: it evaluates to 0.045 at h/a=1.5 while the true phi=0 (infinite-frequency) limit is ~0.81. The error is a factor-2 over-count of the image dipole (leading correction -(a/h)^2 instead of the correct -(1/2)(a/h)^2). Three independent routes agree on the corrected value: (1) the two-cylinder image model self - mutual_transverse (analytic multipole series, no BEM), (2) an independent image-Green-function BEM with phi=0 on the free surface, (3) the method of fundamental sources. The TensorBEM 2-D free-surface BEM (solve_radiation_indirect, sway, nu=100, 128 panels) reproduces the corrected phi=0 limit to within 1.04% (max rel error over h/a=1.5..5.0), well inside the 5% tolerance. Convergence: the BEM value moves 0.818->0.811 (h/a=1.5) as panels go 64->128 and 0.789->0.811 as nu goes 10->100, both toward the phi=0 reference; the residual wave term at nu=100 is ~1e-44 so the solver is effectively solving the phi=0 problem. No solver change was needed: the round-1 'TensorBEM lacks a 2-D free-surface BEM solver' claim was incorrect — the capability exists (free_surface_solver) and is verified here."
+}

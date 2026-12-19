@@ -1,0 +1,37 @@
+{
+  "code": "BEM-CYL-FREE-SURFACE-ADDED",
+  "title": "2-D cylinder translating parallel to a free surface at depth h: added mass vs classical series solution",
+  "physics": "A circular cylinder (radius a) with its center at depth h below a plane free surface, translating with velocity U parallel to the surface: the added mass per unit length in the infinite-frequency (phi=0 on the free surface) limit is computed by 2-D free-surface BEM and graded against the classical potential-flow result.",
+  "params": {
+    "a_m": 1.0,
+    "mesh": "cylinder wetted surface (full circle), 64-512 panels",
+    "U_m_s": 1.0,
+    "g_m_s2": 9.80665,
+    "boundary": "free surface (linearized, phi=0 infinite-frequency limit), cylinder (no-penetration)",
+    "h_over_a": [1.5, 2.0, 3.0, 5.0],
+    "rho_kg_m3": 1025.0,
+    "nu_1_per_m": 100.0
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (multiplier of pi*rho*a^2)",
+      "value": 1.0,
+      "source": "Unbounded-fluid limit: added mass of a 2-D cylinder is pi*rho*a^2 per unit length (exact)",
+      "locator": "Lamb, H. (1932) Hydrodynamics, 6th ed., Cambridge Univ. Press, Sec. 6.10; also Milne-Thomson, L.M. (1968) Theoretical Hydrodynamics, 4th ed., Sec. 4.3",
+      "quantity": "added mass per unit length m_a / (pi*rho*a^2) for h/a -> infinity (deep submergence limit)"
+    },
+    {
+      "unit": "dimensionless (multiplier of pi*rho*a^2)",
+      "value": 0.805070,
+      "source": "CORRECTED (round 2): phi=0 infinite-frequency limit of a cylinder translating parallel to a free surface, from the two-cylinder image model self_added_mass - mutual_added_mass_transverse (separation 2h). The round-1 series m_a = pi*rho*a^2*[1 - 2*sum (a/h)^{2n}*n/(n+1)] is WRONG (factor-2 over-count of the image dipole; it gives 0.045 at h/a=1.5).",
+      "locator": "tensorbem.analytic.two_cylinder_added_mass (analytic multipole series); verified by independent image-Green-function BEM and method of fundamental sources",
+      "quantity": "added mass per unit length m_a / (pi*rho*a^2) for h/a = 1.5 (near-surface, phi=0 limit)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max relative error of m_a/(pi*rho*a^2) vs corrected phi=0 reference over h/a range"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-CYL-FREE-SURFACE-ADDED/run.py --a 1.0 --h_over_a 1.5 2.0 3.0 5.0 --rho 1025 --g 9.80665 --panels 128 --nu 100",
+  "compute_estimate": "~2 min CPU (2-D free-surface BEM, 4 h/a values, 128 panels each)"
+}
