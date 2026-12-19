@@ -1,0 +1,72 @@
+{
+  "mission_id": "m33282",
+  "round": 1,
+  "case": "BEM-PROLATE-SPHEROID-CAPACITANCE",
+  "semi_axes_m": [
+    2.0,
+    1.0,
+    1.0
+  ],
+  "sigma_S_m": 3.5,
+  "potential_V": 1.0,
+  "eccentricity": 0.8660254037844386,
+  "kappa_library_m": 16.5271740437828,
+  "kappa_independent_m": 16.5271740437828,
+  "ref": {
+    "kappa_m": 16.5271740437828,
+    "current_A": 57.845109153239804,
+    "resistance_ohm": 0.01728754625306108
+  },
+  "got": {
+    "kappa_m": 16.472329889269115,
+    "current_A": 57.65315461244191,
+    "resistance_ohm": 0.01734510464730396
+  },
+  "rel_error": {
+    "kappa_m": 0.003318423002528731,
+    "current_A": 0.0033184230025287,
+    "resistance_ohm": 0.003329471597664639
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of BEM total current vs Smythe closed form at finest mesh (subdivisions=3)"
+  },
+  "levels": [
+    {
+      "subdivisions": 1,
+      "n_panels": 80,
+      "current_A": 54.99907644436096,
+      "rel_error": 0.04920092209246775,
+      "kappa_m": 15.714021841245989,
+      "resistance_ohm": 0.01818212349459424,
+      "condition_number": 22.356650093576572,
+      "relative_residual": 2.220446049250313e-16,
+      "solve_seconds": 0.07506624981760979
+    },
+    {
+      "subdivisions": 2,
+      "n_panels": 320,
+      "current_A": 57.09244430963381,
+      "rel_error": 0.013011728296891564,
+      "kappa_m": 16.31212694560966,
+      "resistance_ohm": 0.017515452562805397,
+      "condition_number": 46.433114379960095,
+      "relative_residual": 4.1079189588794176e-16,
+      "solve_seconds": 1.2411272283643484,
+      "observed_order": 1.9188727515796553
+    },
+    {
+      "subdivisions": 3,
+      "n_panels": 1280,
+      "current_A": 57.65315461244191,
+      "rel_error": 0.0033184230025287,
+      "kappa_m": 16.472329889269115,
+      "resistance_ohm": 0.01734510464730396,
+      "condition_number": 96.1963199163141,
+      "relative_residual": 7.579483116356079e-16,
+      "solve_seconds": 19.283607179298997,
+      "observed_order": 1.971242897479224
+    }
+  ],
+  "verdict": "PASS"
+}
