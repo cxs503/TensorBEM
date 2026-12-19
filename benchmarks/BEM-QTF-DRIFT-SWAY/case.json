@@ -1,0 +1,67 @@
+{
+  "code": "BEM-QTF-DRIFT-SWAY",
+  "title": "Sway QTF of a fixed bottom-mounted cylinder in head seas: mirror-symmetry conservation check",
+  "physics": "The sway (y-direction) component T_yy of the second-order difference-frequency QTF of a fixed bottom-mounted vertical circular cylinder (a=1 m, deep water, rho=1025 kg/m3, g=9.80665 m/s2) in head seas must vanish identically by mirror symmetry about the x-z plane. The panel-BEM QTF matrix y-component is graded against this exact zero, a stricter conservation/symmetry check than the existing surge-only QTF cases.",
+  "anchor": "BENCH-BEM-QTF-DRIFT-SWAY",
+  "mission": "m33408",
+  "round": 1,
+  "params": {
+    "radius_m": 1.0,
+    "ka_primary": 0.5,
+    "mesh_growth": 1.35,
+    "mesh_levels": [
+      [16, 10],
+      [24, 14],
+      [34, 20],
+      [48, 28]
+    ],
+    "depth_factor": 12.0,
+    "gravity_m_s2": 9.80665,
+    "ka_secondary": 0.55,
+    "density_kg_m3": 1025.0,
+    "wave_angle_deg": 0.0,
+    "closed_form_terms": 14,
+    "closed_form_n_theta": 512
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.0,
+      "source": "Exact mirror-symmetry result: the bottom-mounted vertical cylinder in head seas (beta=0) is symmetric about the x-z plane, so the transverse second-order force T_yy vanishes identically (Newman, Marine Hydrodynamics, 1977, Sec. 6.16 symmetry of the second-order force).",
+      "locator": "exact zero; quadratic_qtf(modes='horizontal').matrix[...,1] is the sway component",
+      "quantity": "|T_yy(ka=0.5, ka'=0.55)| / |T_xx(ka=0.5, ka'=0.55)| (sway-to-surge QTF ratio, must vanish by mirror symmetry)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.001,
+    "quantity": "|T_yy|/|T_xx| (sway-to-surge ratio) at the finest mesh level"
+  },
+  "reference_check": {
+    "status": "confirmed",
+    "original_value": 0.0,
+    "checked_value": 0.0,
+    "note": "No correction. The reference is an exact symmetry invariant, not a tabulated nonzero number. Because division by |ref|=0 is undefined, the predeclared normalized residual is |T_yy|/|T_xx|, exactly as specified by tolerance.quantity."
+  },
+  "experimental_design": {
+    "decision": "Does the TensorBEM panel-BEM quadratic-pressure QTF preserve head-sea mirror symmetry at the finest specified mesh?",
+    "alternatives": [
+      "H1: the sway-to-surge ratio is at or below 1e-3, consistent with exact symmetry up to numerical error.",
+      "H0: the ratio exceeds 1e-3, indicating a symmetry/conservation defect or unresolved numerical leakage."
+    ],
+    "hypothesis": "For beta=0 deg, the cylinder, mesh triangulation, incident wave, and quadratic pressure/waterline integrands are mirror symmetric about y=0; therefore T_yy=0 for every frequency pair.",
+    "metrics": [
+      "Primary: r_01=|T_yy(ka=0.5,ka'=0.55)|/|T_xx(ka=0.5,ka'=0.55)| at ultra (48,28).",
+      "Diagnostics: r_00, r_10, r_11 and the mesh-refinement trend of all four ratios."
+    ],
+    "baseline_control": "Exact zero symmetry reference; nonzero surge QTF is the normalization and nonzero-control quantity.",
+    "predeclared_thresholds_and_stopping_rule": "PASS iff r_01 at ultra <= 0.001. Run coarse, medium, fine, ultra in fixed order and stop after ultra; do not tune the threshold after inspecting results.",
+    "variables_and_confounders": "Changed variable: mesh resolution. Controlled: radius, density, gravity, ka pair, wave angle, depth factor, z-growth, gradient recovery, and solver. Monitored confounders: mesh asymmetry, depth truncation, linear-solve residual, conditioning, and roundoff.",
+    "repetition_rationale": "The solver is deterministic, so statistical repetitions are not applicable. The four mesh levels form a predeclared refinement sequence; both off-diagonal frequency orderings provide a reciprocity/symmetry diagnostic.",
+    "environment": "Record Python, NumPy, SciPy, matplotlib, platform, command, wall time, and per-solve residual/condition number in results.json.",
+    "analysis": "Compute complex QTF entries directly from the BEM matrix. Use absolute values for the normalized symmetry residual. Report all pairs; grade only the specified off-diagonal pair at ultra.",
+    "safety_and_resource_limits": "No physical hazard. Full four-level run is submitted to the cluster queue without selecting a node; timeout 7200 s.",
+    "interpretation_limits": "This checks the implemented quadratic-pressure plus waterline QTF. The unimplemented second-order-potential contribution is outside scope, although it must obey the same mirror symmetry. Deep water is represented by a truncated cylinder with kH=12."
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-SWAY/run.py --ka 0.5 0.55 --levels coarse medium fine ultra",
+  "compute_estimate": "~10 min CPU for two frequencies on the same z-ladder mesh family as BEM-QTF-DRIFT; prior full QTF refinement required cluster execution."
+}

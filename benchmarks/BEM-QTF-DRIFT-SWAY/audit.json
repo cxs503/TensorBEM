@@ -1,0 +1,164 @@
+{
+  "anchor": "BENCH-BEM-QTF-DRIFT-SWAY",
+  "case": "BEM-QTF-DRIFT-SWAY",
+  "checks_not_run": [
+    "Full TensorBEM test suite (out of scope for this benchmark review).",
+    "Direct inspection of Newman (1977) Sec. 6.16 (no local copy; independent repo sources used instead).",
+    "Second independent BEM implementation (rerun intentionally uses the subject solver path)."
+  ],
+  "checks_performed": [
+    "git merge --no-edit agent/m33408 (fast-forward)",
+    "exact repro_cmd on cluster job cj13609",
+    "independent recomputation of abs_Txx, abs_Tyy, and ratio from raw complex components",
+    "reference cross-check against pre-existing repo documentation and symmetry test",
+    "four-level mesh reflection invariance check",
+    "git diff origin/main...reviewed_commit tamper review",
+    "PYTHONPATH=src pytest -q tests/test_benchmark_bem_qtf_drift_sway.py (5 passed)",
+    "PYTHONPATH=src pytest -q tests/test_cylinder_qtf.py::test_surge_sway_mirror_symmetry_keeps_the_force_along_the_wave (1 passed)"
+  ],
+  "disposition": "approve with notes",
+  "ecosystem_friction": [
+    "knowledge/search TensorBEM, QTF, quadratic QTF, cylinder drift, BEM: 0 hits",
+    ":8021 knowledge engine: connection refused",
+    "oss_solutions route: 404",
+    "negative-knowledge TensorBEM/QTF: related failed missions exist, but only for missing checks.reason; no numerical counterexample for this case"
+  ],
+  "evidence": [
+    "benchmarks/BEM-QTF-DRIFT-SWAY/audit.json",
+    "docs/m33420/evidence/rerun_results.json",
+    "docs/m33420/evidence/rerun_verdict.json",
+    "docs/m33420/figures/fig_audit_comparison.png",
+    "docs/m33420/figures/fig_sway_field.png",
+    "docs/m33420/REPORT.md",
+    "cluster job cj13609",
+    "reviewed commit 2668e0947e7f82fd5248c4286818c4aede966483",
+    "platform report 34760"
+  ],
+  "evidence_sha256": {
+    "docs/m33420/evidence/rerun_results.json": "cfe28758d23c9ca7adfadef6bf121d242b03cc9f0baa1006cc7c025af8bc6588",
+    "docs/m33420/evidence/rerun_verdict.json": "ecad0fa81210ce1490f3195b624b803a90fbe45903db26388c7e72b61690d28a",
+    "docs/m33420/figures/fig_audit_comparison.png": "5b5ff9e07b673d07f4176b4d3d784e079dda0190627ee928753e1d1ec0ff7a74",
+    "docs/m33420/figures/fig_sway_field.png": "fde30f50080531716a7e1fa234cb7ab56c1d2ffbb3b95f66e96a93a4abba1112",
+    "docs/m33420/report_receipt.json": "648f4fc8f884bed210ecdd32e340dc74a59241414401ef162e6c26dbe4375e34"
+  },
+  "findings": [
+    {
+      "blocking": false,
+      "impact": "Citation only; exact-zero reference is independently supported by docs/case_qtf_drift_closed_form/report.md, src/tensorbem/cylinder_qtf.py, and the existing symmetry test.",
+      "issue": "Cites docs/capytaine_crosscheck_r2.md as evidence of head-sea sway symmetry, but that document only contains added-mass/damping sway entries.",
+      "location": "benchmarks/BEM-QTF-DRIFT-SWAY/REPORT.md",
+      "remediation": "Replace the citation with docs/case_qtf_drift_closed_form/report.md.",
+      "severity": "minor"
+    },
+    {
+      "blocking": false,
+      "impact": "No effect on the specified full coarse→ultra repro_cmd; could misgrade ad-hoc partial runs.",
+      "issue": "The CLI accepts a --levels subset and grades the last supplied level as finest.",
+      "location": "benchmarks/BEM-QTF-DRIFT-SWAY/run.py",
+      "remediation": "Require the complete predeclared ladder, or explicitly label partial runs diagnostic-only.",
+      "severity": "minor"
+    },
+    {
+      "blocking": false,
+      "impact": "No effect on this audit because the exact command was independently rerun.",
+      "issue": "Tests validate archived JSON contracts and consistency but do not execute the BEM solver.",
+      "location": "tests/test_benchmark_bem_qtf_drift_sway.py",
+      "remediation": "Keep as contract tests; retain separate rerun evidence for numerical acceptance.",
+      "severity": "info"
+    }
+  ],
+  "headline": "PASS independent R1 rerun ratio 5.224144394e-06 <= 0.001",
+  "independence_limitations": [
+    "The numerical rerun reproduces the subject implementation; it is not an independent solver.",
+    "The exact-zero reference is independent of the subject benchmark and is supported by pre-existing repo evidence and reflection symmetry.",
+    "The original run used loongarch64/Python 3.11/NumPy 2.0/SciPy 1.17; the rerun used x86_64/Python 3.10/NumPy 2.2/SciPy 1.15. The verdict is reproduced, but values are not bit-identical across platforms."
+  ],
+  "mesh_reflection_check": [
+    {
+      "face_set_invariant": true,
+      "level": "coarse",
+      "n_theta": 16,
+      "n_z": 10,
+      "reflection_bijective": true,
+      "reflection_max_vertex_error": 6.497413668604471e-16
+    },
+    {
+      "face_set_invariant": true,
+      "level": "medium",
+      "n_theta": 24,
+      "n_z": 14,
+      "reflection_bijective": true,
+      "reflection_max_vertex_error": 8.617648093045562e-16
+    },
+    {
+      "face_set_invariant": true,
+      "level": "fine",
+      "n_theta": 34,
+      "n_z": 20,
+      "reflection_bijective": true,
+      "reflection_max_vertex_error": 1.191874962812805e-15
+    },
+    {
+      "face_set_invariant": true,
+      "level": "ultra",
+      "n_theta": 48,
+      "n_z": 28,
+      "reflection_bijective": true,
+      "reflection_max_vertex_error": 9.550499576785472e-16
+    }
+  ],
+  "mission_id": 33420,
+  "platform_report_id": 34760,
+  "platform_report_status": "published",
+  "ref_check": "Exact zero independently confirmed. src/tensorbem/cylinder_qtf.py states that sway vanishes by mirror symmetry; docs/case_qtf_drift_closed_form/report.md states F_y=0 for the head-sea cylinder; tests/test_cylinder_qtf.py::test_surge_sway_mirror_symmetry_keeps_the_force_along_the_wave independently checks the sin(theta) transverse kernel and was rerun (1 passed). Mesh reflection checks confirm all four triangulations are invariant under y -> -y. Newman (1977) Sec. 6.16 was not directly opened; the conclusion does not rely on that page.",
+  "rel_error": {
+    "abs_rerun_minus_subject_over_tolerance": 0.018402724212817134,
+    "all_pairs_finest": {
+      "00": 5.611969213559251e-06,
+      "01": 5.224144394054006e-06,
+      "10": 5.224144394054894e-06,
+      "11": 4.8841683552105955e-06
+    },
+    "definition": "|T_yy|/|T_xx|; ordinary division by the exact-zero reference is undefined",
+    "primary_sway_to_surge_ratio": 5.224144394054006e-06,
+    "rerun_minus_subject": -1.8402724212817135e-05,
+    "subject_primary_sway_to_surge_ratio": 2.362686860687114e-05,
+    "tolerance": 0.001
+  },
+  "remediation": "No blocking remediation. Correct the minor citation and optionally harden the CLI level selection.",
+  "rerun_got": {
+    "Txx_imag": 112.87183790013091,
+    "Txx_real": 3173.089790484696,
+    "Tyy_imag": 0.000437540935870372,
+    "Tyy_real": -0.0165813916803566,
+    "abs_Txx": 3175.096671011635,
+    "abs_Tyy": 0.01658716347444497,
+    "command": "PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-SWAY/run.py --ka 0.5 0.55 --levels coarse medium fine ultra",
+    "environment": {
+      "machine": "x86_64",
+      "matplotlib": "3.10.9",
+      "numpy": "2.2.6",
+      "platform": "Linux-5.15.0-43-generic-x86_64-with-glibc2.35",
+      "python": "3.10.4",
+      "scipy": "1.15.3"
+    },
+    "finest_level": "ultra",
+    "n_theta": 48,
+    "n_z": 28,
+    "pair": {
+      "i": 0,
+      "j": 1,
+      "ka_i": 0.5,
+      "ka_j": 0.55
+    },
+    "panels": 2736,
+    "sway_to_surge_ratio": 5.224144394054006e-06,
+    "wall_seconds": 2016.0943108387291
+  },
+  "rerun_job_id": "cj13609",
+  "reviewed_branch": "agent/m33408",
+  "reviewed_commit": "2668e0947e7f82fd5248c4286818c4aede966483",
+  "round": 1,
+  "tamper_check": "Reviewed commit 2668e0947e7f82fd5248c4286818c4aede966483; git diff --name-status origin/main...2668e0947e7f82fd5248c4286818c4aede966483 contains only the 8 expected new benchmark/test files (unexpected=[]). No src/ or existing-test changes. case.json ref=0.0 and rel_tol=0.001 match the task specification. Reported got constants are absent from run.py/case.json/tests. The merged subject files match /root/tp-agent/work/m33408 except __pycache__. Exact repro_cmd was rerun without cache. No evidence of reference/tolerance/test tampering or hardcoded got. Local main is stale (Merge #1259), so origin/main was used as the comparison base.",
+  "verdict": "PASS"
+}

@@ -1,0 +1,9 @@
+{
+  "id": 34760,
+  "title": "PASS independent R1 rerun ratio 5.224144394e-06 <= 0.001",
+  "summary": "Independent R1 review of BEM-QTF-DRIFT-SWAY: exact repro_cmd rerun on cj13609; primary ratio 5.224144394e-06 <= 0.001; no blocking tampering or correctness defect found.",
+  "scenario_key": "BENCH-BEM-QTF-DRIFT-SWAY",
+  "mission_id": 33420,
+  "status": "published",
+  "created_at": "2026-12-19T14:38:44.327253+00:00"
+}
