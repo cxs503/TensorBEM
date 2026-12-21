@@ -1,0 +1,36 @@
+{
+  "code": "BEM-CUBE-CAPACITANCE",
+  "title": "Isolated conducting cube capacitance vs literature value and panel convergence across sharp edges",
+  "physics": "An isolated conducting cube of side a=1 m held at uniform potential 1 V in an unbounded electrolyte (sigma=1 S/m). Exterior Laplace BEM on a triangulated cube must recover the classical capacitance C/(4*pi*epsilon0*a)=0.6606781541, with the charge concentrated at the cube edges and corners serving as a sharp-edge panel-convergence stress test.",
+  "params": {
+    "mesh": "closed six-face triangulation, n x n quads per face (2*n^2 triangles per face), n=4,6,8,10 (192/432/768/1200 panels)",
+    "watertight": "shared vertices, outward normals",
+    "cube_side_m": 1.0,
+    "potential_V": 1.0,
+    "conductivity_S_m": 1.0,
+    "library": "tensorbem.cathodic_protection.solve_cathodic_protection (exterior Laplace, all panels Dirichlet at 1 V); mesh built by tensorbem.cp_galvanic._planar_patch/_weld_and_triangulate",
+    "quadrature_order": 8
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.66067815409957,
+      "source": "Reitan & Higgins (1973), J. Appl. Phys. 44, 4346 (accurate determination of the capacitance of a cube); value C=0.66067815409957*(4*pi*epsilon0*a)",
+      "locator": "unit cube side a=1 m; literature value 0.66067815409957; independent BEM check in this proposal: 0.643181 (n=2, 48 panels), 0.653304 (n=4, 192), 0.656284 (n=6, 432), 0.657646 (n=8, 768) -> monotone convergence from below, 0.46% low at n=8",
+      "quantity": "C/(4*pi*epsilon0*a) for an isolated cube of side a=1 m"
+    },
+    {
+      "unit": "m",
+      "value": 8.302326541225897,
+      "source": "Same Reitan & Higgins cube capacitance value multiplied by 4*pi",
+      "locator": "4*pi*0.66067815409957 = 8.3023265412259 m; equivalent current I=sigma*C/epsilon0*V at sigma=1 S/m, V=1 V",
+      "quantity": "geometric capacitance C/epsilon0 for a=1 m"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of cube capacitance C/(4*pi*epsilon0*a) at the finest mesh (n>=8, >=768 panels)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-CUBE-CAPACITANCE/run.py --side 1.0 --levels 4,6,8,10",
+  "compute_estimate": "~4 min CPU (four exterior Laplace solves from 192 to 1200 panels; measured 0.9/4.0/14.2 s for 192/432/768 panels)"
+}
