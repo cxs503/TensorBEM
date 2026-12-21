@@ -1,0 +1,14 @@
+[
+  {
+    "subdivisions": 2,
+    "panels_per_sphere": 320,
+    "C_pair_eps0": 19.02987839961504,
+    "ref_C_pair_eps0": 19.030621615284705,
+    "err_C_pair": 3.905367279600317e-05,
+    "Q1_diff_eps0": 19.292910725675192,
+    "ref_Q1_diff_eps0": 19.294034844393586,
+    "err_Q1_diff": 5.8262500687982033e-05,
+    "pass_C_pair": true,
+    "pass_Q1_diff": true
+  }
+]
