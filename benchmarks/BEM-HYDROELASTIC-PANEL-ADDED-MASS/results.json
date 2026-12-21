@@ -1,20 +1,76 @@
 {
-  "added_mass": {
-    "8x5": 437.72853459254776,
-    "16x10": 443.9669887800985,
-    "32x20": 440.30982928686234
+  "code": "BEM-HYDROELASTIC-PANEL-ADDED-MASS",
+  "mission_id": 33682,
+  "solver": "TensorBEM tensorbem.hydroelastic (panel_added_mass_matrix, Galerkin single-layer BEM)",
+  "params": {
+    "length_m": 1.0,
+    "breadth_m": 0.6,
+    "mesh_levels": [
+      [
+        8,
+        5
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        32,
+        20
+      ]
+    ],
+    "thickness_m": 0.01,
+    "poisson_ratio": 0.3,
+    "young_modulus_Pa": 210000000000.0,
+    "fluid_density_kg_m3": 1025.0,
+    "mass_per_area_kg_m2": 78.5,
+    "plate_density_kg_m3": 7850.0,
+    "flexural_rigidity_Nm": 19230.769230769234
   },
-  "ref_added_mass": 443.8034205659234,
-  "added_mass_errors": {
-    "8x5": 0.013688236033938454,
-    "16x10": 0.00036856005743841804,
-    "32x20": 0.007871934097772667
+  "closed_form": {
+    "I_rect_m3": 1.360243478719928,
+    "uniform_added_mass_exact_kg": 221.9017102829617,
+    "ref_uniform_added_mass_kg": 221.9017102829617,
+    "exact_vs_ref_rel_error": 0.0,
+    "omega_11_rad_s": 583.5789963964896,
+    "omega_21_rad_s": 1047.0093758878195,
+    "ref_omega_11_rad_s": 583.5789963964897,
+    "ref_omega_21_rad_s": 1047.00937588782,
+    "omega_11_rel_error": 1.9480968030654754e-16,
+    "omega_21_rel_error": 4.3432977904410597e-16
   },
-  "omega_11": 583.5789963964897,
-  "omega_21": 1047.00937588782,
-  "ref_omega_11": 583.5789963964897,
-  "ref_omega_21": 1047.00937588782,
-  "omega_11_error": 0.0,
-  "omega_21_error": 0.0,
+  "bem_by_level": {
+    "8x5": {
+      "nx": 8,
+      "ny": 5,
+      "n_panels": 40,
+      "uniform_added_mass_kg": 221.84862758006585,
+      "rel_error": 0.00023921718687136892,
+      "mode11_added_mass_kg": 48.35216951806629
+    },
+    "16x10": {
+      "nx": 16,
+      "ny": 10,
+      "n_panels": 160,
+      "uniform_added_mass_kg": 221.87265533884158,
+      "rel_error": 0.0001309360981628092,
+      "mode11_added_mass_kg": 48.03961689428376
+    },
+    "32x20": {
+      "nx": 32,
+      "ny": 20,
+      "n_panels": 640,
+      "uniform_added_mass_kg": 221.88655518237417,
+      "rel_error": 6.829645687811636e-05,
+      "mode11_added_mass_kg": 47.98443623237788
+    }
+  },
+  "worst_added_mass_rel_error_checked_levels": 0.0001309360981628092,
+  "worst_omega_rel_error": 4.3432977904410597e-16,
+  "tolerance_rel_tol": 0.01,
+  "checked_levels": [
+    "16x10",
+    "32x20"
+  ],
   "verdict": "PASS"
 }
