@@ -1,0 +1,32 @@
+{
+  "mission_id": "m33590",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "C_over_4pi_eps0_a": 0.66067815409957,
+    "C_over_epsilon0_m": 8.302326541225897,
+    "current_A": 8.302326541225897
+  },
+  "got": {
+    "C_over_4pi_eps0_a": 0.6584200837208455,
+    "C_over_epsilon0_m": 8.273950791973538,
+    "current_A": 8.273950791973538
+  },
+  "rel_error": {
+    "C_over_4pi_eps0_a": 0.003417806937784999,
+    "C_over_epsilon0_m": 0.0034178069377850005,
+    "current_A": 0.003417806937784999
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of cube capacitance C/(4*pi*epsilon0*a) at the finest mesh (n=10, 1200 panels)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CUBE-CAPACITANCE/run.py --side 1.0 --levels 4,6,8,10",
+  "artifacts": [
+    "benchmarks/BEM-CUBE-CAPACITANCE/case.json",
+    "benchmarks/BEM-CUBE-CAPACITANCE/run.py",
+    "benchmarks/BEM-CUBE-CAPACITANCE/results.json",
+    "benchmarks/BEM-CUBE-CAPACITANCE/verdict.json"
+  ],
+  "notes": "Reference verified: Reitan & Higgins (1973) cube capacitance C/(4*pi*epsilon0*a)=0.66067815409957; the geometric capacitance C/epsilon0 = 4*pi*0.66067815409957 = 8.302326541225897 m is re-derived here by the 4*pi factor and matches the design value exactly (no correction needed). BEM route: solve_cathodic_protection with all panels Dirichlet at phi=1 V (same all-Dirichlet reduction as the in-repo verify_conducting_sphere anchor); total current I = sigma * sum(q_i * A_i) over all panels; dimensionless C/(4*pi*epsilon0*a) = I/(4*pi*sigma*V*a). Convergence ladder 192/432/768/1200 panels, monotone from below, observed order ~1.5-2. Grading quantity: finest-mesh (n=10) dimensionless capacitance rel error 3.4178e-03 <= rel_tol 2.00e-02 -> PASS."
+}
