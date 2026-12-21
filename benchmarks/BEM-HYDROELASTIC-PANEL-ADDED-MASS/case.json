@@ -6,9 +6,18 @@
     "length_m": 1.0,
     "breadth_m": 0.6,
     "mesh_levels": [
-      [8, 5],
-      [16, 10],
-      [32, 20]
+      [
+        8,
+        5
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        32,
+        20
+      ]
     ],
     "thickness_m": 0.01,
     "poisson_ratio": 0.3,
@@ -21,9 +30,9 @@
   "ref": [
     {
       "unit": "kg",
-      "value": 443.8034205659234,
-      "source": "Closed-form baffled-plate added mass A = rho/pi * int_R int_R dA dA'/|r-r'| (Lamb 1932; Fahy, Sound and Structural Vibration ch. 4); analytic reduction to smooth 1-D quadrature in tensorbem.hydroelastic.rectangle_self_integral, independently cross-checked. Note: Original task spec value (221.9 kg) was off by factor of 2.",
-      "locator": "a=1.0 m, b=0.6 m, rho=1025 kg/m3: I_rect=1.360243478719928 m^3, A=1025/pi*1.360243478720=443.803420566 kg",
+      "value": 221.9017102829617,
+      "source": "Closed-form baffled-plate added mass A = rho/(2*pi) * int_R int_R dA dA'/|r-r'| (Lamb 1932; Fahy, Sound and Structural Vibration ch. 4); analytic reduction to smooth 1-D quadrature in tensorbem.hydroelastic.rectangle_self_integral, independently cross-checked",
+      "locator": "a=1.0 m, b=0.6 m, rho=1025 kg/m3: I_rect=1.360243478719928 m^3, A=1025/(2*pi)*1.360243478720=221.901710283 kg",
       "quantity": "uniform piston-mode added mass of the baffled rectangular panel (kg)"
     },
     {
@@ -45,6 +54,6 @@
     "rel_tol": 0.01,
     "quantity": "worst relative error of uniform-mode added mass over mesh levels (16x10 and 32x20) and dry modal frequencies (1,1),(2,1)"
   },
-  "suggested_command": "python benchmarks/BEM-HYDROELASTIC-PANEL-ADDED-MASS/run.py",
+  "suggested_command": "python benchmarks/BEM-HYDROELASTIC-PANEL-ADDED-MASS/run.py --levels 8x5,16x10,32x20",
   "compute_estimate": "~1 min CPU (3 panel grids up to 640 panels, Galerkin single-layer matrix)"
 }
