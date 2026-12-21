@@ -1,0 +1,52 @@
+{
+  "code": "BEM-TANK-FREE-SURFACE-CORRECTION",
+  "title": "Slack-tank free-surface correction to roll/pitch restoring and GM for a rectangular tank",
+  "physics": "Ship hull of displaced volume 1800 m3 (L=50 m, B=12 m, T=3 m, Cb=1.0 rectangular barge) carrying one partially filled rectangular tank (10 m x 6 m free surface, liquid density 1000 kg/m3). The 6x6 hydrostatic restoring correction from the free surface must reduce roll and pitch stiffness by rho_l*g*I_xx and rho_l*g*I_yy and reduce GM by rho_l*I/(rho_w*nabla).",
+  "params": {
+    "gravity_m_s2": 9.80665,
+    "ship_draft_m": 3.0,
+    "ship_length_m": 50.0,
+    "ship_breadth_m": 12.0,
+    "displaced_volume_m3": 1800.0,
+    "water_density_kg_m3": 1025.0,
+    "tank_liquid_density_kg_m3": 1000.0,
+    "tank_free_surface_length_m": 10.0,
+    "tank_free_surface_breadth_m": 6.0
+  },
+  "ref": [
+    {
+      "unit": "m",
+      "value": 0.0975609756097561,
+      "source": "Standard slack-tank free-surface correction: dGM_T = rho_l*I_xx/(rho_w*nabla), I_xx=l*b^3/12 (Biran & Pulido, Ship Hydrostatics and Stability 2nd ed. 2014; IMO IS Code 2008)",
+      "locator": "I_xx=10*6^3/12=180 m4; rho_l=1000, rho_w=1025, nabla=1800: 1000*180/(1025*1800)=0.097560975610 m",
+      "quantity": "transverse GM reduction dGM_T"
+    },
+    {
+      "unit": "m",
+      "value": 0.27100271002710025,
+      "source": "Same free-surface correction formula: dGM_L = rho_l*I_yy/(rho_w*nabla), I_yy=b*l^3/12",
+      "locator": "I_yy=6*10^3/12=500 m4: 1000*500/(1025*1800)=0.271002710027 m",
+      "quantity": "longitudinal GM reduction dGM_L"
+    },
+    {
+      "unit": "kg*m^2/s^2 per rad (N*m/rad)",
+      "value": -1765197.0,
+      "source": "Same formula: dC44 = -rho_l*g*I_xx; symmetric positive-definite restoring is reduced",
+      "locator": "-1000*9.80665*180 = -1765197.0 N*m/rad",
+      "quantity": "roll restoring matrix correction dC44"
+    },
+    {
+      "unit": "kg*m^2/s^2 per rad (N*m/rad)",
+      "value": -4903325.0,
+      "source": "Same formula: dC55 = -rho_l*g*I_yy",
+      "locator": "-1000*9.80665*500 = -4903325.0 N*m/rad",
+      "quantity": "pitch restoring matrix correction dC55"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-06,
+    "quantity": "worst relative error of dGM_T, dGM_L, dC44, dC55 vs closed-form slack-tank correction"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-TANK-FREE-SURFACE-CORRECTION/run.py --length 10 --breadth 6 --volume 1800",
+  "compute_estimate": "~1 s CPU (pure algebra / exact polygon moments)"
+}
