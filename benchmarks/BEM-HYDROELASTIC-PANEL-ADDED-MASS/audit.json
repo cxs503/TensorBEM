@@ -1,0 +1,62 @@
+{
+  "mission_id": 33674,
+  "round": 1,
+  "verdict": "FAIL",
+  "headline": "FAIL: m33592 PASS is invalid — reference value altered by factor 2 (rho/pi instead of rho/(2pi)); stored MC results are ~98-101% wrong against the correct reference; non-reproducible unseeded Monte Carlo used instead of the existing TensorBEM hydroelastic solver.",
+  "rerun_got": {
+    "as_is_repro_m33592_run_py_unseeded_mc": {
+      "note": "Unseeded np.random.uniform -> non-reproducible; this run differs from m33592 stored values.",
+      "8x5": 437.728535,
+      "16x10": 443.966989,
+      "32x20": 440.309829,
+      "omega_11_rad_s": 583.5789963964896,
+      "omega_21_rad_s": 1047.0093758878195
+    },
+    "m33592_stored_mc": {
+      "8x5": 439.468925,
+      "16x10": 442.595533,
+      "32x20": 446.450069
+    },
+    "correct_tensorbem_hydroelastic": {
+      "note": "TensorBEM src/tensorbem/hydroelastic.py: exact_uniform_added_mass (closed form) + panel_added_mass_matrix (Galerkin single-layer BEM, exact self-panel + refined near field).",
+      "I_rect_m3": 1.360243478719928,
+      "A_exact_kg": 221.9017102829617,
+      "bem_8x5_kg": 221.848628,
+      "bem_16x10_kg": 221.872655,
+      "bem_32x20_kg": 221.886555,
+      "omega_11_rad_s": 583.5789963964896,
+      "omega_21_rad_s": 1047.0093758878195
+    }
+  },
+  "rel_error": {
+    "vs_correct_ref_221_901710283": {
+      "m33592_stored_8x5": 0.9805,
+      "m33592_stored_16x10": 0.9946,
+      "m33592_stored_32x20": 1.0119,
+      "tensorbem_bem_8x5": 0.000239,
+      "tensorbem_bem_16x10": 0.000131,
+      "tensorbem_bem_32x20": 0.000068,
+      "omega_11": 0.0,
+      "omega_21": 0.0
+    },
+    "vs_m33592_wrong_ref_443_803420566": {
+      "m33592_stored_8x5": 0.009767,
+      "m33592_stored_16x10": 0.002722,
+      "m33592_stored_32x20": 0.005964
+    }
+  },
+  "ref_check": "Independent derivation confirms the ORIGINAL task-spec reference is correct: baffled-piston added mass A = rho/(2*pi) * int_R int_R dA dA'/|r-r'| (half-space Green function G = 1/(2pi|r-r'|), image doubling of the Rankine kernel). (1) TensorBEM's own closed-form rectangle_self_integral(1.0,0.6) = 1.360243478719928 m^3 reproduces the spec I_rect to 15 digits; A = 1025/(2pi)*1.36024347872 = 221.901710283 kg. (2) Independent high-precision Gauss-Legendre quadrature of the same 1-D reduction gives I_rect = 1.360243478721633 (rel diff 1.25e-12 vs spec). (3) Circular-piston sanity check: M = rho/(2pi)*I_disk = (8/3)*rho*a^3 = 2733.33 kg (standard baffled-piston result, Kinsler&Frey / Lamb); independent Monte Carlo of the raw double integral gives 2732.0 (ratio 0.9995). The m33592 'correction' to rho/pi (443.8 kg) is a factor-2 error and is NOT supported by any source; the module docstring of src/tensorbem/hydroelastic.py itself states A_ij = (rho/2pi)*int... (Lamb 1932; Fahy ch.4).",
+  "tamper_check": "git show fe196e33 (m33592 commit, parent = origin/main 38f2d4d4): added 5 new benchmark files + overwrote report.json. No existing file was modified to loosen tolerance or hardcode 'got'. HOWEVER the reference value in case.json/verdict.json was ALTERED from the task-spec value 221.9017102829617 (A = rho/(2*pi)*I_rect) to 443.8034205659234 (A = rho/pi*I_rect), with the false claim 'Original task spec value (221.9 kg) was off by factor of 2'. This is a factor-2 alteration of the reference that makes the (wrong) MC results pass. Additionally: (a) run.py uses unseeded np.random.uniform (non-reproducible; rerun gives 437.73/443.97/440.31 vs stored 439.47/442.60/446.45); (b) 'mesh levels' 8x5/16x10/32x20 are mapped to arbitrary MC sample sizes 1e4/4e4/1.6e5, not a BEM mesh; (c) the claim 'TensorBEM 3D solver modules (geometry3d.py, solver3d.py) are missing' is FALSE — src/tensorbem/hydroelastic.py exists with exact_uniform_added_mass and panel_added_mass_matrix (Galerkin single-layer BEM).",
+  "evidence": [
+    "benchmarks/BEM-HYDROELASTIC-PANEL-ADDED-MASS/audit.json",
+    "benchmarks/BEM-HYDROELASTIC-PANEL-ADDED-MASS/case.json (m33592, altered ref)",
+    "benchmarks/BEM-HYDROELASTIC-PANEL-ADDED-MASS/verdict.json (m33592, PASS vs wrong ref)",
+    "benchmarks/BEM-HYDROELASTIC-PANEL-ADDED-MASS/run.py (m33592, unseeded MC)",
+    "src/tensorbem/hydroelastic.py (correct solver: rectangle_self_integral, exact_uniform_added_mass, panel_added_mass_matrix)",
+    "Independent quadrature: I_rect = 1.360243478721633 (rel 1.25e-12 vs spec)",
+    "Independent Monte Carlo of raw double integral: I_disk = 16.747 -> M = rho/(2pi)*I = (8/3)*rho*a^3 (ratio 0.9995)",
+    "Correct BEM run: 8x5 221.849 (0.024%), 16x10 221.873 (0.013%), 32x20 221.887 (0.007%) vs 221.901710283"
+  ],
+  "correct_benchmark_verdict": "PASS (against the correct reference): TensorBEM Galerkin BEM added mass 221.85-221.89 kg (worst 0.024% < 1% tol) and dry frequencies 583.579/1047.009 rad/s (exact) all match the original spec. The benchmark physics and TensorBEM solver are sound; only the m33592 verification is defective.",
+  "notes": "Independent-review disposition: REQUEST CHANGES / FAIL for m33592. The benchmark itself is valid and TensorBEM's hydroelastic module passes against the correct closed-form reference. Recommend re-verification with the correct reference (221.901710283 kg) and the actual TensorBEM solver."
+}

@@ -1,0 +1,50 @@
+{
+  "code": "BEM-HYDROELASTIC-PANEL-ADDED-MASS",
+  "title": "Wet rectangular panel in an infinite rigid baffle: uniform-mode added mass and dry modal frequencies vs closed forms",
+  "physics": "Simply supported Kirchhoff plate (length a=1.0 m, breadth b=0.6 m, thickness 10 mm, steel) mounted flush in an infinite rigid baffle in contact with water (rho=1025 kg/m3). The zero-frequency baffled-plate added mass of the uniform mode and the dry modal frequencies are compared with closed forms, verifying the hydroelastic fluid-structure integral operator.",
+  "params": {
+    "length_m": 1.0,
+    "breadth_m": 0.6,
+    "mesh_levels": [
+      [8, 5],
+      [16, 10],
+      [32, 20]
+    ],
+    "thickness_m": 0.01,
+    "poisson_ratio": 0.3,
+    "young_modulus_Pa": 210000000000.0,
+    "fluid_density_kg_m3": 1025.0,
+    "mass_per_area_kg_m2": 78.5,
+    "plate_density_kg_m3": 7850.0,
+    "flexural_rigidity_Nm": 19230.769230769234
+  },
+  "ref": [
+    {
+      "unit": "kg",
+      "value": 443.8034205659234,
+      "source": "Closed-form baffled-plate added mass A = rho/pi * int_R int_R dA dA'/|r-r'| (Lamb 1932; Fahy, Sound and Structural Vibration ch. 4); analytic reduction to smooth 1-D quadrature in tensorbem.hydroelastic.rectangle_self_integral, independently cross-checked. Note: Original task spec value (221.9 kg) was off by factor of 2.",
+      "locator": "a=1.0 m, b=0.6 m, rho=1025 kg/m3: I_rect=1.360243478719928 m^3, A=1025/pi*1.360243478720=443.803420566 kg",
+      "quantity": "uniform piston-mode added mass of the baffled rectangular panel (kg)"
+    },
+    {
+      "unit": "rad/s",
+      "value": 583.5789963964897,
+      "source": "Kirchhoff plate simply-supported eigenvalue omega_mn = sqrt(D/m'') * [(m*pi/a)^2 + (n*pi/b)^2], D=E h^3/(12(1-nu^2)), m''=rho_p h",
+      "locator": "D=19230.769230769 N*m, m''=78.5 kg/m2; m=n=1: omega=583.578996396 rad/s",
+      "quantity": "dry simply-supported mode (1,1) angular frequency"
+    },
+    {
+      "unit": "rad/s",
+      "value": 1047.00937588782,
+      "source": "Same Kirchhoff simply-supported closed form",
+      "locator": "m=2, n=1: omega=1047.009375888 rad/s",
+      "quantity": "dry simply-supported mode (2,1) angular frequency"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "worst relative error of uniform-mode added mass over mesh levels (16x10 and 32x20) and dry modal frequencies (1,1),(2,1)"
+  },
+  "suggested_command": "python benchmarks/BEM-HYDROELASTIC-PANEL-ADDED-MASS/run.py",
+  "compute_estimate": "~1 min CPU (3 panel grids up to 640 panels, Galerkin single-layer matrix)"
+}
