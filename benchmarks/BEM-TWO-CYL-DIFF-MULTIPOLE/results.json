@@ -1,0 +1,323 @@
+{
+  "case": "BEM-TWO-CYL-DIFF-MULTIPOLE",
+  "mission_id": 33587,
+  "params": {
+    "ka": 1.0,
+    "d_over_a": 3.0,
+    "radius_m": 1.0,
+    "amplitude_m": 1.0,
+    "density_kg_m3": 1025.0,
+    "gravity_m_s2": 9.80665,
+    "draft_factor": 16.0,
+    "grading": 2.5,
+    "reference_terms": 36,
+    "rel_tol": 0.08
+  },
+  "reference": {
+    "terms": 36,
+    "upstream": {
+      "real": -3.801594803463978,
+      "imag": -3.5515596847248276,
+      "modulus": 5.202470494283176,
+      "phase_deg": -136.9475232547847
+    },
+    "downstream": {
+      "real": 2.4732991772263913,
+      "imag": 2.8225315558063264,
+      "modulus": 3.7528513431244814,
+      "phase_deg": 48.77289467147662
+    }
+  },
+  "reference_truncation_abs_change": {
+    "24": 4.440892098500626e-16,
+    "36": 0.0,
+    "48": 8.881784197001252e-16
+  },
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "2.0.1",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "git_commit": "unknown"
+  },
+  "meshes": [
+    {
+      "n_theta": 24,
+      "n_levels": 4,
+      "grading": 2.5,
+      "draft_factor": 16.0,
+      "panels_total": 432,
+      "wall_time_s": 43.94993996620178,
+      "solver_relative_residual": 0.0002460516314894835,
+      "solver_condition_number": 4.6455164554039285,
+      "solver_method": "qr",
+      "chief_points": 10,
+      "geometry": {
+        "panels_total": 432,
+        "panels_per_cylinder": 216,
+        "centre_upstream_xy": [
+          -1.5,
+          -3.469446951953614e-17
+        ],
+        "centre_downstream_xy": [
+          1.5,
+          -3.469446951953614e-17
+        ],
+        "centre_spacing_measured_m": 3.0,
+        "centre_spacing_rel_error": 0.0,
+        "waterplane_area_up_measured": 3.1058285412302493,
+        "waterplane_area_rel_error": 0.011384070534630688,
+        "displacement_up_measured": 49.69325665968399,
+        "displacement_rel_error": 0.011384070534630688,
+        "wetted_area_measured": 206.69988833245972,
+        "wetted_area_exact_two_bodies": 207.34511513692635,
+        "wetted_area_rel_error": 0.0031118495559470352,
+        "wall_centroid_radius_mean_m": 0.992399074362296,
+        "draft_m": 16.0
+      },
+      "forces": {
+        "upstream": {
+          "real": -3.578927735364093,
+          "imag": -2.8683822091391193,
+          "modulus": 4.586539025525038,
+          "phase_deg": -141.28907670794317
+        },
+        "downstream": {
+          "real": 2.5146700537083015,
+          "imag": 2.2348399900634135,
+          "modulus": 3.3642347213302393,
+          "phase_deg": 41.628164128722105
+        }
+      },
+      "union_surge_fx": {
+        "real": -1.0642576816557905,
+        "imag": -0.6335422190757044,
+        "modulus": 1.238555673482111,
+        "phase_deg": -149.2350741327293
+      },
+      "split_closure_rel_error": 1.368272685349323e-15,
+      "comparison": {
+        "upstream": {
+          "got": {
+            "real": -3.578927735364093,
+            "imag": -2.8683822091391193,
+            "modulus": 4.586539025525038,
+            "phase_deg": -141.28907670794317
+          },
+          "ref": {
+            "real": -3.801594803463978,
+            "imag": -3.5515596847248276,
+            "modulus": 5.202470494283176,
+            "phase_deg": -136.9475232547847
+          },
+          "complex_rel_error": 0.13811680390467443,
+          "modulus_rel_error": 0.11839211186972895,
+          "phase_error_deg": -4.341553453158487
+        },
+        "downstream": {
+          "got": {
+            "real": 2.5146700537083015,
+            "imag": 2.2348399900634135,
+            "modulus": 3.3642347213302393,
+            "phase_deg": 41.628164128722105
+          },
+          "ref": {
+            "real": 2.4732991772263913,
+            "imag": 2.8225315558063264,
+            "modulus": 3.7528513431244814,
+            "phase_deg": 48.77289467147662
+          },
+          "complex_rel_error": 0.15698621536307514,
+          "modulus_rel_error": 0.10355236226082293,
+          "phase_error_deg": -7.1447305427545125
+        },
+        "worst_complex_rel_error": 0.15698621536307514
+      }
+    },
+    {
+      "n_theta": 40,
+      "n_levels": 6,
+      "grading": 2.5,
+      "draft_factor": 16.0,
+      "panels_total": 1040,
+      "wall_time_s": 249.66677260398865,
+      "solver_relative_residual": 0.0002586994464498451,
+      "solver_condition_number": 5.284822389673683,
+      "solver_method": "qr",
+      "chief_points": 10,
+      "geometry": {
+        "panels_total": 1040,
+        "panels_per_cylinder": 520,
+        "centre_upstream_xy": [
+          -1.5,
+          8.604228440844963e-17
+        ],
+        "centre_downstream_xy": [
+          1.5000000000000002,
+          8.604228440844963e-17
+        ],
+        "centre_spacing_measured_m": 3.0,
+        "centre_spacing_rel_error": 0.0,
+        "waterplane_area_up_measured": 3.1286893008046173,
+        "waterplane_area_rel_error": 0.004107264756438623,
+        "displacement_up_measured": 50.05902881287388,
+        "displacement_rel_error": 0.0041072647564384815,
+        "wetted_area_measured": 207.1126636648923,
+        "wetted_area_exact_two_bodies": 207.34511513692635,
+        "wetted_area_rel_error": 0.0011210848728244757,
+        "wall_centroid_radius_mean_m": 0.9972603227721524,
+        "draft_m": 16.0
+      },
+      "forces": {
+        "upstream": {
+          "real": -3.699504085952498,
+          "imag": -3.2273461222521944,
+          "modulus": 4.909388299451929,
+          "phase_deg": -138.89944582830006
+        },
+        "downstream": {
+          "real": 2.4932496207961354,
+          "imag": 2.540361491816057,
+          "modulus": 3.559456444557508,
+          "phase_deg": 45.53624177529075
+        }
+      },
+      "union_surge_fx": {
+        "real": -1.2062544651563611,
+        "imag": -0.6869846304361377,
+        "modulus": 1.3881634331609285,
+        "phase_deg": -150.33767254354407
+      },
+      "split_closure_rel_error": 1.1451082939648103e-15,
+      "comparison": {
+        "upstream": {
+          "got": {
+            "real": -3.699504085952498,
+            "imag": -3.2273461222521944,
+            "modulus": 4.909388299451929,
+            "phase_deg": -138.89944582830006
+          },
+          "ref": {
+            "real": -3.801594803463978,
+            "imag": -3.5515596847248276,
+            "modulus": 5.202470494283176,
+            "phase_deg": -136.9475232547847
+          },
+          "complex_rel_error": 0.06533574101318627,
+          "modulus_rel_error": 0.056335195971472705,
+          "phase_error_deg": -1.9519225735153565
+        },
+        "downstream": {
+          "got": {
+            "real": 2.4932496207961354,
+            "imag": 2.540361491816057,
+            "modulus": 3.559456444557508,
+            "phase_deg": 45.53624177529075
+          },
+          "ref": {
+            "real": 2.4732991772263913,
+            "imag": 2.8225315558063264,
+            "modulus": 3.7528513431244814,
+            "phase_deg": 48.77289467147662
+          },
+          "complex_rel_error": 0.07537587906759254,
+          "modulus_rel_error": 0.051532789573796464,
+          "phase_error_deg": -3.236652896185876
+        },
+        "worst_complex_rel_error": 0.07537587906759254
+      }
+    },
+    {
+      "n_theta": 48,
+      "n_levels": 7,
+      "grading": 2.5,
+      "draft_factor": 16.0,
+      "panels_total": 1440,
+      "wall_time_s": 470.0591275691986,
+      "solver_relative_residual": 4.175577037381363e-05,
+      "solver_condition_number": 5.414671177859715,
+      "solver_method": "qr",
+      "chief_points": 10,
+      "geometry": {
+        "panels_total": 1440,
+        "panels_per_cylinder": 720,
+        "centre_upstream_xy": [
+          -1.4999999999999998,
+          1.5034270125132327e-17
+        ],
+        "centre_downstream_xy": [
+          1.5000000000000002,
+          1.5034270125132327e-17
+        ],
+        "centre_spacing_measured_m": 3.0,
+        "centre_spacing_rel_error": 0.0,
+        "waterplane_area_up_measured": 3.1326286132812386,
+        "waterplane_area_rel_error": 0.0028533426503628842,
+        "displacement_up_measured": 50.12205781249981,
+        "displacement_rel_error": 0.0028533426503630256,
+        "wetted_area_measured": 207.18367022156198,
+        "wetted_area_exact_two_bodies": 207.34511513692635,
+        "wetted_area_rel_error": 0.000778628979311886,
+        "wall_centroid_radius_mean_m": 0.9980970474689014,
+        "draft_m": 16.0
+      },
+      "forces": {
+        "upstream": {
+          "real": -3.7249913898982157,
+          "imag": -3.309796150523182,
+          "modulus": 4.983002248929245,
+          "phase_deg": -138.37769552437484
+        },
+        "downstream": {
+          "real": 2.4867524101720906,
+          "imag": 2.6119285457991097,
+          "modulus": 3.606398241716651,
+          "phase_deg": 46.40636841083145
+        }
+      },
+      "union_surge_fx": {
+        "real": -1.2382389797261195,
+        "imag": -0.6978676047240728,
+        "modulus": 1.4213567337711164,
+        "phase_deg": -150.59452853599782
+      },
+      "split_closure_rel_error": 3.933523626412258e-15,
+      "comparison": {
+        "upstream": {
+          "got": {
+            "real": -3.7249913898982157,
+            "imag": -3.309796150523182,
+            "modulus": 4.983002248929245,
+            "phase_deg": -138.37769552437484
+          },
+          "ref": {
+            "real": -3.801594803463978,
+            "imag": -3.5515596847248276,
+            "modulus": 5.202470494283176,
+            "phase_deg": -136.9475232547847
+          },
+          "complex_rel_error": 0.04874786406038172,
+          "modulus_rel_error": 0.04218538972880238,
+          "phase_error_deg": -1.4301722695901342
+        },
+        "downstream": {
+          "got": {
+            "real": 2.4867524101720906,
+            "imag": 2.6119285457991097,
+            "modulus": 3.606398241716651,
+            "phase_deg": 46.40636841083145
+          },
+          "ref": {
+            "real": 2.4732991772263913,
+            "imag": 2.8225315558063264,
+            "modulus": 3.7528513431244814,
+            "phase_deg": 48.77289467147662
+          },
+          "complex_rel_error": 0.0562325140868856,
+          "modulus_rel_error": 0.039024487787437646,
+          "phase_error_deg": -2.3665262606451654
+        },
+        "worst_complex_rel_error": 0.0562325140868856
+      }
+    }
+  ]
+}
