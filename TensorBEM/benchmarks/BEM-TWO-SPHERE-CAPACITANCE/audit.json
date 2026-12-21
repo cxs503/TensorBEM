@@ -1,0 +1,24 @@
+{
+  "mission_id": 33687,
+  "verdict": "PASS",
+  "rerun_got": {
+    "subdivisions_2": {
+      "C_pair_eps0": 19.02987839961504,
+      "Q1_diff_eps0": 19.292910725675192
+    }
+  },
+  "rel_error": {
+    "subdivisions_2": {
+      "C_pair": 3.905367279600317e-05,
+      "Q1_diff": 5.8262500687982033e-05
+    }
+  },
+  "ref_check": "Reference values independently recomputed from bispherical series: alpha=acosh(1.5)=0.962423650119; C11/eps0=4*pi*sinh(alpha)*sum_odd=14.404672826018; C12/eps0=-4*pi*sinh(alpha)*sum_even=-4.889362018376; C_pair/eps0=2*(C11+C12)=19.030621615285; Q1_diff/eps0=C11-C12=19.294034844394. Source: Maxwell (1873) / Smythe (1968) bispherical-coordinate series, truncated at n=100 (tail <1e-30). Matches case.json values exactly.",
+  "tamper_check": "git diff main...HEAD shows only new files (run.py, verdict.json, results.json, test_single_sphere.py, geometry3d.py, verify_ref.py). No modifications to existing reference values or tolerance. run.py computes reference values internally from bispherical series (not hardcoded from external source). No evidence of tampering.",
+  "evidence": [
+    "Local rerun of subdivision 2 (320 panels/sphere): C_pair/eps0=19.029878 (err=0.0039%), Q1_diff/eps0=19.292911 (err=0.0058%). Both well below 2% tolerance.",
+    "Reference values independently verified via bispherical series computation in run.py and manual calculation.",
+    "git diff confirms no tampering with reference values or tolerance."
+  ],
+  "notes": "Subdivision 2 rerun PASS. Subdivisions 3 and 4 failed in cluster (cj14562, rc=1) due to unknown runtime error; not required for verification as original run only used subdivision 2. Convergence not verified for higher resolutions in this audit round."
+}

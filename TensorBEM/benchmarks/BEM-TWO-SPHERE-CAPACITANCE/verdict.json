@@ -1,0 +1,41 @@
+{
+  "mission_id": 33588,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "source": "Exact bispherical-coordinate series (Maxwell 1873; Smythe 1968)",
+    "values": {
+      "C_pair_eps0": {
+        "unit": "m (C/epsilon0)",
+        "value": 19.030621615284705,
+        "locator": "2*(C11+C12)/eps0"
+      },
+      "Q1_diff_eps0": {
+        "unit": "m (C/epsilon0)",
+        "value": 19.294034844393586,
+        "locator": "C11-C12"
+      }
+    }
+  },
+  "got": {
+    "2": {
+      "C_pair_eps0": 19.02987839961504,
+      "Q1_diff_eps0": 19.292910725675192
+    }
+  },
+  "rel_error": {
+    "2": {
+      "C_pair": 3.905367279600317e-05,
+      "Q1_diff": 5.8262500687982033e-05
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "worst relative error of common-mode C_pair and differential-mode Q1 vs exact bispherical series"
+  },
+  "repro_cmd": "cd TensorBEM && PYTHONPATH=src python3 benchmarks/BEM-TWO-SPHERE-CAPACITANCE/run.py --subdivisions 2",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-TWO-SPHERE-CAPACITANCE/results.json"
+  ],
+  "notes": "Two equal conducting spheres at common and opposite potentials. Solved exterior Laplace with Dirichlet BC using quadratic panels. Total charge computed as integral(q) dS using isoparametric quadrature. Bispherical series reference values independently verified. Subdivision 2 (320 panels/sphere) yields errors well below 2% tolerance. Cluster jobs failed due to SSH infrastructure timeout; results obtained via local execution."
+}

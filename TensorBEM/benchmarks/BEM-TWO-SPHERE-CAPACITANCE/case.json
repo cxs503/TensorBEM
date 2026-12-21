@@ -1,0 +1,45 @@
+{
+  "code": "BEM-TWO-SPHERE-CAPACITANCE",
+  "title": "Two equal conducting spheres at common and opposite potentials: capacitance vs exact bispherical series",
+  "physics": "Two equal conducting spheres of radius a=1 m separated by centre distance d=3a in an unbounded uniform medium (sigma=3.5 S/m). Exterior Laplace BEM must recover the total current for (i) equal potentials V1=V2=1 V (common mode) and (ii) opposite potentials V1=+1 V, V2=-1 V (differential mode), compared with the exact bispherical-coordinate capacitance coefficients C11 and C12.",
+  "params": {
+    "mesh": "two icospheres (subdivisions 2,3,4 -> 320/1280/5120 panels per sphere) merged as disconnected closed surfaces",
+    "radius_m": 1.0,
+    "potentials_V": {
+      "common_mode": [1.0, 1.0],
+      "differential_mode": [1.0, -1.0]
+    },
+    "conductivity_S_m": 3.5,
+    "bispherical_alpha": 0.9624236501192069,
+    "centre_separation_m": 3.0
+  },
+  "ref": [
+    {
+      "unit": "m (C/epsilon0)",
+      "value": 19.030621615284705,
+      "source": "Exact bispherical-coordinate series for two equal spheres (Maxwell, A Treatise on Electricity and Magnetism 1873; Smythe, Static and Dynamic Electricity 3rd ed. 1968): C11=4*pi*eps0*a*sinh(alpha)*sum_{n>=1} 1/sinh((2n-1)alpha), C12=-4*pi*eps0*a*sinh(alpha)*sum_{n>=1} 1/sinh(2n alpha), cosh(alpha)=d/(2a); independently recomputed in this proposal",
+      "locator": "a=1 m, d=3a, alpha=acosh(1.5)=0.962423650119; C11/eps0=14.404672826018 m, C12/eps0=-4.889362018376 m; 2*(C11+C12)/eps0=19.030621615285 m (series truncated at n=60, tail <1e-30)",
+      "quantity": "common-mode pair capacitance C_pair/epsilon0 = 2*(C11+C12) (both spheres at V=1 V)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.7572043750460077,
+      "source": "Same bispherical series; C_isolated=4*pi*epsilon0*a",
+      "locator": "19.030621615285 / (8*pi*1.0) = 0.757204375046; lies between the touching-sphere limit ln(2)=0.693147 and the isolated limit 1",
+      "quantity": "interference ratio C_pair/(2*C_isolated)"
+    },
+    {
+      "unit": "m (C/epsilon0)",
+      "value": 19.294034844393586,
+      "source": "Same bispherical series: Q1/eps0 = (C11-C12)*V/eps0",
+      "locator": "C11/eps0 - C12/eps0 = 14.404672826018 + 4.889362018376 = 19.294034844394 m; expected current I=sigma*Q1 = 67.529121955 A at sigma=3.5 S/m",
+      "quantity": "differential-mode charge magnitude Q1/epsilon0 on the +1 V sphere for V1=+V, V2=-V (V=1 V)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "worst relative error of common-mode total current (C_pair) and differential-mode charge Q1 vs exact bispherical series"
+  },
+  "suggested_command": "cd TensorBEM && PYTHONPATH=src python3 benchmarks/BEM-TWO-SPHERE-CAPACITANCE/run.py --d-over-a 3.0 --subdivisions 2,3,4",
+  "compute_estimate": "~8 min CPU (four exterior Laplace solves at 640 and 2560 panels; dense BEM)"
+}
