@@ -1,0 +1,151 @@
+{
+  "case": "BEM-TWO-CYL-DIFF-MULTIPOLE",
+  "mission_id": 33587,
+  "mesh": {
+    "n_theta": 24,
+    "n_levels": 4
+  },
+  "grading_sensitivity": [
+    {
+      "grading": 2.0,
+      "panels_total": 432,
+      "wall_time_s": 45.29843306541443,
+      "forces": {
+        "upstream": {
+          "real": -3.586187203929529,
+          "imag": -2.894944683247501,
+          "modulus": 4.608844039527793,
+          "phase_deg": -141.08784448952179
+        },
+        "downstream": {
+          "real": 2.513924773032146,
+          "imag": 2.2554460878084,
+          "modulus": 3.3774035618319207,
+          "phase_deg": 41.89785840194904
+        }
+      },
+      "worst_complex_rel_error": 0.15149515607431968,
+      "upstream_modulus_rel_error": 0.1141047230172088,
+      "downstream_modulus_rel_error": 0.10004333957443068
+    },
+    {
+      "grading": 2.5,
+      "panels_total": 432,
+      "wall_time_s": 43.47460198402405,
+      "forces": {
+        "upstream": {
+          "real": -3.578927735364093,
+          "imag": -2.8683822091391193,
+          "modulus": 4.586539025525038,
+          "phase_deg": -141.28907670794317
+        },
+        "downstream": {
+          "real": 2.5146700537083015,
+          "imag": 2.2348399900634135,
+          "modulus": 3.3642347213302393,
+          "phase_deg": 41.628164128722105
+        }
+      },
+      "worst_complex_rel_error": 0.15698621536307514,
+      "upstream_modulus_rel_error": 0.11839211186972895,
+      "downstream_modulus_rel_error": 0.10355236226082293
+    },
+    {
+      "grading": 3.0,
+      "panels_total": 432,
+      "wall_time_s": 41.6937358379364,
+      "forces": {
+        "upstream": {
+          "real": -3.547391659723219,
+          "imag": -2.832867148559445,
+          "modulus": 4.539727290142126,
+          "phase_deg": -141.3899234875656
+        },
+        "downstream": {
+          "real": 2.494814145572219,
+          "imag": 2.191943668667635,
+          "modulus": 3.320950867983351,
+          "phase_deg": 41.30253898763031
+        }
+      },
+      "worst_complex_rel_error": 0.16812678048748622,
+      "upstream_modulus_rel_error": 0.12739009377743063,
+      "downstream_modulus_rel_error": 0.1150859534930437
+    }
+  ],
+  "draft_sensitivity": [
+    {
+      "draft_factor": 12.0,
+      "exp_minus_2kdraft": 3.775134544279098e-11,
+      "panels_total": 432,
+      "wall_time_s": 43.2840850353241,
+      "forces": {
+        "upstream": {
+          "real": -3.623311847166371,
+          "imag": -2.9923308001843707,
+          "modulus": 4.699194862904518,
+          "phase_deg": -140.44822675460117
+        },
+        "downstream": {
+          "real": 2.5137101547651093,
+          "imag": 2.336188737078138,
+          "modulus": 3.4316929579174147,
+          "phase_deg": 42.90373171667617
+        }
+      },
+      "worst_complex_rel_error": 0.13003947972544314,
+      "upstream_modulus_rel_error": 0.09673781560735255,
+      "downstream_modulus_rel_error": 0.0855771667576053
+    },
+    {
+      "draft_factor": 16.0,
+      "exp_minus_2kdraft": 1.2664165549094176e-14,
+      "panels_total": 432,
+      "wall_time_s": 43.76298403739929,
+      "forces": {
+        "upstream": {
+          "real": -3.578927735364093,
+          "imag": -2.8683822091391193,
+          "modulus": 4.586539025525038,
+          "phase_deg": -141.28907670794317
+        },
+        "downstream": {
+          "real": 2.5146700537083015,
+          "imag": 2.2348399900634135,
+          "modulus": 3.3642347213302393,
+          "phase_deg": 41.628164128722105
+        }
+      },
+      "worst_complex_rel_error": 0.15698621536307514,
+      "upstream_modulus_rel_error": 0.11839211186972895,
+      "downstream_modulus_rel_error": 0.10355236226082293
+    },
+    {
+      "draft_factor": 24.0,
+      "exp_minus_2kdraft": 1.4251640827409352e-21,
+      "panels_total": 432,
+      "wall_time_s": 36.759889364242554,
+      "forces": {
+        "upstream": {
+          "real": -3.439387685235457,
+          "imag": -2.698940757677938,
+          "modulus": 4.3719182131879455,
+          "phase_deg": -141.878174065207
+        },
+        "downstream": {
+          "real": 2.438350950019919,
+          "imag": 2.091357950721039,
+          "modulus": 3.212371932623485,
+          "phase_deg": 40.61947963746489
+        }
+      },
+      "worst_complex_rel_error": 0.19505391489852686,
+      "upstream_modulus_rel_error": 0.15964574561410722,
+      "downstream_modulus_rel_error": 0.1440183372813839
+    }
+  ],
+  "interpretation": {
+    "grading_spread_worst_complex": 0.01663162441316654,
+    "draft_spread_max_abs_force_diff": 0.3462741896011245
+  }
+}

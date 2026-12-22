@@ -1,0 +1,35 @@
+{
+  "mission_id": 33675,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "dGM_T": 0.0975609756097561,
+    "dGM_L": 0.27100271002710025,
+    "dC44": -1765197.0,
+    "dC55": -4903325.0
+  },
+  "got": {
+    "dGM_T": 0.0975609756097561,
+    "dGM_L": 0.27100271002710025,
+    "dC44": -1765197.0,
+    "dC55": -4903325.0
+  },
+  "rel_error": {
+    "dGM_T": 0.0,
+    "dGM_L": 0.0,
+    "dC44": 0.0,
+    "dC55": 0.0
+  },
+  "tolerance": {
+    "rel_tol": 1e-06,
+    "quantity": "worst relative error of dGM_T, dGM_L, dC44, dC55 vs closed-form slack-tank correction"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-TANK-FREE-SURFACE-CORRECTION/run.py --length 10 --breadth 6 --volume 1800",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-TANK-FREE-SURFACE-CORRECTION/case.json",
+    "TensorBEM/benchmarks/BEM-TANK-FREE-SURFACE-CORRECTION/run.py",
+    "TensorBEM/benchmarks/BEM-TANK-FREE-SURFACE-CORRECTION/results.json",
+    "TensorBEM/benchmarks/BEM-TANK-FREE-SURFACE-CORRECTION/verdict.json"
+  ],
+  "notes": "Reference values re-derived from the closed-form slack-tank correction I_xx=l*b^3/12=180 m4, I_yy=b*l^3/12=500 m4, dGM=rho_l*I/(rho_w*nabla), dC=-rho_l*g*I: spec values confirmed unchanged (no correction needed). Primary route uses tensorbem.tank_free_surface.TankFreeSurface.from_polygon (exact Green's-theorem fan moments); cross-checks: closed-form rectangular constructor agrees to machine precision; centroid translation invariance holds; Gauss-Legendre quadrature of the liquid PE Hessian (rho_l*g/2*int(y*phi-x*theta)^2 dA) matches dC44/dC55; applying the correction to a 50x12x3 m box barge (Cb=1.0, volume 1800 m3) reduces C44/C55 by exactly the correction. Compute: local, <1 s CPU."
+}

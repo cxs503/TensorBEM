@@ -1,0 +1,73 @@
+{
+  "mission_id": "m33590",
+  "round": 1,
+  "case": "BEM-CUBE-CAPACITANCE",
+  "cube_side_m": 1.0,
+  "sigma_S_m": 1.0,
+  "potential_V": 1.0,
+  "ref": {
+    "C_over_4pi_eps0_a": 0.66067815409957,
+    "C_over_epsilon0_m": 8.302326541225897,
+    "current_A": 8.302326541225897
+  },
+  "got": {
+    "C_over_4pi_eps0_a": 0.6584200837208455,
+    "C_over_epsilon0_m": 8.273950791973538,
+    "current_A": 8.273950791973538
+  },
+  "rel_error": {
+    "C_over_4pi_eps0_a": 0.003417806937784999,
+    "C_over_epsilon0_m": 0.0034178069377850005,
+    "current_A": 0.003417806937784999
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of cube capacitance C/(4*pi*epsilon0*a) at the finest mesh (n=10, 1200 panels)"
+  },
+  "levels": [
+    {
+      "n": 4,
+      "n_panels": 192,
+      "current_A": 8.210312819963185,
+      "C_over_4pi_eps0_a": 0.6533559348139498,
+      "rel_error": 0.01108288391281761,
+      "condition_number": 32.93827182699529,
+      "relative_residual": 2.906615332199752e-16,
+      "solve_seconds": 0.5199526101350784
+    },
+    {
+      "n": 6,
+      "n_panels": 432,
+      "current_A": 8.247448965934872,
+      "C_over_4pi_eps0_a": 0.6563111354133379,
+      "rel_error": 0.006609903262480174,
+      "condition_number": 49.299482569738664,
+      "relative_residual": 4.449236631013633e-16,
+      "solve_seconds": 1.8777566701173782,
+      "observed_order": 1.274666794567844
+    },
+    {
+      "n": 8,
+      "n_panels": 768,
+      "current_A": 8.264440020449024,
+      "C_over_4pi_eps0_a": 0.6576632405704734,
+      "rel_error": 0.004563361918944543,
+      "condition_number": 65.68239820180357,
+      "relative_residual": 5.796503499650083e-16,
+      "solve_seconds": 6.223116099834442,
+      "observed_order": 1.2879127321532553
+    },
+    {
+      "n": 10,
+      "n_panels": 1200,
+      "current_A": 8.273950791973538,
+      "C_over_4pi_eps0_a": 0.6584200837208455,
+      "rel_error": 0.003417806937784999,
+      "condition_number": 82.07221733367774,
+      "relative_residual": 6.844774809965749e-16,
+      "solve_seconds": 14.523117989301682,
+      "observed_order": 1.2954016102145813
+    }
+  ],
+  "verdict": "PASS"
+}

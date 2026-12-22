@@ -1,0 +1,47 @@
+{
+  "mission_id": 33688,
+  "round": 2,
+  "role": "independent re-reviewer (R2), does not trust m33682 report",
+  "verdict": "PASS",
+  "headline": "PASS \u2014 independent R2 re-review (m33688) confirms the m33682 PASS: rerun reproduces exactly (worst checked rel error 1.309e-4 = 0.0131% < 1% tol); all three references independently re-verified by methods independent of both the TensorBEM closed form and the m33682 Sobol-QMC (smooth 2-D GL quadrature rel 1.7e-10; 4-D MC rel 4.3e-4; FD biharmonic eigenvalue rel 3.0e-4/4.5e-4); tamper check clean (refs bit-identical to spec, tolerance unchanged, no hardcoded got, solver genuine, 6/6 regression tests pass).",
+  "case": "BEM-HYDROELASTIC-PANEL-ADDED-MASS",
+  "relay": "git merge --no-edit agent/m33682 (clean merge, no conflicts)",
+  "rerun": {
+    "cmd": "python benchmarks/BEM-HYDROELASTIC-PANEL-ADDED-MASS/run.py --levels 8x5,16x10,32x20",
+    "config_unchanged": true,
+    "matches_m33682": true,
+    "wall_time_s": 3.8
+  },
+  "rerun_got": {
+    "uniform_added_mass_kg": {
+      "8x5": 221.84862758006585,
+      "16x10": 221.87265533884158,
+      "32x20": 221.88655518237417
+    },
+    "closed_form_uniform_added_mass_kg": 221.9017102829617,
+    "omega_11_rad_s": 583.5789963964896,
+    "omega_21_rad_s": 1047.0093758878195
+  },
+  "rel_error": {
+    "uniform_added_mass_kg": {
+      "8x5": 0.00023921718687136892,
+      "16x10": 0.0001309360981628092,
+      "32x20": 6.829645687811636e-05
+    },
+    "omega_11_rad_s": 1.9480968030654754e-16,
+    "omega_21_rad_s": 4.3432977904410597e-16,
+    "worst_checked_added_mass": 0.0001309360981628092,
+    "worst_omega": 4.3432977904410597e-16,
+    "tolerance_rel_tol": 0.01
+  },
+  "ref_check": "All three references independently re-verified with methods independent of tensorbem.hydroelastic.rectangle_self_integral AND of the m33682 Sobol-QMC: (1) A_rect=221.901710283 kg confirmed by a smooth 2-D Gauss-Legendre quadrature of the autocorrelation form after the u=s^2,v=t^2 singularity-removing change of variables (I_rect=1.360243478956, rel diff 1.7e-10, machine precision) and by a direct 4-D Monte Carlo (I_rect=1.36083+/-0.00113, rel diff 4.3e-4, within 0.5 SE); (2) omega_11=583.578996396 rad/s and omega_21=1047.009375888 rad/s: closed form omega_mn=sqrt(D/m'')*[(m pi/a)^2+(n pi/b)^2] with D=19230.769230769 N m, m''=78.5 kg/m^2 reproduces the spec to machine precision (rel diff 0.0) and an independent finite-difference biharmonic eigenvalue solve (C=-L L, simply supported w=phi=0 on boundary, h=0.0125 m) gives omega_11=583.406 (rel 3.0e-4) and omega_21=1046.539 (rel 4.5e-4), the residual being O(h^2) discretisation error. Sources: Lamb (1932) / Fahy 'Sound and Structural Vibration' ch.4 for the baffled plate added mass; Timoshenko & Woinowsky-Krieger 'Theory of Plates and Shells' for the simply-supported Kirchhoff plate eigenvalues. Sources agree -> not FAIL.",
+  "tamper_check": "Clean. (1) case.json ref values match the task specification bit-for-bit (221.9017102829617 / 583.5789963964897 / 1047.00937588782) and tolerance rel_tol=0.01 is unchanged from spec (not loosened). (2) run.py computes all got values from the solver at runtime; grep finds no hardcoded BEM numbers. (3) git log shows the benchmark dir was created in m33682 (072f7f0a R1-fix state, 59d64970 R2) and src/tensorbem/hydroelastic.py is a long-matured module (last touched by old merge-master merges, not by this benchmark line) - no recent solver edits to game the refs. (4) The BEM got values genuinely differ from the closed form and converge to it with mesh refinement (221.8486->221.8727->221.8866 vs 221.9017), and an independent simple centroid-BEM (crude self-term) converges from below (191.07->205.73->213.57) - consistent with a real Galerkin single-layer discretisation, not a stub returning the closed form. (5) 6/6 regression tests in tests/test_benchmark_hydroelastic_panel_added_mass.py pass.",
+  "evidence": [
+    "benchmarks/BEM-HYDROELASTIC-PANEL-ADDED-MASS/results.json (m33688 rerun)",
+    "benchmarks/BEM-HYDROELASTIC-PANEL-ADDED-MASS/audit_verify_m33688.py (independent ref verification)",
+    "/tmp/m33688_independent_verify.json (independent ref numbers)",
+    "/tmp/m33688_results.json (rerun summary)",
+    "tests/test_benchmark_hydroelastic_panel_added_mass.py (6 passed)"
+  ],
+  "notes": "Worst checked relative error 1.309e-4 (0.0131%) at 16x10 < 1% tolerance; 32x20 is 6.83e-5. Dry modal frequencies match to machine precision. Independent re-review CONFIRMS the m33682 PASS verdict."
+}
