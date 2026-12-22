@@ -1,0 +1,22 @@
+{
+  "mission_id": 33676,
+  "verdict": "PASS",
+  "rerun_got": {
+    "dGM_T": 0.0975609756097561,
+    "dGM_L": 0.27100271002710025,
+    "dC44": -1765197.0,
+    "dC55": -4903325.0
+  },
+  "rel_error": {
+    "dGM_T": 0.0,
+    "dGM_L": 0.0,
+    "dC44": 0.0,
+    "dC55": 0.0
+  },
+  "ref_check": "Reference values derived from standard slack-tank correction formulas (Biran & Pulido 2014; IMO IS Code 2008). Independent calculation confirms spec values: dGM_T = 1000*180/(1025*1800)=0.097560975610 m, dGM_L = 1000*500/(1025*1800)=0.271002710027 m, dC44 = -1000*9.80665*180 = -1765197.0 N*m/rad, dC55 = -1000*9.80665*500 = -4903325.0 N*m/rad.",
+  "tamper_check": "No tampering detected. git diff main...HEAD shows only addition of benchmark files. Reference values and tolerances in case.json are consistent with standard formulas. No modification of ref/tolerance to force PASS.",
+  "evidence": [
+    "benchmarks/BEM-TANK-FREE-SURFACE-CORRECTION/results.json",
+    "benchmarks/BEM-TANK-FREE-SURFACE-CORRECTION/verdict.json"
+  ]
+}

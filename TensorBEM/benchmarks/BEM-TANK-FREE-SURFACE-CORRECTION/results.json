@@ -1,0 +1,73 @@
+{
+  "mission_id": 33675,
+  "case": "BEM-TANK-FREE-SURFACE-CORRECTION",
+  "params": {
+    "length": 10.0,
+    "breadth": 6.0,
+    "volume": 1800.0,
+    "water_density": 1025.0,
+    "liquid_density": 1000.0,
+    "gravity": 9.80665,
+    "ship_length": 50.0,
+    "ship_breadth": 12.0,
+    "ship_draft": 3.0,
+    "outdir": "/root/tp-agent/work/m34609/TensorBEM/benchmarks/BEM-TANK-FREE-SURFACE-CORRECTION"
+  },
+  "geometry": {
+    "box_volume_m3": 1800.0,
+    "Cb": 1.0,
+    "geometry_ok": true
+  },
+  "tank_moments": {
+    "i_xx_m4": 180.0,
+    "i_yy_m4": 500.0,
+    "i_xy_m4": 0.0,
+    "area_m2": 60.0
+  },
+  "ref": {
+    "dGM_T": 0.0975609756097561,
+    "dGM_L": 0.27100271002710025,
+    "dC44": -1765197.0,
+    "dC55": -4903325.0
+  },
+  "got": {
+    "dGM_T": 0.0975609756097561,
+    "dGM_L": 0.27100271002710025,
+    "dC44": -1765197.0,
+    "dC55": -4903325.0
+  },
+  "rel_error": {
+    "dGM_T": 0.0,
+    "dGM_L": 0.0,
+    "dC44": 0.0,
+    "dC55": 0.0
+  },
+  "worst_rel_error": 0.0,
+  "tolerance": {
+    "rel_tol": 1e-06
+  },
+  "checks": {
+    "box_barge_Cb": 1.0,
+    "polygon_vs_closed_form_i_xx_relerr": 0.0,
+    "polygon_vs_closed_form_i_yy_relerr": 0.0,
+    "polygon_vs_closed_form_dGM_relmax": 0.0,
+    "translation_invariance_i_xx_relerr": 0.0,
+    "translation_invariance_i_yy_relerr": 0.0,
+    "quadrature_hessian_dC44_relerr": 2.2423111653349647e-15,
+    "quadrature_hessian_dC55_relerr": 2.2792433492345995e-15,
+    "quadrature_hessian_dC34": 1.6331352936660435e-12,
+    "correction_offdiag_dC34": 0.0,
+    "correction_heave_dC33": 0.0,
+    "apply_box_correction_dC44_rel": 0.0,
+    "apply_box_correction_dC55_rel": 0.0,
+    "box_intact_GM_T_m": 3.0,
+    "box_intact_GM_L_m": 68.44444444444444,
+    "box_slack_GM_T_m": 2.902439024390244,
+    "box_slack_GM_L_m": 68.17344173441734,
+    "correction_eigs": [
+      -4903325.0,
+      -1765197.0
+    ]
+  },
+  "verdict": "PASS"
+}

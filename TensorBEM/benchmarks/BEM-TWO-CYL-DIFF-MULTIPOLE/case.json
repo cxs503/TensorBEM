@@ -1,0 +1,81 @@
+{
+  "code": "BEM-TWO-CYL-DIFF-MULTIPOLE",
+  "mission_id": 33587,
+  "round": 1,
+  "title": "Two fixed bottom-mounted vertical cylinders in beam waves: diffraction forces vs exact multiple-scattering solution",
+  "anchor": "BENCH-BEM-TWO-CYL-DIFF-MULTIPOLE",
+  "physics": {
+    "type": "wave_diffraction_3d",
+    "regime": "deep_water_multi_body",
+    "body": "two bottom-mounted vertical circular cylinders",
+    "description": "Two identical bottom-mounted vertical circular cylinders (radius a=1 m, centre spacing d=3a) in deep-water regular beam waves (ka=1.0, A=1 m, rho=1025 kg/m3, g=9.80665 m/s2). The horizontal wave force phasor on each cylinder is compared with the exact multiple-scattering (Fourier-Bessel + Graf addition theorem) solution, which reduces to the 2-D exterior Helmholtz circle-diffraction problem for a full-depth cylinder."
+  },
+  "params": {
+    "ka": 1.0,
+    "radius_m": 1.0,
+    "centre_separation_m": 3.0,
+    "d_over_a": 3.0,
+    "amplitude_m": 1.0,
+    "density_kg_m3": 1025.0,
+    "gravity_m_s2": 9.80665,
+    "wavenumber_rad_m": 1.0,
+    "wave_angle_rad": 0.0,
+    "water_depth": "deep (cylinder draft 16 m = 16a, bottom cap; exp(-2 k draft) < 1.5e-14)",
+    "draft_m": 16.0,
+    "grading": 2.5,
+    "time_convention": "exp(-i*omega*t), incident wave exp(i*k*x + k*z)",
+    "mesh": {
+      "builder": "tensorbem.diffraction_drift_maturity.vertical_cylinder_hull_mesh",
+      "combination": "tensorbem.multibody3d.combined_hull_mesh",
+      "chief_points": "tensorbem.multibody3d.multihull_chief_points (per hull)",
+      "coarse_check": {
+        "n_theta": 24,
+        "n_levels": 4,
+        "panels_total": 432
+      },
+      "graded_ladder": [
+        {
+          "n_theta": 24,
+          "n_levels": 4
+        },
+        {
+          "n_theta": 40,
+          "n_levels": 6
+        },
+        {
+          "n_theta": 48,
+          "n_levels": 7
+        }
+      ]
+    }
+  },
+  "reference": {
+    "source": "Exact multiple-scattering solution of 2-D exterior Helmholtz circle diffraction with Graf addition theorem (G_nm = (-1)^(m+n) H_{m-n}(kR) e^{i(m-n)alpha}); MacCamy & Fuchs (1954); Spring & Monkmeyer (1974) J. Waterways Harbors Coastal Eng. Div. 100:217-231",
+    "implementation": "benchmarks/BEM-TWO-CYL-DIFF-MULTIPOLE/reference.py (independent Fourier-Bessel coupled solver; verified against the four machine-registered reference values to 1e-12 at M=36 and converged in M)",
+    "terms": 36,
+    "quantities": {
+      "upstream_dimensionless_fx": {
+        "real": -3.8015948034639764,
+        "imag": -3.551559684724829,
+        "modulus": 5.202470494283176,
+        "phase_deg": -136.947523255
+      },
+      "downstream_dimensionless_fx": {
+        "real": 2.4732991772263913,
+        "imag": 2.8225315558063273,
+        "modulus": 3.7528513431244823,
+        "phase_deg": 48.7728946715
+      }
+    }
+  },
+  "normalization": "F_x / (rho * g * A * a); upstream cylinder centred at x = -d/2, downstream at x = +d/2; complex phasors carry the incident phase exp(i k x_j)",
+  "acceptance_criteria": {
+    "metric": "worst relative error of the complex horizontal wave force F_x on the upstream and downstream cylinders vs exact multiple scattering at ka=1.0: |F_got - F_ref| / |F_ref|",
+    "rel_tol": 0.08,
+    "evaluated_on": "finest mesh of the graded ladder"
+  },
+  "suggested_command": "python TensorBEM/benchmarks/BEM-TWO-CYL-DIFF-MULTIPOLE/run.py --ka 1.0 --d-over-a 3.0 --panels 24x4,40x6,48x7",
+  "compute_estimate": "~20 min CPU (two-body dense 3-D free-surface BEM at n_theta=40-48, n_levels=6-7; coarse 432-panel check measured 41 s)",
+  "absorbed_from": "bench pool TensorBEM-m33586 (proposal)",
+  "verification_surface": "TensorBEM/benchmarks"
+}

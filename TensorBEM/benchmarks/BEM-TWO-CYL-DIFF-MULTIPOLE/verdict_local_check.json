@@ -1,0 +1,74 @@
+{
+  "mission_id": 33587,
+  "round": 1,
+  "case": "BEM-TWO-CYL-DIFF-MULTIPOLE",
+  "verdict": "FAIL",
+  "headline": "FAIL two-cylinder diffraction F_x complex relative error 15.70% (upstream 13.81%, downstream 15.70%) vs rel_tol 8% on 432 panels",
+  "ref": {
+    "upstream_dimensionless_fx": {
+      "real": -3.8015948034639764,
+      "imag": -3.551559684724829,
+      "modulus": 5.202470494283176,
+      "phase_deg": -136.94752325478467
+    },
+    "downstream_dimensionless_fx": {
+      "real": 2.4732991772263917,
+      "imag": 2.8225315558063273,
+      "modulus": 3.7528513431244823,
+      "phase_deg": 48.77289467147662
+    },
+    "source": "Exact multiple-scattering Fourier-Bessel + Graf solution (MacCamy & Fuchs 1954; Spring & Monkmeyer 1974); verified independently to 1e-12",
+    "terms": 36
+  },
+  "got": {
+    "mesh": {
+      "n_theta": 24,
+      "n_levels": 4,
+      "panels_total": 432
+    },
+    "upstream_dimensionless_fx": {
+      "real": -3.578927735364104,
+      "imag": -2.868382209139121,
+      "modulus": 4.586539025525048,
+      "phase_deg": -141.28907670794325
+    },
+    "downstream_dimensionless_fx": {
+      "real": 2.514670053708304,
+      "imag": 2.2348399900634126,
+      "modulus": 3.36423472133024,
+      "phase_deg": 41.62816412872206
+    }
+  },
+  "rel_error": {
+    "upstream_complex": 0.13811680390467357,
+    "downstream_complex": 0.15698621536307564,
+    "worst_complex": 0.15698621536307564,
+    "upstream_modulus": 0.11839211186972708,
+    "downstream_modulus": 0.1035523622608229,
+    "upstream_phase_deg": -4.3415534531585775,
+    "downstream_phase_deg": -7.144730542754554,
+    "ladder": [
+      {
+        "n_theta": 24,
+        "n_levels": 4,
+        "panels_total": 432,
+        "worst_complex": 0.15698621536307564,
+        "upstream_modulus": 0.11839211186972708,
+        "downstream_modulus": 0.1035523622608229
+      }
+    ]
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "worst relative error of complex horizontal wave force F_x on the upstream and downstream cylinders vs exact multiple scattering at ka=1.0"
+  },
+  "repro_cmd": "python TensorBEM/benchmarks/BEM-TWO-CYL-DIFF-MULTIPOLE/run.py --ka 1.0 --d-over-a 3.0 --panels 24x4",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-TWO-CYL-DIFF-MULTIPOLE/case.json",
+    "TensorBEM/benchmarks/BEM-TWO-CYL-DIFF-MULTIPOLE/reference.py",
+    "TensorBEM/benchmarks/BEM-TWO-CYL-DIFF-MULTIPOLE/run.py",
+    "TensorBEM/benchmarks/BEM-TWO-CYL-DIFF-MULTIPOLE/results.json",
+    "TensorBEM/benchmarks/BEM-TWO-CYL-DIFF-MULTIPOLE/verdict.json"
+  ],
+  "notes": "Reference verified independently (TensorBEM/benchmarks/BEM-TWO-CYL-DIFF-MULTIPOLE/reference.py): four machine-registered reference values reproduced to <1e-11 at M=36, reference truncation change M->M\u00b112 <= 4.44e-16. Verdict is evaluated on the finest mesh of the ladder (n_theta=24, n_levels=4, 432 panels): worst complex F_x relative error 0.1570 vs rel_tol 0.08."
+}

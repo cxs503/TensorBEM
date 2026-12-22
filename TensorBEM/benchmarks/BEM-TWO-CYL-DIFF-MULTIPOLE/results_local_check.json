@@ -1,0 +1,138 @@
+{
+  "case": "BEM-TWO-CYL-DIFF-MULTIPOLE",
+  "mission_id": 33587,
+  "params": {
+    "ka": 1.0,
+    "d_over_a": 3.0,
+    "radius_m": 1.0,
+    "amplitude_m": 1.0,
+    "density_kg_m3": 1025.0,
+    "gravity_m_s2": 9.80665,
+    "draft_factor": 16.0,
+    "grading": 2.5,
+    "reference_terms": 36,
+    "rel_tol": 0.08
+  },
+  "reference": {
+    "terms": 36,
+    "upstream": {
+      "real": -3.8015948034639764,
+      "imag": -3.551559684724829,
+      "modulus": 5.202470494283176,
+      "phase_deg": -136.94752325478467
+    },
+    "downstream": {
+      "real": 2.4732991772263917,
+      "imag": 2.8225315558063273,
+      "modulus": 3.7528513431244823,
+      "phase_deg": 48.77289467147662
+    }
+  },
+  "reference_truncation_abs_change": {
+    "24": 4.440892098500626e-16,
+    "36": 0.0,
+    "48": 4.440892098500626e-16
+  },
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "git_commit": "a47619889ea85c491da0e3fb36e43c9e8efcc168"
+  },
+  "meshes": [
+    {
+      "n_theta": 24,
+      "n_levels": 4,
+      "grading": 2.5,
+      "draft_factor": 16.0,
+      "panels_total": 432,
+      "wall_time_s": 44.407763719558716,
+      "solver_relative_residual": 0.00024605163148948116,
+      "solver_condition_number": 4.645516455403928,
+      "solver_method": "lstsq",
+      "solver_least_squares_stationarity": 7.786540222652638e-13,
+      "chief_points": 10,
+      "geometry": {
+        "panels_total": 432,
+        "panels_per_cylinder": 216,
+        "centre_upstream_xy": [
+          -1.5,
+          -3.469446951953614e-17
+        ],
+        "centre_downstream_xy": [
+          1.5,
+          -3.469446951953614e-17
+        ],
+        "centre_spacing_measured_m": 3.0,
+        "centre_spacing_rel_error": 0.0,
+        "waterplane_area_up_measured": 3.1058285412302493,
+        "waterplane_area_rel_error": 0.011384070534630688,
+        "displacement_up_measured": 49.69325665968399,
+        "displacement_rel_error": 0.011384070534630688,
+        "wetted_area_measured": 206.69988833245972,
+        "wetted_area_exact_two_bodies": 207.34511513692635,
+        "wetted_area_rel_error": 0.0031118495559470352,
+        "wall_centroid_radius_mean_m": 0.992399074362296,
+        "draft_m": 16.0
+      },
+      "forces": {
+        "upstream": {
+          "real": -3.578927735364104,
+          "imag": -2.868382209139121,
+          "modulus": 4.586539025525048,
+          "phase_deg": -141.28907670794325
+        },
+        "downstream": {
+          "real": 2.514670053708304,
+          "imag": 2.2348399900634126,
+          "modulus": 3.36423472133024,
+          "phase_deg": 41.62816412872206
+        }
+      },
+      "union_surge_fx": {
+        "real": -1.0642576816558025,
+        "imag": -0.6335422190757132,
+        "modulus": 1.238555673482126,
+        "phase_deg": -149.2350741327292
+      },
+      "split_closure_rel_error": 4.336133307980585e-15,
+      "comparison": {
+        "upstream": {
+          "got": {
+            "real": -3.578927735364104,
+            "imag": -2.868382209139121,
+            "modulus": 4.586539025525048,
+            "phase_deg": -141.28907670794325
+          },
+          "ref": {
+            "real": -3.8015948034639764,
+            "imag": -3.551559684724829,
+            "modulus": 5.202470494283176,
+            "phase_deg": -136.94752325478467
+          },
+          "complex_rel_error": 0.13811680390467357,
+          "modulus_rel_error": 0.11839211186972708,
+          "phase_error_deg": -4.3415534531585775
+        },
+        "downstream": {
+          "got": {
+            "real": 2.514670053708304,
+            "imag": 2.2348399900634126,
+            "modulus": 3.36423472133024,
+            "phase_deg": 41.62816412872206
+          },
+          "ref": {
+            "real": 2.4732991772263917,
+            "imag": 2.8225315558063273,
+            "modulus": 3.7528513431244823,
+            "phase_deg": 48.77289467147662
+          },
+          "complex_rel_error": 0.15698621536307564,
+          "modulus_rel_error": 0.1035523622608229,
+          "phase_error_deg": -7.144730542754554
+        },
+        "worst_complex_rel_error": 0.15698621536307564
+      }
+    }
+  ]
+}

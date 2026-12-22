@@ -1,0 +1,60 @@
+{
+  "mission_id": "m33672",
+  "case": "BEM-CUBE-CAPACITANCE",
+  "round": "R1 independent review of m33590",
+  "verdict": "PASS",
+  "rerun_got": {
+    "C_over_4pi_eps0_a": 0.6584200837208455,
+    "C_over_epsilon0_m": 8.273950791973538,
+    "current_A": 8.273950791973538,
+    "levels": [
+      {
+        "n": 4,
+        "n_panels": 192,
+        "C_over_4pi_eps0_a": 0.6533559348139498,
+        "rel_error": 0.01108288391281761
+      },
+      {
+        "n": 6,
+        "n_panels": 432,
+        "C_over_4pi_eps0_a": 0.6563111354133379,
+        "rel_error": 0.006609903262480174
+      },
+      {
+        "n": 8,
+        "n_panels": 768,
+        "C_over_4pi_eps0_a": 0.6576632405704734,
+        "rel_error": 0.004563361918944543
+      },
+      {
+        "n": 10,
+        "n_panels": 1200,
+        "C_over_4pi_eps0_a": 0.6584200837208455,
+        "rel_error": 0.003417806937784999
+      }
+    ]
+  },
+  "rel_error": {
+    "C_over_4pi_eps0_a": 0.003417806937784999,
+    "C_over_epsilon0_m": 0.0034178069377850005,
+    "current_A": 0.003417806937784999,
+    "tolerance": 0.02,
+    "independently_recomputed_from_raw_currents": true,
+    "note": "rel_error recomputed by the reviewer as |I/(4*pi*sigma*V*a) - ref|/ref from the rerun raw currents; matches results.json to machine precision"
+  },
+  "ref_check": "PASS. (1) 4*pi algebra: 4*pi*0.66067815409957 = 8.302326541225897 m matches the design C/epsilon0 value exactly. (2) The spec locator carries an independent BEM ladder (0.643181 n=2 / 0.653304 n=4 / 0.656284 n=6 / 0.657646 n=8) that converges monotonically from below to 0.660678 (0.46% low at n=8); the reviewer rerun reproduces that ladder at n=4/6/8 to within 0.01% (0.653356/0.656311/0.657663), i.e. two independent BEM implementations agree and both approach the Reitan & Higgins (1973) value from below. (3) In-repo analytic anchor: tensorbem.benchmarks.cathodic_protection_sphere reproduces the exact sphere current 4*pi*sigma*a*phi_a with observed 2nd-order convergence (4.92% -> 1.30% -> 0.33%), validating the all-Dirichlet single-layer reduction and Ohm-law current integration used by the cube case. (4) Reviewer FDM cross-check (independent volume method, box L=8, h=0.25, 1st-order flux): C_dim=0.824011 = 0.660678*1.25*0.9978, i.e. consistent with the reference scaled by the discrete effective side (1+h), 0.22% deviation; flux conservation cube-vs-box boundary closed to 1.75e-15. (5) SI sanity: 0.66067815409957*4*pi*epsilon0 = 7.3503e-11 F = 73.50 pF, the well-known unit-cube capacitance.",
+  "tamper_check": "PASS. git diff 38f2d4d4..HEAD (base before m33590 merge -> HEAD d7db8fba) touches ONLY new files under benchmarks/BEM-CUBE-CAPACITANCE/ (case.json, run.py, results.json, verdict.json, gen_figures.py, build_report.py, 2 figures); zero changes to src/, tests/, other benchmarks, or any shared solver code. No ref value modification, no tolerance loosening (rel_tol 0.02 as specified), no hardcoded got (run.py computes everything from the solve; MISSION_ID/ROUND are labels only). Rerun of the unmodified repro_cmd is bit-identical to the previous round's results.json/verdict.json (excluding wall-clock timings), confirming determinism and that the committed numbers are what the code produces.",
+  "evidence": [
+    "git merge --no-edit agent/m33590 -> fast-forward to d7db8fba (2 commits: 57946843, d7db8fba)",
+    "rerun: PYTHONPATH=src python3 benchmarks/BEM-CUBE-CAPACITANCE/run.py --side 1.0 --levels 4,6,8,10 (25 s wall, local)",
+    "results.json/verdict.json after rerun identical to committed versions (excl. solve_seconds)",
+    "independent rel_error recomputation from raw currents: all 4 levels match to <1e-15",
+    "sphere anchor run: python -m tensorbem.benchmarks.cathodic_protection_sphere --subdivisions 1 2 3",
+    "FDM cross-check: runs/m33672_fdm_cube.py (L=8,h=0.25: C_dim=0.824011, conservation 1.75e-15; L=8,h=0.1 first-order-flux run: 0.787416)",
+    "artifacts: benchmarks/BEM-CUBE-CAPACITANCE/{case.json,run.py,results.json,verdict.json,audit.json,figures/}"
+  ],
+  "friction": [
+    "knowledge_base / negative_knowledge_ledger / oss_solutions API endpoints return 404 in this deployment (probed /tp/api/v1/tensor/* and /api/v1/*); the 开工三查 could not be executed via API, substituted by in-repo anchor + spec-locator independent ladder",
+    "reviewer FDM 2nd-order-flux script (runs/m33672_fdm_cube.py) has an unresolved numpy boolean-mask indexing bug on the fallback branch; the 1st-order-flux results above are the valid FDM evidence (runs/ is gitignored, not a deliverable)"
+  ]
+}
