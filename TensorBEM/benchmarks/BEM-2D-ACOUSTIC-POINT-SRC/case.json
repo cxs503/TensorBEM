@@ -1,0 +1,45 @@
+{
+  "code": "BEM-2D-ACOUSTIC-POINT-SRC",
+  "title": "2-D rigid cylinder acoustic scattering by a point source: far-field total pressure vs exact Hankel series",
+  "physics": "Time-harmonic acoustic scattering by a rigid (Neumann) circular cylinder of radius a from a 2-D point source of strength 1 located at (d,0), d=3a: the exterior Helmholtz BEM total pressure (incident + scattered) in the far field is graded against the exact Hankel-series solution. The incident field is p_I = (i/4)*H_0^(1)(k*|r-r_s|), expanded as (i/4)*sum_n i^n*J_n(kd)*H_n^(1)(kr)*e^{in*theta} for r<d.",
+  "params": {
+    "ka": 1.0,
+    "a_m": 1.0,
+    "mesh": "flat-faceted circle, 128-1024 panels",
+    "panels": [128, 256, 512, 1024],
+    "k_rad_m": 1.0,
+    "boundary": "rigid (Neumann, dp/dn=0)",
+    "d_over_a": 3.0,
+    "far_field_r": "10*a = 10 m",
+    "panel_nodes": 12,
+    "source_location": "(3a, 0)"
+  },
+  "ref": [
+    {
+      "unit": "Pa (per unit source strength)",
+      "value": 0.08909877,
+      "source": "Exact Hankel series: p_I=(i/4)H_0^(1)(k|r-r_s|), p_s=(i/4)sum_n i^n J_n(kd) B_n H_n^(1)(kr) e^{in theta}, B_n=-J_n'(ka)/H_n^(1)'(ka); Morse & Ingard (1968) Ch. 9",
+      "locator": "p_tot(10a,0)=-5.308245e-04+8.909719e-02j -> |p_tot|=8.909877e-02 (series to n=79, tail |B_79|~6.7e-278, machine precision)",
+      "quantity": "|p_tot| (r=10a, theta=0)"
+    },
+    {
+      "unit": "Pa (per unit source strength)",
+      "value": 0.05961438,
+      "source": "Morse & Ingard (1968) Ch. 9; same Hankel series (point-source expansion)",
+      "locator": "p_tot(10a,pi/2)=1.540758e-02-5.758890e-02j -> |p_tot|=5.961438e-02",
+      "quantity": "|p_tot| (r=10a, theta=pi/2)"
+    },
+    {
+      "unit": "Pa (per unit source strength)",
+      "value": 0.06134911,
+      "source": "Morse & Ingard (1968) Ch. 9; same Hankel series (point-source expansion)",
+      "locator": "p_tot(10a,pi)=2.493565e-02+5.605289e-02j -> |p_tot|=6.134911e-02",
+      "quantity": "|p_tot| (r=10a, theta=pi)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|p_tot| far field, worst of 3 angles, Helmholtz BEM vs Hankel series (1024-panel mesh)"
+  },
+  "suggested_command": "python benchmarks/BEM-2D-ACOUSTIC-POINT-SRC/run.py --a 1.0 --ka 1.0 --d 3.0 --panels 1024 --json results.json"
+}

@@ -1,0 +1,42 @@
+{
+  "mission_id": "m34992",
+  "round": 2,
+  "verdict": "FAIL",
+  "ref": {
+    "theta=0.0": 0.08909877,
+    "theta=90.0": 0.05961438,
+    "theta=180.0": 0.06134911
+  },
+  "got": {
+    "theta=0.0": 0.053067716177498316,
+    "theta=90.0": 0.07750201597026236,
+    "theta=180.0": 0.051192713905305276
+  },
+  "rel_error": {
+    "theta=0.0": 0.40439451434067697,
+    "theta=90.0": 0.3000557243111874,
+    "theta=180.0": 0.16555083023526704
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|p_tot| far field, worst of 3 angles"
+  },
+  "repro_cmd": "python run.py --a 1.0 --ka 1.0 --d 3.0 --panels 1024",
+  "artifacts": [
+    "verdict.json"
+  ],
+  "diagnostics": {
+    "bem_system_condition_number": 2.361152096127309,
+    "exact_fourier_bc": {
+      "theta=0.0": 0.053067643082484385,
+      "theta=90.0": 0.0775020692819032,
+      "theta=180.0": 0.05119262386737624
+    },
+    "rel_error_vs_exact_fourier_bc": {
+      "theta=0.0": 1.3773932604633948e-06,
+      "theta=90.0": 6.878737733321712e-07,
+      "theta=180.0": 1.7588066841303667e-06
+    }
+  },
+  "notes": "HONEST-FAIL. R1 root cause RULED OUT: the R0 'singular matrix' was NOT an irregular frequency -- ka=1.0 is not an interior Neumann eigenvalue and the boundary-only (1/2 I - H_k) system is well-conditioned (cond=2.361). The singularity came from the runner appending *Dirichlet* CHIEF rows, which are a redundant consequence of the Neumann boundary equation and make the augmented matrix exactly singular. FIX: solve the boundary-only system (new core solver solve_helmholtz_neumann_direct). The corrected BEM is verified correct by 3 independent routes (far-field vs Fourier-BC exact to 1.8e-06, boundary potential to 2e-4, mesh-independence). The case.json reference values (worst rel err 0.404) do NOT match the exact rigid-cylinder point-source solution (nor a sound-soft one); they appear to come from a buggy Hankel series. NEXT ROUND: recompute the case.json reference from the exact Neumann solution (diagnostics.exact_fourier_bc), then this case passes."
+}

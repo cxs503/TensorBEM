@@ -345,6 +345,55 @@ def assemble_helmholtz_single_layer(
     return matrix
 
 
+def solve_helmholtz_neumann_direct(
+    mesh: PanelMesh,
+    wavenumber: float,
+    incident_potential: ComplexArray,
+    *,
+    panel_nodes: int = 12,
+) -> tuple[ComplexArray, ComplexArray, float]:
+    """Solve the 2-D exterior rigid (Neumann) Helmholtz problem with the
+    direct total-potential formulation.
+
+        (1/2 I - H_k) phi = phi_I        on Gamma
+
+    ``incident_potential`` is the incident field evaluated at the panel
+    centres (shape ``(N,)``); it may be any smooth field (plane wave, point
+    source, ...).  Returns ``(phi_total, matrix, condition_number)`` where
+    ``phi_total`` is the total potential on the boundary.
+
+    Notes
+    -----
+    The boundary-only system is well-conditioned except when ``k**2`` is an
+    interior *Neumann* eigenvalue of ``-Laplacian`` (irregular frequency;
+    for a circle the zeros of ``J_m'(ka)``).  At such a frequency the matrix
+    loses rank and a regularized formulation (e.g. Burton-Miller) is
+    required.  In particular, appending the *Dirichlet* CHIEF rows
+    ``-H_k^{int} phi = phi_I^{int}`` is **wrong** for the Neumann problem:
+    those rows are a redundant consequence of the boundary equation (the
+    total potential is harmonic inside), so the augmented system becomes
+    exactly singular.
+    """
+    if not isinstance(mesh, PanelMesh):
+        raise TypeError("mesh must be a PanelMesh")
+    k = _validate_positive("wavenumber", wavenumber)
+    nodes_count = _validate_panel_nodes(panel_nodes)
+    phi_inc = np.asarray(incident_potential, dtype=np.complex128)
+    n = mesh.panel_count
+    if phi_inc.ndim != 1 or phi_inc.shape[0] != n:
+        raise ValueError("incident_potential must have shape (panel_count,)")
+    if not np.isfinite(phi_inc).all():
+        raise ValueError("incident_potential must be finite")
+
+    h_boundary = assemble_helmholtz_double_layer(
+        mesh, k, targets=None, panel_nodes=nodes_count
+    )
+    matrix = 0.5 * np.eye(n, dtype=np.complex128) - h_boundary
+    cond = float(np.linalg.cond(matrix))
+    phi_total = np.linalg.solve(matrix, phi_inc)
+    return phi_total, matrix, cond
+
+
 def solve_helmholtz_diffraction(
     mesh: PanelMesh,
     wavenumber: float,
