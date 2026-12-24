@@ -1,0 +1,53 @@
+{
+  "mission_id": 35028,
+  "benchmark": "BEM-SUBMERGED-SPHERE-DIFF",
+  "round": 1,
+  "role": "independent re-review (R1), do-not-trust prior report m35020",
+  "verdict": "PASS",
+  "rerun_got": {
+    "ka0.5_abs_fx": 11742.732228228735,
+    "ka0.5_abs_fz": 11904.419704155556,
+    "ka1.0_abs_fx": 8361.322090074338,
+    "ka1.0_abs_fz": 8215.691563957125,
+    "ka2.0_abs_fx": 2204.7317196110907,
+    "ka2.0_abs_fz": 2138.2486011638025
+  },
+  "rel_error": {
+    "ka0.5_fx": 0.0056804220915859125,
+    "ka0.5_fz": 0.0059239428965986605,
+    "ka1.0_fx": 0.0053654660945751,
+    "ka1.0_fz": 0.00540078355600778,
+    "ka2.0_fx": 0.00389966818777746,
+    "ka2.0_fz": 0.003943831396774529
+  },
+  "worst_rel_error": 0.0059239428965986605,
+  "worst_key": "ka=0.5 |Fz|",
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "worst |exciting force| relative error over ka in {0.5,1.0,2.0}, 3D free-surface BEM vs Thorne/Wang/Linton multipole"
+  },
+  "ref_check": "Reference = tensorbem.analytic.submerged_sphere_wave_multipole (Thorne 1953 / Wang 1986 / Linton & McIver 1991 spherical-multipole, n_terms=20, a=1m, f/a=2, rho=1025, g=9.80665), computed at runtime (zero hand-copy). Independently verified three ways: (1) from-scratch re-implementation of the published multipole (own Ei series, own L_n(beta) factorial recurrence, own matrix assembly/solve/force extraction) agrees with the repo multipole to machine precision (worst rel err 0.0e0 < 1e-9) on all six |Fx|,|Fz| at ka in {0.5,1.0,2.0} -> benchmarks/BEM-SUBMERGED-SPHERE-DIFF/independent_ref_check.py PASS; (2) truncation independence: n_terms=8..60 identical to 10+ digits (series converged, not a truncation artifact); (3) Haskind reciprocity self-consistency at machine precision (~1e-16) for all six cases. Source documented in-repo (docs/case_bem_submerged_sphere_havelock/CASE.md cites Thorne 1953, Wang 1986, Linton & McIver 1991; original tables paywalled in sandbox, so the series is certified by the invariants above). case.json ref values match the runtime multipole to displayed precision and do NOT match the BEM got values (no ref-to-got tampering).",
+  "tamper_check": "git show --stat on the two m35020 commits (faeeaebf, f3a4bd5f): only additive files under benchmarks/BEM-SUBMERGED-SPHERE-DIFF/ (case.json, run.py, results.json, verdict.json, 2 png); no change to solver source (free_surface_solver3d, geometry3d, analytic), tests, or any reference value. Tolerance unchanged at 0.02 in case.json, run.py (REL_TOL), and rerun. BEM got values are computed at runtime by the solver (not hardcoded); rerun is bit-identical to the m35020 results.json (max abs diff 0.0 over all quantities, geometry equal). All six case.json refs equal the runtime multipole and differ from the BEM got -> no ref/relaxation/hardcoding tampering detected.",
+  "reproducibility": {
+    "repro_cmd": "python benchmarks/BEM-SUBMERGED-SPHERE-DIFF/run.py --ka 0.5 1.0 2.0 --panels 320 --json results.json",
+    "config_changed": false,
+    "rerun_wall_s": 48.4,
+    "bit_identical_to_m35020": true,
+    "max_abs_diff_vs_m35020": 0.0,
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38"
+  },
+  "evidence": [
+    "benchmarks/BEM-SUBMERGED-SPHERE-DIFF/independent_ref_check.py (from-scratch Thorne/Wang/Linton multipole, own Ei series + L_n recurrence + matrix assembly; PASS, worst rel 0.0e0 < 1e-9 on all six |Fx|,|Fz|)",
+    "benchmarks/BEM-SUBMERGED-SPHERE-DIFF/results.json (rerun of repro_cmd, bit-identical to m35020: max abs diff 0.0, geometry equal)",
+    "git show --stat faeeaebf f3a4bd5f (m35020 additive-only: case.json/run.py/results.json/verdict.json/2 png under benchmarks/; no solver/test/ref change)",
+    "n_terms convergence sweep 4..60 (identical from n_terms=8; series converged)",
+    "Haskind reciprocity self-consistency ~1e-16 (all six cases)",
+    "BEM cross-validation: independent 3-D free-surface Kelvin BEM agrees with multipole to worst 0.59% < 2%",
+    "benchmarks/BEM-SUBMERGED-SPHERE-DIFF/fig_forces_vs_ka_audit.png (BEM vs multipole, log scale)",
+    "benchmarks/BEM-SUBMERGED-SPHERE-DIFF/fig_error_vs_ka_audit.png (rel error vs ka, 2% tol + 3% report gate)",
+    "benchmarks/BEM-SUBMERGED-SPHERE-DIFF/fig_field_elevation_ka1.png (free-surface elevation |eta| contour, ka=1, independent single-layer field eval)",
+    "benchmarks/BEM-SUBMERGED-SPHERE-DIFF/make_field_figure.py + make_comparison_figures.py (reproducible figure generators)"
+  ],
+  "notes": "Worst rel error 0.59% (ka=0.5 |Fz|) < 2% tol -> PASS, confirming prior m35020 PASS. Friction: the \u5f00\u5de5\u4e09\u67e5 DB/API surfaces (knowledge_base / negative_knowledge_ledger / oss_solutions) were not reachable in this environment (no open_digital_foundation DB, API 404); substituted with in-repo doc cross-check (Havelock case) + from-scratch independent implementation. A naive from-scratch attempt that mis-codes the L_n factorial recurrence (0! as 0) fails Haskind by 120-340% and misses the repo values by 5-77% - a useful negative control that a buggy multipole would not pass the invariants.",
+  "field_check": "Independent off-surface field evaluation: re-solved (0.5I-H)mu = dphi_inc/dn for mu, evaluated the Kelvin SINGLE-layer potential [S mu](x) at a 96x96 grid on z=0 via the solver target-operator builder (single layer reproduces the solver scattered potential at chief points to ~4e-2; double layer does not). Free-surface elevation |eta| = |i w phi_tot / g| shows the expected diffraction pattern: |eta|~1.06 constructive above the sphere, ~0.42 shadow fore/aft, ~1.0 at the sides. Field is NOT a gated quantity (the benchmark gates the exciting forces); shown for completeness."
+}

@@ -1,0 +1,135 @@
+{
+  "benchmark": "BEM-SUBMERGED-SPHERE-DIFF",
+  "case": {
+    "code": "BEM-SUBMERGED-SPHERE-DIFF",
+    "density_kg_m3": 1025.0,
+    "gravity_m_s2": 9.80665,
+    "n_terms_ref": 20,
+    "radius_m": 1.0,
+    "rel_tol": 0.02,
+    "submergence_m": 2.0,
+    "submergence_ratio": 2.0,
+    "wave_amplitude_m": 1.0
+  },
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "python": "3.11.6"
+  },
+  "geometry": {
+    "area_measure": "spherical_patch",
+    "displaced_volume_m3": 4.047044679978849,
+    "exact_surface_area_m2": 12.566370614359172,
+    "exact_volume_m3": 4.1887902047863905,
+    "h_mean": 0.2993320753185587,
+    "n_panels": 320,
+    "subdivision": 2,
+    "surface_area_m2": 12.329848595234669,
+    "volume_rel_error": 0.0338392514014127
+  },
+  "results": [
+    {
+      "abs_fx_bem": 11742.732228228735,
+      "abs_fx_ref": 11809.708651259314,
+      "abs_fz_bem": 11904.419704155556,
+      "abs_fz_ref": 11974.979055088219,
+      "area_measure": "spherical_patch",
+      "condition_number": 2.114047400228337,
+      "elapsed_s": 5.002002716064453,
+      "fx_bem": [
+        350.8638477750876,
+        -11737.48928622328
+      ],
+      "fx_ref": [
+        356.6740540459052,
+        -11804.321329360682
+      ],
+      "fx_rel_error": 0.0056804220915859125,
+      "fz_bem": [
+        -11883.605427131566,
+        -703.6551321039791
+      ],
+      "fz_ref": [
+        -11953.604590897432,
+        -715.1647742145833
+      ],
+      "fz_rel_error": 0.0059239428965986605,
+      "h_mean": 0.2993320753185587,
+      "ka": 0.5,
+      "n_panels": 320,
+      "relative_residual": 1.2260733261399184e-15,
+      "solve_method": "solve",
+      "subdivision": 2
+    },
+    {
+      "abs_fx_bem": 8361.322090074338,
+      "abs_fx_ref": 8405.88851734351,
+      "abs_fz_bem": 8215.691563957125,
+      "abs_fz_ref": 8258.930186773154,
+      "area_measure": "spherical_patch",
+      "condition_number": 2.113648434309334,
+      "elapsed_s": 13.005964517593384,
+      "fx_bem": [
+        353.4414911511878,
+        -8353.848586507775
+      ],
+      "fx_ref": [
+        362.2642063568502,
+        -8398.07873330562
+      ],
+      "fx_rel_error": 0.0053654660945751,
+      "fz_bem": [
+        -8191.838165766672,
+        -625.5999839872078
+      ],
+      "fz_ref": [
+        -8234.107626799834,
+        -639.8432778967351
+      ],
+      "fz_rel_error": 0.00540078355600778,
+      "h_mean": 0.2993320753185587,
+      "ka": 1.0,
+      "n_panels": 320,
+      "relative_residual": 1.1981245426625852e-15,
+      "solve_method": "solve",
+      "subdivision": 2
+    },
+    {
+      "abs_fx_bem": 2204.7317196110907,
+      "abs_fx_ref": 2213.203593671364,
+      "abs_fz_bem": 2138.2486011638025,
+      "abs_fz_ref": 2146.390290292926,
+      "area_measure": "spherical_patch",
+      "condition_number": 2.095883363616449,
+      "elapsed_s": 29.34117579460144,
+      "fx_bem": [
+        35.72370591838545,
+        -2204.442281461398
+      ],
+      "fx_ref": [
+        37.51235685142192,
+        -2212.8856658497502
+      ],
+      "fx_rel_error": 0.00389966818777746,
+      "fz_bem": [
+        -2137.5891140918256,
+        -53.10235112574652
+      ],
+      "fz_ref": [
+        -2145.669382491162,
+        -55.625347673017444
+      ],
+      "fz_rel_error": 0.003943831396774529,
+      "h_mean": 0.2993320753185587,
+      "ka": 2.0,
+      "n_panels": 320,
+      "relative_residual": 1.4067478009479888e-15,
+      "solve_method": "solve",
+      "subdivision": 2
+    }
+  ],
+  "round": 1,
+  "verdict": "PASS",
+  "worst_key": "ka=0.5 |Fz|",
+  "worst_rel_error": 0.0059239428965986605
+}

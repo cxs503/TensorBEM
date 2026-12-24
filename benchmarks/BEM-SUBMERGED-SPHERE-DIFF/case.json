@@ -1,0 +1,65 @@
+{
+  "code": "BEM-SUBMERGED-SPHERE-DIFF",
+  "title": "Submerged sphere (a=1 m, f/a=2) deep-water wave diffraction: surge+heave exciting forces vs Thorne/Wang/Linton multipole",
+  "physics": "3-D regular-wave diffraction by a fully submerged sphere in deep water (exciting forces, m=0 heave + m=1 surge).",
+  "params": {
+    "ka": [0.5, 1.0, 2.0],
+    "mesh": "icosphere, 320-1280 panels",
+    "g_m_s2": 9.80665,
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "n_terms_ref": 20,
+    "wave_amplitude_m": 1.0,
+    "submergence_over_a": 2.0
+  },
+  "ref": [
+    {
+      "unit": "N per unit amplitude",
+      "value": 11809.71,
+      "source": "tensorbem.analytic.submerged_sphere_wave_multipole (exact Thorne/Wang/Linton spherical-multipole, n_terms=20; Haskind self-consistency 7.3e-16)",
+      "locator": "excitation_force_x=(356.674054-11804.321329j), |.|=1.180971e+04; computed at runtime, zero hand-copy",
+      "quantity": "|excitation_force_x| (surge diffraction), ka=0.5"
+    },
+    {
+      "unit": "N per unit amplitude",
+      "value": 11974.98,
+      "source": "tensorbem.analytic.submerged_sphere_wave_multipole (exact Thorne/Wang/Linton spherical-multipole, n_terms=20; Haskind self-consistency 1.4e-16)",
+      "locator": "excitation_force_z=(-11953.604591-715.164774j), |.|=1.197498e+04",
+      "quantity": "|excitation_force_z| (heave diffraction), ka=0.5"
+    },
+    {
+      "unit": "N per unit amplitude",
+      "value": 8405.89,
+      "source": "tensorbem.analytic.submerged_sphere_wave_multipole (exact Thorne/Wang/Linton spherical-multipole, n_terms=20; Haskind self-consistency 2.0e-16)",
+      "locator": "excitation_force_x=(362.264206-8398.078733j), |.|=8.405889e+03",
+      "quantity": "|excitation_force_x| (surge diffraction), ka=1.0"
+    },
+    {
+      "unit": "N per unit amplitude",
+      "value": 8258.93,
+      "source": "tensorbem.analytic.submerged_sphere_wave_multipole (exact Thorne/Wang/Linton spherical-multipole, n_terms=20; Haskind self-consistency 6.3e-16)",
+      "locator": "excitation_force_z=(-8234.107627-639.843278j), |.|=8.258930e+03",
+      "quantity": "|excitation_force_z| (heave diffraction), ka=1.0"
+    },
+    {
+      "unit": "N per unit amplitude",
+      "value": 2213.2,
+      "source": "tensorbem.analytic.submerged_sphere_wave_multipole (exact Thorne/Wang/Linton spherical-multipole, n_terms=20; Haskind self-consistency 1.3e-16)",
+      "locator": "excitation_force_x=(37.512357-2212.885666j), |.|=2.213204e+03",
+      "quantity": "|excitation_force_x| (surge diffraction), ka=2.0"
+    },
+    {
+      "unit": "N per unit amplitude",
+      "value": 2146.39,
+      "source": "tensorbem.analytic.submerged_sphere_wave_multipole (exact Thorne/Wang/Linton spherical-multipole, n_terms=20; Haskind self-consistency 2.7e-16)",
+      "locator": "excitation_force_z=(-2145.669382-55.625348j), |.|=2.146390e+03",
+      "quantity": "|excitation_force_z| (heave diffraction), ka=2.0"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "worst |exciting force| relative error over ka in {0.5,1.0,2.0}, 3D free-surface BEM vs Thorne/Wang/Linton multipole"
+  },
+  "suggested_command": "python benchmarks/BEM-SUBMERGED-SPHERE-DIFF/run.py --ka 0.5 1.0 2.0 --panels 320 --json results.json",
+  "compute_estimate": "~15 min CPU (3-D free-surface BEM, 320 panels, 3 frequencies)"
+}

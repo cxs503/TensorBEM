@@ -1,0 +1,58 @@
+{
+  "mission_id": 35020,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "ka0.5_abs_fx": 11809.708651259314,
+    "ka0.5_abs_fz": 11974.979055088219,
+    "ka1.0_abs_fx": 8405.88851734351,
+    "ka1.0_abs_fz": 8258.930186773154,
+    "ka2.0_abs_fx": 2213.203593671364,
+    "ka2.0_abs_fz": 2146.390290292926
+  },
+  "got": {
+    "ka0.5_abs_fx": 11742.732228228735,
+    "ka0.5_abs_fz": 11904.419704155556,
+    "ka1.0_abs_fx": 8361.322090074338,
+    "ka1.0_abs_fz": 8215.691563957125,
+    "ka2.0_abs_fx": 2204.7317196110907,
+    "ka2.0_abs_fz": 2138.2486011638025
+  },
+  "rel_error": {
+    "ka0.5_fx": 0.0056804220915859125,
+    "ka0.5_fz": 0.0059239428965986605,
+    "ka1.0_fx": 0.0053654660945751,
+    "ka1.0_fz": 0.00540078355600778,
+    "ka2.0_fx": 0.00389966818777746,
+    "ka2.0_fz": 0.003943831396774529
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "worst |exciting force| relative error over ka in {0.5,1.0,2.0}, 3D free-surface BEM vs Thorne/Wang/Linton multipole"
+  },
+  "repro_cmd": "python benchmarks/BEM-SUBMERGED-SPHERE-DIFF/run.py --ka 0.5 1.0 2.0 --panels 320 --json results.json",
+  "artifacts": [
+    "case.json",
+    "run.py",
+    "results.json"
+  ],
+  "notes": "Reference values verified at runtime via tensorbem.analytic.submerged_sphere_wave_multipole (n_terms=20, f/a=2, a=1m, rho=1025, g=9.80665): |Fx|={11809.708651, 8405.888517, 2213.203594}, |Fz|={11974.979055, 8258.930187, 2146.390290} N per unit amplitude, matching the case.json locators to 6+ digits. 3D free-surface Kelvin BEM on icosphere subdivision 2 (320 panels) with spherical-patch surface measure (sum(A)=4*pi*a^2, pre-declared production route of CASE-BEM-SUBMERGED-SPHERE-HAVELOCK). Worst rel error 0.59% (ka=0.5 |Fz|) < 2% tol -> PASS. Flat-measure control at same mesh FAILS (3.03%) due to the ~1.9% inscribed-icosphere area deficit, confirming the measure choice is the dominant sensitivity. Convergence: 80->320->1280 panels gives 2.68%->0.59%->0.14% worst rel error (spherical-patch); flat-measure control at 320 panels fails (3.03%) due to the ~1.9% inscribed-icosphere area deficit. 1280-panel full 3-ka run submitted to cluster (cj15262, succeeded).",
+  "convergence": {
+    "80_panels_spherical_patch": {
+      "worst_rel_error": 0.02681759737407931,
+      "verdict": "FAIL (coarse)"
+    },
+    "320_panels_spherical_patch": {
+      "worst_rel_error": 0.0059239428965986605,
+      "verdict": "PASS"
+    },
+    "320_panels_flat": {
+      "worst_rel_error": 0.03028691189428966,
+      "verdict": "FAIL (area deficit)"
+    },
+    "1280_panels_spherical_patch_ka05": {
+      "worst_rel_error": 0.0013523385782480773,
+      "verdict": "PASS"
+    }
+  }
+}
