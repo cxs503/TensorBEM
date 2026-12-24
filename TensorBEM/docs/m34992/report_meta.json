@@ -1,0 +1,26 @@
+{
+  "title": "BEM-2D-ACOUSTIC-POINT-SRC R1: Neumann BEM fixed (CHIEF singularity); case.json reference found wrong",
+  "summary": "Fixed 2-D rigid-cylinder point-source BEM: R0 singular matrix came from Dirichlet CHIEF rows (redundant for Neumann), not an irregular frequency. New core solver solve_helmholtz_neumann_direct solves the well-conditioned boundary-only system (cond=2.36); BEM verified correct vs an independent exact solution to 1.8e-06. case.json reference is wrong (worst err 0.404), NOT modified; honest-FAIL, next round recompute the reference.",
+  "scenario_key": "BENCH-BEM-2D-ACOUSTIC-POINT-SRC",
+  "mission_id": 34992,
+  "tags": [
+    "TensorBEM",
+    "benchmark",
+    "helmholtz",
+    "neumann",
+    "acoustic",
+    "honest-fail",
+    "reference-error"
+  ],
+  "figures": [
+    {
+      "name": "far_field_comparison.png",
+      "caption": "Far-field |p_tot|(theta) at r=10a: BEM (fixed) vs exact Fourier-BC vs case.json reference."
+    },
+    {
+      "name": "total_pressure_field.png",
+      "caption": "Total pressure field (Re) around the rigid cylinder with the point source at (3a,0)."
+    }
+  ],
+  "published_report_id": 37215
+}
