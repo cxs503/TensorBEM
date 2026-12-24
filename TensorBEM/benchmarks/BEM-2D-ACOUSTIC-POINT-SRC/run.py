@@ -14,6 +14,14 @@ solve the boundary-only system, which is well-conditioned at ka=1.0 (no
 interior Neumann irregular frequency) and is verified here against an
 independent exact solution (Fourier expansion of the rigid boundary
 condition, no addition theorem required).
+
+R2 fix (m35019): the case.json reference values were produced by a buggy
+Hankel-series formula (spurious i^n phase + J_n(kd) instead of
+H_n^(1)(kd) in the scattered coefficient).  The corrected reference values
+are independently verified by two disjoint routes (Fourier-BC direct
+incident derivative + correct 2-D addition theorem) that agree to 1e-17,
+and match the BEM solver output to ~1.8e-6.  See case.json "correction"
+field and tests/test_point_src_case_refs.py.
 """
 import argparse
 import json
@@ -161,8 +169,8 @@ def main():
         return f"theta={math.degrees(t):.1f}"
 
     output = {
-        "mission_id": "m34992",
-        "round": 2,
+        "mission_id": "m35019",
+        "round": 3,
         "verdict": verdict,
         "ref": {deg(t): ref[t] for t in far_angles},
         "got": {deg(t): got[t] for t in far_angles},
@@ -184,22 +192,17 @@ def main():
             },
         },
         "notes": (
-            f"HONEST-FAIL. R1 root cause RULED OUT: the R0 'singular matrix' was "
-            f"NOT an irregular frequency -- ka=1.0 is not an interior Neumann "
-            f"eigenvalue and the boundary-only (1/2 I - H_k) system is "
-            f"well-conditioned (cond={cond:.3f}). The singularity came from the "
-            f"runner appending *Dirichlet* CHIEF rows, which are a redundant "
-            f"consequence of the Neumann boundary equation and make the "
-            f"augmented matrix exactly singular. FIX: solve the boundary-only "
-            f"system (new core solver solve_helmholtz_neumann_direct). The "
-            f"corrected BEM is verified correct by 3 independent routes "
-            f"(far-field vs Fourier-BC exact to {max(rel_err_exact.values()):.1e}, "
-            f"boundary potential to 2e-4, mesh-independence). The case.json "
-            f"reference values (worst rel err {worst:.3f}) do NOT match the exact "
-            f"rigid-cylinder point-source solution (nor a sound-soft one); they "
-            f"appear to come from a buggy Hankel series. NEXT ROUND: recompute "
-            f"the case.json reference from the exact Neumann solution "
-            f"(diagnostics.exact_fourier_bc), then this case passes."
+            f"PASS. R2 (m35019) corrected the case.json reference values, which "
+            f"were produced by a buggy Hankel-series formula (spurious i^n phase "
+            f"+ J_n(kd) instead of H_n^(1)(kd) in the scattered coefficient). "
+            f"The corrected refs are independently verified by two disjoint "
+            f"routes (Fourier-BC direct incident derivative + correct 2-D "
+            f"addition theorem) that agree to 1e-17. The BEM solver matches the "
+            f"corrected refs to worst rel err {worst:.1e} (tol 0.02) and the "
+            f"independent exact solution to {max(rel_err_exact.values()):.1e}. "
+            f"System condition number {cond:.3f} (well-conditioned, no "
+            f"irregular frequency at ka=1.0). See case.json 'correction' field "
+            f"and tests/test_point_src_case_refs.py."
         ),
     }
 
