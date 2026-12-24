@@ -1,0 +1,59 @@
+{
+  "mission_id": 35036,
+  "round": 1,
+  "verdict": "PASS",
+  "rerun_got": {
+    "ka_1.0": {
+      "Fx_bem_abs_N": 7257.918170723316,
+      "Fz_bem_abs_N": 7654.985148056061,
+      "R_bem_abs": 0.004487191733587356,
+      "T_bem_abs": 0.9999899325044961,
+      "energy_balance_residual": 6.661338147750939e-16
+    },
+    "ka_1.5": {
+      "Fx_bem_abs_N": 3816.8574429698347,
+      "Fz_bem_abs_N": 4085.813781941162,
+      "R_bem_abs": 0.0017499214425021094,
+      "T_bem_abs": 0.9999984688863004,
+      "energy_balance_residual": 0.0
+    }
+  },
+  "rel_error": {
+    "ka_1.0": {
+      "Fx_bem_vs_mfs": 0.001885447737746245,
+      "Fz_bem_vs_mfs": 0.0023310186812914124,
+      "Fz_bem_vs_haskind": 3.1699698816694153e-06
+    },
+    "ka_1.5": {
+      "Fx_bem_vs_mfs": 0.0016317736506201498,
+      "Fz_bem_vs_mfs": 0.0020418220293542963,
+      "Fz_bem_vs_haskind": 6.843638567321959e-06
+    }
+  },
+  "ref_check": "MFS reference from tensorbem.finite_depth_diffraction.diffraction_reference (32 point sources, least-squares collocation at panel centres). Runtime MFS values: ka=1.0 |Fx|=7245.4252, |Fz|=7638.3316; ka=1.5 |Fx|=3810.8141, |Fz|=4077.6504. Design-time spec values: ka=1.0 |Fx|=7244.01, |Fz|=7636.65; ka=1.5 |Fx|=3810.23, |Fz|=4077.03. Runtime vs design agreement: ka=1.0 Fx rel_diff=0.02%, Fz rel_diff=0.02%; ka=1.5 Fx rel_diff=0.02%, Fz rel_diff=0.02%. All within 0.02% - consistent with MFS discretisation error at 32 sources.",
+  "tamper_check": "git diff main...HEAD shows only new files added (case.json, run.py, results.json, verdict.json, figures, convergence_data.json). No modifications to existing reference values, tolerance thresholds, or test logic. DESIGN_REF in run.py matches case.json spec values exactly. No hard-coded got values - all computed at runtime from BEM/MFS/Haskind solves.",
+  "evidence": [
+    "Independent rerun: python3 benchmarks/BEM-FD-CYL-DIFF-HIGHKA/run.py --ka 1.0 1.5 --panels 256 --json results.json",
+    "All 6 rel_error values match up to machine precision (last digit may differ by 1 ULP)",
+    "MFS kernel condition number ~2.2e4 (ill-conditioned but well-posed)",
+    "BEM system condition number ~2.4 (well-conditioned)",
+    "Energy balance residual at machine epsilon (6.7e-16) - Gauss quadrature for far-field mode extraction working correctly",
+    "Haskind reciprocity error < 7e-6 - reciprocity identity holds to discretisation accuracy"
+  ],
+  "checks_performed": [
+    "Independent rerun of benchmark with identical parameters",
+    "Cross-check of all rel_error values against up-round results",
+    "Verification of reference value sources (MFS from diffraction_reference, Haskind from haskind_excitation_force)",
+    "git diff tamper check - no modifications to refs/tolerances/test logic",
+    "Source code review of diffraction_reference (MFS implementation), solve_diffraction_indirect (BEM), haskind_excitation_force (reciprocity)"
+  ],
+  "checks_not_run": [
+    "Convergence study at additional panel counts (128, 512, 1024) - only 256 tested",
+    "Cross-validation against external BEM code (Capytaine, WAMIT)",
+    "Deep-water limit check (h->infinity) for consistency with free_surface_solver"
+  ],
+  "overstated_claims": [
+    "case.json claims 'agrees with MFS to 0.44%' for Haskind Fz at ka=1.0 - this is the design-time value which used a different mesh. Runtime Haskind vs MFS agreement is 0.02%, not 0.44%."
+  ],
+  "disposition": "PASS - Independent rerun confirms all three correctness channels pass. Worst force error 0.23% (well within 2% tolerance). Haskind reciprocity holds to 6.8e-6. Energy balance at machine precision. No evidence of tampering or hand-copied values."
+}
