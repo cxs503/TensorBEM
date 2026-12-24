@@ -1,0 +1,50 @@
+{
+  "mission_id": "m35013",
+  "anchor": "BENCH-BEM-2D-ACOUSTIC-POINT-SRC",
+  "round": "R2-independent-recheck",
+  "verdict": "FAIL",
+  "rerun_got": {
+    "theta=0.0": 0.053067716177498316,
+    "theta=90.0": 0.07750201597026236,
+    "theta=180.0": 0.051192713905305276,
+    "source": "rerun of repro_cmd `python run.py --a 1.0 --ka 1.0 --d 3.0 --panels 1024` (config unchanged), 1024-panel flat-faceted circle, direct total-potential Neumann BEM (1/2 I - H_k) phi = phi_I, cond=2.361"
+  },
+  "rel_error": {
+    "vs_case_json_ref": {
+      "theta=0.0": 0.40439451434067697,
+      "theta=90.0": 0.3000557243111874,
+      "theta=180.0": 0.16555083023526704,
+      "worst": 0.40439451434067697,
+      "tolerance": 0.02,
+      "pass": false
+    },
+    "vs_independent_exact": {
+      "theta=0.0": 1.3773932604633948e-06,
+      "theta=90.0": 6.878737733321712e-07,
+      "theta=180.0": 1.7588066841303667e-06,
+      "worst": 1.7588066841303667e-06,
+      "note": "BEM matches the CORRECT exact rigid-cylinder point-source solution to ~1.8e-6; the FAIL is caused by wrong case.json reference values, not by the solver."
+    }
+  },
+  "independent_exact": {
+    "theta=0.0": 0.053067643082484385,
+    "theta=90.0": 0.0775020692819032,
+    "theta=180.0": 0.05119262386737624,
+    "complex": {
+      "theta=0.0": "1.64933e-02 + 5.04395e-02 j",
+      "theta=90.0": "1.67438e-02 - 7.56718e-02 j",
+      "theta=180.0": "-4.63708e-03 + 5.09822e-02 j"
+    },
+    "method": "Two independent routes agree to 1e-17: (A) Fourier-BC -- directly evaluate dp_I/dr of the point source (i/4)H0^(1)(k|r-rs|) on r=a, trapezoidal FFT (n_theta=4096), scattered coeff C_n=-[dp_I/dr]_n/(k H_n^(1)'(ka)); (B) Hankel series with the CORRECT 2-D addition theorem H0^(1)(k|r-rs|)=sum_n e^{in th} J_n(k r_<) H_n^(1)(k r_>) (NO i^n phase when summing all integers n) and rigid-BC coeff A_n=-(i/4) H_n^(1)(kd) J_n'(ka)/(k H_n^(1)'(ka))."
+  },
+  "ref_check": "FAIL. case.json refs (0.08909877 / 0.05961438 / 0.06134911) do NOT match the exact rigid-cylinder point-source solution (0.05306764 / 0.07750207 / 0.05119262), independently recomputed by two routes to 1e-17. Root cause: the case.json 'exact Hankel series' formula is buggy -- it (a) carries an i^n phase that is invalid when the series is summed over all integer n (the verified 2-D addition theorem has no i^n), and (b) uses J_n(kd) in the scattered coefficient where the rigid BC requires H_n^(1)(kd). The case.json physics text even states the J_n(kd)H_n^(1)(kr) expansion is valid 'for r<d', which is backwards (it is the r>d form). The cited source 'Morse & Ingard (1968) Ch. 9' is the correct reference for the physics but the numeric values in case.json were produced by the buggy series, so source and values do not reconcile -> ref_check FAIL.",
+  "tamper_check": "CLEAN. (1) case.json ref values and rel_tol=0.02 were set in m34943 (22c315db) and NOT modified by m34992/m35003 (git log -p on case.json shows only the original +rel_tol 0.02; no tolerance loosening). (2) 'got' is computed by the BEM solver run_bem(), not hardcoded (grep for the got constants in run.py: none). (3) The R1 change (38239d42) only added a real solver solve_helmholtz_neumann_direct + regression test and rewrote run.py to drop the redundant Dirichlet CHIEF rows; it did not touch case.json. (4) The previous round honestly reported HONEST-FAIL (verdict.json verdict=FAIL), it did NOT claim PASS -- the task brief's 'm35003 reported PASS' is inconsistent with the branch's own verdict.json.",
+  "evidence": [
+    "rerun: python benchmarks/BEM-2D-ACOUSTIC-POINT-SRC/run.py --a 1.0 --ka 1.0 --d 3.0 --panels 1024 -> got=(0.05306772,0.07750202,0.05119271), worst rel err vs case.json ref=0.4044 (>0.02) -> FAIL",
+    "independent exact (2 routes, 1e-17 agreement): (0.05306764,0.07750207,0.05119262); BEM vs this = 1.4e-6/6.9e-7/1.8e-6",
+    "addition-theorem phase probe: sum_n e^{in th} J_n(kr_<)H_n^(1)(kr_>) matches direct H0^(1)(k|r-rs|) to 6e-10; the i^n variant is off by O(1) -> i^n is the bug",
+    "case.json formula (i^n, J_n(kd)) reproduces ~ (0.0746,0.0605,0.0496), still not the case.json refs and not the exact solution -> refs are not the correct exact values",
+    "git: case.json unchanged since m34943; rel_tol=0.02 unchanged; got not hardcoded; solver real"
+  ],
+  "disposition": "FAIL (honest). The BEM solver is CORRECT (matches the true exact solution to ~1.8e-6). The benchmark FAILS solely because the case.json reference values are wrong. Remediation for next round: replace case.json refs with the independently-verified exact values (0.05306764 / 0.07750207 / 0.05119262) and fix the documented series (drop i^n, use H_n^(1)(kd)); then the case passes. Do NOT loosen tolerance or edit the test."
+}
