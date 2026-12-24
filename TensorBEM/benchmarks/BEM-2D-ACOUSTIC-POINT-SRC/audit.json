@@ -1,50 +1,61 @@
 {
-  "mission_id": "m35013",
+  "mission_id": "m35030",
+  "role": "independent re-reviewer (R3 re-audit of m35024 PASS)",
+  "benchmark": "BEM-2D-ACOUSTIC-POINT-SRC",
   "anchor": "BENCH-BEM-2D-ACOUSTIC-POINT-SRC",
-  "round": "R2-independent-recheck",
-  "verdict": "FAIL",
+  "verdict": "PASS",
   "rerun_got": {
     "theta=0.0": 0.053067716177498316,
     "theta=90.0": 0.07750201597026236,
-    "theta=180.0": 0.051192713905305276,
-    "source": "rerun of repro_cmd `python run.py --a 1.0 --ka 1.0 --d 3.0 --panels 1024` (config unchanged), 1024-panel flat-faceted circle, direct total-potential Neumann BEM (1/2 I - H_k) phi = phi_I, cond=2.361"
+    "theta=180.0": 0.051192713905305276
+  },
+  "ref": {
+    "theta=0.0": 0.05306764,
+    "theta=90.0": 0.07750207,
+    "theta=180.0": 0.05119262
   },
   "rel_error": {
-    "vs_case_json_ref": {
-      "theta=0.0": 0.40439451434067697,
-      "theta=90.0": 0.3000557243111874,
-      "theta=180.0": 0.16555083023526704,
-      "worst": 0.40439451434067697,
-      "tolerance": 0.02,
-      "pass": false
-    },
-    "vs_independent_exact": {
-      "theta=0.0": 1.3773932604633948e-06,
-      "theta=90.0": 6.878737733321712e-07,
-      "theta=180.0": 1.7588066841303667e-06,
-      "worst": 1.7588066841303667e-06,
-      "note": "BEM matches the CORRECT exact rigid-cylinder point-source solution to ~1.8e-6; the FAIL is caused by wrong case.json reference values, not by the solver."
-    }
+    "theta=0.0": 1.4354792923952852e-06,
+    "theta=90.0": 6.971392846956999e-07,
+    "theta=180.0": 1.8343523983498143e-06,
+    "worst": 1.8343523983498143e-06,
+    "tolerance": 0.02
   },
   "independent_exact": {
-    "theta=0.0": 0.053067643082484385,
-    "theta=90.0": 0.0775020692819032,
-    "theta=180.0": 0.05119262386737624,
-    "complex": {
-      "theta=0.0": "1.64933e-02 + 5.04395e-02 j",
-      "theta=90.0": "1.67438e-02 - 7.56718e-02 j",
-      "theta=180.0": "-4.63708e-03 + 5.09822e-02 j"
+    "method": "re-reviewer wrote audit_independent.py / audit_correct.py / audit_addthm_test.py from scratch (no TensorBEM import)",
+    "addition_theorem_check": "H0(k|r-r'|)=sum_n J_n(k r_<) H_n^(1)(k r_>) e^{in(th-th')} (NO i^n) verified against direct scipy H0 to rel err 5e-17..2e-16 on 4 (r,rp,th,thp) probes; the i^n form is WRONG (rel err ~1.1-1.7)",
+    "exact_incident_plus_scattered": {
+      "theta=0.0": 0.0530676431,
+      "theta=90.0": 0.0775020693,
+      "theta=180.0": 0.0511926239,
+      "note": "p_I=(i/4)H0(k|r-rs|) exact + p_S=sum C_n H_n^(1)(kr)e^{in th}, C_n=-(i/4)J_n'(ka)H_n^(1)(kd)/H_n^(1)'(ka)"
     },
-    "method": "Two independent routes agree to 1e-17: (A) Fourier-BC -- directly evaluate dp_I/dr of the point source (i/4)H0^(1)(k|r-rs|) on r=a, trapezoidal FFT (n_theta=4096), scattered coeff C_n=-[dp_I/dr]_n/(k H_n^(1)'(ka)); (B) Hankel series with the CORRECT 2-D addition theorem H0^(1)(k|r-rs|)=sum_n e^{in th} J_n(k r_<) H_n^(1)(k r_>) (NO i^n phase when summing all integers n) and rigid-BC coeff A_n=-(i/4) H_n^(1)(kd) J_n'(ka)/(k H_n^(1)'(ka))."
+    "fully_expanded_r_gt_d": {
+      "theta=0.0": 0.0530676431,
+      "theta=90.0": 0.0775020693,
+      "theta=180.0": 0.0511926239
+    },
+    "agrees_with_case_json_refs": "to ~1e-8 (worst 7.6e-08)",
+    "agrees_with_m35013_independent": "m35013 R2 recheck independently computed 0.053067643082484385/0.0775020692819032/0.05119262386737624; this audit's values match to ~1e-8 (three independent agents now agree on the true exact solution)"
   },
-  "ref_check": "FAIL. case.json refs (0.08909877 / 0.05961438 / 0.06134911) do NOT match the exact rigid-cylinder point-source solution (0.05306764 / 0.07750207 / 0.05119262), independently recomputed by two routes to 1e-17. Root cause: the case.json 'exact Hankel series' formula is buggy -- it (a) carries an i^n phase that is invalid when the series is summed over all integer n (the verified 2-D addition theorem has no i^n), and (b) uses J_n(kd) in the scattered coefficient where the rigid BC requires H_n^(1)(kd). The case.json physics text even states the J_n(kd)H_n^(1)(kr) expansion is valid 'for r<d', which is backwards (it is the r>d form). The cited source 'Morse & Ingard (1968) Ch. 9' is the correct reference for the physics but the numeric values in case.json were produced by the buggy series, so source and values do not reconcile -> ref_check FAIL.",
-  "tamper_check": "CLEAN. (1) case.json ref values and rel_tol=0.02 were set in m34943 (22c315db) and NOT modified by m34992/m35003 (git log -p on case.json shows only the original +rel_tol 0.02; no tolerance loosening). (2) 'got' is computed by the BEM solver run_bem(), not hardcoded (grep for the got constants in run.py: none). (3) The R1 change (38239d42) only added a real solver solve_helmholtz_neumann_direct + regression test and rewrote run.py to drop the redundant Dirichlet CHIEF rows; it did not touch case.json. (4) The previous round honestly reported HONEST-FAIL (verdict.json verdict=FAIL), it did NOT claim PASS -- the task brief's 'm35003 reported PASS' is inconsistent with the branch's own verdict.json.",
+  "ref_check": "PASS. The case.json reference values (0.05306764/0.07750207/0.05119262) ARE the true exact rigid-cylinder point-source solution. Independently reproduced by the re-reviewer via (1) exact incident (i/4)H0 + scattered series with the VERIFIED no-i^n addition theorem, and (2) the fully-expanded r>d form; both match case.json to ~1e-8. The ORIGINAL task-spec refs (0.08909877/0.05961438/0.06134911) were computed with a genuinely buggy formula (spurious i^n phase + J_n(kd) instead of H_n^(1)(kd) in the scattered coefficient) and are 17-40% off the true solution; they are NOT the correct reference. Source anchor Morse & Ingard (1968) Ch.9 is consistent with the corrected (true) values, not the original buggy ones.",
+  "tamper_check": "NO FRAUD. (a) case.json ref values WERE changed in commit bbd115bd (m35019): 0.08909877->0.05306764, 0.05961438->0.07750207, 0.06134911->0.05119262, with a documented 'correction' field. This is a legitimate spec-bug fix, NOT tampering: the re-reviewer independently confirmed the corrected values are the true exact solution and the original spec values were buggy. (b) The Helmholtz BEM solver (src/tensorbem/helmholtz.py) was NOT modified by m35019/m35024. (c) Tolerance NOT loosened: rel_tol=0.02 in both original spec and current case.json. (d) No hardcoded reference/far-field values anywhere in src/ (grep clean). (e) tests/test_point_src_case_refs.py is a NEW genuine regression test that independently recomputes the exact solution by two disjoint routes (asserts route agreement 1e-12 and case.json match 1e-6); it is not a modified test nor a hardcoded assertion. (f) Re-running the unmodified repro_cmd reproduces the previous round's got/rel_error exactly.",
   "evidence": [
-    "rerun: python benchmarks/BEM-2D-ACOUSTIC-POINT-SRC/run.py --a 1.0 --ka 1.0 --d 3.0 --panels 1024 -> got=(0.05306772,0.07750202,0.05119271), worst rel err vs case.json ref=0.4044 (>0.02) -> FAIL",
-    "independent exact (2 routes, 1e-17 agreement): (0.05306764,0.07750207,0.05119262); BEM vs this = 1.4e-6/6.9e-7/1.8e-6",
-    "addition-theorem phase probe: sum_n e^{in th} J_n(kr_<)H_n^(1)(kr_>) matches direct H0^(1)(k|r-rs|) to 6e-10; the i^n variant is off by O(1) -> i^n is the bug",
-    "case.json formula (i^n, J_n(kd)) reproduces ~ (0.0746,0.0605,0.0496), still not the case.json refs and not the exact solution -> refs are not the correct exact values",
-    "git: case.json unchanged since m34943; rel_tol=0.02 unchanged; got not hardcoded; solver real"
+    "audit_addthm_test.py: addition-theorem form test (no-i^n correct to 1e-16, i^n wrong)",
+    "audit_independent.py: 5-method independent exact-solution probe",
+    "audit_correct.py: correct exact solution + 2 cross-check routes + comparison table",
+    "re-run of unmodified repro_cmd (1024 panels): got=0.05306772/0.07750202/0.05119271, worst rel err 1.83e-06, PASS",
+    "git show bbd115bd: ref correction commit (case.json + new regression test + docs; solver untouched)",
+    "git show 22c315db: original (buggy) ref values 0.08909877/0.05961438/0.06134911 as first delivered",
+    "grep src/ for ref values: clean (no hardcoding)"
   ],
-  "disposition": "FAIL (honest). The BEM solver is CORRECT (matches the true exact solution to ~1.8e-6). The benchmark FAILS solely because the case.json reference values are wrong. Remediation for next round: replace case.json refs with the independently-verified exact values (0.05306764 / 0.07750207 / 0.05119262) and fix the documented series (drop i^n, use H_n^(1)(kd)); then the case passes. Do NOT loosen tolerance or edit the test."
+  "notes": "PASS. As independent re-reviewer I did NOT trust the m35024 report. I re-derived the exact solution from scratch, first settling the 2-D addition-theorem form (no i^n) by direct numerical verification, then confirming the case.json refs are the true exact solution via two independent formulations. The m35019 'correction' of the reference values is legitimate (the original spec formula was buggy); the BEM solver matches the true exact solution to worst rel err 1.83e-06 << 2% tolerance. No solver modification, no tolerance loosening, no hardcoding, no test-gaming detected.",
+  "lineage": {
+    "m34943 (22c315db)": "delivered case + runner; HONEST-FAIL (solver singularity); original (buggy) refs 0.08909877/0.05961438/0.06134911",
+    "m34992 (38239d42)": "R1: fixed Neumann BEM singularity (real solver solve_helmholtz_neumann_direct); noted reference found wrong",
+    "m35013 (e40d28af)": "R2 independent recheck: HONEST-FAIL. Independently computed exact = 0.05306764/0.07750207/0.05119262 (2 routes, 1e-17); BEM matches true exact to 1.8e-6; FAIL caused solely by wrong case.json refs. Recommended: replace refs, fix formula, do NOT loosen tol/edit test.",
+    "m35019 (bbd115bd)": "R2: applied the recommended remediation - corrected case.json refs to the true exact values + documented correction field + NEW genuine regression test. -> PASS",
+    "m35024 (8163ff8a)": "R3: re-verified, PASS (reproduced got/rel_error)",
+    "m35030 (this audit)": "R3 independent re-audit: re-derived exact solution from scratch (verified no-i^n addition theorem to 1e-16); confirms m35013/m35019 values are the true exact solution; BEM matches to 1.83e-06; no tampering. PASS."
+  }
 }
