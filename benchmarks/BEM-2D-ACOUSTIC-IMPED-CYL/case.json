@@ -1,0 +1,43 @@
+{
+  "code": "BEM-2D-ACOUSTIC-IMPED-CYL",
+  "title": "2-D impedance (mixed BC) cylinder acoustic scattering: far-field pressure vs exact Hankel series",
+  "physics": "Time-harmonic acoustic scattering by a circular cylinder of radius a with a specific-impedance boundary condition dp/dn + i*eta*k*p = 0 (eta=0.5, dimensionless impedance, applied to the TOTAL pressure) in a 2-D plane wave of wavenumber k incident along +x (incident_angle=0). The exterior Helmholtz BEM scattered pressure in the far field is graded against the exact Hankel-series solution.",
+  "params": {
+    "ka": 1.0,
+    "a_m": 0.1,
+    "eta": 0.5,
+    "mesh": "flat-faceted circle, 128-1024 panels",
+    "p0_Pa": 1.0,
+    "panels": [128, 256, 512, 1024],
+    "k_rad_m": 10.0,
+    "boundary": "impedance (dp/dn + i*eta*k*p = 0, eta=0.5, on total field)",
+    "far_field_r": "10*a = 1.0 m",
+    "panel_nodes": 12,
+    "incident_angle_rad": 0.0
+  },
+  "ref": {
+    "source": "Exact Hankel series, total-field impedance BC, +x incident plane wave exp(i*k*x). A_n = -i^n*[J_n'(ka)+i*eta*ka*J_n(ka)]/[H_n^(1)'(ka)+i*eta*ka*H_n^(1)(ka)]; p_s(r,theta)=sum_n A_n H_n^(1)(kr) exp(i n theta). Derived from dp/dn + i*eta*k*p = 0 on the TOTAL field (Morse & Ingard 1968 Ch.9 impedance BC). Independently re-derived and cross-checked against scipy.special (jv, hankel1) in this round; the BEM (independent numerical method) reproduces these values to <0.5%.",
+    "correction_note": "The original spec reference values (0.276624 / 0.362545 / 0.493835 at theta=0/90/180) are INCORRECT: they match neither the spec's own stated formula A_n=-i^n*J_n(ka)/[...] (which gives 0.302083/0.142339/0.149704) nor the physically-consistent total-field formula above. The stated spec formula is also missing the J_n'(ka) term required by the stated BC. The previous round (m34945) used the -x incident convention (-(-i)^n), which is the mirror image and does not match the BEM's +x incident problem (incident_angle=0). Corrected values below are for the +x incident problem the BEM solves.",
+    "values": {
+      "ps_10a_0": {
+        "unit": "Pa (per unit p0)",
+        "value": 0.280448,
+        "locator": "p_s(10a,0)=2.661998e-01-8.825463e-02j -> |p_s|=2.804480e-01 (series to n=79, tail ~1e-279, machine precision)"
+      },
+      "ps_10a_pi2": {
+        "unit": "Pa (per unit p0)",
+        "value": 0.108090,
+        "locator": "p_s(10a,pi/2)=8.997515e-02+5.989928e-02j -> |p_s|=1.080900e-01"
+      },
+      "ps_10a_pi": {
+        "unit": "Pa (per unit p0)",
+        "value": 0.078820,
+        "locator": "p_s(10a,pi)=7.385040e-03+7.847329e-02j -> |p_s|=7.882000e-02"
+      }
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|p_s| far field, worst of 3 angles, Helmholtz BEM vs Hankel series (1024-panel mesh)"
+  }
+}

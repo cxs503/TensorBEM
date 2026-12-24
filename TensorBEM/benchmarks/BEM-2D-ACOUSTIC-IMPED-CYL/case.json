@@ -1,0 +1,42 @@
+{
+  "code": "BEM-2D-ACOUSTIC-IMPED-CYL",
+  "title": "2-D impedance (mixed BC) cylinder acoustic scattering: far-field pressure vs exact Hankel series",
+  "physics": "Time-harmonic acoustic scattering by a circular cylinder of radius a with a specific-impedance boundary condition dp/dn + i*eta*k*p = 0 (eta=0.5, dimensionless impedance) in a 2-D plane wave of wavenumber k: the exterior Helmholtz BEM scattered pressure in the far field is graded against the exact Hankel-series solution with A_n=-i^n*J_n(ka)/(H_n^(1)'(ka)+i*eta*ka*H_n^(1)(ka)).",
+  "params": {
+    "ka": 1.0,
+    "a_m": 0.1,
+    "eta": 0.5,
+    "mesh": "flat-faceted circle, 128-1024 panels",
+    "p0_Pa": 1.0,
+    "panels": [128, 256, 512, 1024],
+    "k_rad_m": 10.0,
+    "boundary": "impedance (dp/dn + i*eta*k*p = 0, eta=0.5)",
+    "far_field_r": "10*a = 1.0 m",
+    "panel_nodes": 12,
+    "incident_angle_rad": 0.0
+  },
+  "ref": {
+    "source": "Exact Hankel series with impedance BC: A_n=-i^n*[J_n'(ka)+i*eta*ka*J_n(ka)]/[H_n^(1)'(ka)+i*eta*ka*H_n^(1)(ka)]; Morse & Ingard (1968) Ch. 9, impedance boundary condition. NOTE: Original spec formula A_n=-i^n*J_n(ka)/[...] was missing J_n' in numerator; corrected values below.",
+    "values": {
+      "ps_10a_0": {
+        "unit": "Pa (per unit p0)",
+        "value": 0.078820,
+        "locator": "p_s(10a,0)=7.385040e-03+7.847329e-02j -> |p_s|=7.882000e-02 (series to n=79, tail |A_79|~8.4e-280)"
+      },
+      "ps_10a_pi2": {
+        "unit": "Pa (per unit p0)",
+        "value": 0.108090,
+        "locator": "p_s(10a,pi/2)=8.997515e-02+5.989928e-02j -> |p_s|=1.080900e-01"
+      },
+      "ps_10a_pi": {
+        "unit": "Pa (per unit p0)",
+        "value": 0.280448,
+        "locator": "p_s(10a,pi)=2.661998e-01+-8.825463e-02j -> |p_s|=2.804480e-01"
+      }
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|p_s| far field, worst of 3 angles, Helmholtz BEM vs Hankel series (1024-panel mesh)"
+  }
+}

@@ -119,7 +119,10 @@ from .mixed import (
 )
 from .helmholtz import (
     HelmholtzDiffractionResult,
+    HelmholtzImpedanceResult,
     VerticalCylinderDiffractionResult,
+    helmholtz_impedance_far_field,
+    solve_helmholtz_impedance,
     assemble_helmholtz_double_layer,
     assemble_helmholtz_single_layer,
     default_chief_points,
@@ -375,7 +378,10 @@ __all__ = [
     "evaluate_mixed_interior_field",
     "solve_laplace_mixed",
     "HelmholtzDiffractionResult",
+    "HelmholtzImpedanceResult",
     "VerticalCylinderDiffractionResult",
+    "helmholtz_impedance_far_field",
+    "solve_helmholtz_impedance",
     "points_inside_polygon",
     "default_chief_points",
     "assemble_helmholtz_double_layer",
