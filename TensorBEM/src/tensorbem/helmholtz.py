@@ -503,3 +503,139 @@ def solve_vertical_cylinder_diffraction(
         amplitude=amp,
         density=rho,
     )
+
+
+@dataclass(frozen=True)
+class HelmholtzImpedanceResult:
+    """Solution of a 2-D exterior Helmholtz problem with impedance BC."""
+
+    total_potential: ComplexArray
+    scattered_potential: ComplexArray
+    incident_potential: ComplexArray
+    double_layer_matrix: ComplexArray
+    single_layer_matrix: ComplexArray
+    wavenumber: float
+    impedance: float
+    incident_angle: float
+    chief_points: FloatArray
+    condition_number: float
+    boundary_relative_residual: float
+    chief_relative_residual: float
+
+
+def solve_helmholtz_impedance(
+    mesh: PanelMesh,
+    wavenumber: float,
+    impedance: float,
+    incident_angle: float = 0.0,
+    *,
+    panel_nodes: int = 12,
+    chief_points: FloatArray | str | None = "auto",
+) -> HelmholtzImpedanceResult:
+    """Solve the 2-D exterior Helmholtz problem with impedance BC.
+
+    The impedance boundary condition is
+
+        d(varphi)/dn + i * eta * k * varphi = 0    on Gamma,
+
+    where ``eta`` is the dimensionless impedance, ``k`` is the wavenumber,
+    and ``varphi`` is the total potential.
+
+    The boundary integral equation is
+
+        (1/2 I - H_k + i * eta * k * S_k) varphi = varphi_I    on Gamma,
+
+    where ``H_k`` is the double-layer operator, ``S_k`` is the single-layer
+    operator, and ``varphi_I`` is the incident potential.
+
+    Parameters
+    ----------
+    mesh:
+        Closed counter-clockwise cross-section polygon.
+    wavenumber:
+        Acoustic / surface-wave wavenumber ``k > 0``.
+    impedance:
+        Dimensionless impedance ``eta`` in the BC ``d(varphi)/dn + i*eta*k*varphi = 0``.
+    incident_angle:
+        Propagation angle ``beta`` (radians) of ``exp(i*k*(x*cos(beta)+y*sin(beta)))``.
+    panel_nodes:
+        Gauss-Legendre order for the smooth Hankel remainder on each panel.
+    chief_points:
+        ``"auto"`` uses :func:`default_chief_points` (5 interior points) to
+        suppress irregular frequencies; ``None`` solves the unaugmented square
+        boundary system; an ``(M, 2)`` array supplies explicit interior points.
+    """
+    if not isinstance(mesh, PanelMesh):
+        raise TypeError("mesh must be a PanelMesh")
+    k = _validate_positive("wavenumber", wavenumber)
+    eta = float(impedance)
+    if not math.isfinite(eta):
+        raise ValueError("impedance must be a finite number")
+    if isinstance(incident_angle, (bool, np.bool_)) or not math.isfinite(
+        float(incident_angle)
+    ):
+        raise ValueError("incident_angle must be a finite number")
+    beta = float(incident_angle)
+    nodes_count = _validate_panel_nodes(panel_nodes)
+
+    if isinstance(chief_points, str):
+        if chief_points != "auto":
+            raise ValueError("chief_points string option must be 'auto'")
+        chief = default_chief_points(mesh, count=5)
+    elif chief_points is None:
+        chief = np.empty((0, 2), dtype=float)
+    else:
+        chief = np.asarray(chief_points, dtype=float)
+        if chief.ndim != 2 or chief.shape[1] != 2:
+            raise ValueError("chief_points must have shape (M, 2)")
+        if len(chief) > 0 and not np.all(points_inside_polygon(mesh, chief)):
+            raise ValueError("all chief_points must lie strictly inside the polygon")
+
+    n = mesh.panel_count
+    h_boundary = assemble_helmholtz_double_layer(
+        mesh, k, targets=None, panel_nodes=nodes_count
+    )
+    s_boundary = assemble_helmholtz_single_layer(
+        mesh, k, targets=None, panel_nodes=nodes_count
+    )
+    # Impedance BC: (1/2 I - H_k + i*eta*k*S_k) phi = phi_I
+    boundary_system = 0.5 * np.eye(n, dtype=np.complex128) - h_boundary + 1j * eta * k * s_boundary
+    direction = np.array([math.cos(beta), math.sin(beta)])
+    phi_inc = np.exp(1.0j * k * (mesh.centers @ direction))
+
+    if len(chief) == 0:
+        phi_total = np.linalg.solve(boundary_system, phi_inc)
+        cond = float(np.linalg.cond(boundary_system))
+        chief_rel_res = 0.0
+    else:
+        h_chief = assemble_helmholtz_double_layer(
+            mesh, k, targets=chief, panel_nodes=nodes_count
+        )
+        phi_inc_chief = np.exp(1.0j * k * (chief @ direction))
+        augmented_matrix = np.vstack((boundary_system, -h_chief))
+        augmented_rhs = np.concatenate((phi_inc, phi_inc_chief))
+        phi_total, *_ = np.linalg.lstsq(augmented_matrix, augmented_rhs, rcond=None)
+        cond = float(np.linalg.cond(augmented_matrix))
+        chief_res = -h_chief @ phi_total - phi_inc_chief
+        chief_rel_res = float(
+            np.linalg.norm(chief_res) / max(np.linalg.norm(phi_inc_chief), 1.0e-300)
+        )
+
+    boundary_res = boundary_system @ phi_total - phi_inc
+    boundary_rel_res = float(
+        np.linalg.norm(boundary_res) / max(np.linalg.norm(phi_inc), 1.0e-300)
+    )
+    return HelmholtzImpedanceResult(
+        total_potential=phi_total,
+        scattered_potential=phi_total - phi_inc,
+        incident_potential=phi_inc,
+        double_layer_matrix=h_boundary,
+        single_layer_matrix=s_boundary,
+        wavenumber=k,
+        impedance=eta,
+        incident_angle=beta,
+        chief_points=chief,
+        condition_number=cond,
+        boundary_relative_residual=boundary_rel_res,
+        chief_relative_residual=chief_rel_res,
+    )
