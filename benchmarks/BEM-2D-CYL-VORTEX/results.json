@@ -1,0 +1,216 @@
+{
+  "case": "BEM-2D-CYL-VORTEX",
+  "verdict": "PASS",
+  "python": "3.11.6",
+  "numpy": "2.4.6",
+  "params": {
+    "a": 1.0,
+    "d": 3.0,
+    "Gamma": 1.0,
+    "d_over_a": 3.0
+  },
+  "wall_seconds": 120.95526380091906,
+  "reference": {
+    "label": [
+      "(2, 0.5)",
+      "(0, 2)",
+      "(-2, 0.5)",
+      "(2, -0.5)"
+    ],
+    "absV": [
+      0.2181583593,
+      0.0580547261,
+      0.0353942319,
+      0.2181583593
+    ],
+    "source": "Milne-Thomson (1968) Ch. 4 circle theorem: vortex Gamma at (d,0) + image -Gamma at (a^2/d,0), NO uniform stream (corrected; see reference_check)",
+    "note": "corrected two-vortex image system (no uniform stream); see case.json reference_check"
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|V| at probe points, worst of 4 probes, Laplace BEM vs corrected Milne-Thomson image closed form (1024-panel mesh)"
+  },
+  "ladder": [
+    {
+      "panels": 128,
+      "h_max_over_a": 0.04908245704582535,
+      "condition_number": 2.0248495990182516,
+      "relative_residual_l2": 4.694115825059716e-16,
+      "absV": [
+        0.2181549899727966,
+        0.05805719882748357,
+        0.03539544437544835,
+        0.21815498997279656
+      ],
+      "total_velocity": [
+        [
+          -0.03738262654855017,
+          -0.214928217976055
+        ],
+        [
+          0.05294315669960045,
+          -0.02382562684118744
+        ],
+        [
+          0.010823349281081421,
+          0.03370003846993609
+        ],
+        [
+          0.03738262654855017,
+          -0.21492821797605496
+        ]
+      ],
+      "max_normal_residual": 1.3183898417423734e-16,
+      "net_flux_qe": 5.8817967857338616e-18,
+      "circulation_check": {
+        "bem_scattered_ring_r2a": 1.0408340855860843e-17,
+        "image_vortex_ring_r2a": -1.0,
+        "expected_image": -1.0
+      },
+      "rel_error": [
+        1.5444410263339953e-05,
+        4.2593043662121475e-05,
+        3.425630062472958e-05,
+        1.544441026346718e-05
+      ],
+      "worst_rel_error": 4.2593043662121475e-05
+    },
+    {
+      "panels": 256,
+      "h_max_over_a": 0.02454307657144068,
+      "condition_number": 2.012347729772841,
+      "relative_residual_l2": 8.205017432654859e-16,
+      "absV": [
+        0.2181575161794581,
+        0.05805534463103447,
+        0.035394533992221186,
+        0.2181575161794581
+      ],
+      "total_velocity": [
+        [
+          -0.03738029067052872,
+          -0.21493118837194686
+        ],
+        [
+          0.052941805058352734,
+          -0.023824112100801577
+        ],
+        [
+          0.010823084759336023,
+          0.0336991672422143
+        ],
+        [
+          0.03738029067052872,
+          -0.21493118837194686
+        ]
+      ],
+      "max_normal_residual": 2.671474153004283e-16,
+      "net_flux_qe": 0.0,
+      "circulation_check": {
+        "bem_scattered_ring_r2a": 6.938893903907228e-18,
+        "image_vortex_ring_r2a": -1.0,
+        "expected_image": -1.0
+      },
+      "rel_error": [
+        3.864718017625845e-06,
+        1.065427530226932e-05,
+        8.535069274457538e-06,
+        3.864718017625845e-06
+      ],
+      "worst_rel_error": 1.065427530226932e-05
+    },
+    {
+      "panels": 512,
+      "h_max_over_a": 0.012271769298309598,
+      "condition_number": 2.0061548207026463,
+      "relative_residual_l2": 1.1458683160233724e-15,
+      "absV": [
+        0.2181581484552393,
+        0.05805488077347672,
+        0.03539430732058299,
+        0.21815814845523926
+      ],
+      "total_velocity": [
+        [
+          -0.03737970506321055,
+          -0.2149319319850022
+        ],
+        [
+          0.052941466289530933,
+          -0.02382373456738168
+        ],
+        [
+          0.010823019121991,
+          0.033698950247580295
+        ],
+        [
+          0.03737970506321056,
+          -0.21493193198500218
+        ]
+      ],
+      "max_normal_residual": 6.591949208711867e-16,
+      "net_flux_qe": 0.0,
+      "circulation_check": {
+        "bem_scattered_ring_r2a": 6.938893903907228e-18,
+        "image_vortex_ring_r2a": -1.0,
+        "expected_image": -1.0
+      },
+      "rel_error": [
+        9.664757352542074e-07,
+        2.66427020006293e-06,
+        2.1308721488956022e-06,
+        9.664757353814343e-07
+      ],
+      "worst_rel_error": 2.66427020006293e-06
+    },
+    {
+      "panels": 1024,
+      "h_max_over_a": 0.006135913525932721,
+      "condition_number": 2.0030726768498877,
+      "relative_residual_l2": 1.6767112811216576e-15,
+      "absV": [
+        0.21815830660418675,
+        0.058054764775839277,
+        0.03539425077002013,
+        0.21815830660418675
+      ],
+      "total_velocity": [
+        [
+          -0.03737955846981374,
+          -0.21493211800242448
+        ],
+        [
+          0.05294138149516538,
+          -0.02382364032975208
+        ],
+        [
+          0.010823002774735151,
+          0.03369889610223376
+        ],
+        [
+          0.03737955846981372,
+          -0.21493211800242448
+        ]
+      ],
+      "max_normal_residual": 1.1449174941446927e-15,
+      "net_flux_qe": 0.0,
+      "circulation_check": {
+        "bem_scattered_ring_r2a": 1.0408340855860843e-17,
+        "image_vortex_ring_r2a": -1.0,
+        "expected_image": -1.0
+      },
+      "rel_error": [
+        2.4154844861241136e-07,
+        6.661962233295115e-07,
+        5.331382860095598e-07,
+        2.4154844861241136e-07
+      ],
+      "worst_rel_error": 6.661962233295115e-07
+    }
+  ],
+  "convergence_order_last3": [
+    1.9996201576257897,
+    1.9997213219244192
+  ],
+  "assembly_note": "four mesh levels solved individually (each under the local 120 s compute cap) and merged here; per-level JSONs are the zero-hand-copy source of every number"
+}
