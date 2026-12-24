@@ -1,0 +1,69 @@
+{
+  "mission_id": 35022,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "ka_1.0": {
+      "Fx_mfs_abs_N": 7245.425210123016,
+      "Fz_mfs_abs_N": 7638.331550248064,
+      "Fz_haskind_abs_N": 7654.965666731601,
+      "energy_balance_law": 1.0
+    },
+    "ka_1.5": {
+      "Fx_mfs_abs_N": 3810.8140807481927,
+      "Fz_mfs_abs_N": 4077.650405007768,
+      "Fz_haskind_abs_N": 4085.78749458413,
+      "energy_balance_law": 1.0
+    }
+  },
+  "got": {
+    "ka_1.0": {
+      "Fx_bem_abs_N": 7257.9181707233165,
+      "Fz_bem_abs_N": 7654.985148056061,
+      "R_bem_abs": 0.004487191733587395,
+      "T_bem_abs": 0.9999899325044961,
+      "energy_balance_residual": 6.661338147750939e-16
+    },
+    "ka_1.5": {
+      "Fx_bem_abs_N": 3816.8574429698333,
+      "Fz_bem_abs_N": 4085.813781941162,
+      "R_bem_abs": 0.0017499214425020988,
+      "T_bem_abs": 0.9999984688863005,
+      "energy_balance_residual": 2.220446049250313e-16
+    }
+  },
+  "rel_error": {
+    "ka_1.0": {
+      "Fx_bem_vs_mfs": 0.0018854477377466883,
+      "Fz_bem_vs_mfs": 0.002331018681291964,
+      "Fz_bem_vs_haskind": 3.1699698815478283e-06
+    },
+    "ka_1.5": {
+      "Fx_bem_vs_mfs": 0.0016317736506209401,
+      "Fz_bem_vs_mfs": 0.0020418220293543553,
+      "Fz_bem_vs_haskind": 6.8436385670561784e-06
+    }
+  },
+  "worst": {
+    "force_bem_vs_mfs": 0.002331018681291964,
+    "haskind_bem_vs_haskind": 6.8436385670561784e-06,
+    "energy_balance_residual": 6.661338147750939e-16
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "energy_tol": 1e-06
+  },
+  "repro_cmd": "python3 benchmarks/BEM-FD-CYL-DIFF-HIGHKA/run.py --ka 1.0 1.5 --panels 256 --json results.json",
+  "artifacts": [
+    "benchmarks/BEM-FD-CYL-DIFF-HIGHKA/case.json",
+    "benchmarks/BEM-FD-CYL-DIFF-HIGHKA/run.py",
+    "benchmarks/BEM-FD-CYL-DIFF-HIGHKA/results.json",
+    "benchmarks/BEM-FD-CYL-DIFF-HIGHKA/verdict.json",
+    "benchmarks/BEM-FD-CYL-DIFF-HIGHKA/make_figures.py",
+    "benchmarks/BEM-FD-CYL-DIFF-HIGHKA/fig1_field_ka1.0.png",
+    "benchmarks/BEM-FD-CYL-DIFF-HIGHKA/fig2_forces.png",
+    "benchmarks/BEM-FD-CYL-DIFF-HIGHKA/fig3_convergence.png",
+    "benchmarks/BEM-FD-CYL-DIFF-HIGHKA/convergence_data.json"
+  ],
+  "notes": "PASS: worst |exciting force| rel error 0.23% (Fz, ka=1.0, BEM vs MFS) <= 2% tol; Haskind-reciprocity channel worst 6.8e-6 (reciprocity holds to discretisation accuracy); energy-balance residual worst 6.7e-16 < 1e-6. Reference verification (step 0): all references computed at runtime by in-repo functions (zero hand-copy). Runtime MFS refs agree with the design-time spec values to <=0.02% (ka=1.0: |Fx| 7245.43 vs 7244.01, |Fz| 7638.33 vs 7636.65; ka=1.5: |Fx| 3810.81 vs 3810.23, |Fz| 4077.65 vs 4077.03). The design-time Haskind value 7669.93 differs from the runtime 256-panel value 7654.97 by 0.20% because the Haskind force depends on the radiation solve on the mesh; the design-time probe used a different mesh. Runtime values are authoritative; no design value was altered. Mesh: 256 flat panels, 8-pt Gauss per panel; MFS: 32 sources at 0.55*a radius, least-squares collocation at panel centres."
+}

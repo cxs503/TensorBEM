@@ -1,0 +1,66 @@
+{
+  "code": "BEM-FD-CYL-DIFF-HIGHKA",
+  "title": "Finite-depth 2-D submerged cylinder diffraction at ka=1,1.5 (h=4, f=2, a=1): exciting force + Haskind reciprocity + R/T energy balance",
+  "physics": "2-D regular-wave diffraction by a submerged cylinder in constant-depth water at higher wavenumber than the existing ka=0.6 case.",
+  "params": {
+    "ka": [1.0, 1.5],
+    "mesh": "flat-panel circle, 256 panels",
+    "g_m_s2": 9.80665,
+    "depth_m": 4.0,
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "submergence_m": 2.0,
+    "mfs_source_count": 32,
+    "wave_amplitude_m": 1.0
+  },
+  "ref": [
+    {
+      "unit": "N per unit amplitude",
+      "value": 7244.01,
+      "source": "tensorbem.finite_depth_diffraction.diffraction_reference (method-of-fundamental-solutions, 32 sources; independent of the BEM panel solve)",
+      "locator": "Fx=(1163.073-7150.029j), |.|=7.244008e+03; computed at runtime, zero hand-copy",
+      "quantity": "|excitation_force_x| (MFS reference), ka=1.0"
+    },
+    {
+      "unit": "N per unit amplitude",
+      "value": 7636.65,
+      "source": "tensorbem.finite_depth_diffraction.diffraction_reference (MFS, 32 sources)",
+      "locator": "Fz=(-7532.078-1259.424j), |.|=7.636645e+03",
+      "quantity": "|excitation_force_z| (MFS reference), ka=1.0"
+    },
+    {
+      "unit": "N per unit amplitude",
+      "value": 7669.93,
+      "source": "tensorbem.finite_depth_diffraction.haskind_excitation_force (Haskind reciprocity from the radiation solve; conservation-law channel)",
+      "locator": "Fz=(-7562.797-1277.461j), |.|=7.669929e+03; agrees with MFS to 0.44%",
+      "quantity": "|Haskind reciprocity Fz|, ka=1.0"
+    },
+    {
+      "unit": "N per unit amplitude",
+      "value": 3810.23,
+      "source": "tensorbem.finite_depth_diffraction.diffraction_reference (MFS, 32 sources)",
+      "locator": "Fx=(308.660-3797.706j), |.|=3.810228e+03",
+      "quantity": "|excitation_force_x| (MFS reference), ka=1.5"
+    },
+    {
+      "unit": "N per unit amplitude",
+      "value": 4077.03,
+      "source": "tensorbem.finite_depth_diffraction.diffraction_reference (MFS, 32 sources)",
+      "locator": "Fz=(-4063.054-337.315j), |.|=4.077032e+03",
+      "quantity": "|excitation_force_z| (MFS reference), ka=1.5"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "unitary-scattering conservation law (passive body, no absorption)",
+      "locator": "|R|^2+|T|^2=1.00000000 at machine precision for both ka (MFS reference); BEM residual must stay <1e-6",
+      "quantity": "energy balance |R|^2+|T|^2, ka=1.0 and ka=1.5"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "worst |exciting force| relative error over ka in {1.0,1.5} (BEM vs MFS reference) AND Haskind-reciprocity channel (BEM vs Haskind) AND energy-balance residual <1e-6"
+  },
+  "suggested_command": "python benchmarks/BEM-FD-CYL-DIFF-HIGHKA/run.py --ka 1.0 1.5 --panels 256 --json results.json",
+  "compute_estimate": "~5 min CPU (2-D finite-depth free-surface BEM, 256 panels, 2 frequencies)"
+}
