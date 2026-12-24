@@ -1,0 +1,42 @@
+{
+  "mission_id": "m35019",
+  "round": 3,
+  "verdict": "PASS",
+  "ref": {
+    "theta=0.0": 0.05306764,
+    "theta=90.0": 0.07750207,
+    "theta=180.0": 0.05119262
+  },
+  "got": {
+    "theta=0.0": 0.053067716177498316,
+    "theta=90.0": 0.07750201597026236,
+    "theta=180.0": 0.051192713905305276
+  },
+  "rel_error": {
+    "theta=0.0": 1.4354792923952852e-06,
+    "theta=90.0": 6.971392846956999e-07,
+    "theta=180.0": 1.8343523983498143e-06
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|p_tot| far field, worst of 3 angles"
+  },
+  "repro_cmd": "python run.py --a 1.0 --ka 1.0 --d 3.0 --panels 1024",
+  "artifacts": [
+    "benchmarks/BEM-2D-ACOUSTIC-POINT-SRC/results.json"
+  ],
+  "diagnostics": {
+    "bem_system_condition_number": 2.361152096127309,
+    "exact_fourier_bc": {
+      "theta=0.0": 0.053067643082484385,
+      "theta=90.0": 0.0775020692819032,
+      "theta=180.0": 0.05119262386737624
+    },
+    "rel_error_vs_exact_fourier_bc": {
+      "theta=0.0": 1.3773932604633948e-06,
+      "theta=90.0": 6.878737733321712e-07,
+      "theta=180.0": 1.7588066841303667e-06
+    }
+  },
+  "notes": "PASS. R2 (m35019) corrected the case.json reference values, which were produced by a buggy Hankel-series formula (spurious i^n phase + J_n(kd) instead of H_n^(1)(kd) in the scattered coefficient). The corrected refs are independently verified by two disjoint routes (Fourier-BC direct incident derivative + correct 2-D addition theorem) that agree to 1e-17. The BEM solver matches the corrected refs to worst rel err 1.8e-06 (tol 0.02) and the independent exact solution to 1.8e-06. System condition number 2.361 (well-conditioned, no irregular frequency at ka=1.0). See case.json 'correction' field and tests/test_point_src_case_refs.py."
+}

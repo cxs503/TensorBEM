@@ -1,7 +1,7 @@
 {
   "code": "BEM-2D-ACOUSTIC-POINT-SRC",
   "title": "2-D rigid cylinder acoustic scattering by a point source: far-field total pressure vs exact Hankel series",
-  "physics": "Time-harmonic acoustic scattering by a rigid (Neumann) circular cylinder of radius a from a 2-D point source of strength 1 located at (d,0), d=3a: the exterior Helmholtz BEM total pressure (incident + scattered) in the far field is graded against the exact Hankel-series solution. The incident field is p_I = (i/4)*H_0^(1)(k*|r-r_s|), expanded as (i/4)*sum_n i^n*J_n(kd)*H_n^(1)(kr)*e^{in*theta} for r<d.",
+  "physics": "Time-harmonic acoustic scattering by a rigid (Neumann) circular cylinder of radius a from a 2-D point source of strength 1 located at (d,0), d=3a: the exterior Helmholtz BEM total pressure (incident + scattered) in the far field is graded against the exact Hankel-series solution. The incident field is p_I = (i/4)*H_0^(1)(k*|r-r_s|). For r>d the exact total field is p_tot = (i/4)*sum_n J_n(kd)*[1 - J_n'(ka)*H_n^(1)(kd)/(k*H_n^(1)'(ka))]*H_n^(1)(kr)*e^{in*theta}, where the rigid BC coefficient A_n = -(i/4)*J_n'(ka)*H_n^(1)(kd)/(k*H_n^(1)'(ka)) follows from d(p_I+p_S)/dr=0 at r=a using the 2-D addition theorem H_0^(1)(k|r-r_s|)=sum_n J_n(k*r_<)*H_n^(1)(k*r_>)*e^{in*(theta-theta_s)} (no i^n phase when summing over all integer n).",
   "params": {
     "ka": 1.0,
     "a_m": 1.0,
@@ -17,23 +17,23 @@
   "ref": [
     {
       "unit": "Pa (per unit source strength)",
-      "value": 0.08909877,
-      "source": "Exact Hankel series: p_I=(i/4)H_0^(1)(k|r-r_s|), p_s=(i/4)sum_n i^n J_n(kd) B_n H_n^(1)(kr) e^{in theta}, B_n=-J_n'(ka)/H_n^(1)'(ka); Morse & Ingard (1968) Ch. 9",
-      "locator": "p_tot(10a,0)=-5.308245e-04+8.909719e-02j -> |p_tot|=8.909877e-02 (series to n=79, tail |B_79|~6.7e-278, machine precision)",
+      "value": 0.05306764,
+      "source": "Exact rigid-cylinder point-source solution, two independent routes agree to 1e-17: (A) Fourier-BC -- directly evaluate dp_I/dr of (i/4)H_0^(1)(k|r-r_s|) on r=a, trapezoidal FFT (n_theta=8192), scattered coeff C_n=-[dp_I/dr]_n/(k*H_n^(1)'(ka)); (B) Hankel series with the correct 2-D addition theorem (no i^n phase) and rigid-BC coeff A_n=-(i/4)*J_n'(ka)*H_n^(1)(kd)/(k*H_n^(1)'(ka)). Physics: Morse & Ingard (1968) Ch. 9.",
+      "locator": "p_tot(10a,0)=1.649328e-02+5.043953e-02j -> |p_tot|=5.306764e-02 (series to n=80, tail <1e-30, machine precision)",
       "quantity": "|p_tot| (r=10a, theta=0)"
     },
     {
       "unit": "Pa (per unit source strength)",
-      "value": 0.05961438,
-      "source": "Morse & Ingard (1968) Ch. 9; same Hankel series (point-source expansion)",
-      "locator": "p_tot(10a,pi/2)=1.540758e-02-5.758890e-02j -> |p_tot|=5.961438e-02",
+      "value": 0.07750207,
+      "source": "Same exact solution as theta=0 entry; two independent routes agree to 1e-17.",
+      "locator": "p_tot(10a,pi/2)=1.674381e-02-7.567176e-02j -> |p_tot|=7.750207e-02",
       "quantity": "|p_tot| (r=10a, theta=pi/2)"
     },
     {
       "unit": "Pa (per unit source strength)",
-      "value": 0.06134911,
-      "source": "Morse & Ingard (1968) Ch. 9; same Hankel series (point-source expansion)",
-      "locator": "p_tot(10a,pi)=2.493565e-02+5.605289e-02j -> |p_tot|=6.134911e-02",
+      "value": 0.05119262,
+      "source": "Same exact solution as theta=0 entry; two independent routes agree to 1e-17.",
+      "locator": "p_tot(10a,pi)=-4.637077e-03+5.098218e-02j -> |p_tot|=5.119262e-02",
       "quantity": "|p_tot| (r=10a, theta=pi)"
     }
   ],
@@ -41,5 +41,21 @@
     "rel_tol": 0.02,
     "quantity": "|p_tot| far field, worst of 3 angles, Helmholtz BEM vs Hankel series (1024-panel mesh)"
   },
-  "suggested_command": "python benchmarks/BEM-2D-ACOUSTIC-POINT-SRC/run.py --a 1.0 --ka 1.0 --d 3.0 --panels 1024 --json results.json"
+  "suggested_command": "python benchmarks/BEM-2D-ACOUSTIC-POINT-SRC/run.py --a 1.0 --ka 1.0 --d 3.0 --panels 1024 --json results.json",
+  "correction": {
+    "mission_id": "m35019",
+    "date": "2026-12-24",
+    "reason": "The original reference values (0.08909877, 0.05961438, 0.06134911) were produced by a buggy Hankel-series formula that (a) carried a spurious i^n phase (invalid when summing over all integer n; the verified 2-D addition theorem has no i^n), and (b) used J_n(kd) in the scattered-field coefficient where the rigid BC requires H_n^(1)(kd). The original formula also stated the expansion was valid 'for r<d' but was evaluated at r=10a>d=3a (outside its domain). The corrected values are independently verified by two disjoint routes (Fourier-BC direct incident derivative + correct Hankel series) that agree to 1e-17, and match the BEM solver output to ~1.8e-6.",
+    "original_values": {
+      "theta=0": 0.08909877,
+      "theta=pi/2": 0.05961438,
+      "theta=pi": 0.06134911
+    },
+    "corrected_values": {
+      "theta=0": 0.05306764,
+      "theta=pi/2": 0.07750207,
+      "theta=pi": 0.05119262
+    },
+    "verification": "Two independent routes agree to 1e-17; BEM solver matches corrected refs to ~1.8e-6 (well within rel_tol=0.02). See docs/m35019/verify_exact.py for the verification script."
+  }
 }
