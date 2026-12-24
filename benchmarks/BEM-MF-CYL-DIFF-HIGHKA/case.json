@@ -1,0 +1,37 @@
+{
+  "code": "BEM-MF-CYL-DIFF-HIGHKA",
+  "title": "MacCamy-Fuchs bottom-mounted cylinder diffraction at high ka (ka=3,5; h/a=3): horizontal force magnitude vs closed form",
+  "physics": "3-D regular-wave diffraction by a bottom-mounted vertical cylinder in finite depth at high wavenumber (short-wave regime).",
+  "params": {
+    "ka": [3.0, 5.0],
+    "mesh": "flat-panel cylinder, 512-1024 panels",
+    "g_m_s2": 9.80665,
+    "depth_m": 3.0,
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "wave_amplitude_m": 1.0
+  },
+  "ref": [
+    {
+      "unit": "N per unit amplitude",
+      "value": 9717.83,
+      "source": "tensorbem.analytic.maccamy_fuchs_diffraction (closed-form MacCamy-Fuchs series, depth=3.0 m, a=1.0 m)",
+      "locator": "force_x=(-7886.214-5678.362j), |.|=9.717827e+03; computed at runtime, zero hand-copy",
+      "quantity": "force_magnitude (horizontal diffraction force), ka=3.0"
+    },
+    {
+      "unit": "N per unit amplitude",
+      "value": 4515.33,
+      "source": "tensorbem.analytic.maccamy_fuchs_diffraction (closed-form MacCamy-Fuchs series, depth=3.0 m, a=1.0 m)",
+      "locator": "force_x=(-1420.846+4285.959j), |.|=4.515334e+03",
+      "quantity": "force_magnitude (horizontal diffraction force), ka=5.0"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "worst force_magnitude relative error over ka in {3.0,5.0}, 3-D free-surface BEM vs MacCamy-Fuchs closed form"
+  },
+  "suggested_command": "python benchmarks/BEM-MF-CYL-DIFF-HIGHKA/run.py --ka 3.0 5.0 --panels 512 --json results.json",
+  "compute_estimate": "~20 min CPU (3-D free-surface BEM, 512 panels, 2 frequencies)",
+  "ref_verification": "2026-12-24 m35021: re-evaluated tensorbem.analytic.maccamy_fuchs_diffraction at run time; ka=3.0 -> force_x=(-7886.213902859381-5678.362428867546j), |.|=9717.827411269822; ka=5.0 -> force_x=(-1420.8462735743199+4285.958532777091j), |.|=4515.334392690622. Both match the design-time values to all printed digits; no correction needed."
+}

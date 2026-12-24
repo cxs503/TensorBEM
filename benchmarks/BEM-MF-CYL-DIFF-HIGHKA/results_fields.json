@@ -1,0 +1,44 @@
+[
+  {
+    "ka": 3.0,
+    "wall_panels": 1024,
+    "panels": 1056,
+    "n_theta": 32,
+    "n_z": 16,
+    "Fx_complex": "-7.6583583606e+03-5.7148751322e+03j",
+    "Fx_magnitude_N": 9555.63972512465,
+    "Fz_complex": "-4.7271800654e+00+2.3981192869e-01j",
+    "ref_Fx_complex": "-7.8862139029e+03-5.6783624289e+03j",
+    "ref_Fx_magnitude_N": 9717.827411269822,
+    "rel_error_Fx_magnitude": 0.016689706379954948,
+    "pass_Fx": true,
+    "condition_number": 3.4147208249009022,
+    "relative_residual": 0.0004980925682033454,
+    "solve_method": "lstsq",
+    "wall_s": {
+      "assemble": 187.49648189544678,
+      "solve": 0.7999179363250732
+    }
+  },
+  {
+    "ka": 5.0,
+    "wall_panels": 1024,
+    "panels": 1056,
+    "n_theta": 32,
+    "n_z": 16,
+    "Fx_complex": "-1.4185987123e+03+4.2562293363e+03j",
+    "Fx_magnitude_N": 4486.413987816179,
+    "Fz_complex": "6.3146379096e+00-3.4758431995e-01j",
+    "ref_Fx_complex": "-1.4208462736e+03+4.2859585328e+03j",
+    "ref_Fx_magnitude_N": 4515.334392690622,
+    "rel_error_Fx_magnitude": 0.006404930921895675,
+    "pass_Fx": true,
+    "condition_number": 7.258093137937335,
+    "relative_residual": 0.00042558362236942764,
+    "solve_method": "lstsq",
+    "wall_s": {
+      "assemble": 182.66302466392517,
+      "solve": 0.7728219032287598
+    }
+  }
+]
