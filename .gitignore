@@ -13,3 +13,6 @@ __pycache__/
 
 # W22 KP505 lattice cache / driver logs (regenerable, not a deliverable)
 runs/
+
+# BEM-2D-CYL-VORTEX regenerable field cache (make_figures.py rebuilds if missing)
+benchmarks/BEM-2D-CYL-VORTEX/field_cache.npz

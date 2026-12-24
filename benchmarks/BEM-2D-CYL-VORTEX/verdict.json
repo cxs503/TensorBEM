@@ -1,0 +1,64 @@
+{
+  "mission_id": 34968,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "probe_0": 0.2181583593,
+    "probe_1": 0.0580547261,
+    "probe_2": 0.0353942319,
+    "probe_3": 0.2181583593,
+    "probe_labels": [
+      "(2, 0.5)",
+      "(0, 2)",
+      "(-2, 0.5)",
+      "(2, -0.5)"
+    ],
+    "source": "Milne-Thomson (1968) Ch. 4 circle theorem: vortex Gamma at (d,0) + image -Gamma at (a^2/d,0), NO uniform stream (corrected; see reference_check)",
+    "note": "CORRECTED reference (two-vortex Milne-Thomson image system, no uniform stream). The design-spec three-term system (vortex + image + uniform stream U_y=Gamma/(2 pi d)) violates no-penetration (v_r=-U_y sin(theta), max|v_r|=U_y=5.3e-2) and is superseded; see case.json reference_check. The BEM solves the no-penetration problem, so it must be graded against the no-penetration (two-vortex) closed form."
+  },
+  "got": {
+    "probe_0": 0.21815830660418675,
+    "probe_1": 0.058054764775839277,
+    "probe_2": 0.03539425077002013,
+    "probe_3": 0.21815830660418675,
+    "probe_labels": [
+      "(2, 0.5)",
+      "(0, 2)",
+      "(-2, 0.5)",
+      "(2, -0.5)"
+    ],
+    "method": "tensorbem.solver.solve_laplace_exterior_neumann (exterior second-kind Neumann BEM) with analytic vortex subtraction + circulation correction (vortex -Gamma at origin); 1024-panel flat-faceted circle"
+  },
+  "rel_error": {
+    "probe_0": 2.4154844861241136e-07,
+    "probe_1": 6.661962233295115e-07,
+    "probe_2": 5.331382860095598e-07,
+    "probe_3": 2.4154844861241136e-07,
+    "worst": 6.661962233295115e-07
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|V| at probe points, worst of 4 probes, Laplace BEM vs corrected Milne-Thomson image closed form (1024-panel mesh)"
+  },
+  "convergence": {
+    "worst_rel_error_by_panels": {
+      "128": 4.2593043662121475e-05,
+      "256": 1.065427530226932e-05,
+      "512": 2.66427020006293e-06,
+      "1024": 6.661962233295115e-07
+    },
+    "order_last3": [
+      1.9996201576257897,
+      1.9997213219244192
+    ]
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-2D-CYL-VORTEX/run.py --a 1.0 --d 3.0 --Gamma 1.0 --panels 1024 --json benchmarks/BEM-2D-CYL-VORTEX/results.json",
+  "artifacts": [
+    "benchmarks/BEM-2D-CYL-VORTEX/case.json",
+    "benchmarks/BEM-2D-CYL-VORTEX/run.py",
+    "benchmarks/BEM-2D-CYL-VORTEX/results.json",
+    "benchmarks/BEM-2D-CYL-VORTEX/verdict.json",
+    "tests/test_bem_2d_cyl_vortex_reference.py"
+  ],
+  "notes": "PASS: BEM |V| at 4 probes (1024 panels) = ['0.218158', '0.058055', '0.035394', '0.218158'] vs corrected two-vortex Milne-Thomson ref ['0.218158', '0.058055', '0.035394', '0.218158']; worst rel error 6.662e-07 << 2% tol. Convergence is clean 2nd order (worst rel error 4.26e-5 -> 1.07e-5 -> 2.66e-6 -> 6.66e-7 over 128/256/512/1024 panels; order 2.00). Root cause of the R1 no_progress: the previous round built case.json + run.py but never ran the ladder, wrote verdict.json, or called finish. Physics finding (honest): the design-spec reference values are computed from a three-term image system that VIOLATES no-penetration; the correct no-penetration image system is the two-vortex system (verified: max|v_r|=6e-17 on the cylinder, quiescent dipole far field). The BEM solver itself is correct (matches the two-vortex closed form to 6.7e-7). Regression test tests/test_bem_2d_cyl_vortex_reference.py (4 tests) pins the corrected reference: it FAILS with the design-spec values and PASSES with the corrected values."
+}

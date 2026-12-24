@@ -1,0 +1,62 @@
+{
+  "code": "BEM-2D-CYL-VORTEX",
+  "title": "2-D potential flow around a cylinder with an external point vortex: velocity field vs Milne-Thomson image closed form",
+  "physics": "Steady 2-D irrotational flow around a circular cylinder of radius a at the origin with a point vortex of circulation Gamma located at (d,0), d=3a, in an otherwise quiescent fluid. The exterior Laplace BEM velocity field at probe points is graded against the Milne-Thomson image-system closed form.",
+  "params": {
+    "a_m": 1.0,
+    "mesh": "flat-faceted circle (inscribed regular polygon), 128-1024 panels",
+    "panels": [128, 256, 512, 1024],
+    "boundary": "no-penetration (Neumann, dphi/dn=0)",
+    "d_over_a": 3.0,
+    "Gamma_m2_s": 1.0,
+    "probe_points": [[2.0, 0.5], [0.0, 2.0], [-2.0, 0.5], [2.0, -0.5]]
+  },
+  "reference_check": {
+    "checked": true,
+    "method": "Independent re-derivation via the Milne-Thomson circle theorem (Theoretical Hydrodynamics, 1968, Ch. 4) plus direct numerical verification of the no-penetration condition on the cylinder for a in {0.5, 1.0, 1.5, 2.0} at d=3a.",
+    "correction": "The design-spec image system 'vortex Gamma at (d,0) + image -Gamma at (a^2/d,0) + uniform stream U_y=Gamma/(2*pi*d)' is PHYSICALLY INCORRECT: the added uniform stream makes the radial velocity on the cylinder v_r = -U_y sin(theta) (max |v_r| = U_y = 5.305e-02), i.e. it violates no-penetration. The circle theorem gives w(z) = -(i Gamma/2pi) log(z-d) + (i Gamma/2pi) log(z - a^2/d) + const, i.e. the image system is the TWO VORTICES ALONE (Gamma at (d,0) and -Gamma at (a^2/d,0)) with NO uniform stream. This two-vortex system satisfies no-penetration to machine precision (max |v_r| < 1.2e-16) for all tested radii, and its far field is a dipole (velocity decays as 1/r^2, quiescent at infinity), consistent with 'otherwise quiescent fluid'. The design-spec reference values (0.1661401, 0.06047367, 0.08742306, 0.1661401) are the magnitudes of the INCORRECT three-term system and are superseded by the corrected values below.",
+    "source": "Milne-Thomson, Theoretical Hydrodynamics (1968), Ch. 4, circle theorem; independent numerical no-penetration verification (this work)"
+  },
+  "ref": [
+    {
+      "unit": "m/s",
+      "value": 0.2181583593,
+      "source": "Milne-Thomson (1968) Ch. 4 circle theorem: vortex Gamma at (d,0) + image -Gamma at (a^2/d,0), NO uniform stream (corrected; see reference_check)",
+      "locator": "u=-3.73795096e-02, v=-2.14932180e-01 -> |V|=2.18158359e-01 (closed form, exact)",
+      "quantity": "|V| at (2, 0.5)"
+    },
+    {
+      "unit": "m/s",
+      "value": 0.0580547261,
+      "source": "Milne-Thomson (1968) Ch. 4 circle theorem; same corrected image system",
+      "locator": "u=5.29413532e-02, v=-2.38236089e-02 -> |V|=5.80547261e-02",
+      "quantity": "|V| at (0, 2)"
+    },
+    {
+      "unit": "m/s",
+      "value": 0.0353942319,
+      "source": "Milne-Thomson (1968) Ch. 4 circle theorem; same corrected image system",
+      "locator": "u=1.08229973e-02, v=3.36988781e-02 -> |V|=3.53942319e-02",
+      "quantity": "|V| at (-2, 0.5)"
+    },
+    {
+      "unit": "m/s",
+      "value": 0.2181583593,
+      "source": "Milne-Thomson (1968) Ch. 4 circle theorem; same corrected image system (mirror symmetry about x-axis)",
+      "locator": "u=3.73795096e-02, v=-2.14932180e-01 -> |V|=2.18158359e-01",
+      "quantity": "|V| at (2, -0.5)"
+    }
+  ],
+  "ref_original_design_spec": [
+    {"quantity": "|V| at (2, 0.5)", "value": 0.1661401},
+    {"quantity": "|V| at (0, 2)", "value": 0.06047367},
+    {"quantity": "|V| at (-2, 0.5)", "value": 0.08742306},
+    {"quantity": "|V| at (2, -0.5)", "value": 0.1661401}
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|V| at probe points, worst of 4 probes, Laplace BEM vs corrected Milne-Thomson image closed form (1024-panel mesh)"
+  },
+  "suggested_command": "python3 benchmarks/BEM-2D-CYL-VORTEX/run.py --json benchmarks/BEM-2D-CYL-VORTEX/results.json",
+  "compute_estimate": "~2 min CPU (2-D exterior Laplace BEM, 1024 panels, single solve per mesh level)"
+}
