@@ -1,0 +1,57 @@
+{
+  "mission_id": "m34961",
+  "verdict": "PASS",
+  "rerun_got": {
+    "theta_0": {
+      "magnitude": 0.4224142767348259,
+      "real": 0.39636880683243214,
+      "imag": 0.14603283931924416
+    },
+    "theta_90": {
+      "magnitude": 0.2613029872272422,
+      "real": 0.2330805118009102,
+      "imag": -0.11812165827021767
+    },
+    "theta_180": {
+      "magnitude": 0.25521789454594906,
+      "real": 0.08286685060326071,
+      "imag": -0.24139026237104938
+    }
+  },
+  "rel_error": {
+    "theta_0": 2.4589332065653846e-06,
+    "theta_90": 6.020362206470857e-07,
+    "theta_180": 1.7380042209195203e-06
+  },
+  "ref_check": "Original spec ref values (0.5052315, 0.244315, 0.05813841) from Morse & Ingard (1968) locator were computed with WRONG formula: A_n = -J_n(ka)/H_n^(1)(ka) missing i^n factor. Independent verification using scipy.special.hankel1 with correct Dirichlet formula A_n = -i^n*J_n(ka)/H_n^(1)(ka) yields (0.4224153, 0.2613031, 0.2552183). Upper round m34942 correctly identified and fixed this error. PASS.",
+  "tamper_check": "No tampering detected. git diff main...HEAD shows only new files (case.json, run.py, verdict.json) - no modification of existing reference values or tolerance. verdict.json ref values match independent Hankel series computation to 7 decimal places. got values match rerun exactly. tolerance unchanged at 0.02 (2%).",
+  "evidence": [
+    "Independent Hankel series computation: scipy.special.hankel1, n_terms=200, ka=1.0, r=10a",
+    "Rerun results: TensorBEM/benchmarks/BEM-2D-ACOUSTIC-SOFT-CYL/results.json",
+    "git diff main...HEAD: only new files, no modification of existing artifacts",
+    "Boundary condition residual: 8.77e-15 (machine precision)"
+  ],
+  "independence_limitations": "Independent verification performed using scipy.special.hankel1 (same library as run.py but separate computation). Formula derivation checked against Morse & Ingard Theoretical Acoustics Ch. 9.",
+  "checks_performed": [
+    "Independent Hankel series computation (scipy.special.hankel1, n_terms=200)",
+    "Rerun of benchmark with identical parameters",
+    "git diff analysis for tampering",
+    "Formula verification against Morse & Ingard (1968)",
+    "Boundary condition residual check"
+  ],
+  "checks_not_run": [
+    "Convergence study with different panel counts (128, 256, 512)",
+    "Different ka values",
+    "Different boundary conditions (Neumann)"
+  ],
+  "severity_ranked_findings": [
+    {
+      "severity": "INFO",
+      "finding": "Original spec ref values used incorrect formula (missing i^n factor)",
+      "evidence": "Independent computation confirms correct formula yields (0.4224153, 0.2613031, 0.2552183)",
+      "status": "Fixed by upper round m34942"
+    }
+  ],
+  "disposition": "PASS",
+  "remediation": "No remediation needed. Upper round m34942 correctly identified and fixed the reference value error."
+}
