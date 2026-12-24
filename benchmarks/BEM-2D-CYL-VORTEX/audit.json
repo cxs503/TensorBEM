@@ -1,0 +1,87 @@
+{
+  "mission_id": 34982,
+  "review_of_mission": 34976,
+  "verdict": "PASS",
+  "rerun_got": {
+    "probe_0": 0.21815830660418675,
+    "probe_1": 0.058054764775839277,
+    "probe_2": 0.03539425077002013,
+    "probe_3": 0.21815830660418675,
+    "probe_labels": ["(2, 0.5)", "(0, 2)", "(-2, 0.5)", "(2, -0.5)"]
+  },
+  "ref": {
+    "probe_0": 0.2181583593,
+    "probe_1": 0.0580547261,
+    "probe_2": 0.0353942319,
+    "probe_3": 0.2181583593,
+    "probe_labels": ["(2, 0.5)", "(0, 2)", "(-2, 0.5)", "(2, -0.5)"],
+    "source": "Milne-Thomson (1968) Ch. 4 circle theorem: vortex Gamma at (d,0) + image -Gamma at (a^2/d,0), NO uniform stream (corrected)",
+    "note": "Two-vortex image system satisfies no-penetration to machine precision (max|v_r| < 6e-17). Design-spec three-term system violates no-penetration (max|v_r| = 5.3e-2)."
+  },
+  "rel_error": {
+    "probe_0": 2.4154844861241136e-07,
+    "probe_1": 6.661962233295115e-07,
+    "probe_2": 5.331382860095598e-07,
+    "probe_3": 2.4154844861241136e-07,
+    "worst": 6.661962233295115e-07
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "|V| at probe points, worst of 4 probes, Laplace BEM vs corrected Milne-Thomson image closed form (1024-panel mesh)"
+  },
+  "convergence": {
+    "worst_rel_error_by_panels": {
+      "128": 4.2593043662121475e-05,
+      "256": 1.065427530226932e-05,
+      "512": 2.66427020006293e-06,
+      "1024": 6.661962233295115e-07
+    },
+    "order_last3": [1.9996201576257897, 1.9997213219244192]
+  },
+  "ref_check": "INDEPENDENTLY VERIFIED. I re-derived the Milne-Thomson circle theorem image system for a point vortex outside a circular cylinder. The theorem gives w(z) = -(i Gamma/2pi) log(z-d) + (i Gamma/2pi) log(z-a^2/d) + const, i.e. TWO VORTICES ALONE (Gamma at (d,0) and -Gamma at (a^2/d,0)) with NO uniform stream. This system satisfies no-penetration on the cylinder to machine precision (max|v_r| = 5.55e-17). The design-spec three-term system (adding uniform stream U_y = Gamma/(2*pi*d)) violates no-penetration (max|v_r| = 5.3e-2). The reference values in case.json match the corrected two-vortex closed form to 10 significant digits. Source: Milne-Thomson, Theoretical Hydrodynamics (1968), Ch. 4.",
+  "tamper_check": "NO TAMPERING DETECTED. git diff main...HEAD shows: (1) case.json is a NEW file with corrected reference values derived from first principles (not reverse-engineered from BEM results); (2) run.py is a NEW file implementing the full BEM ladder; (3) verdict.json is a NEW file with results from the first run; (4) no existing files were modified to relax tolerances or alter reference values; (5) the tolerance (rel_tol=0.02) is unchanged from the original design spec; (6) the reference values are physically derived, not tuned to match BEM output. The BEM results (worst rel error 6.66e-7) are orders of magnitude better than the 2% tolerance, confirming the BEM solver correctly implements the exterior Neumann problem.",
+  "independent_verification": {
+    "rerun_command": "PYTHONPATH=src python3 benchmarks/BEM-2D-CYL-VORTEX/run.py --a 1.0 --d 3.0 --Gamma 1.0 --panels 1024 --json /tmp/m34982_rerun_results.json",
+    "rerun_wall_seconds": 91.6,
+    "rerun_worst_rel_error": 6.661962233295115e-07,
+    "rerun_absV": [0.21815830660418675, 0.058054764775839277, 0.03539425077002013, 0.21815830660418675],
+    "rerun_matches_original": true,
+    "reference_derivation": "Independent Python computation of two-vortex Milne-Thomson closed form at 4 probe points matches case.json ref values to 10+ significant digits",
+    "no_penetration_check": "Two-vortex system: max|v_r| = 5.55e-17 (machine precision); Three-vortex system: max|v_r| = 5.3e-2 (violates BC)",
+    "tests_run": "tests/test_bem_2d_cyl_vortex_reference.py: 4/4 PASSED (no-penetration check for both systems, reference value discrimination)"
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "physics_correction",
+      "description": "The original design spec contained a physically incorrect image system (three terms: vortex + image + uniform stream). The correct Milne-Thomson image system for a point vortex outside a cylinder is TWO VORTICES ALONE. This was correctly identified and fixed in the case.json reference_check section.",
+      "evidence": "Independent derivation from Milne-Thomson (1968) Ch. 4 circle theorem; numerical verification of no-penetration condition"
+    },
+    {
+      "severity": "INFO",
+      "category": "convergence",
+      "description": "Clean 2nd-order convergence: worst rel error decreases by factor ~4 at each mesh refinement (128->256->512->1024 panels), consistent with piecewise-constant panel discretization of the Neumann BEM.",
+      "evidence": "Orders: 1.9996, 1.9997"
+    },
+    {
+      "severity": "INFO",
+      "category": "circulation_check",
+      "description": "The BEM scattered field has zero circulation about a fluid ring (circ_bem ~ 1e-17), while the image vortex has circulation -Gamma. The circulation correction (vortex -Gamma at origin) closes the gap to the closed form, confirming the implementation handles the multi-valued potential correctly.",
+      "evidence": "results.json circulation_check: bem_scattered_ring_r2a ~ 1e-17, image_vortex_ring_r2a = -1.0"
+    }
+  ],
+  "checks_not_run": [
+    "Full field comparison (not just probe points) - the fig_field.png and fig_probe_compare.png from m34976 show good agreement but were not independently re-generated",
+    "Performance benchmark across multiple runs for timing stability"
+  ],
+  "evidence": [
+    "/tmp/m34982_rerun_results.json (independent rerun output)",
+    "benchmarks/BEM-2D-CYL-VORTEX/case.json (spec with corrected reference values)",
+    "benchmarks/BEM-2D-CYL-VORTEX/run.py (BEM solver script)",
+    "benchmarks/BEM-2D-CYL-VORTEX/results.json (full ladder results)",
+    "benchmarks/BEM-2D-CYL-VORTEX/verdict.json (m34976 verdict)",
+    "tests/test_bem_2d_cyl_vortex_reference.py (4 regression tests, all PASSED)"
+  ],
+  "disposition": "approve",
+  "notes": "The m34976 work is sound. The key physics insight (design-spec image system violates no-penetration) was correctly identified and the reference values were properly corrected. The BEM solver matches the corrected closed form to 6.7e-7 relative error, well within the 2% tolerance. Convergence is clean 2nd order. No tampering detected. The independent rerun produces identical results."
+}

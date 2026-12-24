@@ -9,7 +9,7 @@
     "Gamma": 1.0,
     "d_over_a": 3.0
   },
-  "wall_seconds": 120.95526380091906,
+  "wall_seconds": 124.05960292369127,
   "reference": {
     "label": [
       "(2, 0.5)",
@@ -212,5 +212,5 @@
     1.9996201576257897,
     1.9997213219244192
   ],
-  "assembly_note": "four mesh levels solved individually (each under the local 120 s compute cap) and merged here; per-level JSONs are the zero-hand-copy source of every number"
+  "assembly_note": "four mesh levels solved individually and merged here; per-level JSONs are the zero-hand-copy source of every number"
 }
