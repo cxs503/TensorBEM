@@ -1,0 +1,86 @@
+[
+  {
+    "ka": 3.0,
+    "wall_panels": 512,
+    "panels": 544,
+    "n_theta": 32,
+    "n_z": 8,
+    "Fx_complex": "-7.1571806857e+03-5.5631900281e+03j",
+    "Fx_magnitude_N": 9065.005165840514,
+    "Fz_complex": "-1.7286892061e+01+2.0403700668e+00j",
+    "ref_Fx_complex": "-7.8862139029e+03-5.6783624289e+03j",
+    "ref_Fx_magnitude_N": 9717.827411269822,
+    "rel_error_Fx_magnitude": 0.06717779785553984,
+    "pass_Fx": false,
+    "condition_number": 3.019454859524352,
+    "relative_residual": 0.0029249879929880464,
+    "solve_method": "lstsq",
+    "wall_s": {
+      "assemble": 51.5474157333374,
+      "solve": 0.33623337745666504
+    }
+  },
+  {
+    "ka": 3.0,
+    "wall_panels": 1024,
+    "panels": 1056,
+    "n_theta": 32,
+    "n_z": 16,
+    "Fx_complex": "-7.6583583606e+03-5.7148751322e+03j",
+    "Fx_magnitude_N": 9555.63972512465,
+    "Fz_complex": "-4.7271800654e+00+2.3981192869e-01j",
+    "ref_Fx_complex": "-7.8862139029e+03-5.6783624289e+03j",
+    "ref_Fx_magnitude_N": 9717.827411269822,
+    "rel_error_Fx_magnitude": 0.016689706379954948,
+    "pass_Fx": true,
+    "condition_number": 3.4147208249009022,
+    "relative_residual": 0.0004980925682033454,
+    "solve_method": "lstsq",
+    "wall_s": {
+      "assemble": 188.66149187088013,
+      "solve": 0.8109776973724365
+    }
+  },
+  {
+    "ka": 5.0,
+    "wall_panels": 512,
+    "panels": 544,
+    "n_theta": 32,
+    "n_z": 8,
+    "Fx_complex": "-1.1925009005e+03+4.2131648139e+03j",
+    "Fx_magnitude_N": 4378.677442695373,
+    "Fz_complex": "2.2459067600e+01-9.4733943298e-01j",
+    "ref_Fx_complex": "-1.4208462736e+03+4.2859585328e+03j",
+    "ref_Fx_magnitude_N": 4515.334392690622,
+    "rel_error_Fx_magnitude": 0.03026507853249303,
+    "pass_Fx": false,
+    "condition_number": 5.894110697645609,
+    "relative_residual": 0.0026991662994235565,
+    "solve_method": "lstsq",
+    "wall_s": {
+      "assemble": 49.37010216712952,
+      "solve": 0.22153401374816895
+    }
+  },
+  {
+    "ka": 5.0,
+    "wall_panels": 1024,
+    "panels": 1056,
+    "n_theta": 32,
+    "n_z": 16,
+    "Fx_complex": "-1.4185987123e+03+4.2562293363e+03j",
+    "Fx_magnitude_N": 4486.413987816179,
+    "Fz_complex": "6.3146379096e+00-3.4758431995e-01j",
+    "ref_Fx_complex": "-1.4208462736e+03+4.2859585328e+03j",
+    "ref_Fx_magnitude_N": 4515.334392690622,
+    "rel_error_Fx_magnitude": 0.006404930921895675,
+    "pass_Fx": true,
+    "condition_number": 7.258093137937335,
+    "relative_residual": 0.00042558362236942764,
+    "solve_method": "lstsq",
+    "wall_s": {
+      "assemble": 184.2988839149475,
+      "solve": 0.8219506740570068
+    }
+  }
+]

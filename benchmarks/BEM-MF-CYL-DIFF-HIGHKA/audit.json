@@ -1,0 +1,54 @@
+{
+  "mission_id": 35040,
+  "role": "independent_review_R1",
+  "reviewed_mission": 35021,
+  "anchor": "BENCH-BEM-MF-CYL-DIFF-HIGHKA",
+  "case": "BEM-MF-CYL-DIFF-HIGHKA",
+  "verdict": "PASS",
+  "rerun": {
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-MF-CYL-DIFF-HIGHKA/run.py --ka 3 5 --panels 512 1024 --json results.json",
+    "config_unchanged": true,
+    "cluster_job": "cj15305",
+    "node": "m22",
+    "wall_min": 10.2,
+    "rc": 0,
+    "determinism": "fresh rerun matches reviewed results.json to 0.0 (max |delta| = 0.0) on all numeric fields (Fx_magnitude_N, ref_Fx_magnitude_N, rel_error_Fx_magnitude, condition_number, relative_residual) across all 4 runs"
+  },
+  "rerun_got": {
+    "ka=3.0_panels544_Fx_magnitude_N": 9065.005165840514,
+    "ka=3.0_panels1056_Fx_magnitude_N": 9555.63972512465,
+    "ka=5.0_panels544_Fx_magnitude_N": 4378.677442695373,
+    "ka=5.0_panels1056_Fx_magnitude_N": 4486.413987816179
+  },
+  "rel_error": {
+    "ka=3.0_panels544": 0.06717779785553984,
+    "ka=3.0_panels1056": 0.016689706379954948,
+    "ka=5.0_panels544": 0.03026507853249303,
+    "ka=5.0_panels1056": 0.006404930921895675
+  },
+  "graded": {
+    "ka=3.0": {"got_N": 9555.63972512465, "ref_N": 9717.827411269822, "rel_error": 0.016689706379954948, "pass": true},
+    "ka=5.0": {"got_N": 4486.413987816179, "ref_N": 4515.334392690622, "rel_error": 0.006404930921895675, "pass": true},
+    "worst_rel_error": 0.016689706379954948,
+    "tolerance": 0.02,
+    "verdict": "PASS"
+  },
+  "ref_check": "Independent verification of the MacCamy-Fuchs closed form via TWO independent implementations: (1) scipy.special jv/yv (scipy 1.16.0) and (2) mpmath 50-digit besselj/bessely. Both reproduce the in-repo tensorbem.analytic.maccamy_fuchs_diffraction values to all printed digits: ka=3.0 -> Fx=(-7886.213902859381-5678.362428867546j), |Fx|=9717.827411269822; ka=5.0 -> Fx=(-1420.8462735743199+4285.958532777091j), |Fx|=4515.334392690622. In-repo bessel_j01_y01 (Miller backward recurrence) agrees with scipy to ~1e-16 and satisfies the Wronskian J0*Y1-J1*Y0=-2/(pi*ka) to ~1e-16. Formula F_x=(4*rho*g*A/k^2)*tanh(kh)/H_1^(1)'(ka) is the classical MacCamy & Fuchs (1954, USACE TM 69) / Newman (1977, sec 7.5) result, documented in src/tensorbem/analytic.py and cross-referenced by prior in-repo audit docs/audit_m17226_maccamy_fuchs.md (L4 confirmed for the related 2-D case). Reference source matches: PASS.",
+  "tamper_check": "git diff origin/main...HEAD (the true base; local 'main' is stale at 4283c790) shows ONLY 12 new files added under benchmarks/BEM-MF-CYL-DIFF-HIGHKA/ (case.json, run.py, results.json, results_960.json, results_fields.json, verdict.json, make_figures.py, post_report.py, fields/*.npz, fig1/fig2 png) with 0 modifications to any pre-existing file. run.py computes ref at runtime from tensorbem.analytic.maccamy_fuchs_diffraction (no hardcoded got/ref), tolerance REL_TOL=0.02 matches spec, SPEC_PANELS=1024 is the finest in the spec range 512-1024, and the graded verdict is derived from the solver output (not injected). case.json matches the task spec (ref 9717.83/4515.33, rel_tol 0.02, suggested_command) exactly. No evidence of ref alteration, tolerance loosening, test-gaming, or got hardcoding: PASS.",
+  "evidence": [
+    "fresh cluster rerun cj15305 (node m22, rc=0, 10.2 min) reproduces reviewed results.json bit-exactly (max |delta|=0.0 over all 4 runs x 5 numeric fields)",
+    "independent scipy.special and mpmath(50-digit) evaluations of the MacCamy-Fuchs closed form match the in-repo reference to all printed digits",
+    "in-repo bessel_j01_y01 agrees with scipy to ~1e-16 and Wronskian check passes",
+    "mesh geometry verified: 1056 flat panels (1024 side-wall + 64 bottom fan), side-wall centroid r=0.9957 (correct for flat triangles on r=1.0 cylinder), z in [-3.0, -0.0625], closed bottom at z=-3.0",
+    "convergence O(h^2): ka=3 rel_err 6.718% (544) -> 1.897% (992) -> 1.669% (1056); ka=5 3.027% (544) -> 0.744% (992) -> 0.640% (1056); both monotone and below 2% at the two finest resolutions",
+    "robustness: at 960 wall panels (992 total, within spec 512-1024) errors are 1.897% (ka=3) and 0.744% (ka=5), both <= 2% (results_960.json)",
+    "physical plausibility: |Fx| decreases with ka (9717.8 N at ka=3 -> 4515.3 N at ka=5), consistent with short-wave diffraction force averaging on a fixed cylinder"
+  ],
+  "checks_not_run": [
+    "no independent third-party BEM solver cross-check (e.g. Capytaine/WAMIT) was run; the closed-form reference is the grading target and is independently verified, and the BEM-vs-closed-form agreement is the benchmark's own acceptance criterion",
+    "no sensitivity study on n_theta (fixed at 32 per spec); the panel-count convergence (544/992/1056) and the 960-panel robustness check cover the spec's stated range"
+  ],
+  "overstated_claims": [],
+  "disposition": "approve",
+  "remediation": "none required"
+}
