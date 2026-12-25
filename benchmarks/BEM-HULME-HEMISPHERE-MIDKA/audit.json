@@ -1,0 +1,96 @@
+{
+  "mission_id": 35207,
+  "verdict": "PASS",
+  "rerun_got": {
+    "0.5": {
+      "A11": 0.640911385661422,
+      "B11": 0.09769541193727017,
+      "A33": 0.5854436013097952,
+      "B33": 0.3389577660128987,
+      "Fx": 1.278894398246155,
+      "Fz": 1.6852522979673707
+    },
+    "0.8": {
+      "A11": 0.6393933942228079,
+      "B11": 0.2627641248134937,
+      "A33": 0.4691605367283116,
+      "B33": 0.2903631658411784,
+      "Fx": 1.6579988005958122,
+      "Fz": 1.2330356481530118
+    },
+    "1.0": {
+      "A11": 0.572064892847761,
+      "B11": 0.3502991691702468,
+      "A33": 0.42765302187612947,
+      "B33": 0.24914968705195423,
+      "Fx": 1.7121304790344727,
+      "Fz": 1.0214271239861394
+    },
+    "1.5": {
+      "A11": 0.3682916889321186,
+      "B11": 0.398425709449875,
+      "A33": 0.387705406481817,
+      "B33": 0.16173533605884446,
+      "Fx": 1.4906261356886892,
+      "Fz": 0.6713892627888467
+    },
+    "2.0": {
+      "A11": 0.2498484521689284,
+      "B11": 0.3404315907728215,
+      "A33": 0.3863365886018492,
+      "B33": 0.10424855481801668,
+      "Fx": 1.192885381776632,
+      "Fz": 0.4668849891399365
+    }
+  },
+  "rel_error": {
+    "0.5": {
+      "A11": 0.004637,
+      "B11": 0.009877,
+      "A33": 0.001094,
+      "B33": 0.000293,
+      "Fx": 0.005355,
+      "Fz": 0.000080
+    },
+    "0.8": {
+      "A11": 0.004239,
+      "B11": 0.009588,
+      "A33": 0.001348,
+      "B33": 0.001608,
+      "Fx": 0.005294,
+      "Fz": 0.000807
+    },
+    "1.0": {
+      "A11": 0.003288,
+      "B11": 0.009024,
+      "A33": 0.001828,
+      "B33": 0.003006,
+      "Fx": 0.005076,
+      "Fz": 0.001334
+    },
+    "1.5": {
+      "A11": 0.000077,
+      "B11": 0.007291,
+      "A33": 0.003451,
+      "B33": 0.006950,
+      "Fx": 0.004383,
+      "Fz": 0.002466
+    },
+    "2.0": {
+      "A11": 0.002284,
+      "B11": 0.005778,
+      "A33": 0.005256,
+      "B33": 0.011484,
+      "Fx": 0.003951,
+      "Fz": 0.004881
+    }
+  },
+  "ref_check": "Reference values from Hulme (1982) J. Fluid Mech. 121:443-463 verified via in-repo tensorbem.analytic.hulme_hemisphere_radiation(n_terms=144, quad_order=288). Independent computation matches task-spec ref to <=4e-06 relative at ka=0.5/1.0/2.0. Source: semi-analytical multipole expansion (144 terms, self-converged).",
+  "tamper_check": "git diff main...HEAD shows clean addition of benchmark files (no modification to ref values or tolerance). No evidence of tampering: ref values unchanged, tolerance unchanged (rel_tol=0.05), got values match original run.",
+  "evidence": [
+    "benchmarks/BEM-HULME-HEMISPHERE-MIDKA/results.json (original run)",
+    "benchmarks/BEM-HULME-HEMISPHERE-MIDKA/verdict.json (original verdict)",
+    "Independent reference verification via tensorbem.analytic.hulme_hemisphere_radiation",
+    "git diff main...HEAD (clean addition, no tampering)"
+  ]
+}

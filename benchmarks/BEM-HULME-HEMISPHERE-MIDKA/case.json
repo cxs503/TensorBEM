@@ -1,0 +1,39 @@
+{
+  "code": "BEM-HULME-HEMISPHERE-MIDKA",
+  "title": "Hulme floating hemisphere radiation + head-on diffraction, mid-frequency band (ka=0.5-2.0)",
+  "physics": "Floating hemisphere (a=1 m, flat face flush with free surface, deep water, rho=1025, g=9.80665) radiation (surge A11/B11, heave A33/B33) + head-on diffraction (Fx/Fz) at mid-frequency ka=0.5-2.0. Reference: Hulme (1982) J. Fluid Mech. 121:443-463 semi-analytical multipole expansion (144 terms, self-converged).",
+  "params": {
+    "mesh": "inscribed regular polygon (n=128-512) on hemisphere surface",
+    "g_m_s2": 9.80665,
+    "radius_m": 1.0,
+    "ka_values": [0.5, 0.8, 1.0, 1.5, 2.0],
+    "rho_kg_m3": 1025.0,
+    "amplitude_m": 1.0,
+    "reference_terms": 144
+  },
+  "ref": [
+    {"unit": "dimensionless", "value": 0.643897, "source": "Hulme (1982) J. Fluid Mech. 121:443-463, semi-analytical multipole expansion (144 terms, self-converged); NOT transcribed from paper (paywall)", "locator": "ka=0.5: A11=0.643897, B11=0.098670, A33=0.586085, B33=0.339057, Fx=1.285780, Fz=1.685387", "quantity": "A11/(rho*nabla) surge added mass, ka=0.5"},
+    {"unit": "dimensionless", "value": 0.586085, "source": "Hulme (1982) J. Fluid Mech. 121:443-463, semi-analytical multipole expansion (144 terms, self-converged)", "locator": "ka=0.5: A33=0.586085", "quantity": "A33/(rho*nabla) heave added mass, ka=0.5"},
+    {"unit": "dimensionless (per rho*g*A*a^2)", "value": 1.28578, "source": "Hulme (1982) J. Fluid Mech. 121:443-463, semi-analytical multipole expansion (144 terms, self-converged)", "locator": "ka=0.5: Fx=1.285780, Fz=1.685387", "quantity": "Fx diffraction force (surge), ka=0.5"},
+    {"unit": "dimensionless", "value": 0.573952, "source": "Hulme (1982) J. Fluid Mech. 121:443-463, semi-analytical multipole expansion (144 terms, self-converged)", "locator": "ka=1.0: A11=0.573952, B11=0.353489, A33=0.428436, B33=0.248403, Fx=1.720866, Fz=1.020066", "quantity": "A11/(rho*nabla) surge added mass, ka=1.0"},
+    {"unit": "dimensionless", "value": 0.428436, "source": "Hulme (1982) J. Fluid Mech. 121:443-463, semi-analytical multipole expansion (144 terms, self-converged)", "locator": "ka=1.0: A33=0.428436", "quantity": "A33/(rho*nabla) heave added mass, ka=1.0"},
+    {"unit": "dimensionless (per rho*g*A*a^2)", "value": 1.720866, "source": "Hulme (1982) J. Fluid Mech. 121:443-463, semi-analytical multipole expansion (144 terms, self-converged)", "locator": "ka=1.0: Fx=1.720866, Fz=1.020066", "quantity": "Fx diffraction force (surge), ka=1.0"},
+    {"unit": "dimensionless", "value": 0.249279, "source": "Hulme (1982) J. Fluid Mech. 121:443-463, semi-analytical multipole expansion (144 terms, self-converged)", "locator": "ka=2.0: A11=0.249279, B11=0.342410, A33=0.388378, B33=0.103065, Fx=1.197617, Fz=0.464617", "quantity": "A11/(rho*nabla) surge added mass, ka=2.0"},
+    {"unit": "dimensionless", "value": 0.388378, "source": "Hulme (1982) J. Fluid Mech. 121:443-463, semi-analytical multipole expansion (144 terms, self-converged)", "locator": "ka=2.0: A33=0.388378", "quantity": "A33/(rho*nabla) heave added mass, ka=2.0"},
+    {"unit": "dimensionless (per rho*g*A*a^2)", "value": 1.197617, "source": "Hulme (1982) J. Fluid Mech. 121:443-463, semi-analytical multipole expansion (144 terms, self-converged)", "locator": "ka=2.0: Fx=1.197617, Fz=0.464617", "quantity": "Fx diffraction force (surge), ka=2.0"}
+  ],
+  "ref_full": {
+    "0.5": {"A11": 0.643897, "B11": 0.098670, "A33": 0.586085, "B33": 0.339057, "Fx": 1.285780, "Fz": 1.685387},
+    "0.8": {"A11": 0.642115, "B11": 0.265308, "A33": 0.469794, "B33": 0.289897, "Fx": 1.666823, "Fz": 1.232042},
+    "1.0": {"A11": 0.573952, "B11": 0.353489, "A33": 0.428436, "B33": 0.248403, "Fx": 1.720866, "Fz": 1.020066},
+    "1.5": {"A11": 0.368320, "B11": 0.401352, "A33": 0.389048, "B33": 0.160619, "Fx": 1.497188, "Fz": 0.669738},
+    "2.0": {"A11": 0.249279, "B11": 0.342410, "A33": 0.388378, "B33": 0.103065, "Fx": 1.197617, "Fz": 0.464617}
+  },
+  "ref_verification": "In-repo tensorbem.analytic.hulme_hemisphere_radiation (n_terms=144, quad_order=288) reproduces the task-spec ref values at ka=0.5/1.0/2.0 to <=4e-06 relative; ka=0.8/1.5 values above are the same 144-term evaluation (task spec did not list them). Verified 2026-12-25.",
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "A11/B11/A33/B33/Fx/Fz vs Hulme (1982) multipole expansion"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-HULME-HEMISPHERE-MIDKA/run.py --out benchmarks/BEM-HULME-HEMISPHERE-MIDKA",
+  "compute_estimate": "~15 min CPU (ka=0.5-2.0, 1024 panels; 5 ka x (radiation+diffraction) + 256-panel coarse control)"
+}
