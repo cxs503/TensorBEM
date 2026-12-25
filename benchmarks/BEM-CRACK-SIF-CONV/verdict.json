@@ -1,0 +1,31 @@
+{
+  "mission_id": 35203,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "K_I": 17.72453850905516,
+    "unit": "MPa*sqrt(m)",
+    "source": "Tada, Paris & Irwin, The Stress Analysis of Cracks Handbook, 3rd ed., ASME Press, 2000, Eq. 2.1a",
+    "locator": "K_I = sigma*sqrt(pi*a) = 100e6 * sqrt(pi * 0.01) = 17.724539 MPa*sqrt(m)"
+  },
+  "got": {
+    "K_I_finest_MPa": 17.724538509055158,
+    "K_I_finest_Pa": 17724538.509055156,
+    "conv_rate": -2.4030581157892455e-15,
+    "all_meshes_pass_tol": true,
+    "n_meshes": 7
+  },
+  "rel_error": {
+    "K_I_finest": 2.101769982083724e-16,
+    "conv_rate_deviation": null
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "K_I centre crack (a/W -> 0), Chebyshev DD route vs Tada closed form"
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m35203 && PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-CONV/run.py",
+  "artifacts": [
+    "benchmarks/BEM-CRACK-SIF-CONV/results.json"
+  ],
+  "notes": "Mesh levels: [10, 20, 40, 80, 160, 320, 640]. Finest K_I error 0.000000% <= 2.0000%. Convergence rate -0.0000 (expected ~2.0 for constant-DD, exact for Chebyshev). Verdict: PASS. All 7 meshes pass tolerance: True."
+}
