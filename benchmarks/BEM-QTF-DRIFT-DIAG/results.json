@@ -1,0 +1,248 @@
+{
+  "all_pass": true,
+  "benchmark": "BEM-QTF-DRIFT-DIAG",
+  "depth_factor": 12.0,
+  "mesh_levels": {
+    "coarse": [
+      32,
+      12
+    ],
+    "fine": [
+      48,
+      16
+    ],
+    "primary": [
+      40,
+      14
+    ]
+  },
+  "method": "nodal",
+  "mission": "m35219",
+  "params": {
+    "density": 1025.0,
+    "gradient_method": "nodal",
+    "gravity": 9.80665,
+    "ka_values": [
+      0.4,
+      0.6,
+      0.8
+    ],
+    "m_max": 14,
+    "n_theta_ref": 512,
+    "radius": 1.0
+  },
+  "per_ka": {
+    "0.4": {
+      "levels": {
+        "coarse": {
+          "T_xx": 1.474552857359328,
+          "T_xx_imag": 0.0,
+          "abs_T_xx": 1.474552857359328,
+          "condition_number": 2.7946966427647943,
+          "depth": 30.0,
+          "incident_norm": 63.01800648406685,
+          "ka": 0.4,
+          "n_theta": 32,
+          "n_z": 12,
+          "panels": 800,
+          "passed": true,
+          "reference": 1.635584763945989,
+          "rel_error": 0.09845524985092038,
+          "relative_residual": 1.1808071566901985e-15,
+          "scattered_norm": 20.81787602090475,
+          "solve_method": "solve",
+          "solve_seconds": 139.25814151763916,
+          "surface_term": -0.7544649184241453,
+          "waterline_term": 2.2290177757834733
+        },
+        "fine": {
+          "T_xx": 1.536339454516279,
+          "T_xx_imag": 0.0,
+          "abs_T_xx": 1.536339454516279,
+          "condition_number": 2.903832275881224,
+          "depth": 30.0,
+          "incident_norm": 107.99167934466487,
+          "ka": 0.4,
+          "n_theta": 48,
+          "n_z": 16,
+          "panels": 1584,
+          "passed": true,
+          "reference": 1.635584763945989,
+          "rel_error": 0.06067879306375553,
+          "relative_residual": 1.5629653457502658e-15,
+          "scattered_norm": 35.788480939932235,
+          "solve_method": "solve",
+          "solve_seconds": 438.58673429489136,
+          "surface_term": -0.8769324527022093,
+          "waterline_term": 2.4132719072184883
+        },
+        "primary": {
+          "T_xx": 1.5176038803016834,
+          "T_xx_imag": 0.0,
+          "abs_T_xx": 1.5176038803016834,
+          "condition_number": 2.8430617648719534,
+          "depth": 30.0,
+          "incident_norm": 84.44780813569429,
+          "ka": 0.4,
+          "n_theta": 40,
+          "n_z": 14,
+          "panels": 1160,
+          "passed": true,
+          "reference": 1.635584763945989,
+          "rel_error": 0.07213376294828441,
+          "relative_residual": 1.4652035671927043e-15,
+          "scattered_norm": 27.957492178120138,
+          "solve_method": "solve",
+          "solve_seconds": 269.06627583503723,
+          "surface_term": -0.8297371750882978,
+          "waterline_term": 2.347341055389981
+        }
+      },
+      "reference": 1.635584763945989
+    },
+    "0.6": {
+      "levels": {
+        "coarse": {
+          "T_xx": 3.7153552740104825,
+          "T_xx_imag": 0.0,
+          "abs_T_xx": 3.7153552740104825,
+          "condition_number": 2.9773997236120247,
+          "depth": 20.0,
+          "incident_norm": 51.45398683112191,
+          "ka": 0.6,
+          "n_theta": 32,
+          "n_z": 12,
+          "panels": 800,
+          "passed": true,
+          "reference": 4.059259985538608,
+          "rel_error": 0.08472103603940365,
+          "relative_residual": 1.1480999455542628e-15,
+          "scattered_norm": 24.81457864642187,
+          "solve_method": "solve",
+          "solve_seconds": 143.7809145450592,
+          "surface_term": -1.731510955148095,
+          "waterline_term": 5.446866229158577
+        },
+        "fine": {
+          "T_xx": 3.8552796755568237,
+          "T_xx_imag": 0.0,
+          "abs_T_xx": 3.8552796755568237,
+          "condition_number": 3.1463854264564888,
+          "depth": 20.0,
+          "incident_norm": 88.17483695356208,
+          "ka": 0.6,
+          "n_theta": 48,
+          "n_z": 16,
+          "panels": 1584,
+          "passed": true,
+          "reference": 4.059259985538608,
+          "rel_error": 0.050250614818582236,
+          "relative_residual": 1.4432589841657233e-15,
+          "scattered_norm": 42.61424817993912,
+          "solve_method": "solve",
+          "solve_seconds": 472.0049424171448,
+          "surface_term": -2.027887089424127,
+          "waterline_term": 5.883166764980951
+        },
+        "primary": {
+          "T_xx": 3.8102766964930477,
+          "T_xx_imag": 0.0,
+          "abs_T_xx": 3.8102766964930477,
+          "condition_number": 3.05312786171101,
+          "depth": 20.0,
+          "incident_norm": 68.95134660963494,
+          "ka": 0.6,
+          "n_theta": 40,
+          "n_z": 14,
+          "panels": 1160,
+          "passed": true,
+          "reference": 4.059259985538608,
+          "rel_error": 0.06133711315180116,
+          "relative_residual": 1.1801275799962195e-15,
+          "scattered_norm": 33.301794461991726,
+          "solve_method": "solve",
+          "solve_seconds": 279.5304856300354,
+          "surface_term": -1.916651862690356,
+          "waterline_term": 5.726928559183404
+        }
+      },
+      "reference": 4.059259985538608
+    },
+    "0.8": {
+      "levels": {
+        "coarse": {
+          "T_xx": 5.50838225599691,
+          "T_xx_imag": 0.0,
+          "abs_T_xx": 5.50838225599691,
+          "condition_number": 3.0914535461851114,
+          "depth": 15.0,
+          "incident_norm": 44.56045972174156,
+          "ka": 0.8,
+          "n_theta": 32,
+          "n_z": 12,
+          "panels": 800,
+          "passed": true,
+          "reference": 5.959015896047163,
+          "rel_error": 0.07562215773734968,
+          "relative_residual": 1.0956134170008846e-15,
+          "scattered_norm": 25.51907302508606,
+          "solve_method": "solve",
+          "solve_seconds": 145.19686031341553,
+          "surface_term": -2.486289902950847,
+          "waterline_term": 7.994672158947758
+        },
+        "fine": {
+          "T_xx": 5.695232199024123,
+          "T_xx_imag": 0.0,
+          "abs_T_xx": 5.695232199024123,
+          "condition_number": 3.32053417522408,
+          "depth": 15.0,
+          "incident_norm": 76.36164877633554,
+          "ka": 0.8,
+          "n_theta": 48,
+          "n_z": 16,
+          "panels": 1584,
+          "passed": true,
+          "reference": 5.959015896047163,
+          "rel_error": 0.044266318738638864,
+          "relative_residual": 1.3404777339348998e-15,
+          "scattered_norm": 43.78512352460626,
+          "solve_method": "solve",
+          "solve_seconds": 468.2197480201721,
+          "surface_term": -2.9150495921534096,
+          "waterline_term": 8.610281791177533
+        },
+        "primary": {
+          "T_xx": 5.634101100692908,
+          "T_xx_imag": 0.0,
+          "abs_T_xx": 5.634101100692908,
+          "condition_number": 3.1948630983493125,
+          "depth": 15.0,
+          "incident_norm": 59.71361778908991,
+          "ka": 0.8,
+          "n_theta": 40,
+          "n_z": 14,
+          "panels": 1160,
+          "passed": true,
+          "reference": 5.959015896047163,
+          "rel_error": 0.05452490831074694,
+          "relative_residual": 1.17419972881035e-15,
+          "scattered_norm": 34.22706924194338,
+          "solve_method": "solve",
+          "solve_seconds": 279.8150050640106,
+          "surface_term": -2.7556653732265044,
+          "waterline_term": 8.389766473919412
+        }
+      },
+      "reference": 5.959015896047163
+    }
+  },
+  "primary_level": "fine",
+  "round": 2,
+  "route": {
+    "assembly": "Pinkster near-field: (1/4)Int_S|grad_S phi|^2 n_x dS - (1/4)g Int_WL zeta^2 n_x dl",
+    "got": "tensorbem.free_surface_solver3d.solve_diffraction_3d (real 3-D BEM)",
+    "ref": "case.json (MacCamy-Fuchs closed form, machine precision; NOT recomputed)"
+  },
+  "title": "Second-order QTF diagonal (near-field mean drift) of a fixed bottom-mounted cylinder vs MacCamy-Fuchs closed form"
+}

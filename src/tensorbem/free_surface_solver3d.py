@@ -605,6 +605,22 @@ def _solve_square(
             stacklevel=3,
         )
         return np.asarray(alt, dtype=np.complex128), "qr"
+    # SVD fallback: np.linalg.lstsq drives LAPACK zgesdd, a different path than
+    # the zgesv used by np.linalg.solve above.  On some loong64 builds zgesv
+    # returns NaN while zgesdd is sound, so this is the last-resort rescue
+    # before declaring the backend untrustworthy.
+    try:
+        svd_sol, *_ = np.linalg.lstsq(matrix, rhs, rcond=None)
+        if float(np.linalg.norm(matrix @ svd_sol - rhs) / denom) <= _SQUARE_RESIDUAL_TOL:
+            warnings.warn(
+                "numpy.linalg.solve failed its residual audit (backend defect); "
+                "recovered the solution through the SVD (lstsq) path",
+                RuntimeWarning,
+                stacklevel=3,
+            )
+            return np.asarray(svd_sol, dtype=np.complex128), "svd"
+    except Exception:  # pragma: no cover - SVD also broken
+        pass
     raise RuntimeError(
         "square complex solve is not backward stable in this interpreter "
         f"(relative residual {float(np.linalg.norm(matrix @ sol - rhs) / denom):.3e}); "

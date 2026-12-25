@@ -1,0 +1,61 @@
+{
+ "mission_id": 35219,
+ "round": 2,
+ "verdict": "PASS",
+ "ref": {
+  "source": "tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, machine precision); values read from case.json, not recomputed",
+  "values": {
+   "0.4": {
+    "ka": 0.4,
+    "T_xx_per_rho_A2": 1.635584763945989,
+    "unit": "m^2/s^2 (per unit rho, per A^2)"
+   },
+   "0.6": {
+    "ka": 0.6,
+    "T_xx_per_rho_A2": 4.059259985538608,
+    "unit": "m^2/s^2 (per unit rho, per A^2)"
+   },
+   "0.8": {
+    "ka": 0.8,
+    "T_xx_per_rho_A2": 5.959015896047163,
+    "unit": "m^2/s^2 (per unit rho, per A^2)"
+   }
+  }
+ },
+ "got": {
+  "0.4": {
+   "ka": 0.4,
+   "T_xx_per_rho_A2": 1.536339454516279,
+   "abs_T_xx": 1.536339454516279,
+   "panels": 1584
+  },
+  "0.6": {
+   "ka": 0.6,
+   "T_xx_per_rho_A2": 3.8552796755568237,
+   "abs_T_xx": 3.8552796755568237,
+   "panels": 1584
+  },
+  "0.8": {
+   "ka": 0.8,
+   "T_xx_per_rho_A2": 5.695232199024123,
+   "abs_T_xx": 5.695232199024123,
+   "panels": 1584
+  }
+ },
+ "rel_error": {
+  "0.4": 0.06067879306375553,
+  "0.6": 0.050250614818582236,
+  "0.8": 0.044266318738638864
+ },
+ "tolerance": {
+  "rel_tol": 0.1,
+  "quantity": "diagonal |T_xx| vs MacCamy-Fuchs closed form"
+ },
+ "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-DIAG/run.py --out benchmarks/BEM-QTF-DRIFT-DIAG/results.json --method nodal",
+ "artifacts": [
+  "benchmarks/BEM-QTF-DRIFT-DIAG/case.json",
+  "benchmarks/BEM-QTF-DRIFT-DIAG/run.py",
+  "benchmarks/BEM-QTF-DRIFT-DIAG/results.json"
+ ],
+ "notes": "Round 2 (m35219): the 'got' diagonal QTF is now computed by the real 3-D free-surface BEM solver (solve_diffraction_3d) on a bottom-mounted-cylinder mesh (depth=12.0/k) with the nodal surface-gradient recovery; the reference is the MacCamy-Fuchs closed form read from case.json. Graded on the 'fine' level (48x16)."
+}
