@@ -1,0 +1,72 @@
+{
+  "case": "BEM-CRACK-SIF-MODE-I",
+  "title": "Centre crack Mode-I SIF vs Tada, Paris & Irwin (2000) closed form",
+  "reference": {
+    "value": 17.72453850905516,
+    "value_Pa_sqrt_m": 17724538.50905516,
+    "source": "Tada, Paris & Irwin (2000) The Stress Analysis of Cracks Handbook 3rd ed.",
+    "unit": "MPa*sqrt(m)"
+  },
+  "parameters": {
+    "sigma_MPa": 100.0,
+    "a_m": 0.01,
+    "a_mm": 10.0,
+    "E_GPa": 200.0,
+    "nu": 0.3,
+    "plane": "plane strain"
+  },
+  "primary_solve": {
+    "method": "chebyshev",
+    "n_terms": 10,
+    "collocation": "Chebyshev-Gauss (roots of T_N, interior to (-1,1))",
+    "K_ref_MPa_sqrt_m": 17.72453850905516,
+    "K_got_MPa_sqrt_m": 17.724538509055158,
+    "rel_error": 2.101769982083724e-16,
+    "error_pct": 2.1017699820837242e-14,
+    "chebyshev_c0": 0.0018199999999999998,
+    "condition_number": 9.492470609190542,
+    "residual_l2": 0.0
+  },
+  "convergence_study": [
+    {
+      "n_elements": 16,
+      "K_got_MPa_sqrt_m": 18.24438991484599,
+      "rel_error": 0.0293294748139843,
+      "error_pct": 2.93294748139843,
+      "within_rel_tol": false,
+      "condition_number": 90.91632617670962,
+      "residual_l2": 1.4651714030840224e-06
+    },
+    {
+      "n_elements": 32,
+      "K_got_MPa_sqrt_m": 17.987286700452696,
+      "rel_error": 0.01482397926825023,
+      "error_pct": 1.4823979268250231,
+      "within_rel_tol": false,
+      "condition_number": 354.2395590932296,
+      "residual_l2": 8.510533107256314e-06
+    },
+    {
+      "n_elements": 64,
+      "K_got_MPa_sqrt_m": 17.856410185951106,
+      "rel_error": 0.00744006264696682,
+      "error_pct": 0.7440062646966821,
+      "within_rel_tol": true,
+      "condition_number": 1398.9919781023975,
+      "residual_l2": 1.8456662709658733e-05
+    },
+    {
+      "n_elements": 128,
+      "K_got_MPa_sqrt_m": 17.79057011404599,
+      "rel_error": 0.003725434372076774,
+      "error_pct": 0.3725434372076774,
+      "within_rel_tol": true,
+      "condition_number": 5560.895255723768,
+      "residual_l2": 0.00019383386492239385
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "relative error of K_I vs Tada et al. Eq. 2.1a"
+  }
+}

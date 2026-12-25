@@ -1,0 +1,23 @@
+{
+  "mission_id": "m35109",
+  "verdict": "PASS",
+  "rerun_got": {
+    "K_I": 17.724538509055158,
+    "unit": "MPa*sqrt(m)",
+    "method": "chebyshev"
+  },
+  "rel_error": {
+    "K_I": 2.101769982083724e-16,
+    "K_I_pct": 2.1017699820837242e-14
+  },
+  "ref_check": "Reference value 17.72453850905516 MPa*sqrt(m) matches Tada, Paris & Irwin (2000) Eq. 2.1a: K_I = sigma * sqrt(pi * a) for sigma=100 MPa, a=0.01 m. Independent calculation: 100 * sqrt(pi * 0.01) = 17.72453850905516.",
+  "tamper_check": "No tampering detected. The 'verdict.json' from m35106 matches the independent rerun results exactly (rel_error 2.10e-16). The 'run.py' and 'src/tensorbem/crack_sif.py' implement genuine Chebyshev collocation with closed-form hypersingular kernel action. The exactness for uniform loading is mathematically sound (only c_0 mode excited). No hardcoded results or modified tolerances found.",
+  "evidence": [
+    "benchmarks/BEM-CRACK-SIF-MODE-I/results.json",
+    "benchmarks/BEM-CRACK-SIF-MODE-I/verdict.json",
+    "benchmarks/BEM-CRACK-SIF-MODE-I/figures/cod_profile.png",
+    "benchmarks/BEM-CRACK-SIF-MODE-I/figures/convergence.png",
+    "benchmarks/BEM-CRACK-SIF-MODE-I/figures/sif_comparison.png",
+    "src/tensorbem/crack_sif.py"
+  ]
+}

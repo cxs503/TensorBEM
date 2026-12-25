@@ -1,0 +1,32 @@
+{
+  "code": "BEM-CRACK-SIF-MODE-I",
+  "title": "Centre crack Mode-I SIF vs Tada, Paris & Irwin (2000) closed form",
+  "physics": "Plane strain centre crack Mode-I SIF in an infinite plate under remote tension.",
+  "params": {
+    "nu": 0.3,
+    "a_mm": 10.0,
+    "E_GPa": 200.0,
+    "sigma_MPa": 100.0,
+    "n_elements": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "ref": [
+    {
+      "unit": "MPa*sqrt(m)",
+      "value": 17.72453850905516,
+      "source": "Tada, Paris & Irwin (2000) The Stress Analysis of Cracks Handbook 3rd ed.",
+      "locator": "Eq. 2.1a: K_I = sigma*sqrt(pi*a) for infinite plate",
+      "quantity": "Mode-I SIF K_I"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "relative error of K_I vs Tada et al. Eq. 2.1a"
+  },
+  "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-CRACK-SIF-MODE-I/run.py --sigma 100 --a 0.01 --E 200e9 --nu 0.3",
+  "compute_estimate": "~1 min CPU"
+}
