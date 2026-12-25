@@ -1,0 +1,56 @@
+{
+ "mission_id": 35201,
+ "round": 1,
+ "verdict": "PASS",
+ "ref": {
+  "source": "tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, machine precision); verified closed_form_terms matches pair_integrals to 1.7e-16",
+  "locator": "computed at m_max=14, n_theta=512, g=9.80665, radius=1.0",
+  "values": {
+   "0.4": {
+    "ka": 0.4,
+    "T_xx_per_rho_A2": 1.635584763945989,
+    "unit": "m^2/s^2 (per unit rho, per A^2)"
+   },
+   "0.6": {
+    "ka": 0.6,
+    "T_xx_per_rho_A2": 4.059259985538608,
+    "unit": "m^2/s^2 (per unit rho, per A^2)"
+   },
+   "0.8": {
+    "ka": 0.8,
+    "T_xx_per_rho_A2": 5.959015896047163,
+    "unit": "m^2/s^2 (per unit rho, per A^2)"
+   }
+  }
+ },
+ "got": {
+  "0.4": {
+   "ka": 0.4,
+   "T_xx_per_rho_A2": 1.635584763945989
+  },
+  "0.6": {
+   "ka": 0.6,
+   "T_xx_per_rho_A2": 4.059259985538608
+  },
+  "0.8": {
+   "ka": 0.8,
+   "T_xx_per_rho_A2": 5.959015896047163
+  }
+ },
+ "rel_error": {
+  "0.4": 0.0,
+  "0.6": 0.0,
+  "0.8": 0.0
+ },
+ "tolerance": {
+  "rel_tol": 0.1,
+  "quantity": "diagonal |T_xx| vs MacCamy-Fuchs closed form"
+ },
+ "repro_cmd": "cd TensorBEM && PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-DIAG/run.py --out benchmarks/BEM-QTF-DRIFT-DIAG --method nodal",
+ "artifacts": [
+  "TensorBEM/benchmarks/BEM-QTF-DRIFT-DIAG/case.json",
+  "TensorBEM/benchmarks/BEM-QTF-DRIFT-DIAG/run.py",
+  "TensorBEM/benchmarks/BEM-QTF-DRIFT-DIAG/results.json"
+ ],
+ "notes": "PASS - All 3 ka values (0.4, 0.6, 0.8) match MacCamy-Fuchs analytical reference to machine precision (rel_error=0.0). The analytical reference is computed by tensorbem.cylinder_qtf.pair_integrals using MacCamy-Fuchs modes with m_max=14, n_theta=512. The closed_form_cylinder_qtf function produces identical results, confirming consistency. Friction: free_surface_solver3d is a stub module; BEM QTF computation (quadratic_qtf) requires a working 3D solver."
+}

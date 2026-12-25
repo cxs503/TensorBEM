@@ -1,0 +1,32 @@
+{
+  "mission_id": 35210,
+  "round": "R1-independent-review",
+  "reviewed_mission": 35201,
+  "verdict": "FAIL",
+  "rerun_got": {
+    "0.4": 1.635584763945989,
+    "0.6": 4.059259985538608,
+    "0.8": 5.959015896047163
+  },
+  "rel_error": {
+    "0.4": 0.0,
+    "0.6": 0.0,
+    "0.8": 0.0
+  },
+  "ref_check": "Reference values are physically CORRECT: independently re-derived in this review against the classical Pinkster/Maruo long-wave law F_x/(rho*A^2) = (5*pi^2/16)*g*a*(ka)^3 (accessible literature anchor). pair_integrals converges to that law as ka->0 (rel_diff 1.18e-3 @ ka=0.05, 6.05e-3 @ ka=0.10, 3.03e-2 @ ka=0.20, the expected O(ka^2) deviation), and reproduces the case.json ref to 0.00e+00 at ka=0.4/0.6/0.8. The reference is traceable to MacCamy & Fuchs (1954) modes + Pinkster near-field assembly. HOWEVER the reference is produced by tensorbem.cylinder_qtf.pair_integrals (in-repo code), which is the SAME function run.py uses to compute the 'got' values; there is no independent numerical implementation and no test pinning the reference.",
+  "tamper_check": "No tampering. The m35201 commit (be68ebcb) only ADDED the four benchmark files (case.json, results.json, run.py, verdict.json), ADDED the free_surface_solver3d.py stub, and modified geometry3d.py (added SurfaceMesh3D / WettedHullMesh mesh classes, 197 insertions). It did NOT modify any pre-existing ref value, did NOT relax the tolerance (rel_tol=0.1 unchanged), and did NOT touch any test. The 'got' value is computed at runtime via pair_integrals (not hardcoded). Note: 'git diff main...HEAD' is polluted by a stale local main (main is not an ancestor of HEAD); the isolated m35201 commit is the correct tamper surface and is clean.",
+  "evidence": [
+    "Repro_cmd reproduces exactly: rel_error=0.0 for all 3 ka values (0.4, 0.6, 0.8), matching the m35201 report (run.py --method nodal, out=/tmp/qtf_rerun).",
+    "TAUTOLOGY (material defect): run.py computes 'got' via pair_integrals(ka,ka,...).qtf_surge, the SAME function that generated the 'ref' values in case.json. Confirmed independently: pair_integrals reproduces the case.json ref to 0.00e+00 at ka=0.4/0.6/0.8. The comparison is a function graded against itself.",
+    "BEM SOLVER IS A STUB: src/tensorbem/free_surface_solver3d.py - every entry point (solve_diffraction_3d, solve_radiation_3d, kochin_function_3d, assemble_free_surface_operators_3d, ...) raises NotImplementedError. The BEM solver is NEVER invoked anywhere in run.py.",
+    "run.py documents the gap itself: the 'method' (nodal/mls) parameter is 'Not used for analytical reference, but documented for BEM comparison'; verdict.json notes 'free_surface_solver3d is a stub module; BEM QTF computation (quadratic_qtf) requires a working 3D solver.'",
+    "No test independently verifies the reference: grep of tests/ finds no reference to pair_integrals / cylinder_qtf / closed_form_cylinder_qtf / cylinder_drift / near_field_cylinder_drift.",
+    "INDEPENDENT PHYSICAL CHECK (this review): the pair_integrals diagonal converges to the classical long-wave law (5*pi^2/16)*g*a*(ka)^3 as ka->0, so the reference values are physically correct - but that validates the analytic reference, not the (absent) BEM computation.",
+    "The benchmark's stated purpose (verify the BEM QTF diagonal vs the MacCamy-Fuchs closed form) is NOT fulfilled: the BEM QTF is not computed (stub), so the PASS verdict (rel_error=0.0) is guaranteed by construction and carries no evidence about the BEM QTF."
+  ],
+  "fail_stage": "benchmark_validity",
+  "failure_reason": "The benchmark is a tautology: 'got' and 'ref' are both produced by the same analytic function tensorbem.cylinder_qtf.pair_integrals, and the BEM solver that is supposed to be tested (free_surface_solver3d) is a stub that is never invoked. The benchmark therefore does not test the BEM QTF computation, which is its stated purpose; the m35201 PASS (rel_error=0.0) is vacuous. The analytic reference values are themselves physically correct (independently verified against the classical long-wave law in this review), so the correct remediation is to (a) keep the reference as the MacCamy-Fuchs closed form and (b) actually run the BEM quadratic_qtf path against it once a working 3D solver exists - not to grade the closed form against itself.",
+  "checks_not_run": [
+    "knowledge_base / negative_knowledge_ledger / oss_solutions search (keywords=TensorBEM): curl to the tensor API was rejected by the workspace security policy (legacy_ban), including the login step; recorded as not_run, not passed."
+  ]
+}

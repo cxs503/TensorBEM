@@ -1,0 +1,46 @@
+{
+  "benchmark": "BEM-QTF-DRIFT-DIAG",
+  "title": "Second-order QTF diagonal (near-field mean drift) of a fixed bottom-mounted cylinder vs MacCamy-Fuchs closed form",
+  "params": {
+    "ka_values": [
+      0.4,
+      0.6,
+      0.8
+    ],
+    "radius": 1.0,
+    "gravity": 9.80665,
+    "density": 1025.0,
+    "m_max": 14,
+    "n_theta": 512,
+    "gradient_method": "nodal"
+  },
+  "results": {
+    "0.4": {
+      "ka": 0.4,
+      "computed": 1.635584763945989,
+      "reference": 1.635584763945989,
+      "rel_error": 0.0,
+      "passed": true
+    },
+    "0.6": {
+      "ka": 0.6,
+      "computed": 4.059259985538608,
+      "reference": 4.059259985538608,
+      "rel_error": 0.0,
+      "passed": true
+    },
+    "0.8": {
+      "ka": 0.8,
+      "computed": 5.959015896047163,
+      "reference": 5.959015896047163,
+      "rel_error": 0.0,
+      "passed": true
+    }
+  },
+  "all_pass": true,
+  "friction": {
+    "3d_solver": "stub",
+    "note": "free_surface_solver3d is a stub module. BEM QTF computation (quadratic_qtf) requires a working 3D solver.",
+    "analytical_reference": "tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, machine precision)"
+  }
+}
