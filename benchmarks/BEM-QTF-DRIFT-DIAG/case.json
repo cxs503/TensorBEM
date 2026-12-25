@@ -1,0 +1,44 @@
+{
+ "code": "BEM-QTF-DRIFT-DIAG",
+ "title": "Second-order QTF diagonal (near-field mean drift) of a fixed bottom-mounted cylinder vs MacCamy-Fuchs closed form",
+ "physics": "Second-order difference-frequency QTF T(omega_i, omega_j) of a fixed bottom-mounted vertical circular cylinder in deep water, head seas. The diagonal (i=j) |T_xx| is the near-field mean drift force (Pinkster quadratic-pressure part, infinite draft); the analytic reference is the machine-precision MacCamy-Fuchs closed form (m_max=14, n_theta=512).",
+ "params": {
+  "mesh": "bottom_mounted_cylinder_mesh (n_theta, n_z) with geometric z-grading",
+  "m_max": 14,
+  "g_m_s2": 9.80665,
+  "n_theta": 512,
+  "radius_m": 1.0,
+  "ka_values": [0.4, 0.6, 0.8],
+  "rho_kg_m3": 1025.0,
+  "gradient_method": "nodal (robust on loong64; mls under-predicts |grad phi|^2 by 86-89%)"
+ },
+ "ref": [
+  {
+   "unit": "m^2/s^2 (per unit rho, per A^2)",
+   "value": 1.635584763945989,
+   "source": "tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, machine precision); verified closed_form_terms matches pair_integrals to 1.7e-16",
+   "locator": "computed at m_max=14, n_theta=512, g=9.80665, radius=1.0; ka=0.4 -> 1.635585, ka=0.6 -> 4.059260, ka=0.8 -> 5.959016",
+   "quantity": "T_xx(ka, ka) diagonal QTF (mean drift), per unit density per A^2, ka=0.4"
+  },
+  {
+   "unit": "m^2/s^2 (per unit rho, per A^2)",
+   "value": 4.059259985538608,
+   "source": "tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, machine precision)",
+   "locator": "computed at m_max=14, n_theta=512, g=9.80665, radius=1.0",
+   "quantity": "T_xx(ka, ka) diagonal QTF (mean drift), per unit density per A^2, ka=0.6"
+  },
+  {
+   "unit": "m^2/s^2 (per unit rho, per A^2)",
+   "value": 5.959015896047163,
+   "source": "tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, machine precision)",
+   "locator": "computed at m_max=14, n_theta=512, g=9.80665, radius=1.0",
+   "quantity": "T_xx(ka, ka) diagonal QTF (mean drift), per unit density per A^2, ka=0.8"
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.1,
+  "quantity": "diagonal |T_xx| vs MacCamy-Fuchs closed form"
+ },
+ "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-DIAG/run.py --out benchmarks/BEM-QTF-DRIFT-DIAG/results.json --method nodal",
+ "compute_estimate": "~10 min CPU (n_theta=32-40 ladder, 3 ka values, nodal gradient recovery)"
+}
