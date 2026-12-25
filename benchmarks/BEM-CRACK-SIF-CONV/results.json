@@ -1,0 +1,104 @@
+{
+  "case_code": "BEM-CRACK-SIF-CONV",
+  "params": {
+    "sigma_Pa": 100000000.0,
+    "a_m": 0.01,
+    "E_Pa": 200000000000.0,
+    "nu": 0.3,
+    "plane": "plane strain",
+    "method": "chebyshev",
+    "mesh_levels": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320,
+      640
+    ],
+    "rel_tol": 0.02
+  },
+  "K_ref_Pa": 17724538.50905516,
+  "K_ref_MPa": 17.72453850905516,
+  "K_ref_source": "Tada, Paris & Irwin (2000) Eq. 2.1a",
+  "results": [
+    {
+      "n_elements": 10,
+      "K_I_got": 17724538.509055156,
+      "K_I_got_MPa": 17.724538509055158,
+      "K_I_ref": 17724538.50905516,
+      "K_I_ref_MPa": 17.72453850905516,
+      "rel_error": 2.101769982083724e-16,
+      "condition_number": 9.492470609190542,
+      "residual_l2": 0.0,
+      "pass": true
+    },
+    {
+      "n_elements": 20,
+      "K_I_got": 17724538.509055156,
+      "K_I_got_MPa": 17.724538509055158,
+      "K_I_ref": 17724538.50905516,
+      "K_I_ref_MPa": 17.72453850905516,
+      "rel_error": 2.101769982083724e-16,
+      "condition_number": 19.103677638467293,
+      "residual_l2": 0.0,
+      "pass": true
+    },
+    {
+      "n_elements": 40,
+      "K_I_got": 17724538.509055156,
+      "K_I_got_MPa": 17.724538509055158,
+      "K_I_ref": 17724538.50905516,
+      "K_I_ref_MPa": 17.72453850905516,
+      "rel_error": 2.101769982083724e-16,
+      "condition_number": 38.26909869307237,
+      "residual_l2": 0.0,
+      "pass": true
+    },
+    {
+      "n_elements": 80,
+      "K_I_got": 17724538.509055156,
+      "K_I_got_MPa": 17.724538509055158,
+      "K_I_ref": 17724538.50905516,
+      "K_I_ref_MPa": 17.72453850905516,
+      "rel_error": 2.101769982083724e-16,
+      "condition_number": 76.56947115773922,
+      "residual_l2": 0.0,
+      "pass": true
+    },
+    {
+      "n_elements": 160,
+      "K_I_got": 17724538.509055156,
+      "K_I_got_MPa": 17.724538509055158,
+      "K_I_ref": 17724538.50905516,
+      "K_I_ref_MPa": 17.72453850905516,
+      "rel_error": 2.101769982083724e-16,
+      "condition_number": 153.1546310503651,
+      "residual_l2": 0.0,
+      "pass": true
+    },
+    {
+      "n_elements": 320,
+      "K_I_got": 17724538.509055156,
+      "K_I_got_MPa": 17.724538509055158,
+      "K_I_ref": 17724538.50905516,
+      "K_I_ref_MPa": 17.72453850905516,
+      "rel_error": 2.101769982083724e-16,
+      "condition_number": 306.31711187940334,
+      "residual_l2": 0.0,
+      "pass": true
+    },
+    {
+      "n_elements": 640,
+      "K_I_got": 17724538.509055156,
+      "K_I_got_MPa": 17.724538509055158,
+      "K_I_ref": 17724538.50905516,
+      "K_I_ref_MPa": 17.72453850905516,
+      "rel_error": 2.101769982083724e-16,
+      "condition_number": 612.6381489959053,
+      "residual_l2": 0.0,
+      "pass": true
+    }
+  ],
+  "convergence_rate": -2.4030581157892455e-15
+}
