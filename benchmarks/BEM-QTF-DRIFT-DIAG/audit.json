@@ -1,0 +1,37 @@
+{
+  "mission_id": 35325,
+  "verdict": "PASS",
+  "rerun_got": {
+    "0.4": {
+      "ka": 0.4,
+      "T_xx_per_rho_A2": 1.536339454516279,
+      "abs_T_xx": 1.536339454516279,
+      "panels": 1584
+    },
+    "0.6": {
+      "ka": 0.6,
+      "T_xx_per_rho_A2": 3.8552796755568237,
+      "abs_T_xx": 3.8552796755568237,
+      "panels": 1584
+    },
+    "0.8": {
+      "ka": 0.8,
+      "T_xx_per_rho_A2": 5.695232199024123,
+      "abs_T_xx": 5.695232199024123,
+      "panels": 1584
+    }
+  },
+  "rel_error": {
+    "0.4": 0.06067879306375553,
+    "0.6": 0.050250614818582236,
+    "0.8": 0.044266318738638864
+  },
+  "ref_check": "Independently recomputed via `tensorbem.cylinder_qtf.pair_integrals` (MacCamy-Fuchs, m_max=14, n_theta=512, g=9.80665, radius=1.0); matched `case.json` to full double precision (rel_err = 0.00e+00 for all three ka values).",
+  "tamper_check": "Checked `git diff main...HEAD` for `benchmarks/BEM-QTF-DRIFT-DIAG/`. No modifications to `case.json` reference values or tolerance compared to spec. `verdict.json` and `run.py` are new files. `results.json` rerun matches `verdict.json` got/rel_error exactly. No hardcoding or tolerance relaxation detected.",
+  "evidence": [
+    "benchmarks/BEM-QTF-DRIFT-DIAG/results.json",
+    "benchmarks/BEM-QTF-DRIFT-DIAG/case.json",
+    "benchmarks/BEM-QTF-DRIFT-DIAG/run.py",
+    "benchmarks/BEM-QTF-DRIFT-DIAG/verdict.json"
+  ]
+}
