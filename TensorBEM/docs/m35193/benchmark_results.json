@@ -1,0 +1,72 @@
+{
+  "benchmark": "bem_2d_acoustic_cylinder",
+  "description": "2D rigid cylinder acoustic scattering vs Mie series",
+  "parameters": {
+    "radius": 1.0,
+    "n_panels": 20,
+    "chief_count": 5,
+    "panel_quad_nodes": 12
+  },
+  "cases": [
+    {
+      "ka": 0.5,
+      "k": 0.5,
+      "n_panels": 20,
+      "solve_time_sec": 0.018602371215820312,
+      "boundary_residual": 6.304568651289664e-05,
+      "boundary_total_error": 0.5613354779137736,
+      "boundary_scattered_error": 2.2369209168504764,
+      "far_field_error": 2.2383179375296316,
+      "normal_derivative_residual": 0.8600655610487503,
+      "condition_number": 2.698219001200336
+    },
+    {
+      "ka": 1.0,
+      "k": 1.0,
+      "n_panels": 20,
+      "solve_time_sec": 0.0323941707611084,
+      "boundary_residual": 9.953346936019124e-05,
+      "boundary_total_error": 0.8296387774086196,
+      "boundary_scattered_error": 1.4267922166519713,
+      "far_field_error": 1.4255334022658779,
+      "normal_derivative_residual": 1.919099259969581,
+      "condition_number": 2.8681945041521937
+    },
+    {
+      "ka": 2.0,
+      "k": 2.0,
+      "n_panels": 20,
+      "solve_time_sec": 0.011057376861572266,
+      "boundary_residual": 0.0003984962828708059,
+      "boundary_total_error": 1.2931297864196176,
+      "boundary_scattered_error": 1.1325318907660873,
+      "far_field_error": 1.1256054091417131,
+      "normal_derivative_residual": 3.908245055597903,
+      "condition_number": 2.551277651455881
+    },
+    {
+      "ka": 5.0,
+      "k": 5.0,
+      "n_panels": 20,
+      "solve_time_sec": 0.01089167594909668,
+      "boundary_residual": 0.002203062467412641,
+      "boundary_total_error": 0.9994894148604669,
+      "boundary_scattered_error": 1.0583933792373348,
+      "far_field_error": 1.0060093304187272,
+      "normal_derivative_residual": 9.896777947047056,
+      "condition_number": 3.364144785145645
+    },
+    {
+      "ka": 10.0,
+      "k": 10.0,
+      "n_panels": 20,
+      "solve_time_sec": 0.011195659637451172,
+      "boundary_residual": 0.01049531216918271,
+      "boundary_total_error": 0.9983646090402468,
+      "boundary_scattered_error": 1.0520305470796762,
+      "far_field_error": 0.9971694543818208,
+      "normal_derivative_residual": 17.572826243318797,
+      "condition_number": 20.59829191342497
+    }
+  ]
+}

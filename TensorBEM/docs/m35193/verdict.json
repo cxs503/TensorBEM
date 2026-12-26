@@ -1,0 +1,17 @@
+{
+  "verdict": "FAIL",
+  "threshold": "3%",
+  "actual_errors": {
+    "boundary_total": 1.293,
+    "boundary_scattered": 2.237,
+    "far_field": 2.238,
+    "normal_derivative": 17.573
+  },
+  "reason": "BEM 2D Helmholtz solver shows >100% error in scattered potential and far-field directivity across all ka values. Boundary residual is small (<1%) but normal derivative residual is large (>17 at ka=10), indicating a sign/phase convention mismatch in the double-layer kernel or incident wave definition. Mesh resolution (20 panels/wavelength) is also insufficient for ka>=2.",
+  "files": [
+    "TensorBEM/docs/m35193/benchmark_results.json",
+    "TensorBEM/docs/m35193/benchmark_report.md",
+    "TensorBEM/docs/m35193/figures/benchmark_comparison.png",
+    "TensorBEM/benchmarks/bem_2d_acoustic_cylinder.py"
+  ]
+}
