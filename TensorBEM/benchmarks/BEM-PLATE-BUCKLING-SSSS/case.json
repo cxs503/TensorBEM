@@ -1,0 +1,43 @@
+{
+  "code": "BEM-PLATE-BUCKLING-SSSS",
+  "title": "SSSS plate buckling critical load factor K: Rayleigh-Ritz vs Timoshenko closed form (truncation convergence)",
+  "physics": "Simply-supported rectangular plate (SSSS) under uniaxial compression N_x.  Fundamental buckling mode m=n=1.  Exact load factor K = (b/a + a/b)² (Timoshenko & Gere, 1961).  TensorBEM Rayleigh-Ritz solver with Fourier series truncation at order L simulates mesh refinement.",
+  "params": {
+    "E_Pa": 210000000000.0,
+    "nu": 0.3,
+    "thickness_m": 0.01,
+    "D_Nm": 1869.2307692307693,
+    "aspect_ratios": [1.0, 1.5, 2.0],
+    "truncation_levels": [2, 4, 8, 16],
+    "method": "rayleigh_ritz_fourier"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 4.0,
+      "source": "Timoshenko & Gere, Theory of Elastic Stability, 2nd ed., McGraw-Hill, 1961, p. 347, Eq. (n): K = (mb/a + na/b)²; for SSSS m=n=1, a/b=1.0 → K=4.0",
+      "locator": "K = (1/1 + 1/1)² = 4.0",
+      "quantity": "K (a/b=1.0)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 4.703703703703704,
+      "source": "Timoshenko & Gere (1961), p. 347: K = (b/a + a/b)²; a/b=1.5 → K=(2/3 + 3/2)² = 4.7037",
+      "locator": "K = (1/1.5 + 1.5/1)² = 4.703703703703704",
+      "quantity": "K (a/b=1.5)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 6.25,
+      "source": "Timoshenko & Gere (1961), p. 347: K = (b/a + a/b)²; a/b=2.0 → K=(1/2 + 2)² = 6.25",
+      "locator": "K = (1/2 + 2)² = 6.25",
+      "quantity": "K (a/b=2.0)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "K vs Timoshenko closed form, L≥4"
+  },
+  "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-PLATE-BUCKLING-SSSS/run.py",
+  "compute_estimate": "~0.5 s CPU (analytical + RR truncation ladder)"
+}

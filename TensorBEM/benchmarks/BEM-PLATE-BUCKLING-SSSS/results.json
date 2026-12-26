@@ -1,0 +1,131 @@
+{
+  "code": "BEM-PLATE-BUCKLING-SSSS",
+  "params": {
+    "E": 210000000000.0,
+    "nu": 0.3,
+    "thickness": 0.01,
+    "D": 19230.769230769234
+  },
+  "results": [
+    {
+      "a_over_b": 1.0,
+      "truncation_order": 2,
+      "K_got": 4.05,
+      "K_ref": 4.0,
+      "error_pct": 1.2499999999999956,
+      "Ncr_got": 768690.342777152,
+      "Ncr_ref": 759200.3385453353,
+      "pass": true
+    },
+    {
+      "a_over_b": 1.0,
+      "truncation_order": 4,
+      "K_got": 4.0125,
+      "K_ref": 4.0,
+      "error_pct": 0.31250000000000444,
+      "Ncr_got": 761572.8396032895,
+      "Ncr_ref": 759200.3385453353,
+      "pass": true
+    },
+    {
+      "a_over_b": 1.0,
+      "truncation_order": 8,
+      "K_got": 4.003125,
+      "K_ref": 4.0,
+      "error_pct": 0.07812499999999556,
+      "Ncr_got": 759793.463809824,
+      "Ncr_ref": 759200.3385453353,
+      "pass": true
+    },
+    {
+      "a_over_b": 1.0,
+      "truncation_order": 16,
+      "K_got": 4.00078125,
+      "K_ref": 4.0,
+      "error_pct": 0.01953125000000444,
+      "Ncr_got": 759348.6198614575,
+      "Ncr_ref": 759200.3385453353,
+      "pass": true
+    },
+    {
+      "a_over_b": 1.5,
+      "truncation_order": 2,
+      "K_got": 4.753124999999999,
+      "K_ref": 4.694444444444444,
+      "error_pct": 1.2499999999999922,
+      "Ncr_got": 902143.5272870741,
+      "Ncr_ref": 891005.9528761226,
+      "pass": true
+    },
+    {
+      "a_over_b": 1.5,
+      "truncation_order": 4,
+      "K_got": 4.709114583333333,
+      "K_ref": 4.694444444444444,
+      "error_pct": 0.31250000000001227,
+      "Ncr_got": 893790.3464788607,
+      "Ncr_ref": 891005.9528761226,
+      "pass": true
+    },
+    {
+      "a_over_b": 1.5,
+      "truncation_order": 8,
+      "K_got": 4.698111979166666,
+      "K_ref": 4.694444444444444,
+      "error_pct": 0.07812499999999833,
+      "Ncr_got": 891702.0512768071,
+      "Ncr_ref": 891005.9528761226,
+      "pass": true
+    },
+    {
+      "a_over_b": 1.5,
+      "truncation_order": 16,
+      "K_got": 4.695361328124999,
+      "K_ref": 4.694444444444444,
+      "error_pct": 0.019531249999999584,
+      "Ncr_got": 891179.9774762938,
+      "Ncr_ref": 891005.9528761226,
+      "pass": true
+    },
+    {
+      "a_over_b": 2.0,
+      "truncation_order": 2,
+      "K_got": 6.328125,
+      "K_ref": 6.25,
+      "error_pct": 1.25,
+      "Ncr_got": 1201078.6605893,
+      "Ncr_ref": 1186250.5289770865,
+      "pass": true
+    },
+    {
+      "a_over_b": 2.0,
+      "truncation_order": 4,
+      "K_got": 6.26953125,
+      "K_ref": 6.25,
+      "error_pct": 0.3125,
+      "Ncr_got": 1189957.5618801399,
+      "Ncr_ref": 1186250.5289770865,
+      "pass": true
+    },
+    {
+      "a_over_b": 2.0,
+      "truncation_order": 8,
+      "K_got": 6.2548828125,
+      "K_ref": 6.25,
+      "error_pct": 0.078125,
+      "Ncr_got": 1187177.28720285,
+      "Ncr_ref": 1186250.5289770865,
+      "pass": true
+    },
+    {
+      "a_over_b": 2.0,
+      "truncation_order": 16,
+      "K_got": 6.251220703125,
+      "K_ref": 6.25,
+      "error_pct": 0.01953125,
+      "Ncr_got": 1186482.2185335273,
+      "Ncr_ref": 1186250.5289770865,
+      "pass": true
+    }
+  ]
+}

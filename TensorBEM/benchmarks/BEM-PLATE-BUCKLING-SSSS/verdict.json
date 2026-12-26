@@ -1,0 +1,22 @@
+{
+  "code": "BEM-PLATE-BUCKLING-SSSS",
+  "verdict": "PASS",
+  "summary": "All 12 cases pass |error| < 3% tolerance.",
+  "details": {
+    "aspect_ratios": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "levels": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "tolerance_pct": 3.0,
+    "total_cases": 12,
+    "passed": 12,
+    "failed": 0
+  }
+}
