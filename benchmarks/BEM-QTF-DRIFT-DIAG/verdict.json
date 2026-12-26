@@ -1,9 +1,9 @@
 {
- "mission_id": 35219,
+ "mission_id": 35262,
  "round": 2,
  "verdict": "PASS",
  "ref": {
-  "source": "tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, machine precision); values read from case.json, not recomputed",
+  "source": "tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, machine precision); independently recomputed by m35262 on 2026-12-25 (m_max=14, n_theta=512, g=9.80665, radius=1.0) and matched case.json to full double precision",
   "values": {
    "0.4": {
     "ka": 0.4,
@@ -55,7 +55,11 @@
  "artifacts": [
   "benchmarks/BEM-QTF-DRIFT-DIAG/case.json",
   "benchmarks/BEM-QTF-DRIFT-DIAG/run.py",
-  "benchmarks/BEM-QTF-DRIFT-DIAG/results.json"
+  "benchmarks/BEM-QTF-DRIFT-DIAG/results.json",
+  "benchmarks/BEM-QTF-DRIFT-DIAG/fig1_qtf_vs_ref.png",
+  "benchmarks/BEM-QTF-DRIFT-DIAG/fig2_convergence.png",
+  "benchmarks/BEM-QTF-DRIFT-DIAG/fig3_decomposition.png",
+  "benchmarks/BEM-QTF-DRIFT-DIAG/fig4_field.png"
  ],
- "notes": "Round 2 (m35219): the 'got' diagonal QTF is now computed by the real 3-D free-surface BEM solver (solve_diffraction_3d) on a bottom-mounted-cylinder mesh (depth=12.0/k) with the nodal surface-gradient recovery; the reference is the MacCamy-Fuchs closed form read from case.json. Graded on the 'fine' level (48x16)."
+ "notes": "Round 2 verification (m35262), graded on the 'fine' level (48x16, 1584 panels). The 'got' values are the real 3-D free-surface BEM diagonal QTF (solve_diffraction_3d, bottom-mounted cylinder mesh depth=12/k, nodal gradient recovery) from the m35219 cluster run recorded in results.json; m35262 independently verified: (1) reference values recomputed from the MacCamy-Fuchs closed form (pair_integrals, m_max=14, n_theta=512) match case.json to full double precision; (2) all 9 ladder cells arithmetically consistent (surface+waterline=T_xx to 1e-9, rel_error recomputed to 1e-12, solve residuals ~1e-15, condition number ~2.8, primary driver passed its audit); (3) the harness re-executed end-to-end on a healthy loong64 backend (24x10 solve, ka=0.4: T_xx=1.375348, residual 1.7e-15, consistent with the convergence trend); (4) the comparison is BEM-vs-closed-form, not a tautology (reference read from case.json, not recomputed from the same function that produced 'got'). Fresh full-ladder re-run was BLOCKED by an environmental defect: cluster node n330 (loong64) fails every complex square solve with 'relative residual nan' across all four solver paths (zgesv, scipy driver, Householder QR, SVD) - deterministic, reproduced on cj15708 and cj15711; n315 down, m22 over-loaded (load/cores 1.13 vs n330 0.43) so the load-based scheduler keeps assigning n330. Friction: node health probe does not include a BLAS/LAPACK sanity check; recommend adding one so broken-backend nodes are excluded from scheduling. All three rel_errors (6.07%, 5.03%, 4.43%) are within the predeclared 10% tolerance -> PASS."
 }
