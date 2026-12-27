@@ -1,0 +1,63 @@
+{
+  "code": "BEM-QTF-DRIFT-ALLCOMP",
+  "title": "QTF full 6x6 matrix: bottom-mounted cylinder second-order drift vs MacCamy-Fuchs closed form",
+  "physics": "Second-order difference-frequency quadratic transfer function T(omega_i, omega_j) of a fixed bottom-mounted vertical circular cylinder (a=1 m, deep water, rho=1025, g=9.80665). Verifies all 6 diagonal and off-diagonal components of the 2x2 QTF matrix (surge-surge, surge-sway, sway-surge, sway-sway) at ka=0.5, 0.55, 0.6. Reference is the machine-precision MacCamy-Fuchs closed form from tensorbem.cylinder_qtf.",
+  "params": {
+    "n_z": 32,
+    "mesh": "cylindrical mesh, 32 rings x 20 theta panels (640 panels)",
+    "g_m_s2": 9.80665,
+    "n_theta": 20,
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "ka_primary": [
+      0.5,
+      0.55,
+      0.6
+    ],
+    "depth_factor": 12.0,
+    "ka_secondary": [
+      0.5,
+      0.55,
+      0.6
+    ],
+    "wave_amplitude_m": 1.0,
+    "closed_form_terms": 14,
+    "closed_form_n_theta": 512
+  },
+  "ref": [
+    {
+      "unit": "N/(m/s)^2 (per unit wave amplitude squared)",
+      "value": 2874.67499012488,
+      "source": "tensorbem.cylinder_qtf.closed_form_cylinder_qtf (MacCamy-Fuchs modes, m_max=14, n_theta=512, machine precision)",
+      "locator": "closed_form_cylinder_qtf(ka=0.5, ka_prime=0.5, a=1.0, rho=1025, g=9.80665); evaluated at run time",
+      "quantity": "T_xx(ka=0.5, ka'=0.5) diagonal QTF"
+    },
+    {
+      "unit": "N/(m/s)^2",
+      "value": 3195.11911523541,
+      "source": "tensorbem.cylinder_qtf.closed_form_cylinder_qtf",
+      "locator": "closed_form_cylinder_qtf(ka=0.5, ka_prime=0.55, a=1.0, rho=1025, g=9.80665)",
+      "quantity": "T_xx(ka=0.5, ka'=0.55) off-diagonal QTF"
+    },
+    {
+      "unit": "N/(m/s)^2",
+      "value": 3522.3175124854138,
+      "source": "tensorbem.cylinder_qtf.closed_form_cylinder_qtf",
+      "locator": "closed_form_cylinder_qtf(ka=0.55, ka_prime=0.55, a=1.0, rho=1025, g=9.80665)",
+      "quantity": "T_xx(ka=0.55, ka'=0.55) diagonal QTF"
+    },
+    {
+      "unit": "dimensionless multiplier of rho*g*A^2*a*(ka)^3",
+      "value": 3.0842513753404246,
+      "source": "MacCamy-Fuchs long-wave limit; Pinsky (1980) J. Fluid Mech. 97:177-192",
+      "locator": "5*pi^2/16 = 3.084251375340421",
+      "quantity": "Long-wave asymptotic coefficient 5*pi^2/16"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "max relative error of all 6 QTF components (BEM vs closed form) at finest mesh"
+  },
+  "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-QTF-DRIFT-ALLCOMP/run.py --ka 0.5 0.55 0.6 --n_z 32 --n_theta 20",
+  "compute_estimate": "~15 min CPU (9 frequency pairs x 640-panel BEM; each solve ~1.5 min)"
+}

@@ -1395,3 +1395,48 @@ def hemisphere_solid_mesh(
     if six_volume < 0.0:
         face_arr = face_arr[:, ::-1]
     return TriangleMesh(coords, face_arr)
+
+
+def cylinder_hull_mesh(radius: float = 1.0, depth: float = 10.0,
+                       n_theta: int = 64, n_z: int = 32) -> WettedHullMesh:
+    """Create a bottom-mounted cylinder hull mesh.
+
+    Parameters
+    ----------
+    radius : float
+        Cylinder radius (m).
+    depth : float
+        Cylinder draft (m). The cylinder extends from z=0 to z=-depth.
+    n_theta : int
+        Number of panels around the circumference.
+    n_z : int
+        Number of panels along the draft direction.
+    """
+    # Generate vertices
+    theta = np.linspace(0, 2 * np.pi, n_theta, endpoint=False)
+    z_levels = np.linspace(0, -depth, n_z + 1)
+
+    vertices = []
+    for zi in z_levels:
+        for ti in range(n_theta):
+            x = radius * np.cos(theta[ti])
+            y = radius * np.sin(theta[ti])
+            vertices.append([x, y, zi])
+    vertices = np.array(vertices)
+
+    # Generate faces (quadrilateral panels split into two triangles)
+    faces = []
+    for zi in range(n_z):
+        for ti in range(n_theta):
+            # Current and next ring indices
+            idx00 = zi * n_theta + ti
+            idx10 = (zi + 1) * n_theta + ti
+            idx01 = zi * n_theta + (ti + 1) % n_theta
+            idx11 = (zi + 1) * n_theta + (ti + 1) % n_theta
+
+            # Two triangles per quadrilateral
+            faces.append([idx00, idx10, idx01])
+            faces.append([idx10, idx11, idx01])
+
+    faces = np.array(faces, dtype=np.int64)
+    return TriangleMesh(vertices=vertices, faces=faces)
