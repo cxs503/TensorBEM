@@ -1,5 +1,5 @@
 {
-  "mission_id": "m35692",
+  "mission_id": "m35693",
   "round": 2,
   "verdict": "PASS",
   "ref": {
@@ -28,7 +28,9 @@
   },
   "repro_cmd": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-QTF-DRIFT-ALLCOMP/run.py --ka 0.5 0.55 0.6 --n_z 32 --n_theta 20",
   "artifacts": [
-    "results.json"
+    "results.json",
+    "ref_check.json",
+    "qtf_error_vs_ka.png"
   ],
-  "notes": "Max relative error: 2.91e-02. All components within tolerance."
+  "notes": "Max relative error: 2.91e-02. All components within tolerance. Reference verified (ref_check.json): case.json values reproduce (max rel diff 0.0e+00); long-wave limit 5*pi^2/16 approached (min ratio 0.9939 at ka=0.1, ->1 as ka->0); diagonal == near_field_cylinder_drift (max rel diff 4.7e-16); m_max/n_theta converged; symmetry to 2e-14."
 }
