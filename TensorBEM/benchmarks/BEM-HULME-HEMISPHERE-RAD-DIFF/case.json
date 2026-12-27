@@ -1,0 +1,74 @@
+{
+  "code": "BEM-HULME-HEMISPHERE-RAD-DIFF",
+  "title": "Floating hemisphere radiation + diffraction: added mass, damping, excitation vs Hulme (1982) multipole",
+  "physics": "Floating hemisphere (a=1 m, flat face flush with the free surface, deep water, rho=1025 kg/m3, g=9.80665 m/s2) in frequency-domain radiation (surge, heave) and head-on diffraction. Verifies added mass A11/A33, radiation damping B11/B33, and excitation forces X1/X3 against Hulme's (1982) wave-free spherical multipole expansion. Damping is the far-field energy-loss channel and is a stricter target than added mass (zero at ka->0).",
+  "params": {
+    "mesh": "inscribed regular polygon, 4 subdivisions (1024 panels)",
+    "panels": 1024,
+    "nabla_m3": 2.0943951023931953,
+    "radius_m": 1.0,
+    "ka_values": [0.1, 0.5, 1.0, 2.0],
+    "chief_points": "auto",
+    "gravity_m_s2": 9.80665,
+    "subdivisions": 4,
+    "density_kg_m3": 1025.0,
+    "time_convention": "exp(-i*omega*t), unit velocity amplitude"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.5223218852,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463; in-repo tensorbem.analytic.hulme_hemisphere_radiation (wave-free multipole, n_terms=48, quad_order=128)",
+      "locator": "hulme_hemisphere_radiation(ka=0.1, n_terms=48, quad_order=128).surge_added_mass_dimless",
+      "quantity": "dimensionless surge added mass A11/(rho*nabla) at ka=0.1"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.8627917929,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463; same in-repo reference",
+      "locator": "hulme_hemisphere_radiation(ka=0.1, n_terms=48, quad_order=128).heave_added_mass_dimless",
+      "quantity": "dimensionless heave added mass A33/(rho*nabla) at ka=0.1"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.0986699425,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463; in-repo tensorbem.analytic.hulme_hemisphere_radiation",
+      "locator": "hulme_hemisphere_radiation(ka=0.5, n_terms=48, quad_order=128).surge_damping_dimless",
+      "quantity": "dimensionless surge damping B11/(rho*nabla*omega) at ka=0.5"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.3390918491,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463; same in-repo reference",
+      "locator": "hulme_hemisphere_radiation(ka=0.5, n_terms=48, quad_order=128).heave_damping_dimless",
+      "quantity": "dimensionless heave damping B33/(rho*nabla*omega) at ka=0.5"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.5739518974,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463; in-repo tensorbem.analytic.hulme_hemisphere_radiation",
+      "locator": "hulme_hemisphere_radiation(ka=1.0, n_terms=48, quad_order=128).surge_added_mass_dimless",
+      "quantity": "dimensionless surge added mass A11/(rho*nabla) at ka=1.0"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.4284621657,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463; same in-repo reference",
+      "locator": "hulme_hemisphere_radiation(ka=1.0, n_terms=48, quad_order=128).heave_added_mass_dimless",
+      "quantity": "dimensionless heave added mass A33/(rho*nabla) at ka=1.0"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.0202445215,
+      "source": "Hulme (1982) J. Fluid Mech. 121:443-463; Haskind reciprocity from Kochin amplitude; in-repo tensorbem.analytic.hulme_hemisphere_radiation",
+      "locator": "hulme_hemisphere_radiation(ka=1.0, n_terms=48, quad_order=128).excitation_force_z",
+      "quantity": "excitation force amplitude |X3|/(rho*g*a^2) at ka=1.0"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "max relative error of A11, A33, B11, B33 (BEM vs Hulme) across ka in [0.1, 0.5, 1.0, 2.0]"
+  },
+  "suggested_command": "PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-RAD-DIFF/run.py --ka 0.1 0.5 1.0 2.0 --panels 1024",
+  "compute_estimate": "~4 min CPU (4 ka x 1024-panel deep-water Kelvin BEM; each solve ~40 s on 128-core host)"
+}

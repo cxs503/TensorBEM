@@ -1,0 +1,123 @@
+{
+  "mission_id": 35681,
+  "verdict": "PASS",
+  "rerun_got": {
+    "ka=0.1": {
+      "A11": 0.5204110597406382,
+      "A33": 0.8611479836262277,
+      "B11": 0.0010842741957843784,
+      "B33": 0.18113943947635489,
+      "X1": 0.30128927846117387,
+      "X3": 2.754598985192472
+    },
+    "ka=0.5": {
+      "A11": 0.6409113856614215,
+      "A33": 0.5854436013097951,
+      "B11": 0.09769541193727017,
+      "B33": 0.3389577660128985,
+      "X1": 1.278894398246155,
+      "X3": 1.6852522979673703
+    },
+    "ka=1.0": {
+      "A11": 0.5720648928477622,
+      "A33": 0.42765302187612986,
+      "B11": 0.3502991691702472,
+      "B33": 0.24914968705195428,
+      "X1": 1.7121304790344714,
+      "X3": 1.0214271239861397
+    },
+    "ka=2.0": {
+      "A11": 0.2498484521689285,
+      "A33": 0.38633658860184855,
+      "B11": 0.34043159077282154,
+      "B33": 0.1042485548180164,
+      "X1": 1.1928853817766314,
+      "X3": 0.4668849891399363
+    }
+  },
+  "rel_error": {
+    "ka=0.1": {
+      "A11": 0.003658329224646895,
+      "A33": 0.0019052213124483067,
+      "B11": 0.009513196701015799,
+      "B33": 0.002717172392207482,
+      "X1": 0.005100621032875661,
+      "X3": 0.0013986441644373206
+    },
+    "ka=0.5": {
+      "A11": 0.004636902257527214,
+      "A33": 0.0011586861182729914,
+      "B11": 0.00987667101894324,
+      "B33": 0.0003954180565206113,
+      "X1": 0.00535540891659306,
+      "X3": 0.00019912694745704085
+    },
+    "ka=1.0": {
+      "A11": 0.0032877398917901543,
+      "A33": 0.001888483737339143,
+      "B11": 0.009022506029474377,
+      "B33": 0.0028451981663890863,
+      "X1": 0.005076259586820806,
+      "X3": 0.0011591363379985038
+    },
+    "ka=2.0": {
+      "A11": 0.0022812992588586603,
+      "A33": 0.005275959224209706,
+      "B11": 0.005780612466690534,
+      "B33": 0.011067256030810957,
+      "X1": 0.0039525173708502385,
+      "X3": 0.00450965055881986
+    }
+  },
+  "ref_check": "Reference values from Hulme (1982) J. Fluid Mech. 121:443-463, implemented in-repo as tensorbem.analytic.hulme_hemisphere_radiation(n_terms=48, quad_order=128). Independently verified: all 7 anchor values match to <1e-10 relative error. 4-way reference spread (n_terms=48/64 x quad_order=128/256) max |v-mean| = 6.46e-05 (A33@ka=0.1), confirming reference truncation uncertainty << 5% tolerance. n_terms=48 vs 64 convergence: max diff = 2.71e-05 (A33@ka=0.1).",
+  "tamper_check": "git diff main...HEAD shows only new files (case.json, run.py, verdict.json, results.json, make_figures.py, .gitignore) — no modifications to existing files. No reference values altered, no tolerance relaxed, no got values hardcoded. The benchmark runner computes both BEM results and reference values from the same in-repo function. Reproducible command: PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-HULME-HEMISPHERE-RAD-DIFF/run.py --ka 0.1 0.5 1.0 2.0",
+  "evidence": [
+    "Cluster job cj16421 (succeeded, m22, 8 cores, 75.7s wall time) — independent rerun",
+    "Independent Hulme reference computation: all 7 anchors match to <1e-10 rel_err",
+    "4-way reference spread: max 6.46e-05 (<< 5% tolerance)",
+    "n_terms=48 vs 64 convergence: max diff 2.71e-05",
+    "Solver diagnostics: condition numbers 2.2-2.7, residuals 1.8e-5 to 3.2e-4",
+    "git diff: only new files, no tampering"
+  ],
+  "checks_performed": [
+    "Independent rerun of BEM benchmark (cluster job cj16421)",
+    "Independent computation of Hulme reference values (n_terms=48, quad_order=128)",
+    "4-way reference spread verification",
+    "n_terms convergence check (48 vs 64)",
+    "Anchor reference value verification (7 values)",
+    "BEM got vs ref relative error computation (all 6 quantities x 4 ka values)",
+    "git diff tamper check (main...HEAD)",
+    "Solver diagnostics review (condition number, residuals)"
+  ],
+  "checks_not_run": [
+    "Mesh convergence study (different panel counts)",
+    "Quad_order convergence study for BEM solver",
+    "Comparison with alternative reference (e.g., Ogilvie 1981, Newman 1977)"
+  ],
+  "findings": [
+    {
+      "severity": "info",
+      "description": "Worst radiation error B33@ka=2.0 = 1.1067% — highest error at highest ka, expected for panel-based BEM where short wavelengths are less resolved",
+      "evidence": "rel_error['ka=2.0']['B33'] = 0.011067256030810957"
+    },
+    {
+      "severity": "info",
+      "description": "Solver residuals increase at ka=2.0 (rad_res=1.77e-4, diff_res=3.24e-4) — higher frequency means more oscillatory Green's function, slightly harder to resolve",
+      "evidence": "diagnostics at ka=2.0"
+    },
+    {
+      "severity": "pass",
+      "description": "All 7 anchor reference values verified independently to <1e-10 relative error",
+      "evidence": "Independent hulme_hemisphere_radiation() computation"
+    },
+    {
+      "severity": "pass",
+      "description": "No tampering detected: git diff shows only new files, no modifications to existing code or reference values",
+      "evidence": "git diff main...HEAD"
+    }
+  ],
+  "disposition": "approve",
+  "rerun_matches_previous": true,
+  "previous_verdict": "PASS",
+  "this_verdict": "PASS"
+}
