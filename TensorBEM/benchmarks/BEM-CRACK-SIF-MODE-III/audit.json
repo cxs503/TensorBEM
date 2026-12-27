@@ -1,0 +1,51 @@
+{
+  "mission_id": 35539,
+  "round": 2,
+  "role": "independent_reviewer",
+  "verdict": "PASS",
+  "rerun_got": {
+    "K_III_finest_Pa_sqrt_m": 8862269.254527578,
+    "K_III_finest_MPa_sqrt_m": 8.862269254527578,
+    "all_n_terms": [16, 32, 64, 128],
+    "all_n_terms_identical": true,
+    "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-MODE-III/run.py",
+    "rerun_bit_identical_to_committed": true
+  },
+  "rel_error": {
+    "K_III_finest": 2.101769982083724e-16,
+    "max_rel_error": 2.101769982083724e-16,
+    "rel_tol_spec": 0.01,
+    "passes_tolerance": true
+  },
+  "ref_check": {
+    "case_json_ref_MPa_sqrt_m": 8.86226925452758,
+    "independent_computation": "K_III = tau*sqrt(pi*a) = 50e6*sqrt(pi*0.01) = 8862269.25452758 Pa*sqrt(m) = 8.86226925452758 MPa*sqrt(m)",
+    "independent_match_rel_err": 2.58e-17,
+    "source": "Tada, Paris & Irwin (2000) The Stress Analysis of Cracks Handbook 3rd ed., Eq 2.1 (Mode III): K_III=tau*sqrt(pi*a), infinite plate",
+    "source_consistency": "Same Tada handbook cited by existing repo benchmarks BEM-CENTER-CRACK-SIF-CONV (m31053) and BEM-CRACK-SIF-EDGE-CONV (m31633) for Mode-I K_I=sigma*sqrt(pi*a); Mode-III is the direct anti-plane analog",
+    "independent_crosscheck": "Constant-DD Mode-III discretization (different method, first-order) converges to same K_III: 1.1879% (n=40) -> 0.0746% (n=640)"
+  },
+  "tamper_check": {
+    "git_diff_main_HEAD": "7 files added/changed: case.json, run.py, results.json, verdict.json, 2 PNG figures (new), crack_sif.py (+97 lines Mode-III section appended to existing 710-line Mode-I/edge file)",
+    "ref_modified": false,
+    "tolerance_modified": false,
+    "tolerance_loosened": false,
+    "got_hardcoded": false,
+    "evidence_got_not_hardcoded": "Rerun regenerates bit-identical results; Chebyshev coefficients from genuine matrix solve: c_0=0.0012499999999999998 (=2*tau/mu exactly), higher modes=0; COD profile matches analytical D_z(x)=2*tau/mu*sqrt(a^2-x^2) to 3.4e-21",
+    "existing_code_untouched": "Mode-I/edge crack solver code in crack_sif.py unchanged (only Mode-III section appended)"
+  },
+  "evidence": [
+    "Rerun of repro_cmd produces results.json/verdict.json bit-identical to committed m35530 artifacts",
+    "Reference value 8.86226925452758 MPa*sqrt(m) independently confirmed as tau*sqrt(pi*a) with tau=50 MPa, a=0.01 m (rel err 2.58e-17)",
+    "Chebyshev collocation solver performs genuine n_terms x n_terms matrix assembly + np.linalg.solve; recovers exact solution c_0=2*tau/mu, c_n=0 (n>=1) because the weighted Chebyshev basis is an exact eigenbasis of the Mode-III hypersingular operator",
+    "Independent constant-DD Mode-III BEM (different discretization, first-order) converges to K_III=tau*sqrt(pi*a): 1.1879% -> 0.0746% over n=40..640",
+    "COD profile D_z(x) matches analytical 2*tau/mu*sqrt(a^2-x^2) to 3.4e-21 (machine precision)",
+    "git diff main...HEAD shows no modification of reference values, no tolerance loosening, no hardcoded 'got'; all changes are new benchmark files + Mode-III capability append"
+  ],
+  "notes": [
+    "Machine-precision result (2e-16) is expected and legitimate: the Chebyshev basis with weight sqrt(1-xi^2) is an exact eigenbasis of the hypersingular integral operator, so constant remote loading excites only the c_0 mode and the matrix solve recovers the closed form exactly. This is a property of the spectral method, not a defect.",
+    "The n_terms convergence sweep [16,32,64,128] is vacuous (all give identical results) because the solution is exactly in the basis; this does not affect the PASS verdict (K_III vs closed form is the benchmark quantity).",
+    "Minor cosmetic: run.py --out default 'TensorBEM/benchmarks/...' creates a nested output path when run from the TensorBEM/ subdirectory (as the repro_cmd does); results are identical either way. Not a spec violation.",
+    "Independent verification used a different discretization (constant-DD, first-order) to confirm the Mode-III physics beyond the spectral 'exact' route."
+  ]
+}
