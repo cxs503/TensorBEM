@@ -1,0 +1,136 @@
+{
+  "mission_id": 35528,
+  "round": 1,
+  "case": "BEM-HERTZ-FLAT-PUNCH",
+  "params": {
+    "a_p_m": 0.005,
+    "delta_m": 1e-05,
+    "E_Pa": 200000000000.0,
+    "nu": 0.3,
+    "E_star_Pa": 219780219780.2198,
+    "n_elements": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "grading": 1.0
+  },
+  "ref": {
+    "load_N": 21978.02197802198,
+    "source": "Johnson, Contact Mechanics (1985)",
+    "locator": "Eq 3.3: P=2*E* a_p*delta, E*=E/(1-nu^2)",
+    "routes": {
+      "module_flat_punch_load": 21978.02197802198,
+      "inline_closed_form": 21978.02197802198,
+      "case_json_declared": 21978.02197802198
+    },
+    "route_spread_rel": 0.0
+  },
+  "got": {
+    "load_N": 21948.047959011572,
+    "n_elements": 128,
+    "grading": 1.0
+  },
+  "ladder": [
+    {
+      "n_elements": 16,
+      "grading": 1.0,
+      "load_N": 21739.028126781333,
+      "rel_error": -0.01087422023144948,
+      "within_tol": true,
+      "peak_pressure_Pa": 763519192.8181882,
+      "n_active_elements": 16,
+      "rim_resolution_m": 0.0003125000000000003,
+      "wall_seconds": 0.083
+    },
+    {
+      "n_elements": 32,
+      "grading": 1.0,
+      "load_N": 21858.293875195905,
+      "rel_error": -0.005447628678586493,
+      "within_tol": true,
+      "peak_pressure_Pa": 1074013293.3872082,
+      "n_active_elements": 32,
+      "rim_resolution_m": 0.00015625000000000014,
+      "wall_seconds": 0.125,
+      "observed_order": 0.9972116771034306
+    },
+    {
+      "n_elements": 64,
+      "grading": 1.0,
+      "load_N": 21918.10116099201,
+      "rel_error": -0.00272639717486371,
+      "within_tol": true,
+      "peak_pressure_Pa": 1514855426.7513611,
+      "n_active_elements": 64,
+      "rim_resolution_m": 7.812500000000007e-05,
+      "wall_seconds": 0.438,
+      "observed_order": 0.9986326239492893
+    },
+    {
+      "n_elements": 128,
+      "grading": 1.0,
+      "load_N": 21948.047959011572,
+      "rel_error": -0.0013638178649736273,
+      "within_tol": true,
+      "peak_pressure_Pa": 2139501180.7185078,
+      "n_active_elements": 128,
+      "rim_resolution_m": 3.9062500000000035e-05,
+      "wall_seconds": 1.235,
+      "observed_order": 0.9993447574157328
+    }
+  ],
+  "sensitivity": {
+    "grading": [
+      {
+        "grading": 0.5,
+        "load_N": 21963.001284518035,
+        "rel_error": -0.0006834415544295406
+      },
+      {
+        "grading": 2.0,
+        "load_N": 21918.337163083506,
+        "rel_error": -0.0027156590797006133
+      },
+      {
+        "grading": 2.5,
+        "load_N": 21903.57948500142,
+        "rel_error": -0.0033871334324355024
+      }
+    ],
+    "regularization": [
+      {
+        "regularization": 1e-10,
+        "load_N": 21948.047959011572,
+        "rel_error": -0.0013638178649736273
+      },
+      {
+        "regularization": 1e-14,
+        "load_N": 21948.047959011572,
+        "rel_error": -0.0013638178649736273
+      }
+    ]
+  },
+  "profile_check": {
+    "analytic_model": "p(r) = E* delta / (pi sqrt(a^2 - r^2)) (Sneddon; resultant = Johnson Eq 3.3)",
+    "center_sampled_analytic_load_N": 21146.68285876268,
+    "interior_ratio_min": 0.9962655718548162,
+    "interior_ratio_max": 1.0300490806904732,
+    "edge_element_ratio": 1.3502503201779226
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "relative error of load P vs Johnson Eq 3.3",
+    "criterion": "abs(rel_error of load P) <= rel_tol at the finest ladder mesh"
+  },
+  "verdict": "PASS",
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "git_commit": "18141226056b13f25bcc3dbfd2e848e54f4cd862",
+    "timestamp_utc": "2026-12-27T05:12:06Z"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-HERTZ-FLAT-PUNCH/run.py --a 0.005 --delta 1e-05 --E 200000000000.0 --nu 0.3"
+}
