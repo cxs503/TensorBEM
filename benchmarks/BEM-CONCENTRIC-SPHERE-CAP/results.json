@@ -1,0 +1,241 @@
+{
+  "case": "BEM-CONCENTRIC-SPHERE-CAP",
+  "mission_id": 35529,
+  "round": 1,
+  "params": {
+    "a_m": 0.01,
+    "b_m": 0.02,
+    "V_V": 1.0,
+    "eps0_F_per_m": 8.8541878128e-12,
+    "quadrature_order": 8,
+    "panel_geometry": "spherical",
+    "spec_panels_per_sphere": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "subdivisions": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "reference_verification": {
+    "closed_form_F": 2.225300110895741e-12,
+    "bvp_route_F": 2.225300110895741e-12,
+    "spec_value_F": 2.225300110895741e-12,
+    "closed_form_vs_spec_rel": 0.0,
+    "bvp_vs_closed_form_rel": 0.0
+  },
+  "levels": [
+    {
+      "subdivision": 1,
+      "panels_per_surface": {
+        "inner": 80,
+        "outer": 80
+      },
+      "total_panels": 160,
+      "a_m": 0.01,
+      "b_m": 0.02,
+      "V_V": 1.0,
+      "r_mid_m": 0.015,
+      "quadrature_order": 8,
+      "panel_geometry": "spherical",
+      "assemble_time_s": 0.21513677760958672,
+      "sigma_a_mean": 200.00057301854994,
+      "sigma_a_min": 199.9996385899039,
+      "sigma_a_max": 200.00091569285345,
+      "sigma_b_mean": -50.000187301678196,
+      "sigma_a_ref": 200.0,
+      "sigma_b_ref": -50.0,
+      "condition_number": 108.19310396473116,
+      "got": {
+        "C_F": 2.2253059846902695e-12,
+        "V_mid_V": 0.3333333368999014,
+        "E_r_a_V_per_m": 200.00057301854994
+      },
+      "ref": {
+        "C_F": 2.225300110895741e-12,
+        "V_mid_V": 0.3333333333333335,
+        "E_r_a_V_per_m": 200.0
+      },
+      "rel_error": {
+        "C": 2.6395516271485108e-06,
+        "V_mid": 1.0699703789640575e-08,
+        "E_r_a": 2.865092749715359e-06
+      },
+      "rel_error_percent": {
+        "C": 0.0002639551627148511,
+        "V_mid": 1.0699703789640576e-06,
+        "E_r_a": 0.0002865092749715359
+      }
+    },
+    {
+      "subdivision": 2,
+      "panels_per_surface": {
+        "inner": 320,
+        "outer": 320
+      },
+      "total_panels": 640,
+      "a_m": 0.01,
+      "b_m": 0.02,
+      "V_V": 1.0,
+      "r_mid_m": 0.015,
+      "quadrature_order": 8,
+      "panel_geometry": "spherical",
+      "assemble_time_s": 1.519761472940445,
+      "sigma_a_mean": 200.00025718063284,
+      "sigma_a_min": 199.99988606583827,
+      "sigma_a_max": 200.00075293020146,
+      "sigma_b_mean": -50.00008423982153,
+      "sigma_a_ref": 200.0,
+      "sigma_b_ref": -50.0,
+      "condition_number": 231.13614028562952,
+      "got": {
+        "C_F": 2.2253027709629618e-12,
+        "V_mid_V": 0.3333333354636492,
+        "E_r_a_V_per_m": 200.00025718063284
+      },
+      "ref": {
+        "C_F": 2.225300110895741e-12,
+        "V_mid_V": 0.3333333333333335,
+        "E_r_a_V_per_m": 200.0
+      },
+      "rel_error": {
+        "C": 1.1953745959575503e-06,
+        "V_mid": 6.390947104861764e-09,
+        "E_r_a": 1.2859031642165064e-06
+      },
+      "rel_error_percent": {
+        "C": 0.00011953745959575503,
+        "V_mid": 6.390947104861764e-07,
+        "E_r_a": 0.00012859031642165064
+      }
+    },
+    {
+      "subdivision": 3,
+      "panels_per_surface": {
+        "inner": 1280,
+        "outer": 1280
+      },
+      "total_panels": 2560,
+      "a_m": 0.01,
+      "b_m": 0.02,
+      "V_V": 1.0,
+      "r_mid_m": 0.015,
+      "quadrature_order": 8,
+      "panel_geometry": "spherical",
+      "assemble_time_s": 16.713847018778324,
+      "sigma_a_mean": 200.00011704755815,
+      "sigma_a_min": 199.99970426297318,
+      "sigma_a_max": 200.0006754851486,
+      "sigma_b_mean": -50.000038500474304,
+      "sigma_a_ref": 200.0,
+      "sigma_b_ref": -50.0,
+      "condition_number": 479.8601891352564,
+      "got": {
+        "C_F": 2.2253013431296178e-12,
+        "V_mid_V": 0.333333334506718,
+        "E_r_a_V_per_m": 200.00011704755815
+      },
+      "ref": {
+        "C_F": 2.225300110895741e-12,
+        "V_mid_V": 0.3333333333333335,
+        "E_r_a_V_per_m": 200.0
+      },
+      "rel_error": {
+        "C": 5.537382894487309e-07,
+        "V_mid": 3.5201535020235025e-09,
+        "E_r_a": 5.852377907444862e-07
+      },
+      "rel_error_percent": {
+        "C": 5.537382894487309e-05,
+        "V_mid": 3.5201535020235026e-07,
+        "E_r_a": 5.852377907444862e-05
+      }
+    },
+    {
+      "subdivision": 4,
+      "panels_per_surface": {
+        "inner": 5120,
+        "outer": 5120
+      },
+      "total_panels": 10240,
+      "a_m": 0.01,
+      "b_m": 0.02,
+      "V_V": 1.0,
+      "r_mid_m": 0.015,
+      "quadrature_order": 8,
+      "panel_geometry": "spherical",
+      "assemble_time_s": 272.25212924927473,
+      "sigma_a_mean": 200.00005646212855,
+      "sigma_a_min": 199.99931276075927,
+      "sigma_a_max": 200.00071315957044,
+      "sigma_b_mean": -50.00001857045026,
+      "sigma_a_ref": 200.0,
+      "sigma_b_ref": -50.0,
+      "condition_number": 973.7155153592445,
+      "got": {
+        "C_F": 2.225300705142139e-12,
+        "V_mid_V": 0.33333333401797205,
+        "E_r_a_V_per_m": 200.00005646212855
+      },
+      "ref": {
+        "C_F": 2.225300110895741e-12,
+        "V_mid_V": 0.3333333333333335,
+        "E_r_a_V_per_m": 200.0
+      },
+      "rel_error": {
+        "C": 2.670410140474136e-07,
+        "V_mid": 2.0539157041810077e-09,
+        "E_r_a": 2.82310642774064e-07
+      },
+      "rel_error_percent": {
+        "C": 2.6704101404741358e-05,
+        "V_mid": 2.0539157041810078e-07,
+        "E_r_a": 2.82310642774064e-05
+      }
+    }
+  ],
+  "observed_order_C": [
+    1.142830095925797,
+    1.1101865993740183,
+    1.0521429453934947
+  ],
+  "finest": {
+    "subdivision": 4,
+    "panels_per_surface": {
+      "inner": 5120,
+      "outer": 5120
+    },
+    "got": {
+      "C_F": 2.225300705142139e-12,
+      "V_mid_V": 0.33333333401797205,
+      "E_r_a_V_per_m": 200.00005646212855
+    },
+    "ref": {
+      "C_F": 2.225300110895741e-12,
+      "V_mid_V": 0.3333333333333335,
+      "E_r_a_V_per_m": 200.0
+    },
+    "rel_error": {
+      "C": 2.670410140474136e-07,
+      "V_mid": 2.0539157041810077e-09,
+      "E_r_a": 2.82310642774064e-07
+    },
+    "rel_error_percent": {
+      "C": 2.6704101404741358e-05,
+      "V_mid": 2.0539157041810078e-07,
+      "E_r_a": 2.82310642774064e-05
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "relative error of capacitance C vs closed form",
+    "graded_quantity": "C",
+    "passed": true
+  },
+  "verdict": "PASS"
+}

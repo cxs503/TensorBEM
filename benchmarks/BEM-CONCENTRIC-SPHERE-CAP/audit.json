@@ -1,0 +1,26 @@
+{
+  "mission_id": 35541,
+  "verdict": "PASS",
+  "rerun_got": {
+    "C_F": 2.225300705142139e-12,
+    "V_mid_V": 0.33333333401797205,
+    "E_r_a_V_per_m": 200.00005646212855
+  },
+  "rel_error": {
+    "C": 2.670410140474136e-07,
+    "V_mid": 2.0539157041810077e-09,
+    "E_r_a": 2.82310642774064e-07
+  },
+  "ref_check": "Reference value C=2.225300110895741e-12 F verified by two independent routes: (1) Jackson closed form C=4*pi*eps0*a*b/(b-a) with eps0=8.8541878128e-12 F/m (CODATA 2018), (2) two-point radial BVP V(r)=A+B/r with V(a)=V, V(b)=0. Both routes give identical results to machine precision (rel dev 0.0). Source: Jackson, Classical Electrodynamics, 3rd ed., Ch. 2. Independent re-derivation confirmed in this audit.",
+  "tamper_check": "git diff main...HEAD shows only new files added (no modifications to existing files). No changes to reference values, tolerances, or test logic. The benchmark was added fresh in commit a9f3b2cc. Results.json from rerun is bit-identical to the committed version. No evidence of tampering.",
+  "evidence": [
+    "benchmarks/BEM-CONCENTRIC-SPHERE-CAP/case.json (spec)",
+    "benchmarks/BEM-CONCENTRIC-SPHERE-CAP/run.py (reproducible runner)",
+    "benchmarks/BEM-CONCENTRIC-SPHERE-CAP/results.json (per-level raw data)",
+    "benchmarks/BEM-CONCENTRIC-SPHERE-CAP/verdict.json (PASS verdict)",
+    "tests/test_bem_sphere_shell_elec_regression.py (5 regression tests, all PASS)",
+    "src/tensorbem/spherical_panels3d.py (exact curved spherical panel quadrature)",
+    "src/tensorbem/kernels3d.py (fundamental solution G=1/(4*pi*r))",
+    "src/tensorbem/geometry3d.py (icosphere with vertices on sphere)"
+  ]
+}

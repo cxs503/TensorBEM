@@ -1,0 +1,41 @@
+{
+  "code": "BEM-CONCENTRIC-SPHERE-CAP",
+  "title": "Spherical capacitor: two concentric conducting spheres vs closed-form capacitance",
+  "physics": "Electrostatics: inner sphere (radius a) held at potential V inside a grounded outer sphere (radius b); capacitance from the BEM surface charge.",
+  "params": {
+    "V": 1.0,
+    "a_m": 0.01,
+    "b_m": 0.02,
+    "eps0_F_per_m": 8.8541878128e-12,
+    "panels_per_sphere": [64, 128, 256, 512],
+    "panel_ladder_note": "spec ladder [64,128,256,512] is a 2x-refinement target; the repo's standard sphere mesh is the icosphere with counts 20*4^sub (20/80/320/1280/5120), so exact spec counts are not representable. Mapping used: smallest icosphere subdivision at or above each spec target -> subdivisions 1,2,3,4 = 80/320/1280/5120 panels per sphere (4 distinct levels, each >= the corresponding spec target).",
+    "library": "tensorbem.geometry3d.icosphere + tensorbem.spherical_panels3d (exact curved spherical panels via radial projection) + tensorbem.kernels3d (Duffy quadrature, fundamental solution G=1/(4*pi*r)) + tensorbem.solver3d.assemble_surface_matrices (flat-panel self/cross fallback not used)",
+    "formulation": "single-layer BIE S sigma = phi on the doubly-connected gap; phi = V on all inner panels, 0 on all outer panels; C = eps0*int_{inner} sigma dS / V",
+    "quadrature_order": 8
+  },
+  "ref": [
+    {
+      "unit": "F",
+      "value": 2.225300110895741e-12,
+      "source": "Closed form (Jackson, Classical Electrodynamics, 3rd ed., Ch 2)",
+      "locator": "C=4*pi*eps0*a*b/(b-a)",
+      "quantity": "capacitance C"
+    }
+  ],
+  "ref_verification": "m35529 step-0 check: closed form re-evaluated at a=0.01, b=0.02, eps0=8.8541878128e-12 gives 2.225300110895741e-12 F (bit-identical to the spec value); independently re-derived from the two-point radial BVP V(r)=A+B/r with V(a)=V, V(b)=0 (B=V*a*b/(b-a), E_r(a)=B/a^2, Q=eps0*E_r(a)*4*pi*a^2, C=Q/V) giving the same value to machine precision. Spec reference value confirmed correct, no correction needed.",
+  "auxiliary_refs": {
+    "V_mid_V": 0.3333333333333335,
+    "V_mid_locator": "V(r=(a+b)/2) = V*a*(b/r-1)/(b-a) at r=0.015 m",
+    "E_r_a_V_per_m": 200.0,
+    "E_r_a_locator": "E_r(a) = V*b/(a*(b-a)) (gap-side field at the inner surface)",
+    "sigma_inner_V_per_m": 200.0,
+    "sigma_outer_V_per_m": -50.0,
+    "sigma_locator": "exact single-layer densities: sigma_in = V*b/(a*(b-a)), sigma_out = -V*a/(b*(b-a)) (constant on each sphere)"
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "relative error of capacitance C vs closed form"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-CONCENTRIC-SPHERE-CAP/run.py --a 0.01 --b 0.02 --V 1.0",
+  "compute_estimate": "~2 min CPU"
+}
