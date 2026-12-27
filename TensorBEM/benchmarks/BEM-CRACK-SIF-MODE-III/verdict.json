@@ -1,0 +1,27 @@
+{
+  "mission_id": 35530,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "K_III": 8862269.25452758,
+    "source": "Tada, Paris & Irwin (2000) Eq. 2.1 (Mode III)",
+    "formula": "K_III = tau * sqrt(pi * a)"
+  },
+  "got": {
+    "K_III_finest": 8862269.254527578,
+    "all_n_terms_pass_tol": true
+  },
+  "rel_error": {
+    "K_III_finest": 2.101769982083724e-16,
+    "max_rel_error": 2.101769982083724e-16
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "relative error of K_III vs Tada et al. closed form"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-MODE-III/run.py",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-CRACK-SIF-MODE-III/results.json"
+  ],
+  "notes": "n_terms: [16, 32, 64, 128]. Finest K_III error 0.0000% <= 1.0000%. Verdict: PASS"
+}

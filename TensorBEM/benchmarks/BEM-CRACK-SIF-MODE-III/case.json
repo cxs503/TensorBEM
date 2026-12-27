@@ -1,0 +1,31 @@
+{
+  "code": "BEM-CRACK-SIF-MODE-III",
+  "title": "Centre crack Mode-III (anti-plane) SIF vs closed form K_III=tau*sqrt(pi*a)",
+  "physics": "Infinite plate with a centre crack of half-length a under remote anti-plane shear tau; Mode-III stress intensity factor.",
+  "params": {
+    "a_m": 0.01,
+    "n_terms": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "tau_MPa": 50.0,
+    "mu_Pa": 80000000000.0
+  },
+  "ref": [
+    {
+      "unit": "MPa*sqrt(m)",
+      "value": 8.86226925452758,
+      "source": "Tada, Paris & Irwin (2000) The Stress Analysis of Cracks Handbook 3rd ed.",
+      "locator": "Eq 2.1 (Mode III): K_III=tau*sqrt(pi*a), infinite plate",
+      "quantity": "Mode-III SIF K_III"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "relative error of K_III vs Tada et al. closed form"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-CRACK-SIF-MODE-III/run.py --tau 50 --a 0.01",
+  "compute_estimate": "~1 min CPU"
+}

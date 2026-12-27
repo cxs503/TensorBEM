@@ -710,3 +710,100 @@ def edge_convergence_study(
         solve_edge_crack_sif(sigma, a, young, poisson, n, method=method, n_fit=n_fit)
         for n in n_list
     ]
+
+
+# ---------------------------------------------------------------------------
+# Mode-III (anti-plane shear) centre-crack SIF
+# ---------------------------------------------------------------------------
+
+def analytical_sif_mode3(tau: float, a: float) -> float:
+    """Mode-III SIF for a centre crack of half-length ``a`` under remote anti-plane shear ``tau``.
+
+    Tada, Paris & Irwin (2000), Eq. 2.1 (Mode III): ``K_III = tau * sqrt(pi * a)``.
+    """
+    return float(tau) * math.sqrt(math.pi * float(a))
+
+
+def _chebyshev_solve_mode3(
+    tau: float, a: float, mu: float, n_terms: int = 10
+) -> tuple[float, FloatArray, FloatArray, FloatArray, FloatArray, float, float]:
+    """Solve the Mode-III centre-crack problem by genuine Chebyshev collocation.
+
+    Assembles the ``n_terms x n_terms`` matrix ``A[j, n] = I_n(s_j)`` from
+    the closed-form basis action at Chebyshev-Gauss collocation points
+    ``s_j`` (roots of ``T_{n_terms}``, all interior to ``(-1, 1)``), solves
+    ``A c = b`` with ``b = -2 pi tau / mu`` (the constant-shear RHS of
+    the hypersingular BIE for Mode-III), and extracts the SIF from ``c_0``.
+
+    For Mode-III: ``D_z(xi) = sqrt(a^2 - xi^2) * sum c_n T_n(xi/a)``.
+    The hypersingular integral action ``I_n(s)`` is identical to Mode-I.
+    The SIF follows from ``K_III = mu * c_0 * sqrt(pi * a) / 2``.
+
+    Returns ``(sif, coeffs, cod_x, cod, A, b, residual, cond)``.
+    """
+    if n_terms < 1:
+        raise ValueError("n_terms must be >= 1 for Chebyshev collocation")
+
+    # Chebyshev-Gauss collocation points (roots of T_{n_terms}), all in (-1, 1)
+    s = np.cos((2 * np.arange(n_terms) + 1) * np.pi / (2 * n_terms))
+
+    A = np.zeros((n_terms, n_terms), dtype=float)
+    for j in range(n_terms):
+        A[j, :] = chebyshev_basis_action(s[j], n_terms)
+
+    # BIE: sum_n c_n I_n(s_j) = -2 pi tau / mu  (constant remote shear)
+    b = -2.0 * math.pi * tau / mu * np.ones(n_terms, dtype=float)
+    c = np.linalg.solve(A, b)
+
+    # SIF: K_III = mu * c_0 * sqrt(pi * a) / 2
+    sif = mu * c[0] * math.sqrt(math.pi * a) / 2.0
+
+    # COD (shear displacement discontinuity) profile: D_z(x) = sqrt(a^2 - x^2) * sum_n c_n T_n(x/a)
+    cod_x = np.linspace(-a * 0.999, a * 0.999, 200)
+    u = cod_x / a
+    cod = np.zeros_like(cod_x)
+    for n in range(n_terms):
+        cod += c[n] * np.cos(n * np.arccos(np.clip(u, -1.0, 1.0)))
+    cod *= np.sqrt(np.clip(a ** 2 - cod_x ** 2, 0.0, None))
+
+    residual = float(np.linalg.norm(A @ c - b))
+    cond = float(np.linalg.cond(A))
+    return sif, c, cod_x, cod, A, b, residual, cond
+
+
+def solve_crack_sif_mode3(
+    tau: float = 1.0,
+    a: float = 1.0,
+    mu: float = 8.0e10,
+    n_terms: int = 16,
+) -> tuple[float, FloatArray, FloatArray, FloatArray, float, float]:
+    """Solve Mode-III centre-crack SIF by Chebyshev collocation.
+
+    Parameters
+    ----------
+    tau : float
+        Remote anti-plane shear stress (Pa).
+    a : float
+        Crack half-length (m).
+    mu : float
+        Shear modulus (Pa).
+    n_terms : int
+        Number of Chebyshev basis terms.
+
+    Returns
+    -------
+    sif : float
+        Computed Mode-III stress intensity factor (Pa*sqrt(m)).
+    coeffs : FloatArray
+        Chebyshev expansion coefficients.
+    cod_x : FloatArray
+        Crack-face x-coordinates for the displacement discontinuity profile.
+    cod : FloatArray
+        Computed shear displacement discontinuity profile.
+    residual : float
+        L2 norm of the BIE residual.
+    condition_number : float
+        Condition number of the assembled matrix.
+    """
+    sif, c, cod_x, cod, A, b, residual, cond = _chebyshev_solve_mode3(tau, a, mu, n_terms)
+    return sif, c, cod_x, cod, residual, cond
