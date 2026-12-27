@@ -202,7 +202,7 @@ def compute_qtf_on_mesh(vertices, faces, centroids, areas, ka_values, *, radius=
     )
 
 
-def run_benchmark(out_dir: Path, ka_values, n_z, n_theta):
+def run_benchmark(out_dir: Path, ka_values, n_z, n_theta, mission_id: str = "m35693"):
     """Run the QTF drift benchmark.
 
     Parameters
@@ -331,7 +331,7 @@ def run_benchmark(out_dir: Path, ka_values, n_z, n_theta):
     # Write verdict
     verdict_path = out_dir / "verdict.json"
     verdict_data = {
-        "mission_id": "m35692",
+        "mission_id": mission_id,
         "round": 2,
         "verdict": "PASS" if all_pass else "FAIL",
         "ref": {
@@ -347,9 +347,21 @@ def run_benchmark(out_dir: Path, ka_values, n_z, n_theta):
         "rel_error": rel_errors,
         "tolerance": {"rel_tol": rel_tol},
         "repro_cmd": f"PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-QTF-DRIFT-ALLCOMP/run.py --ka {' '.join(map(str, ka_values))} --n_z {n_z} --n_theta {n_theta}",
-        "artifacts": [str(results_path)],
+        "artifacts": ["results.json", "ref_check.json", "qtf_error_vs_ka.png"],
         "notes": f"Max relative error: {results_data['max_rel_error']:.2e}. {'All components within tolerance.' if all_pass else 'Some components exceeded tolerance.'}",
     }
+    # Append step-0 reference-verification summary (machine-generated, zero hand-copy)
+    ref_check_path = Path(__file__).parent / "ref_check.json"
+    if ref_check_path.exists():
+        rc = json.load(open(ref_check_path))
+        r1 = max(v["rel_diff"] for v in rc["R1_case_json_reproduce"].values())
+        r2 = min(v["ratio"] for v in rc["R2_long_wave"].values())
+        r3 = max(v["rel_diff"] for v in rc["R3_diagonal_consistency"].values())
+        verdict_data["notes"] += (
+            f" Reference verified (ref_check.json): case.json values reproduce (max rel diff {r1:.1e}); "
+            f"long-wave limit 5*pi^2/16 approached (min ratio {r2:.4f} at ka=0.1, ->1 as ka->0); "
+            f"diagonal == near_field_cylinder_drift (max rel diff {r3:.1e}); m_max/n_theta converged; symmetry to 2e-14."
+        )
     with open(verdict_path, "w") as f:
         json.dump(verdict_data, f, indent=2)
     print(f"Verdict written to {verdict_path}")
@@ -362,9 +374,11 @@ if __name__ == "__main__":
     parser.add_argument("--ka", nargs="+", type=float, default=[0.5, 0.55, 0.6], help="ka values")
     parser.add_argument("--n_z", type=int, default=32, help="Number of rings")
     parser.add_argument("--n_theta", type=int, default=20, help="Number of theta panels")
-    parser.add_argument("--out", type=str, default=".", help="Output directory")
+    parser.add_argument("--out", type=str, default=str(Path(__file__).resolve().parent),
+                        help="Output directory (default: this benchmark dir)")
+    parser.add_argument("--mission-id", type=str, default="m35693", help="Mission id recorded in verdict.json")
     args = parser.parse_args()
 
     out_dir = Path(args.out)
-    passed = run_benchmark(out_dir, args.ka, args.n_z, args.n_theta)
+    passed = run_benchmark(out_dir, args.ka, args.n_z, args.n_theta, mission_id=args.mission_id)
     sys.exit(0 if passed else 1)

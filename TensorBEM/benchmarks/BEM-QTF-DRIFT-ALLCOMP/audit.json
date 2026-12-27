@@ -1,0 +1,36 @@
+{
+  "mission_id": "m35697",
+  "verdict": "PASS",
+  "rerun_got": {
+    "T_xx(0.5, 0.5)": 2794.8373884911616,
+    "T_xx(0.5, 0.55)": 3105.4989468415565,
+    "T_xx(0.5, 0.6)": 3408.7158907946123,
+    "T_xx(0.55, 0.5)": 3105.4989468415565,
+    "T_xx(0.55, 0.55)": 3422.1258061321637,
+    "T_xx(0.55, 0.6)": 3729.527086791165,
+    "T_xx(0.6, 0.5)": 3408.7158907946123,
+    "T_xx(0.6, 0.55)": 3729.527086791165,
+    "T_xx(0.6, 0.6)": 4039.468438758235
+  },
+  "rel_error": {
+    "T_xx(0.5, 0.5)": 0.027772740190796348,
+    "T_xx(0.5, 0.55)": 0.028049085233321697,
+    "T_xx(0.5, 0.6)": 0.028243746017882824,
+    "T_xx(0.55, 0.5)": 0.028049085233321697,
+    "T_xx(0.55, 0.55)": 0.028444825316884314,
+    "T_xx(0.55, 0.6)": 0.028746598041717246,
+    "T_xx(0.6, 0.5)": 0.028243746017882824,
+    "T_xx(0.6, 0.55)": 0.028746598041717246,
+    "T_xx(0.6, 0.6)": 0.02914697941481873
+  },
+  "ref_check": "Reference values independently verified: case.json values match closed_form_cylinder_qtf (rel_diff=0.00e+00 for all 3 checked entries). Long-wave limit 5*pi^2/16 = 3.084251375340425 matches case.json (3.0842513753404246). Asymptotic convergence confirmed: ratio -> 1 as ka -> 0 (0.9999 at ka=0.02, 0.9988 at ka=0.05, 0.9939 at ka=0.1). Diagonal consistency with near_field_cylinder_drift: max rel_diff=4.7e-16. m_max=14 converged (4160.741485177074 at m_max=10,14,20,24). n_theta=512 converged (3195.11911523541 at 128/512/1024). Symmetry T(i,j)==conj(T(j,i)) to 2.4e-14.",
+  "tamper_check": "NO TAMPER DETECTED. (1) case.json is a NEW file on this branch (not modified from main). (2) rel_tol=0.08 comes from case.json, not modified. (3) Reference values computed at runtime from closed_form_cylinder_qtf, not hardcoded. (4) rel_error values computed at runtime, identical between m35692 and m35693 reruns. (5) Verdict computed dynamically from all_pass flag. (6) No hardcoded got values found. (7) No tolerance relaxation between rounds.",
+  "evidence": [
+    "Independent rerun: PYTHONPATH=src python3 TensorBEM/benchmarks/BEM-QTF-DRIFT-ALLCOMP/run.py --ka 0.5 0.55 0.6 --n_z 32 --n_theta 20 --out /tmp/m35697_rerun",
+    "Independent reference verification: closed_form_cylinder_qtf(ka=[0.5,0.55,0.6], radius=1.0, density=1025.0, gravity=9.80665, n_theta=512, m_max=14)",
+    "Mesh convergence: 16x10 (11.12%) -> 32x20 (2.91%) -> 64x40 (0.74%)",
+    "Symmetry check: max |T(i,j) - conj(T(j,i))| = 2.4e-14 (closed form), 1.9e-14 (BEM mesh)",
+    "Long-wave limit: 5*pi^2/16 = 3.084251375340425 (Pinsky 1980 JFM 97:177-192)",
+    "git diff main...HEAD: no modification to tolerance or reference values"
+  ]
+}
