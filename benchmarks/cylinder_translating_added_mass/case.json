@@ -1,0 +1,39 @@
+{
+  "code": "CYLINDER-TRANSLATING-ADDED-MASS-64",
+  "geometry_check": "inscribed polygon area ratio and perimeter vs the circle (polygon area < pi*a^2)",
+  "params": {
+    "a_m": 1.0,
+    "convergence_panels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "cross_check": "tensorbem.benchmarks.ellipse_added_mass.run at semi_major = semi_minor = a (exterior Dirichlet energy integral)",
+    "mesh": "inscribed regular polygon (tensorbem.geometry.regular_polygon)",
+    "motion": "translation perpendicular to the axis (x, and y as a symmetry check)",
+    "panels": 64,
+    "rho_kg_m3": 1025.0,
+    "solver": "tensorbem.solver.compute_added_mass_matrix_2d"
+  },
+  "physics": "A circular cylinder of radius a in an unbounded, inviscid, incompressible fluid of density rho translates with unit velocity perpendicular to its axis. Added mass per unit span m_a, solved by the 2-D exterior Neumann boundary-element method.",
+  "ref": [
+    {
+      "grade": "exact closed form",
+      "locator": "Added mass per unit length of a circular cylinder in an infinite fluid is the displaced fluid mass rho*pi*a^2",
+      "quantity": "added_mass_per_unit_span",
+      "source": "Lamb, H. (1932) Hydrodynamics, 6th ed., Cambridge Univ. Press, Sec. 6.10",
+      "unit": "kg/m",
+      "value": 3220.132469929538,
+      "value_expression": "rho * pi * a^2"
+    }
+  ],
+  "reproduce": "PYTHONPATH=src python3 benchmarks/cylinder_translating_added_mass/run.py --output benchmarks/cylinder_translating_added_mass/result.json",
+  "reward": "relative_error <= tolerance at 64 panels (PASS); otherwise FAIL and report the 32/64/128/256 convergence table",
+  "title": "Translating circular cylinder added mass per unit span (2-D, unbounded fluid, 64 panels)",
+  "tolerance": {
+    "metric": "relative_error of added_mass_per_unit_span vs rho*pi*a^2",
+    "value": 0.01
+  },
+  "workload": "cylinder-translating-added-mass-64"
+}
