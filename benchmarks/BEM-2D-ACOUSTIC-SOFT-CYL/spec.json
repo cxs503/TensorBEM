@@ -1,0 +1,133 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbem.acoustics.bem_2d_soft_cyl",
+    "name": "2-D soft (Dirichlet) cylinder acoustic scattering: far-field pressure vs exact Hankel series",
+    "domain": "acoustics",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Time-harmonic acoustic scattering by a soft (pressure-release, Dirichlet p=0) circular cylinder of radius a in a 2-D plane wave of wavenumber k: the exterior Helmholtz BEM scattered pressure in the far field is graded against the exact Hankel-series solution p_s = p0*sum_n A_n*H_n^(1)(kr)*e^{in*theta}, A_n = -i^n*J_n(ka)/H_n^(1)(ka).",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "bem_2d_acoustic_soft_cyl",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/BEM-2D-ACOUSTIC-SOFT-CYL/run.py",
+      "--a", "0.1",
+      "--ka", "1.0",
+      "--panels", "1024",
+      "--bc", "dirichlet",
+      "--json", "results.json"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "results.json"
+    },
+    "configuration": {
+      "case": "2-D soft cylinder acoustic scattering",
+      "a_m": 0.1,
+      "ka": 1.0,
+      "k_rad_m": 10.0,
+      "panels": 1024,
+      "bc": "dirichlet",
+      "far_field_r": "10*a = 1.0 m",
+      "panel_nodes": 12,
+      "incident_angle_rad": 0.0
+    },
+    "primary_metric": "abs_ps_theta_0"
+  },
+  "metrics": [
+    {
+      "name": "abs_ps_theta_0",
+      "unit": "Pa",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "|p_s| at r=10a, theta=0 (per unit p0)"
+    },
+    {
+      "name": "abs_ps_theta_90",
+      "unit": "Pa",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "|p_s| at r=10a, theta=pi/2 (per unit p0)"
+    },
+    {
+      "name": "abs_ps_theta_180",
+      "unit": "Pa",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "|p_s| at r=10a, theta=pi (per unit p0)"
+    },
+    {
+      "name": "rel_error_theta_0",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Relative error of |p_s| at theta=0 vs exact Hankel series"
+    },
+    {
+      "name": "rel_error_theta_90",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Relative error of |p_s| at theta=pi/2 vs exact Hankel series"
+    },
+    {
+      "name": "rel_error_theta_180",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Relative error of |p_s| at theta=pi vs exact Hankel series"
+    },
+    {
+      "name": "worst_rel_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Worst of 3 far-field angles relative error"
+    },
+    {
+      "name": "boundary_residual",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Max |p_total| on boundary (Dirichlet p=0 enforcement)"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "worst_rel_error_lt_2pct",
+        "metric": "worst_rel_error",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Worst of 3 far-field angles |p_s| relative error vs exact Hankel series (Morse & Ingard, Theoretical Acoustics, Princeton Univ. Press, 1968, Ch. 9; A_n=-i^n*J_n(ka)/H_n^(1)(ka), Dirichlet), 1024-panel flat-faceted mesh. Reference values independently verified (m34961): original spec values (0.5052315, 0.244315, 0.05813841) were computed without the i^n factor and are superseded by (0.4224153, 0.2613031, 0.2552183)."
+      }
+    ],
+    "reference": {
+      "source": "Morse & Ingard, Theoretical Acoustics, Princeton Univ. Press (1968), Ch. 9; A_n=-i^n*J_n(ka)/H_n^(1)(ka)",
+      "abs_ps_theta_0": 0.4224153,
+      "abs_ps_theta_90": 0.2613031,
+      "abs_ps_theta_180": 0.2552183,
+      "tolerance_pct": 2
+    }
+  },
+  "execution": {
+    "timeout_seconds": 600,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}

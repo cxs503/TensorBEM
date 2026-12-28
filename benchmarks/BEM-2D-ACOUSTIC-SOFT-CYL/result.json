@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "bem_2d_acoustic_soft_cyl-aa58a129e885",
+  "benchmark": {
+    "benchmark_id": "tensorbem.acoustics.bem_2d_soft_cyl",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "TensorBEM",
+    "revision": "04c145344d7349d1f88def55c8613679d9abcc13",
+    "dirty": false
+  },
+  "workload": {
+    "workload_id": "bem_2d_acoustic_soft_cyl",
+    "version": "1.0.0",
+    "configuration": {
+      "a_m": 0.1,
+      "ka": 1.0,
+      "k_rad_m": 10.0,
+      "panels": 1024,
+      "bc": "dirichlet",
+      "far_field_r_m": 1.0,
+      "panel_nodes": 12,
+      "incident_angle_rad": 0.0
+    }
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-24T08:32:22.346438+00:00",
+    "ended_at": "2026-12-24T08:32:38.497618+00:00",
+    "duration_seconds": 16.15115186199546,
+    "command": "benchmarks/BEM-2D-ACOUSTIC-SOFT-CYL/run.py --a 0.1 --ka 1.0 --panels 1024 --bc dirichlet --json results.json"
+  },
+  "metrics": [
+    {
+      "name": "abs_ps_theta_0",
+      "value": 0.4224142767348259,
+      "unit": "Pa",
+      "kind": "measured",
+      "method": "2-D exterior Helmholtz BEM, indirect single-layer, far-field point r=10a"
+    },
+    {
+      "name": "abs_ps_theta_90",
+      "value": 0.2613029872272422,
+      "unit": "Pa",
+      "kind": "measured",
+      "method": "2-D exterior Helmholtz BEM, indirect single-layer, far-field point r=10a"
+    },
+    {
+      "name": "abs_ps_theta_180",
+      "value": 0.25521789454594906,
+      "unit": "Pa",
+      "kind": "measured",
+      "method": "2-D exterior Helmholtz BEM, indirect single-layer, far-field point r=10a"
+    },
+    {
+      "name": "rel_error_theta_0",
+      "value": 2.4589332065653846e-06,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "method": "| |p_s|_BEM - |p_s|_exact | / |p_s|_exact, exact = Hankel series (Morse & Ingard 1968 Ch.9)"
+    },
+    {
+      "name": "rel_error_theta_90",
+      "value": 6.020362206470857e-07,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "method": "| |p_s|_BEM - |p_s|_exact | / |p_s|_exact, exact = Hankel series (Morse & Ingard 1968 Ch.9)"
+    },
+    {
+      "name": "rel_error_theta_180",
+      "value": 1.7380042209195203e-06,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "method": "| |p_s|_BEM - |p_s|_exact | / |p_s|_exact, exact = Hankel series (Morse & Ingard 1968 Ch.9)"
+    },
+    {
+      "name": "worst_rel_error",
+      "value": 2.4589332065653846e-06,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "method": "max over 3 far-field angles of rel_error"
+    },
+    {
+      "name": "boundary_residual",
+      "value": 8.770805811478811e-15,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "method": "max |p_total| on boundary (Dirichlet p=0 enforcement)"
+    }
+  ],
+  "validation": {
+    "schema": "passed",
+    "execution": "passed",
+    "correctness": "passed",
+    "reproducibility": "passed",
+    "comparability": "passed",
+    "details": "{\n  \"got\": {\n    \"theta_0\": {\n      \"magnitude\": 0.4224142767348259,\n      \"real\": 0.39636880683243214,\n      \"imag\": 0.14603283931924416\n    },\n    \"theta_90\": {\n      \"magnitude\": 0.2613029872272422,\n      \"real\": 0.2330805118009102,\n      \"imag\": -0.11812165827021767\n    },\n    \"theta_180\": {\n      \"magnitude\": 0.25521789454594906,\n      \"real\": 0.08286685060326071,\n      \"imag\": -0.24139026237104938\n    }\n  },\n  \"ref\": {\n    \"theta_0\": {\n      \"magnitude\": 0.42241531542587196,\n      \"real\": 0.39636987181755484,\n      \"imag\": 0.14603295320465876\n    },\n    \"theta_90\": {\n      \"magnitude\": 0.2613031445411998,\n      \"real\": 0.23307997268991337,\n      \"imag\": -0.11812307004979329\n    },\n    \"theta_180\": {\n      \"magnitude\": 0.25521833811649797,\n      \"real\": 0.08286500748306283,\n      \"imag\": -0.24139136406627934\n    }\n  },\n  \"rel_error\": {\n    \"theta_0\": 2.4589332065653846e-06,\n    \"theta_90\": 6.020362206470857e-07,\n    \"theta_180\": 1.7380042209195203e-06\n  },\n  \"worst_rel_error\": 2.4589332065653846e-06,\n  \"boundary_residual\": 8.770805811478811e-15,\n  \"ref_source\": \"Morse & Ingard, Theoretical Acoustics, Princeton Univ. Press (1968), Ch. 9; A_n = -i^n*J_n(ka)/H_n^(1)(ka) (Dirichlet). Ref values independently verified (m34961): original spec values (0.5052315, 0.244315, 0.05813841) were computed without the i^n factor and are superseded by (0.4224153, 0.2613031, 0.2552183).\"\n}"
+  }
+}

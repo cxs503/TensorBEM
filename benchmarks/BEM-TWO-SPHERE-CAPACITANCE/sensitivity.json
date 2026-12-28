@@ -1,0 +1,39 @@
+{
+  "case": "BEM-TWO-SPHERE-CAPACITANCE",
+  "analysis": "geometry sensitivity sweep (d-over-a) at subdivision 2 (320 panels/sphere)",
+  "solver": "exterior Laplace BEM, quadratic panels, all-Dirichlet (tensorbem.panel_quadratic)",
+  "reference": "exact bispherical-coordinate series (Maxwell 1873; Smythe 1968), recomputed in-run",
+  "points": [
+    {
+      "d_over_a": 2.5,
+      "subdivisions": 2,
+      "panels_per_sphere": 320,
+      "C_pair_eps0": 18.287137667890793,
+      "Q1_diff_eps0": 22.346693047168877,
+      "err_C_pair": 3.736443213066235e-05,
+      "err_Q1_diff": 5.784395272465175e-05,
+      "verdict": "PASS"
+    },
+    {
+      "d_over_a": 3.0,
+      "subdivisions": 2,
+      "panels_per_sphere": 320,
+      "C_pair_eps0": 19.029878399615036,
+      "Q1_diff_eps0": 19.292910725675192,
+      "err_C_pair": 3.905367279604807e-05,
+      "err_Q1_diff": 5.826250068791458e-05,
+      "verdict": "PASS"
+    },
+    {
+      "d_over_a": 4.0,
+      "subdivisions": 2,
+      "panels_per_sphere": 320,
+      "C_pair_eps0": 20.17031618114293,
+      "Q1_diff_eps0": 16.851364657128464,
+      "err_C_pair": 3.950969693166996e-05,
+      "err_Q1_diff": 5.2810146654878126e-05,
+      "verdict": "PASS"
+    }
+  ],
+  "notes": "All three geometries (strong interaction d=2.5a, reference d=3a, weak interaction d=4a) pass the 2% tolerance with worst relative error < 6e-5. Reproduce with: PYTHONPATH=src python3 benchmarks/BEM-TWO-SPHERE-CAPACITANCE/run.py --d-over-a <value> --subdivisions 2"
+}

@@ -1,0 +1,119 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbem.laplace.bem-sphere-uniform-field",
+    "name": "Conducting sphere in a uniform electric field (exterior 3-D Laplace BEM vs l=1 closed form)",
+    "domain": "electrostatics",
+    "version": "1.0.0",
+    "owner": "TensorBEM",
+    "description": "Perfectly conducting sphere of radius a held neutral in a uniform far-field electric field E0 (exterior Laplace problem, phi -> -E0*z at infinity). The 3-D Laplace BEM (tensorbem.solver3d, constant-panel collocation on a flat-faceted icosphere) is graded against the exact l=1 (dipole) closed form: induced dipole moment p, peak surface charge density sigma_max, surface potential magnitude.",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "sphere_uniform_field_laplace3d",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/BEM-SPHERE-UNIFORM-FIELD/run.py",
+      "--a", "0.1",
+      "--E0", "1000",
+      "--eps", "8.8541878128e-12",
+      "--panels", "80", "320", "1280", "5120"
+    ],
+    "cwd": ".",
+    "env": {
+      "PYTHONPATH": "src"
+    },
+    "output": {
+      "metrics_file": "result.json",
+      "ladder_file": "results.json"
+    },
+    "configuration": {
+      "a_m": 0.1,
+      "E0_V_m": 1000.0,
+      "eps_F_m": 8.8541878128e-12,
+      "geometry": "conducting sphere in unbounded uniform field (net charge zero)",
+      "method": "exterior 3-D Laplace BEM (tensorbem.solver3d), flat-faceted icosphere 80-5120 panels, far-field phi=-E0*z imposed via the uniform-field particular solution",
+      "quadrature_order": 8
+    },
+    "primary_metric": "rel_err_p"
+  },
+  "metrics": [
+    {
+      "name": "dipole_moment_p",
+      "unit": "C.m",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Induced dipole moment p = int(sigma*z)dS from the BEM surface charge"
+    },
+    {
+      "name": "sigma_max",
+      "unit": "C/m^2",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Peak surface charge density max|sigma|, sigma = -eps*d(phi_tot)/dn"
+    },
+    {
+      "name": "phi_bc_max",
+      "unit": "V",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "informational",
+      "description": "Imposed Dirichlet magnitude E0*a (surface potential magnitude of the l=1 field)"
+    },
+    {
+      "name": "rel_err_p",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Relative error of p vs 4*pi*eps*E0*a^3"
+    },
+    {
+      "name": "rel_err_sigma_max",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Relative error of sigma_max vs 3*eps*E0"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "p_rel_tol",
+        "metric": "rel_err_p",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Reference p = 4*pi*eps*E0*a^3 = 1.1126500554478707e-10 C.m for eps=8.8541878128e-12 F/m, E0=1000 V/m, a=0.1 m. Source: classical electrostatics, Jackson, Classical Electrodynamics, 3rd ed. (conducting sphere in uniform field), l=1 closed form phi_scat = E0*a^3*cos(theta)/r^2. Tolerance 2% at the finest icosphere (5120 panels); observed ladder 17.33% (80) -> 4.75% (320) -> 1.22% (1280) -> 0.31% (5120)."
+      },
+      {
+        "criterion_id": "sigma_max_rel_tol",
+        "metric": "rel_err_sigma_max",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Reference sigma_max = 3*eps*E0 = 2.65625634384e-08 C/m^2 (sigma(theta)=3*eps*E0*cos(theta), peak at theta=0). Source: classical electrostatics, Jackson, Classical Electrodynamics, 3rd ed. (conducting sphere in uniform field). Tolerance 2% at the finest icosphere (5120 panels); observed ladder 9.83% (80) -> 1.73% (320) -> 0.15% (1280) -> 0.11% (5120)."
+      }
+    ],
+    "reference": {
+      "source": "Classical electrostatics; Jackson, Classical Electrodynamics, 3rd ed. (conducting sphere in uniform field); l=1 closed form",
+      "p_C_m": 1.1126500554478707e-10,
+      "sigma_max_C_m2": 2.65625634384e-08,
+      "phi_max_V": 100.0,
+      "rel_tol": 0.02
+    }
+  },
+  "execution": {
+    "timeout_seconds": 3600,
+    "env": {
+      "PYTHONPATH": "src"
+    }
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}

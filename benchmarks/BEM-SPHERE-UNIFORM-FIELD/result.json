@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "bem-sphere-uniform-field-5120-20261215T014943Z",
+  "benchmark": {
+    "benchmark_id": "tensorbem.laplace.bem-sphere-uniform-field",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "TensorBEM",
+    "revision": "cd4914c62460d4fa33869c2706c7668967456e49",
+    "version": "0.5.0"
+  },
+  "workload": {
+    "workload_id": "sphere_uniform_field_laplace3d",
+    "version": "1.0.0",
+    "configuration": {
+      "a_m": 0.1,
+      "E0_V_m": 1000.0,
+      "eps_F_m": 8.8541878128e-12,
+      "panels": 5120,
+      "method": "exterior 3-D Laplace BEM, flat-faceted icosphere, quadrature_order=8"
+    },
+    "repetitions": 1
+  },
+  "environment": {
+    "os": "Linux",
+    "architecture": "loongarch64",
+    "cpu_cores": 128,
+    "runtime": {
+      "python": "3.11.6"
+    },
+    "precision": "float64"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-15T01:49:43Z",
+    "ended_at": "2026-12-15T01:49:43Z",
+    "duration_seconds": 0.0,
+    "exit_code": 0,
+    "command": "PYTHONPATH=src python3 benchmarks/BEM-SPHERE-UNIFORM-FIELD/run.py --a 0.1 --E0 1000.0 --eps 8.8541878128e-12 --panels 80 320 1280 5120"
+  },
+  "metrics": [
+    {
+      "name": "dipole_moment_p",
+      "value": 1.1092339043698329e-10,
+      "unit": "C.m",
+      "kind": "measured",
+      "better": "target",
+      "method": "p = int(sigma*z)dS over icosphere panels"
+    },
+    {
+      "name": "sigma_max",
+      "value": 2.6590580249513637e-08,
+      "unit": "C/m^2",
+      "kind": "measured",
+      "better": "target",
+      "method": "max|sigma| over panels, sigma=-eps*d(phi_tot)/dn"
+    },
+    {
+      "name": "phi_bc_max",
+      "value": 100.0,
+      "unit": "V",
+      "kind": "derived",
+      "better": "informational",
+      "method": "imposed Dirichlet magnitude E0*a (BC, not solved)"
+    },
+    {
+      "name": "rel_err_p",
+      "value": 0.003070283474405335,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "better": "lower",
+      "method": "|p-p_ref|/|p_ref|, p_ref=4*pi*eps*E0*a^3"
+    },
+    {
+      "name": "rel_err_sigma_max",
+      "value": 0.0010547480170205686,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "better": "lower",
+      "method": "|sigma_max-ref|/|ref|, ref=3*eps*E0"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "results.json",
+      "uri": "results.json"
+    },
+    {
+      "name": "case.json",
+      "uri": "case.json"
+    },
+    {
+      "name": "verdict.json",
+      "uri": "verdict.json"
+    }
+  ],
+  "validation": {
+    "schema": "passed",
+    "execution": "passed",
+    "correctness": "passed",
+    "reproducibility": "passed",
+    "comparability": "passed",
+    "details": "finest=5120 panels: p=1.109234e-10 (rel err 0.3070%), sigma_max=2.659058e-08 (rel err 0.1055%) vs l=1 closed form; tolerance rel_tol=0.02 at finest icosphere"
+  },
+  "acceptance": {
+    "status": "passed",
+    "criteria": [
+      {
+        "criterion_id": "p_rel_tol",
+        "metric": "rel_err_p",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "value": 0.003070283474405335,
+        "passed": true,
+        "state": "passed",
+        "rationale": "p_ref=4*pi*eps*E0*a^3=1.1126500554478707e-10 C.m (Classical electrostatics; Jackson, Classical Electrodynamics, 3rd ed. (conducting sphere in uniform field); l=1 closed form phi_scat = E0*a^3*cos(theta)/r^2)"
+      },
+      {
+        "criterion_id": "sigma_max_rel_tol",
+        "metric": "rel_err_sigma_max",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "value": 0.0010547480170205686,
+        "passed": true,
+        "state": "passed",
+        "rationale": "sigma_ref=3*eps*E0=2.6562563438400001e-08 C/m^2 (Classical electrostatics; Jackson, Classical Electrodynamics, 3rd ed. (conducting sphere in uniform field); l=1 closed form phi_scat = E0*a^3*cos(theta)/r^2)"
+      }
+    ],
+    "criteria_total": 2,
+    "criteria_passed": 2,
+    "reference": {
+      "source": "Classical electrostatics; Jackson, Classical Electrodynamics, 3rd ed. (conducting sphere in uniform field); l=1 closed form phi_scat = E0*a^3*cos(theta)/r^2",
+      "p_C_m": 1.1126500554478707e-10,
+      "sigma_max_C_m2": 2.65625634384e-08,
+      "phi_max_V": 100.0,
+      "rel_tol": 0.02
+    },
+    "method": "BEM values from results.json (finest icosphere row)"
+  },
+  "provenance": {
+    "case": "benchmarks/BEM-SPHERE-UNIFORM-FIELD/case.json",
+    "ladder": "benchmarks/BEM-SPHERE-UNIFORM-FIELD/results.json",
+    "verdict": "benchmarks/BEM-SPHERE-UNIFORM-FIELD/verdict.json",
+    "audit": "benchmarks/BEM-SPHERE-UNIFORM-FIELD/audit.json"
+  }
+}

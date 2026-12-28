@@ -1,0 +1,98 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbem.capacitance.two_sphere",
+    "name": "Two equal conducting spheres at common and opposite potentials: capacitance vs exact bispherical series",
+    "domain": "electrostatics_bem",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Two equal conducting spheres of radius a=1 m, centre separation d=3a, in an unbounded uniform medium (sigma=3.5 S/m). The exterior Laplace BEM (quadratic panels, all-Dirichlet) must recover the total current for (i) common mode V1=V2=+1 V and (ii) differential mode V1=+1 V, V2=-1 V, compared with the exact bispherical-coordinate capacitance coefficients C11 and C12 (Maxwell 1873; Smythe 1968).",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "two_sphere_capacitance",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/BEM-TWO-SPHERE-CAPACITANCE/run.py",
+      "--d-over-a", "3.0",
+      "--subdivisions", "2,3,4"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "result.json"
+    },
+    "configuration": {
+      "case": "two equal conducting spheres",
+      "radius_m": 1.0,
+      "centre_separation_m": 3.0,
+      "d_over_a": 3.0,
+      "conductivity_S_m": 3.5,
+      "potentials_V": {
+        "common_mode": [1.0, 1.0],
+        "differential_mode": [1.0, -1.0]
+      },
+      "bispherical_alpha": 0.9624236501192069,
+      "mesh": "two icospheres (subdivisions 2,3,4 -> 320/1280/5120 panels per sphere) merged as disconnected closed surfaces"
+    },
+    "primary_metric": "C_pair_eps0"
+  },
+  "metrics": [
+    {
+      "name": "C_pair_eps0",
+      "unit": "m (C/epsilon0)",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Common-mode pair capacitance C_pair/epsilon0 = 2*(C11+C12) (both spheres at V=1 V)"
+    },
+    {
+      "name": "Q1_diff_eps0",
+      "unit": "m (C/epsilon0)",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "description": "Differential-mode charge magnitude Q1/epsilon0 on the +1 V sphere (V1=+V, V2=-V, V=1 V)"
+    },
+    {
+      "name": "err_C_pair",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Relative error of C_pair/eps0 vs the exact bispherical series"
+    },
+    {
+      "name": "err_Q1_diff",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Relative error of Q1_diff/eps0 vs the exact bispherical series"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "C_pair_rel_tol",
+        "metric": "err_C_pair",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Worst relative error of the common-mode pair capacitance C_pair/eps0 vs the exact bispherical-coordinate series must be <= 2%. Reference: C_pair/eps0 = 2*(C11+C12) = 19.030621615285 m, from the bispherical series (Maxwell, A Treatise on Electricity and Magnetism 1873; Smythe, Static and Dynamic Electricity 3rd ed. 1968), C11=4*pi*eps0*a*sinh(alpha)*sum_{n>=1} 1/sinh((2n-1)alpha), C12=-4*pi*eps0*a*sinh(alpha)*sum_{n>=1} 1/sinh(2n alpha), cosh(alpha)=d/(2a); independently recomputed in this proposal (series truncated at n=100, tail < 1e-30)."
+      },
+      {
+        "criterion_id": "Q1_diff_rel_tol",
+        "metric": "err_Q1_diff",
+        "comparator": "<=",
+        "threshold": 0.02,
+        "unit": "dimensionless",
+        "rationale": "Worst relative error of the differential-mode charge magnitude Q1/eps0 vs the exact bispherical-coordinate series must be <= 2%. Reference: Q1/eps0 = C11-C12 = 19.294034844394 m (same bispherical series; expected current I = sigma*Q1 = 67.529121955 A at sigma=3.5 S/m)."
+      }
+    ],
+    "reference": {
+      "source": "Exact bispherical-coordinate series for two equal spheres (Maxwell 1873; Smythe 1968)",
+      "C_pair_eps0": 19.030621615284705,
+      "Q1_diff_eps0": 19.294034844393586,
+      "tolerance_pct": 2
+    }
+  }
+}

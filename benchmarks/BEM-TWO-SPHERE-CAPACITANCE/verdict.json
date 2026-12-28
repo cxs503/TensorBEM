@@ -1,0 +1,50 @@
+{
+  "mission_id": "m33726",
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "source": "Exact bispherical-coordinate series (Maxwell 1873; Smythe 1968)",
+    "values": {
+      "C_pair_eps0": {
+        "unit": "m (C/epsilon0)",
+        "value": 19.030621615284705,
+        "locator": "2*(C11+C12)/eps0"
+      },
+      "Q1_diff_eps0": {
+        "unit": "m (C/epsilon0)",
+        "value": 19.294034844393586,
+        "locator": "C11-C12"
+      }
+    }
+  },
+  "got": {
+    "2": {
+      "C_pair_eps0": 19.029878399615036,
+      "Q1_diff_eps0": 19.292910725675192
+    },
+    "3": {
+      "C_pair_eps0": 19.030571592948007,
+      "Q1_diff_eps0": 19.29396559964639
+    }
+  },
+  "rel_error": {
+    "2": {
+      "C_pair": 3.905367279604807e-05,
+      "Q1_diff": 5.826250068791458e-05
+    },
+    "3": {
+      "C_pair": 2.6285182748592954e-06,
+      "Q1_diff": 3.588919982434407e-06
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "worst relative error of common-mode C_pair and differential-mode Q1 vs exact bispherical series"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/BEM-TWO-SPHERE-CAPACITANCE/run.py --d-over-a 3.0 --subdivisions 2,3",
+  "artifacts": [
+    "benchmarks/BEM-TWO-SPHERE-CAPACITANCE/results.json",
+    "benchmarks/BEM-TWO-SPHERE-CAPACITANCE/result.json"
+  ],
+  "notes": "Two equal conducting spheres (a=1 m, d=3a) in unbounded medium (sigma=3.5 S/m). Exterior Laplace BEM, quadratic panels, all-Dirichlet. Reference values recomputed in-run from the bispherical series (n=100, tail < 1e-30)."
+}
