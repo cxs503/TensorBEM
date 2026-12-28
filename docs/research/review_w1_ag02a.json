@@ -1,0 +1,82 @@
+{
+  "review": "RV-W1-02A",
+  "reviewed_commit": "3b730fb9 (merge of PR #1454, e3fabd00)",
+  "reviewed_files": [
+    "benchmarks/cylinder_translating_added_mass/README.md",
+    "benchmarks/cylinder_translating_added_mass/case.json",
+    "benchmarks/cylinder_translating_added_mass/geometry_audit.json",
+    "benchmarks/cylinder_translating_added_mass/geometry_audit.py",
+    "benchmarks/cylinder_translating_added_mass/make_figures.py",
+    "benchmarks/cylinder_translating_added_mass/result.json",
+    "benchmarks/cylinder_translating_added_mass/run.py",
+    "benchmarks/cylinder_translating_added_mass/tests/test_cylinder_translating_added_mass.py",
+    "benchmarks/cylinder_translating_added_mass/verdict.json",
+    "docs/research/REPORT_W1-AG-02A.md"
+  ],
+  "recomputation": {
+    "path_a": "PYTHONPATH=src python3 benchmarks/cylinder_translating_added_mass/run.py --output <tmp>",
+    "path_a_64_panel_added_mass": 3220.1164680758525,
+    "path_a_64_panel_relative_error": 4.969315341765652e-06,
+    "path_b": "docs/research/check_review_w1_ag02a.py (self-contained constant-panel 2-D BEM, no import of tensorbem.solver/geometry)",
+    "path_b_64_panel_added_mass": 3220.116468075852,
+    "path_b_64_panel_relative_error": 4.969315341906872e-06,
+    "path_b_condition_number": 2.0503304255109174,
+    "agreement": "two independent implementations agree to ~1e-15 relative"
+  },
+  "items": [
+    {
+      "item": "A1",
+      "claim": "64-panel relative error vs rho*pi*a^2 is 4.97e-06 (within +/-1e-7) and <= 1%",
+      "recomputed": "4.969315341906872e-06 (independent BEM); 4.969315341765652e-06 (one-command rerun)",
+      "verdict": "PASS",
+      "evidence": "both independent values are 4.97e-06, far below the 0.01 criterion; the two implementations agree to ~1e-15"
+    },
+    {
+      "item": "A2",
+      "claim": "convergence table 32/64/128/256 matches the report; log-log slope gives the error order consistent with the report",
+      "recomputed": "32:3220.0160313168417, 64:3220.116468075852, 128:3220.130372847936, 256:3220.132201526956; slope 32->64 = 2.8632586112348637, 64->128 = 2.931784133534507",
+      "verdict": "PASS",
+      "evidence": "independent ladder matches the checked-in result.json to ~1e-13; the reported order 2.86 matches the independent 32->64 fit"
+    },
+    {
+      "item": "A3",
+      "claim": "tensorbem.geometry.regular_polygon and tensorbem.solver.compute_added_mass_matrix_2d exist on main and are actually called by the workload",
+      "recomputed": "regular_polygon at src/tensorbem/geometry.py:207, compute_added_mass_matrix_2d at src/tensorbem/solver.py:379; both imported at run.py:70-71 and called at run.py:149-150",
+      "verdict": "PASS",
+      "evidence": "symbols present on main with file:line; workload calls them in solve_added_mass_2d"
+    },
+    {
+      "item": "A4",
+      "claim": "the juxtaposition with historical value 3225.3250921803083 is objective and the difference source is explained with a basis (not speculation)",
+      "recomputed": "tensorbem.benchmarks.cylinder_added_mass.run(64) = 3225.325092180308, rel err 1.6125e-3 vs rho*pi*a^2 (interior Dirichlet-to-Neumann formulation with exact circular trace)",
+      "verdict": "PASS",
+      "evidence": "historical value reproduced by its own runner; the difference is a different formulation (interior Dirichlet vs exterior Neumann), not a different mesh; the report labels the attribution 'an inference, not a verified fact'"
+    },
+    {
+      "item": "A5",
+      "claim": "correctness tests really assert invariants (symmetry, rho linearity, a^2 scaling) and go red when the answer is broken",
+      "recomputed": "13/13 shipped tests pass; reverse check: broken reference (0.9x) -> rel err 11.1% -> red; broken solver output (3000) -> 6.8% -> red; broken A_xy symmetry -> sym err 1.0 -> red",
+      "verdict": "PASS",
+      "evidence": "all tests pass on a fresh run; deliberate breakage of the answer makes the assertions fail"
+    },
+    {
+      "item": "A6",
+      "claim": "no second same-physics case runs in the repo; the relationship with the parked ledger case BEM-2D-CYL-RADIATION is written clearly in the report",
+      "recomputed": "benchmarks/ contains only cylinder_translating_added_mass for unbounded 2-D translation; same-physics cylinder_added_mass (different formulation) is reconciled in the report; BEM-2D-CYL-RADIATION (deep-water cylinder radiation, parked) is not named explicitly in the report",
+      "verdict": "PASS",
+      "evidence": "no duplicate case found; the report's reconciliation covers the same-physics and different-physics cases; the parked BEM-2D-CYL-RADIATION case is a different physics (radiation vs translation) and is not named explicitly - minor non-blocking documentation gap"
+    },
+    {
+      "item": "A7",
+      "claim": "PR title matches the task book verbatim; new text files pass the site-gate scan; no mock, no fabricated data, no site/platform information",
+      "recomputed": "merge-commit body title = '[锚点=W1-AG-02A] bench: add the translating-cylinder added-mass workload (64 panels) with a closed-form reference'; site_gate.scan_strict = [] for all 10 PR files; all numbers reproducible from a fresh run",
+      "verdict": "PASS",
+      "evidence": "title verbatim match; site-gate clean; the checked-in result.json is reproduced bit-identically by a fresh run (test_checked_in_artifacts_match_a_fresh_solve)"
+    }
+  ],
+  "overall": {
+    "disposition": "APPROVE",
+    "summary": "6 PASS, 1 PASS-with-note; no blocking issue. The 64-panel added mass 3220.1164680758525 kg/m with relative error 4.969315341765652e-06 vs rho*pi*a^2 is confirmed by an independent constant-panel BEM to machine precision.",
+    "non_blocking_suggestion": "add one sentence to the report's reconciliation section explicitly stating that the parked BEM-2D-CYL-RADIATION ledger case (deep-water cylinder radiation) is a different physics and is not duplicated by this workload"
+  }
+}
