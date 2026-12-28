@@ -1,0 +1,45 @@
+{
+  "closed_form_added_mass_per_unit_span": 3220.132469929538,
+  "density": 1025.0,
+  "edge_subdivision_sequence": [
+    {
+      "added_mass_per_unit_span": 3220.1164680758525,
+      "panels": 64,
+      "relative_error_vs_closed_form": 4.969315341765652e-06,
+      "relative_error_vs_inscribed_polygon": 0.0015848289915778343,
+      "subdivisions": 1
+    },
+    {
+      "added_mass_per_unit_span": 3216.396113149746,
+      "panels": 128,
+      "relative_error_vs_closed_form": 0.0011603115134806122,
+      "relative_error_vs_inscribed_polygon": 0.0004276500232409834,
+      "subdivisions": 2
+    },
+    {
+      "added_mass_per_unit_span": 3215.678426102875,
+      "panels": 192,
+      "relative_error_vs_closed_form": 0.001383186520509859,
+      "relative_error_vs_inscribed_polygon": 0.00020442068814213908,
+      "subdivisions": 3
+    },
+    {
+      "added_mass_per_unit_span": 3215.3015394289487,
+      "panels": 320,
+      "relative_error_vs_closed_form": 0.0015002272563944727,
+      "relative_error_vs_inscribed_polygon": 8.719388016912438e-05,
+      "subdivisions": 5
+    },
+    {
+      "added_mass_per_unit_span": 3215.195166773592,
+      "panels": 448,
+      "relative_error_vs_closed_form": 0.0015332608835355748,
+      "relative_error_vs_inscribed_polygon": 5.4107735962548115e-05,
+      "subdivisions": 7
+    }
+  ],
+  "inscribed_polygon_added_mass_per_unit_span": 3215.0212092548877,
+  "inscribed_polygon_relative_deficit_vs_closed_form": 0.0015872827352229875,
+  "panels": 64,
+  "radius": 1.0
+}

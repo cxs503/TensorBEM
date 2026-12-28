@@ -1,0 +1,67 @@
+{
+  "convergence": [
+    {
+      "added_mass_per_unit_span": 3220.016031316842,
+      "error_vs_inscribed_polygon": 0.006270109210159111,
+      "panels": 32,
+      "relative_error": 3.6159572248349805e-05
+    },
+    {
+      "added_mass_per_unit_span": 3220.1164680758525,
+      "error_vs_inscribed_polygon": 0.0015848289915778343,
+      "panels": 64,
+      "relative_error": 4.969315341765652e-06
+    },
+    {
+      "added_mass_per_unit_span": 3220.1303728479356,
+      "error_vs_inscribed_polygon": 0.00039876263173779694,
+      "panels": 128,
+      "relative_error": 6.512407864491155e-07
+    },
+    {
+      "added_mass_per_unit_span": 3220.132201526954,
+      "error_vs_inscribed_polygon": 0.00010003587166300572,
+      "panels": 256,
+      "relative_error": 8.335141068769338e-08
+    }
+  ],
+  "criterion": "relative_error <= 0.01",
+  "crosscheck_dirichlet_energy": {
+    "added_mass_per_unit_span": 3209.81618769536,
+    "panels": 64,
+    "relative_error_vs_closed_form": 0.0032036825598058616,
+    "relative_gap_vs_primary": 0.0031987291399578855,
+    "source": "tensorbem.benchmarks.ellipse_added_mass.run(semi_major=radius, semi_minor=radius)"
+  },
+  "discrete_geometry_reference": {
+    "inscribed_polygon_added_mass_per_unit_span": 3215.0212092548877,
+    "panels": 64,
+    "purpose": "informational: exact added mass of the inscribed polygon itself, not the grading reference",
+    "relative_error_vs_closed_form": 0.0015872827352229875
+  },
+  "got": {
+    "added_mass_per_unit_span": 3220.1164680758525,
+    "condition_number": 2.050330425510918,
+    "density": 1025.0,
+    "max_relative_residual_l2": 3.8381566183872885e-16,
+    "motion_axis": "x",
+    "panels": 64,
+    "radius": 1.0,
+    "relative_error": 4.969315341765652e-06,
+    "symmetry_error": 1.9632040642657355e-13
+  },
+  "informational_historical_measurement": {
+    "added_mass_per_unit_span": 3225.3250921803083,
+    "relative_offset_vs_closed_form": 0.0016125492659884166,
+    "role": "informational only; not a criterion, not reproduced by this workload"
+  },
+  "observed_error_order": 2.8632586112702283,
+  "ref": {
+    "added_mass_per_unit_span": 3220.132469929538,
+    "formula": "rho * pi * a^2",
+    "source": "Lamb, Hydrodynamics, 6th ed., Sec. 6.10"
+  },
+  "source_of_numbers": "benchmarks/cylinder_translating_added_mass/result.json",
+  "verdict": "PASS",
+  "workload": "cylinder-translating-added-mass-64"
+}
