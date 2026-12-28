@@ -1,0 +1,42 @@
+{
+  "case": "2D_translating_cylinder_added_mass",
+  "exact_added_mass": 3.141592653589793,
+  "criterion": "relative_error < 0.01",
+  "results": [
+    {
+      "panels": 64,
+      "added_mass": 3.131527987995473,
+      "exact": 3.141592653589793,
+      "relative_error": 0.003203682559805899,
+      "condition_number": 38.11334353855519,
+      "residual_l2": 7.799622324966548e-16
+    },
+    {
+      "panels": 128,
+      "added_mass": 3.1390722111615683,
+      "exact": 3.141592653589793,
+      "relative_error": 0.0008022817424610333,
+      "condition_number": 76.11357941479709,
+      "residual_l2": 1.4907412578880565e-15
+    },
+    {
+      "panels": 256,
+      "added_mass": 3.1409621417444726,
+      "exact": 3.141592653589793,
+      "relative_error": 0.000200698153721494,
+      "condition_number": 152.17042055722632,
+      "residual_l2": 2.4407477625669878e-15
+    }
+  ],
+  "verdict": "PASS",
+  "details": {
+    "radius": 1.0,
+    "density": 1.0,
+    "velocity": 1.0,
+    "panel_counts": [
+      64,
+      128,
+      256
+    ]
+  }
+}
