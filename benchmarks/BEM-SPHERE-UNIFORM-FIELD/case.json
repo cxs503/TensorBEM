@@ -1,0 +1,41 @@
+{
+  "code": "BEM-SPHERE-UNIFORM-FIELD",
+  "title": "Conducting sphere in a uniform electric field: dipole moment / surface charge / potential (exterior 3-D Laplace BEM vs l=1 closed form)",
+  "physics": "Perfectly conducting sphere of radius a held neutral in a uniform far-field electric field E0 (exterior Laplace problem, phi -> -E0*z at infinity): induced dipole moment p, peak surface charge density sigma_max and surface potential from the 3-D Laplace BEM, graded against the exact l=1 (dipole) closed form.",
+  "params": {
+    "a_m": 0.1,
+    "E0_V_m": 1000.0,
+    "method": "exterior 3-D Laplace BEM (tensorbem.solver3d), flat-faceted icosphere 80-5120 panels, far-field phi=-E0*z imposed via the uniform-field particular solution",
+    "eps_F_m": 8.8541878128e-12,
+    "geometry": "conducting sphere in unbounded uniform field (net charge zero)"
+  },
+  "ref": [
+    {
+      "unit": "C.m",
+      "value": 1.1126500554478707e-10,
+      "source": "Classical electrostatics; Jackson, Classical Electrodynamics, 3rd ed., Sec 11.1 (conducting sphere in uniform field)",
+      "locator": "p=4*pi*eps*E0*a^3, eps=8.8541878128e-12 F/m, E0=1000 V/m, a=0.1 m",
+      "quantity": "induced dipole moment p"
+    },
+    {
+      "unit": "C/m^2",
+      "value": 2.65625634384e-08,
+      "source": "Classical electrostatics; Jackson (3rd ed.) Sec 11.1",
+      "locator": "sigma(theta)=3*eps*E0*cos(theta); sigma_max=3*eps*E0 at theta=0",
+      "quantity": "peak surface charge density sigma_max"
+    },
+    {
+      "unit": "V",
+      "value": 100.0,
+      "source": "Classical electrostatics; Jackson (3rd ed.) Sec 11.1",
+      "locator": "phi_surf(theta)=-E0*a*cos(theta); |phi|_max=E0*a=100 V at theta=0 (sphere is an equipotential at 0 V after the constant is fixed)",
+      "quantity": "surface potential magnitude |phi_surf|_max"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max relative error of {dipole moment p, sigma_max} (BEM vs l=1 closed form) at finest icosphere"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-SPHERE-UNIFORM-FIELD/run.py --a 0.1 --E0 1000 --eps 8.8541878128e-12 --panels 80 320 1280 5120",
+  "compute_estimate": "~2 min CPU (3-D Laplace BEM, icosphere 80-5120 panels)"
+}

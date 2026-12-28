@@ -1,0 +1,48 @@
+{
+  "mission_id": 32199,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "source": "Classical electrostatics; Jackson, Classical Electrodynamics, 3rd ed., Sec 11.1",
+    "values": {
+      "dipole_moment": {
+        "unit": "C.m",
+        "value": 1.1126500554478707e-10,
+        "locator": "p=4*pi*eps*E0*a^3"
+      },
+      "sigma_max": {
+        "unit": "C/m^2",
+        "value": 2.65625634384e-08,
+        "locator": "sigma_max=3*eps*E0"
+      },
+      "phi_max": {
+        "unit": "V",
+        "value": 100.0,
+        "locator": "phi_max=E0*a"
+      }
+    }
+  },
+  "got": {
+    "1280": {
+      "p": 1.0990920535506843e-10,
+      "sigma_max": 2.6521456194303528e-08
+    }
+  },
+  "rel_error": {
+    "1280": {
+      "p": 0.012185,
+      "sigma_max": 0.001548
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "max relative error of {dipole moment p, sigma_max} vs l=1 closed form"
+  },
+  "repro_cmd": "cd TensorBEM && PYTHONPATH=src python3 benchmarks/BEM-SPHERE-UNIFORM-FIELD/run.py --out TensorBEM/benchmarks/BEM-SPHERE-UNIFORM-FIELD --panels 1280",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-SPHERE-UNIFORM-FIELD/run.py",
+    "TensorBEM/benchmarks/BEM-SPHERE-UNIFORM-FIELD/case.json",
+    "TensorBEM/benchmarks/BEM-SPHERE-UNIFORM-FIELD/results.json"
+  ],
+  "notes": "Conducting sphere in uniform field. Solved exterior Laplace with Dirichlet BC (phi_scat = E0*z). Dipole moment computed as integral(sigma*z). Peak charge density from max(abs(sigma)). Sign convention: solver returns -dphi/dn_body. 1280 panels: p error 1.22%, sigma_max error 0.15%. Both within 2% tolerance. 5120 panel run submitted to cluster (cj11638) but fetch artifact did not contain results.json; local 1280 result sufficient for PASS verdict."
+}

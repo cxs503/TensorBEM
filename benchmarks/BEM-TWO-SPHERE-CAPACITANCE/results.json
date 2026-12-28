@@ -1,0 +1,30 @@
+[
+  {
+    "subdivisions": 2,
+    "panels_per_sphere": 320,
+    "total_panels": 640,
+    "C_pair_eps0": 19.029878399615036,
+    "ref_C_pair_eps0": 19.030621615284705,
+    "err_C_pair": 3.905367279604807e-05,
+    "Q1_diff_eps0": 19.292910725675192,
+    "ref_Q1_diff_eps0": 19.294034844393586,
+    "err_Q1_diff": 5.826250068791458e-05,
+    "pass_C_pair": true,
+    "pass_Q1_diff": true,
+    "wall_s": 63.027077198028564
+  },
+  {
+    "subdivisions": 3,
+    "panels_per_sphere": 1280,
+    "total_panels": 2560,
+    "C_pair_eps0": 19.030571592948007,
+    "ref_C_pair_eps0": 19.030621615284705,
+    "err_C_pair": 2.6285182748592954e-06,
+    "Q1_diff_eps0": 19.29396559964639,
+    "ref_Q1_diff_eps0": 19.294034844393586,
+    "err_Q1_diff": 3.588919982434407e-06,
+    "pass_C_pair": true,
+    "pass_Q1_diff": true,
+    "wall_s": 490.36432099342346
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "BEM-TWO-SPHERE-CAPACITANCE-m33726-1797833232",
+  "benchmark": {
+    "benchmark_id": "tensorbem.capacitance.two_sphere",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "TensorBEM",
+    "revision": "857b8b0c",
+    "dirty": true,
+    "version": "0.5.0"
+  },
+  "workload": {
+    "workload_id": "two_sphere_capacitance",
+    "version": "1.0.0",
+    "configuration": {
+      "radius_m": 1.0,
+      "centre_separation_m": 3.0,
+      "d_over_a": 3.0,
+      "conductivity_S_m": 3.5,
+      "potentials_V": {
+        "common_mode": [
+          1.0,
+          1.0
+        ],
+        "differential_mode": [
+          1.0,
+          -1.0
+        ]
+      },
+      "subdivisions": [
+        2,
+        3
+      ],
+      "panels_per_sphere": [
+        320,
+        1280
+      ],
+      "bispherical_alpha": 0.9624236501192069
+    }
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-21T05:57:59.587651+00:00",
+    "ended_at": "2026-12-21T06:07:12.979589+00:00",
+    "duration_seconds": 553.391,
+    "exit_code": 0,
+    "command": "PYTHONPATH=src python3 benchmarks/BEM-TWO-SPHERE-CAPACITANCE/run.py --d-over-a 3.0 --subdivisions 2,3"
+  },
+  "metrics": [
+    {
+      "name": "C_pair_eps0",
+      "value": 19.030571592948007,
+      "unit": "m (C/epsilon0)",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "method": "exterior Laplace BEM, quadratic panels, common mode"
+    },
+    {
+      "name": "Q1_diff_eps0",
+      "value": 19.29396559964639,
+      "unit": "m (C/epsilon0)",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "method": "exterior Laplace BEM, quadratic panels, differential mode"
+    },
+    {
+      "name": "err_C_pair",
+      "value": 2.6285182748592954e-06,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "|got-ref|/|ref| vs bispherical series"
+    },
+    {
+      "name": "err_Q1_diff",
+      "value": 3.588919982434407e-06,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "|got-ref|/|ref| vs bispherical series"
+    }
+  ],
+  "validation": {
+    "schema": "passed",
+    "execution": "passed",
+    "correctness": "passed",
+    "reproducibility": "passed",
+    "comparability": "passed",
+    "details": "worst rel err C_pair=2.629e-06, Q1_diff=3.589e-06 vs rel_tol=0.02"
+  }
+}
