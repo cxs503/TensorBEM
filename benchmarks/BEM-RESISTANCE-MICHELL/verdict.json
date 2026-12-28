@@ -1,0 +1,12 @@
+{
+  "case": "BENCH-BEM-RESISTANCE-MICHELL",
+  "verdict": "PASS",
+  "details": {
+    "reference_Ct_check_passed": true,
+    "panel_convergence_passed": true,
+    "overall": true,
+    "tolerance": 0.1,
+    "summary": "Reference Ct check at U=3.0: PASS (computed=0.005052, reference=0.005, rel_error=1.03%). Panel convergence: PASS."
+  },
+  "summary": "Reference Ct check at U=3.0: PASS (computed=0.005052, reference=0.005, rel_error=1.03%). Panel convergence: PASS."
+}

@@ -1,0 +1,104 @@
+{
+  "case": "BENCH-BEM-RESISTANCE-MICHELL",
+  "hull": {
+    "form": "Wigley parabolic",
+    "L": 10.0,
+    "B": 1.0,
+    "T": 0.625,
+    "Cb": 0.4444444444444444,
+    "L_over_B": 10.0,
+    "B_over_T": 1.6
+  },
+  "fluid": {
+    "rho": 1025.0,
+    "g": 9.80665
+  },
+  "reference": {
+    "Ct_at_U3": 0.005,
+    "computed_Ct_at_U3": 0.005051627696053264,
+    "computed_Rw_at_U3": 145.6289546752855,
+    "rel_error_vs_spec": 0.010325539210652782
+  },
+  "speed_cases": [
+    {
+      "speed": 1.0,
+      "froude_number": 0.10098099885512761,
+      "Rw": 0.6616004231377582,
+      "Ct": 0.00020654842478447087,
+      "reference_Ct": null,
+      "rel_error": null,
+      "checked": false,
+      "passed": null
+    },
+    {
+      "speed": 2.0,
+      "froude_number": 0.20196199771025522,
+      "Rw": 29.320180653986885,
+      "Ct": 0.0022884043437258056,
+      "reference_Ct": null,
+      "rel_error": null,
+      "checked": false,
+      "passed": null
+    },
+    {
+      "speed": 3.0,
+      "froude_number": 0.30294299656538287,
+      "Rw": 145.6289546752855,
+      "Ct": 0.005051627696053264,
+      "reference_Ct": 0.005,
+      "rel_error": 0.010325539210652782,
+      "checked": true,
+      "passed": true
+    }
+  ],
+  "panel_convergence": [
+    {
+      "n_x": 32,
+      "n_z": 16,
+      "panel_count": 512,
+      "Rw": 146.43357000966827,
+      "Ct": 0.005079538471880092,
+      "reference_Ct": 0.005051627696053264,
+      "rel_error": 0.005525105472169728
+    },
+    {
+      "n_x": 64,
+      "n_z": 32,
+      "panel_count": 2048,
+      "Rw": 145.62895467528628,
+      "Ct": 0.005051627696053291,
+      "reference_Ct": 0.005051627696053264,
+      "rel_error": 5.322683201425896e-15
+    },
+    {
+      "n_x": 128,
+      "n_z": 64,
+      "panel_count": 8192,
+      "Rw": 145.62895467528799,
+      "Ct": 0.00505162769605335,
+      "reference_Ct": 0.005051627696053264,
+      "rel_error": 1.6998246352940765e-14
+    },
+    {
+      "n_x": 256,
+      "n_z": 128,
+      "panel_count": 32768,
+      "Rw": 145.62895467528585,
+      "Ct": 0.005051627696053276,
+      "reference_Ct": 0.005051627696053264,
+      "rel_error": 2.403792413547179e-15
+    }
+  ],
+  "panel_convergence_gci": {
+    "observed_order": -0.3219280948873623,
+    "GCI_fine": -4.607859233063395e-16,
+    "fine_Ct": 0.005051627696053276
+  },
+  "verdict": {
+    "reference_Ct_check_passed": true,
+    "panel_convergence_passed": true,
+    "overall": true,
+    "tolerance": 0.1,
+    "summary": "Reference Ct check at U=3.0: PASS (computed=0.005052, reference=0.005, rel_error=1.03%). Panel convergence: PASS."
+  }
+}
