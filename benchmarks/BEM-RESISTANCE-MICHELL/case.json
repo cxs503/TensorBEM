@@ -1,0 +1,38 @@
+{
+  "code": "BENCH-BEM-RESISTANCE-MICHELL",
+  "title": "Michell integral resistance for a standard hull form",
+  "physics": "Linear potential flow, Michell integral for wave resistance calculation.",
+  "hull_form": "Wigley parabolic hull (standard barge-like form)",
+  "geometry": {
+    "L": 10.0,
+    "B": 1.0,
+    "T": 0.625,
+    "Cb": 0.444444,
+    "L_over_B": 10.0,
+    "B_over_T": 1.6
+  },
+  "speed": [1.0, 2.0, 3.0],
+  "solver": "tensorbem.wigley.michell_wave_resistance_canonical",
+  "panel_solver": "tensorbem.michell.wave_resistance_from_panels_canonical",
+  "ref": {
+    "quantity": "Resistance coefficient Ct at U=3.0",
+    "value": 0.005,
+    "source": "Michell thin-ship theory reference (canonical spectrum)",
+    "computed_ref_Ct": 0.005052,
+    "computed_ref_Rw": 145.628955
+  },
+  "tolerance": {
+    "rel_tol": 0.1,
+    "panel_convergence_tol": 0.01
+  },
+  "panel_levels": [
+    [32, 16],
+    [64, 32],
+    [128, 64],
+    [256, 128]
+  ],
+  "fluid": {
+    "rho": 1025.0,
+    "g": 9.80665
+  }
+}
