@@ -53,3 +53,14 @@ def test_rotated_mixed_batch(aspect):
 def test_degenerate_rejected():
     with pytest.raises(ValueError, match='non-degenerate'):
         triangle_distances_and_sizes(np.array([0.,1.,0.]),np.array([[0.,0.,0.]]),np.array([[1.,0.,0.]]),np.array([[2.,0.,0.]]))
+
+@pytest.mark.parametrize('aspect', (1e-4,1e-7,1e-8,1e-10))
+def test_all_long_edges(aspect):
+    R = rotation()
+    for scale, side in itertools.product(SCALES, (-1,1)):
+        tri = scale*np.array([[0.,0.,0.],[1.,0.,0.],[.5,aspect,0.]])@R.T
+        x = scale*np.array([.5,.25*aspect,side*.1*aspect])@R.T
+        batch = np.stack([tri[list(p)] for p in PERMS])
+        with np.errstate(all='raise'):
+            d,_ = triangle_distances_and_sizes(x,*batch.transpose(1,0,2))
+        np.testing.assert_allclose(d,scale*.1*aspect,rtol=1e-8,atol=2e-14*scale)
