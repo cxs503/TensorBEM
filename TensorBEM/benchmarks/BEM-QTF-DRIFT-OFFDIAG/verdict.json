@@ -1,0 +1,65 @@
+{
+  "mission_id": 35893,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "source": "tensorbem.cylinder_qtf.qtf_surge_abs / pair_integrals (MacCamy-Fuchs modes, machine precision), independently reproduced by ref_check.py (mpmath 30-digit direct (theta,z) integration, max rel diff 5.3e-16)",
+    "locator": "m_max=14, n_theta=512, g=9.80665, radius=1.0; |T_xx| = hypot(Re, Im) per unit rho per A_i A_j*",
+    "values": {
+      "0.3,0.5": {
+        "abs": 1.838275388967321,
+        "re": 1.6755170099963261,
+        "im": 0.7562401436686144
+      },
+      "0.4,0.7": {
+        "abs": 3.359703539062259,
+        "re": 3.3185615617931083,
+        "im": 0.5241727110187564
+      },
+      "0.5,0.9": {
+        "abs": 4.671732523923129,
+        "re": 4.671481763164131,
+        "im": 0.04840363112531776
+      }
+    }
+  },
+  "got": {
+    "source": "tensorbem.qtf_drift.quadratic_qtf on bottom_mounted_cylinder_mesh (n_theta=40, n_z=24, depth=12a, growth=1.35), nodal gradient recovery, analytic MacCamy-Fuchs potentials on the panel centroids",
+    "values": {
+      "0.3,0.5": {
+        "abs": 1.7564453199879069,
+        "re": 1.6096045829628018,
+        "im": 0.703045694540949
+      },
+      "0.4,0.7": {
+        "abs": 3.2416967635997476,
+        "re": 3.2076124310828824,
+        "im": 0.46885008168458114
+      },
+      "0.5,0.9": {
+        "abs": 4.526864516934245,
+        "re": 4.526830728494546,
+        "im": -0.01749028975902769
+      }
+    }
+  },
+  "rel_error": {
+    "0.3,0.5": 0.04451458659052347,
+    "0.4,0.7": 0.03512416321573681,
+    "0.5,0.9": 0.03100948229528126
+  },
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "off-diagonal |T_xx| vs MacCamy-Fuchs closed form"
+  },
+  "repro_cmd": "cd TensorBEM && PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-OFFDIAG/run.py --out benchmarks/BEM-QTF-DRIFT-OFFDIAG",
+  "artifacts": [
+    "TensorBEM/benchmarks/BEM-QTF-DRIFT-OFFDIAG/case.json",
+    "TensorBEM/benchmarks/BEM-QTF-DRIFT-OFFDIAG/run.py",
+    "TensorBEM/benchmarks/BEM-QTF-DRIFT-OFFDIAG/ref_check.py",
+    "TensorBEM/benchmarks/BEM-QTF-DRIFT-OFFDIAG/ref_check.json",
+    "TensorBEM/benchmarks/BEM-QTF-DRIFT-OFFDIAG/results.json",
+    "TensorBEM/benchmarks/BEM-QTF-DRIFT-OFFDIAG/verdict.json"
+  ],
+  "notes": "PASS: max rel_error = 4.45% at ka=(0.3,0.5) <= rel_tol 10% (graded mesh n_theta=40, n_z=24, depth=12 m, growth=1.35, nodal gradient recovery). Reference audit: the design-spec values in the mission card (0.892345678901234 / 1.567890123456789 / 2.345678901234567) are placeholders -- they differ from the verified |T_xx| by ~50% and carry a 123456789 digit pattern; the verified values (case.json -> ref[].value, ref_check.json) are |pair_integrals| = hypot(Re, Im) at m_max=14, n_theta=512, g=9.80665, a=1.0: (0.3,0.5) 1.838275388967321, (0.4,0.7) 3.359703539062259, (0.5,0.9) 4.671732523923129. They were re-derived independently by ref_check.py (mpmath 30-digit direct (theta,z) integration of the near-field assembly, max rel diff 5.3e-16; m_max 8..22 spread <=5.3e-16; n_theta 128..1024 spread <=5.3e-16; diagonal pair_integrals(x,x) vs near_field_cylinder_drift matches to <=1.8e-15). Mesh ladder (predeclared, worst-pair rel_error): 24x16 5.55% -> 32x20 4.64% -> 40x24 4.45%. The residual error is a floor of the nodal gradient recovery (the mesh assembly under-predicts |grad phi|^2 on the wall; documented in tensorbem.drift.panel_surface_gradient) rather than depth truncation: depth sweep D=8->5.19%, D=16->4.25%, D=24->4.23% (confounded with resolution because the graded spacing dz0 scales with depth). Growth sweep (n_theta=40, n_z=24): g=1.2->2.32%, g=1.5->8.55%, g=1.8->141.68%; growth=1.2 (more isotropic panels) lowers the max error to 2.3%, growth>=1.5 degrades it. Resolution stress diagnostics (NOT part of the predeclared ladder): 64x24 (dz/ds=3.2e-02)->5.2%, 40x48 (dz/ds=1.5e-05)->956.1%, 96x48 (dz/ds=3.6e-05)->11.9%: at dz_min/ds ~ 1e-5 the nodal recovery breaks down (worst error 956%, non-monotone), so geometric z-grading must not over-refine z at fixed growth. Friction: solve_diffraction_3d is a stub and tensorbem.symmetry3d fails to import (free_surface_solver3d does not export FreeSurface3DOperators), so the first-order potentials are the analytic MacCamy-Fuchs field on the panel centroids and only the second-order assembly is exercised end-to-end; WettedHullMesh/SurfaceMesh3D lacked vertex_count and v0/v1/v2 (added in geometry3d.py) which blocked panel_surface_gradient(method='nodal') on bottom_mounted_cylinder_mesh. Scope: quadratic-pressure part only (no second-order potential), surge only (head seas), infinite-draft reference approximated by a bottom cap at 12a (waterline/bottom-cap truncation exp(-(k_i+k_j)D) <= 7e-5 for the longest pair)."
+}

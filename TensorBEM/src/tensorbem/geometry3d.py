@@ -215,6 +215,11 @@ class SurfaceMesh3D:
         return int(len(self.faces))
 
     @property
+    def vertex_count(self) -> int:
+        """Number of mesh vertices (the nodal recovery path needs it)."""
+        return int(len(self.vertices))
+
+    @property
     def areas(self) -> FloatArray:
         v0 = self.vertices[self.faces[:, 0]]
         v1 = self.vertices[self.faces[:, 1]]
@@ -238,6 +243,21 @@ class SurfaceMesh3D:
         lengths = np.linalg.norm(cross, axis=1)
         lengths = np.where(lengths == 0.0, 1.0, lengths)
         return cross / lengths[:, None]
+
+    @property
+    def v0(self) -> FloatArray:
+        """First vertex of each triangle (shape (M, 3))."""
+        return self.vertices[self.faces[:, 0]]
+
+    @property
+    def v1(self) -> FloatArray:
+        """Second vertex of each triangle (shape (M, 3))."""
+        return self.vertices[self.faces[:, 1]]
+
+    @property
+    def v2(self) -> FloatArray:
+        """Third vertex of each triangle (shape (M, 3))."""
+        return self.vertices[self.faces[:, 2]]
 
     @property
     def h_max(self) -> float:
@@ -273,6 +293,26 @@ class WettedHullMesh:
     @property
     def panel_count(self) -> int:
         return int(len(self.faces))
+
+    @property
+    def vertex_count(self) -> int:
+        """Number of mesh vertices (the nodal recovery path needs it)."""
+        return int(len(self.vertices))
+
+    @property
+    def v0(self) -> FloatArray:
+        """First vertex of each triangle (shape (M, 3))."""
+        return self.vertices[self.faces[:, 0]]
+
+    @property
+    def v1(self) -> FloatArray:
+        """Second vertex of each triangle (shape (M, 3))."""
+        return self.vertices[self.faces[:, 1]]
+
+    @property
+    def v2(self) -> FloatArray:
+        """Third vertex of each triangle (shape (M, 3))."""
+        return self.vertices[self.faces[:, 2]]
 
     @property
     def areas(self) -> FloatArray:
