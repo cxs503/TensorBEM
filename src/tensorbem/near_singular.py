@@ -127,24 +127,23 @@ def triangle_distances_and_sizes(
     edges = np.stack([v1 - v0, v2 - v1, v0 - v2], axis=1)
     sizes = np.linalg.norm(edges, axis=2).max(axis=1)
 
-    normal = np.cross(v1 - v0, v2 - v0)
+    # Use the shortest edge first to avoid subtracting long, nearly equal
+    # products for a thin triangle with one short edge. Cyclic order preserves
+    # the orientation of the original vertex ordering.
+    shortest = np.argmin(np.linalg.norm(edges, axis=2), axis=1)
+    row = np.arange(len(edges))
+    normal = np.cross(edges[row, shortest], edges[row, (shortest + 1) % 3])
     normal_norm = np.linalg.norm(normal, axis=1)
     normal_hat = normal / normal_norm[:, None]
     plane_distance = np.abs(np.einsum("ij,ij->i", x[None, :] - v0, normal_hat))
 
-    # Barycentric coordinates of the projection of the target onto the plane,
-    # via the dot-product form (robust for the sliver-free meshes used here).
-    w = x[None, :] - v0
-    d00 = np.einsum("ij,ij->i", v1 - v0, v1 - v0)
-    d01 = np.einsum("ij,ij->i", v1 - v0, v2 - v0)
-    d11 = np.einsum("ij,ij->i", v2 - v0, v2 - v0)
-    d20 = np.einsum("ij,ij->i", w, v1 - v0)
-    d21 = np.einsum("ij,ij->i", w, v2 - v0)
-    denominator = d00 * d11 - d01 * d01
-    beta = (d11 * d20 - d01 * d21) / denominator
-    gamma = (d00 * d21 - d01 * d20) / denominator
-    alpha = 1.0 - beta - gamma
-    inside = (alpha >= 0.0) & (beta >= 0.0) & (gamma >= 0.0)
+    # The oriented edge tests avoid subtracting nearly equal Gram products.
+    # Taking the dot with the unit normal also removes the target's normal
+    # component, so explicitly forming its plane projection is unnecessary.
+    side0 = np.einsum("ij,ij->i", np.cross(v1 - v0, x - v0), normal_hat)
+    side1 = np.einsum("ij,ij->i", np.cross(v2 - v1, x - v1), normal_hat)
+    side2 = np.einsum("ij,ij->i", np.cross(v0 - v2, x - v2), normal_hat)
+    inside = (side0 >= 0.0) & (side1 >= 0.0) & (side2 >= 0.0)
 
     edge_distance = np.minimum.reduce(
         [
