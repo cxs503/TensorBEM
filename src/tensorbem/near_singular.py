@@ -109,6 +109,39 @@ def _segment_distances(x: FloatArray, a: FloatArray, b: FloatArray) -> FloatArra
     return np.linalg.norm(x - closest, axis=1)
 
 
+def _ill_conditioned_triangle_distance(x, a, b, c):
+    """High-precision fallback for nearly parallel edges of comparable length."""
+    from decimal import Decimal, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 80
+        x, a, b, c = (tuple(Decimal.from_float(float(v)) for v in p) for p in (x, a, b, c))
+
+        def sub(u, v):
+            return tuple(i - j for i, j in zip(u, v))
+
+        def dot(u, v):
+            return sum(i * j for i, j in zip(u, v))
+
+        def cross(u, v):
+            return (u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0])
+
+        n = cross(sub(b, a), sub(c, a))
+        norm2 = dot(n, n)
+        if norm2 == 0:
+            raise ValueError("triangles must be non-degenerate")
+        sides = ((a, b), (b, c), (c, a))
+        if all(dot(cross(sub(q, p), sub(x, p)), n) >= 0 for p, q in sides):
+            return float(abs(dot(sub(x, a), n)) / norm2.sqrt())
+        distances = []
+        for p, q in sides:
+            e, w = sub(q, p), sub(x, p)
+            t = max(Decimal(0), min(Decimal(1), dot(w, e) / dot(e, e)))
+            delta = tuple(i - t*j for i, j in zip(w, e))
+            distances.append(dot(delta, delta))
+        return float(min(distances).sqrt())
+
+
 def triangle_distances_and_sizes(
     target: FloatArray, v0: FloatArray, v1: FloatArray, v2: FloatArray
 ) -> tuple[FloatArray, FloatArray]:
@@ -125,26 +158,32 @@ def triangle_distances_and_sizes(
     v0, v1, v2 = _as_triangles(v0, v1, v2)
 
     edges = np.stack([v1 - v0, v2 - v1, v0 - v2], axis=1)
-    sizes = np.linalg.norm(edges, axis=2).max(axis=1)
+    lengths = np.linalg.norm(edges, axis=2)
+    sizes = lengths.max(axis=1)
 
-    normal = np.cross(v1 - v0, v2 - v0)
+    # Use the shortest edge first to avoid subtracting long, nearly equal
+    # products for a thin triangle with one short edge. Cyclic order preserves
+    # the orientation of the original vertex ordering.
+    shortest = np.argmin(lengths, axis=1)
+    row = np.arange(len(edges))
+    normal = np.cross(edges[row, shortest], edges[row, (shortest + 1) % 3])
     normal_norm = np.linalg.norm(normal, axis=1)
-    normal_hat = normal / normal_norm[:, None]
+    # A short edge is not sufficient when all three edges are nearly parallel.
+    # The fallback threshold uses the sine of the angle between the selected
+    # edges, not the aspect ratio alone. The rare scalar path uses the exact
+    # FP64 inputs at higher precision, while ordinary panels remain batched.
+    ill = normal_norm <= 1e-3 * lengths[row, shortest] * lengths[row, (shortest + 1) % 3]
+    normal_hat = np.divide(normal, normal_norm[:, None], out=np.zeros_like(normal),
+                           where=normal_norm[:, None] > 0.0)
     plane_distance = np.abs(np.einsum("ij,ij->i", x[None, :] - v0, normal_hat))
 
-    # Barycentric coordinates of the projection of the target onto the plane,
-    # via the dot-product form (robust for the sliver-free meshes used here).
-    w = x[None, :] - v0
-    d00 = np.einsum("ij,ij->i", v1 - v0, v1 - v0)
-    d01 = np.einsum("ij,ij->i", v1 - v0, v2 - v0)
-    d11 = np.einsum("ij,ij->i", v2 - v0, v2 - v0)
-    d20 = np.einsum("ij,ij->i", w, v1 - v0)
-    d21 = np.einsum("ij,ij->i", w, v2 - v0)
-    denominator = d00 * d11 - d01 * d01
-    beta = (d11 * d20 - d01 * d21) / denominator
-    gamma = (d00 * d21 - d01 * d20) / denominator
-    alpha = 1.0 - beta - gamma
-    inside = (alpha >= 0.0) & (beta >= 0.0) & (gamma >= 0.0)
+    # The oriented edge tests avoid subtracting nearly equal Gram products.
+    # Taking the dot with the unit normal also removes the target's normal
+    # component, so explicitly forming its plane projection is unnecessary.
+    side0 = np.einsum("ij,ij->i", np.cross(v1 - v0, x - v0), normal_hat)
+    side1 = np.einsum("ij,ij->i", np.cross(v2 - v1, x - v1), normal_hat)
+    side2 = np.einsum("ij,ij->i", np.cross(v0 - v2, x - v2), normal_hat)
+    inside = (side0 >= 0.0) & (side1 >= 0.0) & (side2 >= 0.0)
 
     edge_distance = np.minimum.reduce(
         [
@@ -153,7 +192,10 @@ def triangle_distances_and_sizes(
             _segment_distances(x, v2, v0),
         ]
     )
-    return np.where(inside, plane_distance, edge_distance), sizes
+    distance = np.where(inside, plane_distance, edge_distance)
+    for i in np.flatnonzero(ill):
+        distance[i] = _ill_conditioned_triangle_distance(x, v0[i], v1[i], v2[i])
+    return distance, sizes
 
 
 def _bisect(
