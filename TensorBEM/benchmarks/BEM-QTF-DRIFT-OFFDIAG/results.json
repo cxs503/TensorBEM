@@ -1,0 +1,335 @@
+{
+  "benchmark": "BEM-QTF-DRIFT-OFFDIAG",
+  "title": "Second-order QTF off-diagonal (difference-frequency) of a fixed bottom-mounted cylinder vs MacCamy-Fuchs closed form",
+  "mission_id": 35893,
+  "params": {
+    "ka_pairs": [
+      [
+        0.3,
+        0.5
+      ],
+      [
+        0.4,
+        0.7
+      ],
+      [
+        0.5,
+        0.9
+      ]
+    ],
+    "radius_m": 1.0,
+    "g_m_s2": 9.80665,
+    "rho_kg_m3": 1025.0,
+    "m_max": 14,
+    "n_theta_ref": 512,
+    "depth_m": 12.0,
+    "growth": 1.35,
+    "gradient_method": "nodal",
+    "ladder": [
+      [
+        24,
+        16
+      ],
+      [
+        32,
+        20
+      ],
+      [
+        40,
+        24
+      ]
+    ],
+    "graded_config": {
+      "n_theta": 40,
+      "n_z": 24
+    }
+  },
+  "first_order_potential": "MacCamy-Fuchs analytic field on the mesh panel centroids (tensorbem.free_surface_solver3d.solve_diffraction_3d is a stub)",
+  "ref": {
+    "0.3,0.5": {
+      "abs": 1.838275388967321,
+      "re": 1.6755170099963261,
+      "im": 0.7562401436686144
+    },
+    "0.4,0.7": {
+      "abs": 3.359703539062259,
+      "re": 3.3185615617931083,
+      "im": 0.5241727110187564
+    },
+    "0.5,0.9": {
+      "abs": 4.671732523923129,
+      "re": 4.671481763164131,
+      "im": 0.04840363112531776
+    }
+  },
+  "got": {
+    "0.3,0.5": {
+      "abs": 1.7564453199879069,
+      "re": 1.6096045829628018,
+      "im": 0.703045694540949
+    },
+    "0.4,0.7": {
+      "abs": 3.2416967635997476,
+      "re": 3.2076124310828824,
+      "im": 0.46885008168458114
+    },
+    "0.5,0.9": {
+      "abs": 4.526864516934245,
+      "re": 4.526830728494546,
+      "im": -0.01749028975902769
+    }
+  },
+  "rel_error": {
+    "0.3,0.5": 0.04451458659052347,
+    "0.4,0.7": 0.03512416321573681,
+    "0.5,0.9": 0.03100948229528126
+  },
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "off-diagonal |T_xx| vs MacCamy-Fuchs closed form"
+  },
+  "ladder": {
+    "24x16": {
+      "n_theta": 24,
+      "n_z": 16,
+      "diagnostics": {
+        "panels": 792,
+        "dz_min": 0.034793001093,
+        "ds_theta": 0.2617993877991494,
+        "aspect_dz_over_ds": 0.13289947461486404
+      },
+      "got": {
+        "0.3,0.5": {
+          "abs": 1.7362669107148319,
+          "re": 1.585097594623276,
+          "im": 0.7085819647455972
+        },
+        "0.4,0.7": {
+          "abs": 3.1837361563461046,
+          "re": 3.148079749683214,
+          "im": 0.47515239961505223
+        },
+        "0.5,0.9": {
+          "abs": 4.437194757123029,
+          "re": 4.437188882113964,
+          "im": -0.007220601382510145
+        }
+      },
+      "rel_error": {
+        "0.3,0.5": 0.055491401813192884,
+        "0.4,0.7": 0.05237586610551635,
+        "0.5,0.9": 0.050203594833195864
+      }
+    },
+    "32x20": {
+      "n_theta": 32,
+      "n_z": 20,
+      "diagnostics": {
+        "panels": 1312,
+        "dz_min": 0.010414765845,
+        "ds_theta": 0.19634954084936207,
+        "aspect_dz_over_ds": 0.05304196689204449
+      },
+      "got": {
+        "0.3,0.5": {
+          "abs": 1.7529739288304629,
+          "re": 1.6034390841224107,
+          "im": 0.7084495032590494
+        },
+        "0.4,0.7": {
+          "abs": 3.2251568966537136,
+          "re": 3.1899386907197127,
+          "im": 0.4753190060185031
+        },
+        "0.5,0.9": {
+          "abs": 4.499670823415333,
+          "re": 4.499664788332754,
+          "im": -0.007369649488036663
+        }
+      },
+      "rel_error": {
+        "0.3,0.5": 0.04640298219124688,
+        "0.4,0.7": 0.040047177033393604,
+        "0.5,0.9": 0.03683038350905108
+      }
+    },
+    "40x24": {
+      "n_theta": 40,
+      "n_z": 24,
+      "diagnostics": {
+        "panels": 1960,
+        "dz_min": 0.003130130124,
+        "ds_theta": 0.15707963267948966,
+        "aspect_dz_over_ds": 0.019927027270217893
+      },
+      "got": {
+        "0.3,0.5": {
+          "abs": 1.7564453199879069,
+          "re": 1.6096045829628018,
+          "im": 0.703045694540949
+        },
+        "0.4,0.7": {
+          "abs": 3.2416967635997476,
+          "re": 3.2076124310828824,
+          "im": 0.46885008168458114
+        },
+        "0.5,0.9": {
+          "abs": 4.526864516934245,
+          "re": 4.526830728494546,
+          "im": -0.01749028975902769
+        }
+      },
+      "rel_error": {
+        "0.3,0.5": 0.04451458659052347,
+        "0.4,0.7": 0.03512416321573681,
+        "0.5,0.9": 0.03100948229528126
+      }
+    }
+  },
+  "sensitivity": {
+    "depth": {
+      "8.0": {
+        "depth": 8.0,
+        "rel_error": {
+          "0.3,0.5": 0.051910435749267236,
+          "0.4,0.7": 0.035635184348510554,
+          "0.5,0.9": 0.029709489522477043
+        },
+        "diagnostics": {
+          "panels": 1960,
+          "dz_min": 0.002086753416,
+          "ds_theta": 0.15707963267948966,
+          "aspect_dz_over_ds": 0.013284684846811928
+        }
+      },
+      "16.0": {
+        "depth": 16.0,
+        "rel_error": {
+          "0.3,0.5": 0.04249014458495834,
+          "0.4,0.7": 0.03544268939533885,
+          "0.5,0.9": 0.03181210979234672
+        },
+        "diagnostics": {
+          "panels": 1960,
+          "dz_min": 0.004173506832,
+          "ds_theta": 0.15707963267948966,
+          "aspect_dz_over_ds": 0.026569369693623855
+        }
+      },
+      "24.0": {
+        "depth": 24.0,
+        "rel_error": {
+          "0.3,0.5": 0.042256351795993095,
+          "0.4,0.7": 0.03598939381975849,
+          "0.5,0.9": 0.032790402863594095
+        },
+        "diagnostics": {
+          "panels": 1960,
+          "dz_min": 0.006260260249,
+          "ds_theta": 0.15707963267948966,
+          "aspect_dz_over_ds": 0.03985405454680198
+        }
+      }
+    },
+    "growth": {
+      "1.2": {
+        "growth": 1.2,
+        "rel_error": {
+          "0.3,0.5": 0.023244791950929728,
+          "0.4,0.7": 0.02268775976023667,
+          "0.5,0.9": 0.022673051502669395
+        },
+        "diagnostics": {
+          "panels": 1960,
+          "dz_min": 0.030574476371,
+          "ds_theta": 0.15707963267948966,
+          "aspect_dz_over_ds": 0.19464316187564015
+        }
+      },
+      "1.5": {
+        "growth": 1.5,
+        "rel_error": {
+          "0.3,0.5": 0.08551994782807436,
+          "0.4,0.7": 0.05242175759066488,
+          "0.5,0.9": 0.03595011951244822
+        },
+        "diagnostics": {
+          "panels": 1960,
+          "dz_min": 0.000356440326,
+          "ds_theta": 0.15707963267948966,
+          "aspect_dz_over_ds": 0.002269169592007465
+        }
+      },
+      "1.8": {
+        "growth": 1.8,
+        "rel_error": {
+          "0.3,0.5": 0.33557188967913476,
+          "0.4,0.7": 0.8588530365909451,
+          "0.5,0.9": 1.41683856694803
+        },
+        "diagnostics": {
+          "panels": 1960,
+          "dz_min": 7.173505e-06,
+          "ds_theta": 0.15707963267948966,
+          "aspect_dz_over_ds": 4.566795120177707e-05
+        }
+      }
+    },
+    "resolution": {
+      "64x24": {
+        "n_theta": 64,
+        "n_z": 24,
+        "rel_error": {
+          "0.3,0.5": 0.051902313824642214,
+          "0.4,0.7": 0.03477056011749053,
+          "0.5,0.9": 0.030291424192378243
+        },
+        "diagnostics": {
+          "panels": 3136,
+          "dz_min": 0.003130130124,
+          "ds_theta": 0.09817477042468103,
+          "aspect_dz_over_ds": 0.03188324363234863
+        }
+      },
+      "40x48": {
+        "n_theta": 40,
+        "n_z": 48,
+        "rel_error": {
+          "0.3,0.5": 4.616775380196932,
+          "0.4,0.7": 6.768214813246003,
+          "0.5,0.9": 9.56094311633582
+        },
+        "diagnostics": {
+          "panels": 3880,
+          "dz_min": 2.329317e-06,
+          "ds_theta": 0.15707963267948966,
+          "aspect_dz_over_ds": 1.4828892583119376e-05
+        }
+      },
+      "96x48": {
+        "n_theta": 96,
+        "n_z": 48,
+        "rel_error": {
+          "0.3,0.5": 0.06568548024789646,
+          "0.4,0.7": 0.041441513799483576,
+          "0.5,0.9": 0.11901039463567668
+        },
+        "diagnostics": {
+          "panels": 9312,
+          "dz_min": 2.329317e-06,
+          "ds_theta": 0.06544984694978735,
+          "aspect_dz_over_ds": 3.558934219948651e-05
+        }
+      }
+    }
+  },
+  "all_pass": true,
+  "verdict": "PASS",
+  "friction": [
+    "tensorbem.free_surface_solver3d.solve_diffraction_3d is a stub (NotImplementedError) -> first-order potentials are the analytic MacCamy-Fuchs field on the mesh; only the assembly is graded.",
+    "tensorbem.symmetry3d cannot be imported: it does 'from .free_surface_solver3d import FreeSurface3DOperators', which the stub does not define (ImportError).",
+    "WettedHullMesh/SurfaceMesh3D lacked vertex_count and v0/v1/v2, so panel_surface_gradient(method='nodal') (the case-spec gradient recovery) raised AttributeError on bottom_mounted_cylinder_mesh. Fixed in geometry3d.py by exposing the same mesh accessors that TriangleMesh already had.",
+    "nodal gradient recovery is unstable on extreme aspect ratios: n_z=48 at growth=1.35 gives dz_min/ds ~ 1e-5 and a relative error of several hundred percent (see sensitivity.resolution)."
+  ],
+  "repro_cmd": "cd TensorBEM && PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-OFFDIAG/run.py --out benchmarks/BEM-QTF-DRIFT-OFFDIAG"
+}

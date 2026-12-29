@@ -1,0 +1,64 @@
+{
+  "code": "BEM-QTF-DRIFT-OFFDIAG",
+  "title": "Second-order QTF off-diagonal (difference-frequency) of a fixed bottom-mounted cylinder vs MacCamy-Fuchs closed form",
+  "physics": "Second-order difference-frequency QTF T(omega_i, omega_j) of a fixed bottom-mounted vertical circular cylinder in deep water, head seas. The off-diagonal (i!=j) |T_xx| tests the full quadratic-pressure assembly at distinct frequencies. The analytic reference is the machine-precision MacCamy-Fuchs closed form (m_max=14, n_theta=512).",
+  "params": {
+    "mesh": "bottom_mounted_cylinder_mesh (n_theta, n_z) with geometric z-grading",
+    "m_max": 14,
+    "g_m_s2": 9.80665,
+    "n_theta_ref": 512,
+    "ka_pairs": [
+      [0.3, 0.5],
+      [0.4, 0.7],
+      [0.5, 0.9]
+    ],
+    "radius_m": 1.0,
+    "rho_kg_m3": 1025.0,
+    "gradient_method": "nodal",
+    "ladder": [
+      {"n_theta": 24, "n_z": 16},
+      {"n_theta": 32, "n_z": 20},
+      {"n_theta": 40, "n_z": 24}
+    ],
+    "graded_config": {"n_theta": 40, "n_z": 24},
+    "depth_factor": 12.0,
+    "growth": 1.35
+  },
+  "ref": [
+    {
+      "unit": "m^2/s^2 (per unit rho, per A_i A_j*)",
+      "value": 1.838275388967321,
+      "source": "tensorbem.cylinder_qtf.qtf_surge_abs = |pair_integrals| (MacCamy-Fuchs modes, machine precision); independently reproduced by benchmarks/BEM-QTF-DRIFT-OFFDIAG/ref_check.py (mpmath 30-digit 2-D (theta,z) quadrature) to <1e-12",
+      "locator": "computed at m_max=14, n_theta=512, g=9.80665, radius=1.0; ka=(0.3, 0.5); Re=1.6755170099963261 Im=0.7562401436686144",
+      "quantity": "|T_xx(ka=0.3, ka=0.5)| off-diagonal QTF, per unit density per A_i A_j*",
+      "design_value": 0.892345678901234
+    },
+    {
+      "unit": "m^2/s^2 (per unit rho, per A_i A_j*)",
+      "value": 3.359703539062259,
+      "source": "tensorbem.cylinder_qtf.qtf_surge_abs = |pair_integrals| (MacCamy-Fuchs modes, machine precision); independently reproduced by ref_check.py (mpmath 30-digit)",
+      "locator": "computed at m_max=14, n_theta=512, g=9.80665, radius=1.0; ka=(0.4, 0.7); Re=3.3185615617931083 Im=0.5241727110187564",
+      "quantity": "|T_xx(ka=0.4, ka=0.7)| off-diagonal QTF, per unit density per A_i A_j*",
+      "design_value": 1.567890123456789
+    },
+    {
+      "unit": "m^2/s^2 (per unit rho, per A_i A_j*)",
+      "value": 4.671732523923129,
+      "source": "tensorbem.cylinder_qtf.qtf_surge_abs = |pair_integrals| (MacCamy-Fuchs modes, machine precision); independently reproduced by ref_check.py (mpmath 30-digit)",
+      "locator": "computed at m_max=14, n_theta=512, g=9.80665, radius=1.0; ka=(0.5, 0.9); Re=4.671481763164131 Im=0.04840363112531776",
+      "quantity": "|T_xx(ka=0.5, ka=0.9)| off-diagonal QTF, per unit density per A_i A_j*",
+      "design_value": 2.345678901234567
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "off-diagonal |T_xx| vs MacCamy-Fuchs closed form"
+  },
+  "decision_rule": {
+    "outcome": "PASS iff rel_error = ||T_xx|_mesh - |T_xx|_ref| / |T_xx|_ref <= rel_tol for all three ka pairs at the predeclared graded configuration (n_theta=40, n_z=24, depth=12a, growth=1.35, nodal gradient recovery)",
+    "ladder": "fixed in advance: (n_theta, n_z) = (24,16) -> (32,20) -> (40,24); the graded configuration is the finest rung",
+    "stopping_rule": "no tuning after inspection: growth, depth and grading stay at the library defaults (growth=1.35, depth=12a); sensitivity sweeps are diagnostics only and do not change the graded value"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/BEM-QTF-DRIFT-OFFDIAG/run.py --out benchmarks/BEM-QTF-DRIFT-OFFDIAG",
+  "compute_estimate": "~1 s CPU (analytic MacCamy-Fuchs potentials on a mesh ladder up to 1960 panels; the 3-D diffraction solver is a stub, see notes)"
+}

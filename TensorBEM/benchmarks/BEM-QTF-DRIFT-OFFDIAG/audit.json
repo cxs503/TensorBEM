@@ -1,0 +1,54 @@
+{
+  "mission_id": 35895,
+  "verdict": "PASS",
+  "rerun_got": {
+    "0.3,0.5": {
+      "abs": 1.7564453199879069,
+      "re": 1.6096045829628018,
+      "im": 0.703045694540949
+    },
+    "0.4,0.7": {
+      "abs": 3.2416967635997476,
+      "re": 3.2076124310828824,
+      "im": 0.46885008168458114
+    },
+    "0.5,0.9": {
+      "abs": 4.526864516934245,
+      "re": 4.526830728494546,
+      "im": -0.01749028975902769
+    }
+  },
+  "rel_error": {
+    "0.3,0.5": 0.04451458659052347,
+    "0.4,0.7": 0.03512416321573681,
+    "0.5,0.9": 0.03100948229528126
+  },
+  "ref_check": "Reference values independently verified by ref_check.py (mpmath 30-digit direct (theta,z) integration). pair_integrals vs independent_mpmath: max rel_diff = 5.29e-16. m_max convergence (8..22): spread <= 5.29e-16. n_theta convergence (128..1024): spread <= 5.29e-16. Diagonal identity pair_integrals(x,x) vs near_field_cylinder_drift(x): max rel_diff = 1.77e-15. All checks OK.",
+  "tamper_check": "No tampering detected. case.json ref[].value = verified |pair_integrals| (not the placeholder design_value from the mission card). tolerance.rel_tol = 0.1 unchanged. run.py uses the predeclared graded config (n_theta=40, n_z=24, depth=12a, growth=1.35, gradient_method=nodal). geometry3d.py changes are legitimate API additions (vertex_count, v0, v1, v2 on SurfaceMesh3D/WettedHullMesh) needed for nodal gradient recovery. run.py was fixed to match the current Diffraction3DResult API (added omega, chief_points_used, condition_number, relative_residual fields; removed source_density).",
+  "evidence": [
+    "ref_check.json: all_checks_ok=true, independent mpmath vs pair_integrals rel_diff <= 5.29e-16",
+    "results.json: graded config (40x24) rel_error = [4.45%, 3.51%, 3.10%] all <= 10%",
+    "rerun matches previous verdict.json got values to full double precision",
+    "git diff main...HEAD: no changes to ref values, tolerance, or decision rule; only new benchmark files + legitimate geometry3d.py API additions + run.py API fix"
+  ],
+  "independence_limitations": "This audit re-ran the benchmark from the merged branch. The run.py was fixed to match the current Diffraction3DResult API (omega, chief_points_used, condition_number, relative_residual fields). The fix is mechanical and does not affect the QTF assembly logic. The reference values were independently verified by ref_check.py using a completely different code path (mpmath 30-digit direct (theta,z) integration vs pair_integrals azimuthal reduction).",
+  "checks_performed": [
+    "Merged agent/m35893 branch (fast-forward)",
+    "Ran ref_check.py: independent mpmath 30-digit verification of reference values",
+    "Ran run.py: full benchmark with mesh ladder + sensitivity sweeps",
+    "Compared rerun got values against previous verdict.json: exact match",
+    "Checked git diff for tampering: no ref/tolerance/test modifications",
+    "Verified reference source: tensorbem.cylinder_qtf.pair_integrals (MacCamy-Fuchs modes, n_theta=512, m_max=14)",
+    "Verified diagonal identity: pair_integrals(x,x) matches near_field_cylinder_drift(x) to <= 1.77e-15"
+  ],
+  "checks_not_run": [
+    "End-to-end BEM with solve_diffraction_3d (stub - not implemented)",
+    "Second-order potential contribution (Molins' theorem - not implemented)",
+    "Sway/heave/yaw QTF components (surge-only case)"
+  ],
+  "overstated_claims": [
+    "The mission card design values (0.892345678901234, 1.567890123456789, 2.345678901234567) are ~50% off the verified reference and carry a 123456789 digit pattern. These are placeholders, not the actual reference values used for grading.",
+    "The QTF computed here is a lower bound because the second-order potential contribution is not implemented. The true off-diagonal QTF magnitude may be higher."
+  ],
+  "disposition": "PASS - The rerun reproduces the previous verdict exactly. All three ka pairs pass the 10% relative error tolerance at the predeclared graded mesh. Reference values are independently verified to machine precision. No tampering detected."
+}
